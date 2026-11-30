@@ -1,1 +1,0 @@
-import{_E as e,wr as t}from"./engine-4f53cda18c2baa0c-CsPA-p4V.js";import{n}from"./engine-0e5478d48b2a13c5-DXf1fQ1G.js";var r=globalThis;r.onmessage=r=>{if(r.data.kind!==`task-connect`)return;let i=r.data.port;e(i,t,{slices:n()})};

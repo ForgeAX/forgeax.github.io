@@ -1,1 +1,0 @@
-export{default as t}from"./physics-rapier3d-Oyv8ykQ3.js";

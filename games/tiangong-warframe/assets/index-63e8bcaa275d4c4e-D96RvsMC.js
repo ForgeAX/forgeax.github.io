@@ -1,0 +1,1 @@
+import{t as e}from"./program-group-a1281185b3ab1b2f-Dr6mmJoJ.js";try{await globalThis.__forgeaxStartup?.ready?.(),new URLSearchParams(globalThis.location?.search??``).get(`forgeax-startup-retry`)===`1`?await e(()=>import(`./main-RVWpE2wm.js`),[]):await e(()=>import(`./main-BM9gHTEY.js`),[])}catch(e){globalThis.__forgeaxStartup?.fail?.(e)}
