@@ -821,7 +821,10 @@ html,body{background:#000 !important;color:#F2F4F7}
 
 /* Agent / 平台图标：深色图标在黑底上转白 */
 .home-v2 .hero-agents__row img,.hero-agents img,.publish-item__icon img{filter:brightness(0) invert(1) !important;opacity:.78 !important}
-.publish-item.is-unsupported .publish-item__icon img{opacity:.3 !important}
+/* 带底色的完整图标仅去色，保留背景与图案之间的对比。 */
+.publish-item__icon img[src*="/platforms/switch.svg"],
+.publish-item__icon img[src*="/platforms/kubee.svg"]{filter:grayscale(1) !important}
+.publish-item.is-unsupported .publish-item__icon img{opacity:.45 !important}
 .home-v2 .hero-agents__row img:hover{opacity:1 !important}
 
 /* 案例卡片 */
