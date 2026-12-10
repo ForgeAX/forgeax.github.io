@@ -14,7 +14,9 @@ their installed dependencies and their own `AGENTS.md`.
 
 ## Create a new game
 
-Use Node.js `>=22.13.0`, pnpm `>=12.15.0 <13`, and a fresh parent directory.
+Use Node.js `>=22.13.0` and a fresh parent directory. The 0.6.0 template
+requires pnpm `12.15.0`. The commands use that exact version through Corepack
+when the default pnpm is different.
 The following creates the empty starter. For a 3D starter, use the template ID
 reported by the selected release's CLI.
 
@@ -22,6 +24,7 @@ reported by the selected release's CLI.
 set -eu
 
 RELEASE_VERSION="0.6.0"
+PNPM_VERSION="12.15.0"
 REGISTRY="https://registry.npmjs.org/"
 GAME_ROOT="$PWD/forgeax-game"
 
@@ -31,18 +34,21 @@ node -e '
     throw new Error("Node.js >=22.13.0 is required");
   }
 '
-PNPM_VERSION="$(pnpm --version)"
-node -e '
-  if (!/^12\.(?:1[5-9]|[2-9]\d|\d{3,})\.\d+$/.test(process.argv[1])) {
-    throw new Error("pnpm >=12.15.0 <13 is required");
-  }
-' "$PNPM_VERSION"
+if command -v pnpm >/dev/null 2>&1 && [ "$(pnpm --version)" = "$PNPM_VERSION" ]; then
+  run_pnpm() { pnpm "$@"; }
+elif command -v corepack >/dev/null 2>&1; then
+  run_pnpm() { corepack "pnpm@$PNPM_VERSION" "$@"; }
+else
+  echo "ForgeAX 0.6.0 requires pnpm $PNPM_VERSION or Corepack." >&2
+  exit 1
+fi
+test "$(run_pnpm --version)" = "$PNPM_VERSION"
 
 ENGINE_VERSION="$(npm view "@forgeax/engine@$RELEASE_VERSION" version --registry="$REGISTRY")"
 test "$ENGINE_VERSION" = "$RELEASE_VERSION"
 test ! -e "$GAME_ROOT"
 test ! -L "$GAME_ROOT"
-pnpm --registry="$REGISTRY" dlx "@forgeax/engine@$ENGINE_VERSION" project new "$GAME_ROOT" --template empty --json
+run_pnpm --registry="$REGISTRY" dlx "@forgeax/engine@$ENGINE_VERSION" project new "$GAME_ROOT" --template empty --json
 
 cd "$GAME_ROOT"
 cat AGENTS.md
@@ -55,8 +61,8 @@ node -e '
     throw new Error("The declared and installed Engine versions must match the selected release");
   }
 ' "$RELEASE_VERSION"
-pnpm exec forgeax project skill verify --json
-pnpm exec forgeax project check --json
+run_pnpm exec forgeax project skill verify --json
+run_pnpm exec forgeax project check --json
 ```
 
 Follow the onboarding files returned by `project new`, beginning with the
