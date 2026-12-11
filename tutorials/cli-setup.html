@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Install ForgeAX Game in Codex and other AI clients — ForgeAX</title>
-<meta name="description" content="Install the @forgeax/marker plugin in Codex, Claude Code, Cursor and other MCP clients, then initialize a project with the matching Engine SDK and Runtime." />
+<meta name="description" content="Install the ForgeAX Marker plugin and initialize a game with Engine 0.6.0." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="Install ForgeAX Game in Codex and other AI clients — ForgeAX" />
-<meta property="og:description" content="Install the @forgeax/marker plugin in Codex, Claude Code, Cursor and other MCP clients, then initialize a project with the matching Engine SDK and Runtime." />
+<meta property="og:description" content="Install the ForgeAX Marker plugin and initialize a game with Engine 0.6.0." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://forgeax.github.io/tutorials/cli-setup.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/tutorials/">← Back to tutorials</a>
     <h1>Install ForgeAX Game in Codex and other AI clients</h1>
-    <p class="standfirst">ForgeAX Game turns the AI coding client you already use into a game-development client: it binds a project, installs Engine knowledge, launches the matching Runtime and returns a real Play URL.</p>
+    <p class="standfirst">ForgeAX Marker connects your AI coding client to game development. It initializes projects, installs Engine Skills, and opens a playable Preview.</p>
 
     <div class="prose">
       <div class="note"><strong>This is the primary product path.</strong> You do not need to clone ForgeAX Studio, start a source workspace or learn an editor before making a game.</div>
@@ -68,24 +68,24 @@
       <h2>What the plugin adds to your client</h2>
       <ul>
         <li><strong>Project awareness</strong> — Active game, project root, service state and next action are exposed through forgeax://status.</li>
-        <li><strong>Engine knowledge</strong> — Version-matched Skills, declarations, templates and Engine source are installed into the project.</li>
-        <li><strong>One-call preview</strong> — The agent builds or reuses the selected Runtime and receives the actual Play URL and logs.</li>
-        <li><strong>Identity checks</strong> — Runtime and Engine SDK commits are reported together so the agent does not build against the wrong API.</li>
+        <li><strong>Engine knowledge</strong> — The project gets version-matched Engine Skills, declarations and templates.</li>
+        <li><strong>One-call preview</strong> — The agent builds the game and receives a local Preview URL and log paths.</li>
+        <li><strong>Identity checks</strong> — Project status reports the installed Engine version and commit.</li>
       </ul>
 
       <h2>1 · Connect your client once</h2>
-      <p>Node.js 18 or newer is enough. Run the installer for the clients you use:</p>
-      <pre><code>npx -y @forgeax/marker@0.5.0 install --ide codex
+      <p>Use Node.js 22.13.0 or newer. Run the installer for the clients you use:</p>
+      <pre><code>npx -y @forgeax/marker@0.6.0 install --ide codex
 
 # Configure several clients in one pass
-npx -y @forgeax/marker@0.5.0 install --ide codex,claude,cursor</code></pre>
+npx -y @forgeax/marker@0.6.0 install --ide codex,claude,cursor</code></pre>
       <p>Before it writes configuration, the installer launches the exact MCP command and completes a real <code>initialize → tools/list → resources/list</code> handshake. Existing config is merged; a changed file gets a <code>.bak.latest</code> backup.</p>
       <div class="note">Other supported client ids include <code>zcode</code>, <code>opencode</code>, <code>windsurf</code>, <code>vscode</code>, <code>trae</code>, <code>codebuddy</code> and <code>workbuddy</code>. Omitting <code>--ide</code> configures every supported client.</div>
 
       <h2>2 · Initialize a game project</h2>
-      <p>Create or enter an empty directory, then ask the package to create a project and active game:</p>
-      <pre><code>npx -y @forgeax/marker@0.5.0 init</code></pre>
-      <p><code>init</code> creates the ForgeAX project, selects the game and materializes <code>.forgeax/engine-sdk/</code> from the same Engine pin as the managed Runtime. Your game lives under <code>.forgeax/games/neon-runner/</code>.</p>
+      <p>Create or enter an empty folder with a lowercase, path-safe name, such as forgeax-game:</p>
+      <pre><code>npx -y @forgeax/marker@0.6.0 init</code></pre>
+      <p><code>init</code> creates the game in the current directory, installs <code>@forgeax/engine@0.6.0</code> as a project dependency, and prepares the authoring Skills and <code>AGENTS.md</code>.</p>
 
       <h2>3 · Open the folder in your AI client</h2>
       <p>Start a fresh session in the project directory and give the agent an outcome, not a list of Engine APIs:</p>
@@ -99,8 +99,8 @@ and keep fixing it until the playable behavior is proven.</code></pre>
       <h2>What a healthy setup looks like</h2>
       <ul>
         <li><strong>The client sees the ForgeAX MCP server</strong> and can read <code>forgeax://status</code> (or call <code>forgeax_status_lite</code>).</li>
-        <li><strong>The project has an active game</strong> under <code>.forgeax/games/&lt;slug&gt;/</code>.</li>
-        <li><strong>The Engine SDK and Runtime identities match</strong>; the launch result reports both.</li>
+        <li><strong>The game folder contains <code>forge.json</code> and <code>package.json</code></strong>.</li>
+        <li><strong>The declared and installed Engine versions match</strong>. For a new Marker 0.6.0 project, both are 0.6.0.</li>
         <li><strong>The agent can call <code>forgeax_run_current_game</code></strong> and receives a reachable Play URL plus log paths.</li>
       </ul>
 
@@ -110,9 +110,8 @@ and keep fixing it until the playable behavior is proven.</code></pre>
           <thead><tr><th>Command</th><th>Use it when</th></tr></thead>
           <tbody>
             <tr><td><code>forgeax-game doctor</code></td><td>You want to check Node, client configuration, project binding and service tiers.</td></tr>
-            <tr><td><code>npx -y @forgeax/marker@0.5.0 install --ide codex</code></td><td>An existing project should refresh the published command, client entries and project routing rules.</td></tr>
-            <tr><td><code>forgeax-game use &lt;slug&gt;</code></td><td>A project contains several games and you want to activate another one.</td></tr>
-            <tr><td><code>forgeax-game devkit install</code></td><td>Engine/game-development Skills are missing or need to be refreshed.</td></tr>
+            <tr><td><code>npx -y @forgeax/marker@0.6.0 install --ide codex</code></td><td>An existing project should refresh the published command, client entries and project routing rules.</td></tr>
+            <tr><td><code>npx -y @forgeax/marker@0.6.0 init</code></td><td>Refresh the project’s authoring Skills and routing rules after an update.</td></tr>
           </tbody>
         </table>
       </div>

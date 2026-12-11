@@ -400,8 +400,8 @@
   (function installCommand() {
     var root = document.querySelector("main.home-v2");
     if (!root) return;
-    var BIN = root.getAttribute("data-install-bin") || "npx -y @forgeax/marker@0.5.0";
-    var ENGINE_CMD = "npm install -g @forgeax/engine@0.5.0";
+    var BIN = root.getAttribute("data-install-bin") || "npx -y @forgeax/marker@0.6.0";
+    var ENGINE_CMD = "npm install -g @forgeax/engine@0.6.0";
     var ENGINE_PROMPT = [
       "For a first-time install, run `" + ENGINE_CMD + "`.",
       "Run `npm root -g` and read `@forgeax/engine/authoring/AGENTS.md` under the returned directory.",
