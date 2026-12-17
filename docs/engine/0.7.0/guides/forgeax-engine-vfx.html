@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX VFX — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-vfx.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>ForgeAX VFX</span></nav>
+      <h1>ForgeAX VFX</h1>
+      <p class="summary">ForgeAX code-first GPU VFX authoring, cooking, playback, and rendering. Use when creating, loading, debugging, or extending particle, ribbon, trail, beam, billboard, or mesh effects.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-vfx.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-vfx.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<h2 id="choose-the-path-first">Choose the path first</h2>
+<div class="table-wrap"><table><thead><tr><th>Effect</th><th>Path</th></tr></thead><tbody><tr><td>Rain, snow, sparks, bubbles, dust or sandstorm, fire, smoke, magic motes; up to a few thousand particles per field; behaviour written in game TypeScript</td><td><code>Points</code> sprites on a <code>point-list</code> mesh, moved with <code>writeRange</code> each frame (particles-core). No shader, no cook.</td></tr><tr><td>Tens of thousands of particles, GPU scene collision, force fields, ribbons, trails, beams, mesh particles, event sub-emitters</td><td>Cooked GPU VFX below.</td></tr></tbody></table></div>
+<p><code>Points</code> take a world (<code>sizeUnits: world</code>) or pixel size, square, circle or <code>soft</code> (radial glow) sprites, per-point <code>color</code> (alpha fades) and <code>uv1.x</code> size streams, the material texture across each sprite and the material&#39;s blend and depth-write state. That covers Three.js <code>Points</code>/<code>PointsMaterial</code> effects; do not fake particles with pools of small meshes. Switch to the GPU path when the CPU loop or its per-frame upload shows up in a profile, or when the behaviour needs GPU-side data.</p>
+<h2 id="render-happy-path">Render happy path</h2>
+<p>VFX is a producer of a closed <code>RenderFeaturePlan</code> in the single <code>RenderScene -&gt; Standard Pipeline -&gt; DeviceScope -&gt; FrameReceipt</code> path. The host performs <code>attach</code> and <code>draw</code>; use receipt-bound <code>inspect</code>, <code>observe</code>, and <code>recover</code> for diagnostics. VFX never owns device, queue, encoder, finish, or submit.</p>
+<p>Use one path:</p>
+<ol><li>Author schema-v3 emitter metadata with <code>program: { module }</code>, required fixed bounds, schedule, and renderer GUIDs.</li><li>Author <code>vfx_spawn</code> and <code>vfx_update</code> in WGSL; import <code>forgeax_vfx::prelude</code> and shared shader modules with <code>#import</code>.</li><li>Cook with <code>createParticleCodeNativeCooker(modules)</code>; publish payload and the sole cooked GPU ABI, <code>forgeax-vfx-program-5</code>, at <code>particle-effect/program.json</code> atomically.</li><li>Ordinary DevKit games already install one VFX assembly per execution realm; consume that owner. For explicit standalone assembly, create one <code>createVfxRuntimeHost({ camera })</code>, attach each <code>{ world, assets }</code>, and register <code>host.feature</code> through the owning App/Renderer assembly. Do not add a second host to an SDK game.</li><li>Load by GUID with <code>loadVfxGpuEffect</code>, allocate a shared <code>ParticleEffectAsset</code> ref, and spawn <code>ParticleEffectPlayer</code>.</li></ol>
+<p>Read `<code>packages/vfx/README.md</code><code> for the author ABI and lifecycle, </code><code>packages/vfx-compiler/README.md</code><code> for reflection and cook errors, and </code><code>packages/vfx-render/README.md</code>` for GPU/render ownership.</p>
+<p>One-shot bursts (sparks, hit flashes, an enemy dissipating; Three.js additive <code>Points</code>/<code>Sprite</code>, Godot <code>GPUParticles3D.one_shot</code>) need no extra API: give the emitter <code>schedule: { rate: 0, bursts: [{ time: 0, count }] }</code> and a billboard renderer with <code>blend: &#39;additive&#39;</code>, then spawn one <code>ParticleEffectPlayer</code> per burst (a distinct <code>seed</code> varies it) and despawn it after the last scheduled birth plus its particle tail. Reused effects retain their authored burst times, looping and local transform conventions; an asset name does not imply a single short flash. Inspect the timeline before adapting it, and keep gameplay hit feedback synchronous. Authorized source or parameter adaptation may change schedules and recook them while retaining stable identity and provenance.</p>
+<p>Players advance once per World frame: the <code>vfx-gpu-runtime</code> Update system runs after <code>FixedUpdate</code> and steps each simulating player by <code>Time.delta</code> times its <code>timeScale</code>, so particles move at render rate. Bound hitches with <code>TimePolicy.maxDeltaSeconds</code>; do not add a VFX-side step clock. Each intent records <code>delta</code>, <code>initialDelta</code> and cycle <code>elapsed</code>; device recovery replays the same dispatch count and cycle time over even steps. Presentation retirement must use the same frame time and <code>timeScale</code> as playback. A fixed-tick counter does not measure VFX progress when fixed work is dropped.</p>
+<p>Every particle topology fogs at its own depth through the shared <code>translucent_fog</code>; alpha blending adds in-scattering and additive blending only attenuates. Particles never need an effect-side fog term.</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>Behavior belongs in WGSL code, not a node/operator graph. Do not add CPU mirrors, runtime compilation, backend-name checks, direct RHI access, particle readback, or demo-side render workarounds.</p></div>
+<p>Switch on structured error codes and use <code>detail</code> plus <code>hint</code>. Unknown source fields fail closed. Batch B accepts executable billboard advanced fields and independent ribbon, trail, and beam topologies. It does not add CPU fallback, runtime compilation, raw author bindings, CPU particle mirrors, gameplay readback, graph authoring, or VFX RPC.</p>
+<p>For static-scene collision, import <code>forgeax_vfx::data::scene_sdf</code> and supply <code>createVfxRuntimeHost({ camera, sceneSdf: { read(world) } })</code> with a fixed World range and explicit budgets. Cook geometric fields on ordinary Mesh GUIDs through Import; sampled-visibility data cannot qualify collision. Renderer owns retained scene projection, sharing, graph production and fence retirement. Follow <code>the host contract</code> for bounded response, approximation error and structured unavailable results. Use RHI Debug to inspect the actual producer/consumer work before changing the collision shader; a successful replay alone does not establish collision quality.</p>
+<p>For editor/tool inspection, narrow registry payloads with <code>isVfxGpuEffectAsset</code> and project them through <code>describeVfxGpuEffect</code>. The immutable descriptor owns the emitter tree, timeline, dependencies and executable/partial/unavailable capability truth without exposing compiler objects or raw WGSL bytes.</p>
+<p>For Water-driven GPU particles, declare <code>waterGridEmission</code> and import <code>forgeax_vfx::data::water_surface</code>. <code>scanCellCapacity</code> bounds cells examined; <code>maximumEmissionPerCell</code> and <code>maxParticlesPerFrame</code> bound the grid append path; zero <code>maxParticlesPerFrame</code> leaves explicit schedule bursts intact. Keep the source, WGSL module, material and textures in the ordinary Pack (R8 `<code>coast.pack.ts</code><code>). Render binds a matching generation-qualified grid/solver-normal pair and owns its graph and fence lifetime; see the </code><code>water-surface</code> contract`.</p>
+<p>For the R8 translucent-water-sphere billboard, use <code>shading: { kind: &#39;translucent-water-sphere&#39; }</code> and match the current four <code>materialInputs</code>: <code>subsurfaceGainOpacity</code>, <code>waterSphereShading</code>, <code>waterSphereFlattenSphere</code>, and <code>waterSphereProjection</code>. Noise offsets the SphereMask coordinates; alpha is <code>Mask * 0.25 * ParticleAlpha</code>, and the normal detail shares the TexCoord4 noise UV. Engine UV projections and stable id/seed randomness are adaptations, not Niagara-identical mappings or sequences. The selected material instance has no overrides and inherits scale 1 and strength 0.5. The four custom lanes are <code>subsurfaceGainOpacity</code>, <code>waterSphereShading</code>, <code>waterSphereFlattenSphere</code>, and <code>waterSphereProjection</code>; its <code>.x/.y/.z/.w</code> encode shared random offset, padding, hardness 50, and radius 0.5. UE&#39;s 128x128 repeat is the VF PseudoRandom math cycle, not a pseudo-random texture. See the <code>full author contract</code>; source declarations alone do not prove material cooking or runtime output.</p>
+<p>When an Engine Worker requests feature texture readbacks, explicitly configure <code>featureTextureReadbackBudgetBytes</code>; a non-empty readback roster without the aggregate cap fails preflight. This readback budget does not limit VFX births.</p>
+<p>For wind, attraction or vortex motion, declare emitter <code>forceFields</code> and import <code>forgeax_vfx::data::force_fields</code>; call <code>vfx_apply_force_fields</code> before the authored integration. Produce saved constant/radial/vortex textures with build-time <code>createVfxVectorFieldTexture</code> from <code>@forgeax/engine/vfx-compiler</code>, publish ordinary texture GUIDs, and load the effect GUID. The owning <code>field contract</code> defines transforms, units, sampling and limits. Diagnose a failed field through its structured plan cause and the ordinary asset producer. Run <code>smoke:fields</code> for the bounded independent trajectory/capture probe and <code>scripts/smoke-fields-browser.mjs</code> against the prepared DEV/build server for transport and paired pixels; use the maintained per-owner GPU lease entry.</p>
+<p>Inspect runtime state with <code>host.inspect(world)</code>. The aggregate is keyed by host generation, player handle, asset GUID and emitter ID; do not collapse it back to one latest intent or treat a realm-local handle as cross-World identity. Recover through the owning generation/LKG path. For asset changes, run <code>node scripts/asset-cook-contract.mjs</code>; a package-local scripts path is invalid. For a live, same-generation preview control, acquire <code>host.acquireControl(world)</code> and use its typed <code>patchPlayerParameters</code> or <code>submitChannel</code> methods. Their generation and structured errors are the evidence boundary; do not reach through <code>VFX_GPU_RUNTIME_RESOURCE_KEY</code> to mutate an instance directly. Verify with:</p>
+<pre><code class="language-sh">pnpm --filter @forgeax/hello-boss-lightning smoke:browser
+pnpm --filter @forgeax/hello-boss-lightning smoke
+pnpm --filter @forgeax/hello-boss-lightning smoke:falsify
+node apps/hello/boss-lightning/scripts/smoke-public-only.mjs
+pnpm metrics:check
+pnpm metrics:run</code></pre>
+<p>Browser and Dawn are required because Null structural success cannot prove compute validation, topology draws, or pixels. Visual evidence records <code>advanced-renderers-visible</code>, <code>live-patch-continuity</code>, <code>event-sub-emitter-visible</code>, and <code>hmr-last-known-good-visible</code> with a PNG and falsifier result. Program v3 custom billboard sorting is executable only when the source declares one typed <code>VfxCustom</code> sort field; the compiler and managed GPU pass reject ambiguity instead of silently falling back to emitter order.</p>
+<h2 id="time-parameters-and-a-textured-custom-billboard">Time, parameters and a textured custom billboard</h2>
+<ul><li>Time: <code>ctx.time</code> (Player elapsed, honours <code>timeScale</code>/pause), <code>ctx.time_whole</code> + <code>ctx.time_fract</code> (precise split), <code>ctx.world_time*</code> (world clock), <code>ctx.delta</code>. Loop with <code>vfx_loop_phase(ctx.time_whole, ctx.time_fract, rate, offset)</code>; never-ending particles use <code>lifetime = vfx_forever()</code>. Do not burst once with <code>lifetime = 1e9</code> and derive life from <code>particle.age</code>: f32 age loses precision over long sessions.</li><li>Parameters: declare <code>parameters: { name: { type: &#39;vec4&lt;f32&gt;&#39;, default: [...] } }</code> on the effect source, read <code>vfx_parameters().name</code> in any emitter, override per Player with <code>parameters: vfxPlayerParameters({ name: [...] })</code> (JSON string field, also valid in scenes and packs). One effect then serves many placements; do not smuggle position or scale through <code>Player.seed</code>. Errors surface as <code>vfx-parameters-invalid</code>; <code>validateVfxPlayerParameters(json, fields)</code> checks offline (<code>fields</code> = declared <code>{ name, type }[]</code>). Parameter types accept <code>vec4&lt;f32&gt;</code> or <code>vec4</code> (max 32 parameters). Read diagnostics with <code>world.getResource(VFX_GPU_RUNTIME_RESOURCE_KEY).diagnostics()</code>; helpers include <code>vfx_loop_phase</code> and <code>vfx_loop_angle</code> (radians).</li><li><code>loadVfxGpuEffect(assets, guid)</code> takes a GUID string or an <code>AssetGuid</code>.</li></ul>
+<p>Textured custom <code>particle-billboard</code> material (smoke sprite), three files:</p>
+<ol><li><code>smoke.wgsl</code> with <code>#define_import_path game::smoke</code>, importing <code>forgeax_view::common::{View, view}</code>, <code>forgeax_view::fog::{translucent_fog, ndc_world}</code> and <code>forgeax_material::parameters::{material, smokeTexture, smokeTexture_sampler}</code>; <code>vs_main</code>/<code>fs_main</code> read the particle vertex inputs (<code>position</code>, <code>right</code>, <code>up</code>, <code>color</code>).</li><li><code>smoke.wgsl.meta.json</code>: importer <code>shader</code>, <code>importSettings.materialShaderIdentifier</code> <code>game::smoke</code>, and <code>paramSchema</code> listing <code>{ &quot;name&quot;: &quot;smokeTexture&quot;, &quot;type&quot;: &quot;texture&quot; }</code>.</li><li>Pack entry, kind <code>material</code>, pass <code>name: &quot;particle-billboard&quot;</code>, <code>program: { module: &quot;game::smoke&quot;, vertexEntry: &quot;vs_main&quot;, fragmentEntry: &quot;fs_main&quot;, bindings: &quot;render-material&quot; }</code>, <code>renderState</code> with <code>cullMode: &quot;none&quot;</code>, <code>depthWriteEnabled: false</code>, a premultiplied blend (<code>one</code> / <code>one-minus-src-alpha</code>), <code>parameters: [{ name: &quot;baseColor&quot;, type: &quot;color&quot; }, { name: &quot;smokeTexture&quot;, type: &quot;texture&quot; }]</code> and <code>values: { baseColor: [1,1,1,1], smokeTexture: &quot;&lt;texture guid&gt;&quot; }</code>, with the texture guid also listed in the asset <code>refs</code>.</li></ol>
+<p>Material parameter types are <code>bool</code>, <code>f32</code>, <code>i32</code>, <code>u32</code>, <code>vec2</code>, <code>vec3</code>, <code>vec4</code>, <code>color</code>, <code>texture</code>, <code>texture_2d_array</code>, <code>texture_3d</code>, <code>texture_cube</code>, <code>texture_external</code>. The type is spelled <code>texture</code>, not <code>texture2d</code>; a texture value is the bare GUID string (or a texture descriptor object); vectors and colors are number arrays. The <code>material-value-type-mismatch</code> error hint lists these forms.</p>
+<h2 id="capture-faces">Capture faces</h2>
+<p>Which Features record into capture faces (planar mirror now; probe and cube are a follow-up) is set per Feature by <code>RenderFeature.capture</code>: <code>&#39;display-only&#39;</code> (default), <code>&#39;all&#39;</code>, or <code>{ faces: [&#39;planar&#39; | &#39;probe&#39; | &#39;cube&#39;] }</code>. GPU particles declare <code>&#39;all&#39;</code>: they draw again in each recorded face, costing one extra particle draw per face at the face resolution. Opt out with <code>createGpuParticleFeature({ capture: &#39;display-only&#39; })</code>. Post effects stay display-only. See <code>packages/vfx-render/README.md</code>.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

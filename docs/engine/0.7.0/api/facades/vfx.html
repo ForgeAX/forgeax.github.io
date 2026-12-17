@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/vfx — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/vfx.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>vfx</span></nav>
+      <h1>@forgeax/engine/vfx</h1>
+      <p class="summary">152 public exports (game tier) — Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="vfx.md">Copy Markdown</button>
+  <a class="pill-btn" href="vfx.md">View .md</a>
+</div>
+      <div class="body">
+<p>Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/vfx';</code></pre>
+<h2 id="exports">Exports (152)</h2>
+<section class="symbol-entry" id="s-acquirevfxgpueventchannel">
+<div class="symbol-head"><span class="symbol-name">acquireVfxGpuEventChannel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, channel: number, capacity: number) =&gt; ResultErr&lt;{ code: &quot;vfx-output-not-owned&quot;; expected: string; hint: string; detail: { channel: number; }; }&gt; | ResultErr&lt;{ code: &quot;vfx-output-channel…</div>
+<p>Channel contributions share the one native buffer/transport, with independent per-frame quotas.</p>
+</section>
+<section class="symbol-entry" id="s-buildvfxrecoveryintents">
+<div class="symbol-head"><span class="symbol-name">buildVfxRecoveryIntents</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends Omit&lt;VfxGpuTickIntent, &quot;effect&quot; | &quot;forceFields&quot;&gt;&gt;(latest: T | undefined, exactInputs?: readonly T[]) =&gt; readonly T[]</div>
+</section>
+<section class="symbol-entry" id="s-createparticleeffectinstance">
+<div class="symbol-head"><span class="symbol-name">createParticleEffectInstance</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Values extends VfxValueMap&gt;(contract: VfxEffectContract&lt;Values&gt;, options?: VfxInstanceOptions&lt;Values&gt;) =&gt; ParticleEffectInstance&lt;Values&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createvfxeffectcontract">
+<div class="symbol-head"><span class="symbol-name">createVfxEffectContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Values extends VfxValueMap = Readonly&lt;Record&lt;string, VfxValue&gt;&gt;&gt;(reflection: VfxEffectReflection) =&gt; VfxEffectContract&lt;Values&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createvfxgpueventoutput">
+<div class="symbol-head"><span class="symbol-name">createVfxGpuEventOutput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, capacity: number) =&gt; ResultErr&lt;{ code: &quot;vfx-output-capacity-invalid&quot;; expected: string; hint: string; detail: { capacity: number; }; }&gt; | ResultErr&lt;{ code: &quot;vfx-output-already-owned&quot;; …</div>
+<p>A bounded stream of GPU-produced events, never a particle-state mirror.</p>
+</section>
+<section class="symbol-entry" id="s-createvfxinspectsnapshot">
+<div class="symbol-head"><span class="symbol-name">createVfxInspectSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxInspectSnapshotInput) =&gt; { readonly error?: { readonly code: string; readonly expected: string; readonly hint: string; readonly detail: unknown; } | undefined; readonly gpuTiming?: {} | nu…</div>
+</section>
+<section class="symbol-entry" id="s-createvfxstructuredinputbank">
+<div class="symbol-head"><span class="symbol-name">createVfxStructuredInputBank</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly recordStrideBytes: number; readonly capacity: number; }) =&gt; Result&lt;VfxStructuredInputBank, VfxDataInterfaceError&gt;</div>
+<p>CPU author observations; allocation and upload of GPU storage stay in Render.</p>
+</section>
+<section class="symbol-entry" id="s-defaultparticlerendererattributes">
+<div class="symbol-head"><span class="symbol-name">defaultParticleRendererAttributes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: ParticleRendererSourceV3[&quot;kind&quot;]) =&gt; ParticleRendererSemanticMap</div>
+<p>Default mapping for fields with implicit runtime behavior; overrides merge in the compiler.</p>
+</section>
+<section class="symbol-entry" id="s-defineparticleeffectsourcev3">
+<div class="symbol-head"><span class="symbol-name">defineParticleEffectSourceV3</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends ParticleEffectSourceV3&gt;(source: T) =&gt; T</div>
+</section>
+<section class="symbol-entry" id="s-derivevfxcustomlayout">
+<div class="symbol-head"><span class="symbol-name">deriveVfxCustomLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(struct: VfxReflectedStruct, maxLanes?: number) =&gt; VfxCustomLayout</div>
+<p>Re-derive custom offsets from reflected fields and reject the bounded renderer budget.</p>
+</section>
+<section class="symbol-entry" id="s-describevfxgpueffect">
+<div class="symbol-head"><span class="symbol-name">describeVfxGpuEffect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(effect: VfxGpuEffectAsset) =&gt; VfxAuthoringDescriptor</div>
+<p>Project the cooked runtime asset into a compiler-free, UI-neutral authoring read model.</p>
+</section>
+<section class="symbol-entry" id="s-exactvfxrecoveryinputs">
+<div class="symbol-head"><span class="symbol-name">exactVfxRecoveryInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends Omit&lt;VfxGpuTickIntent, &quot;effect&quot; | &quot;forceFields&quot;&gt;&gt;(latest: T, inputs: readonly T[]) =&gt; Result&lt;readonly T[], VfxGpuRecoveryError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-gpuslotallocatorsource">
+<div class="symbol-head"><span class="symbol-name">GpuSlotAllocatorSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GpuSlotAllocatorSource { acquire?; control?; state; commands; maxCommandCount }</div>
+<p>Persistent GPU slots, independently of the ordinary scheduled spawn stream.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>acquire</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>control</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>{ readonly active: string; readonly priority: string; readonly cursor: string; readonly sequence: s…</code></td></tr>
+<tr><td><code>commands</code></td><td>yes</td><td><code>readonly { readonly sequence: string; readonly count: string }[]</code></td></tr>
+<tr><td><code>maxCommandCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gpuslotallocatorsourceerror">
+<div class="symbol-head"><span class="symbol-name">GpuSlotAllocatorSourceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GpuSlotAllocatorSourceError { path; expected }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isparticlerenderersortingv3">
+<div class="symbol-head"><span class="symbol-name">isParticleRendererSortingV3</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is ParticleRendererSortingV3</div>
+</section>
+<section class="symbol-entry" id="s-isparticletopologyrenderer">
+<div class="symbol-head"><span class="symbol-name">isParticleTopologyRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: ParticleRendererSourceV3) =&gt; renderer is ParticleTopologyRendererSourceV3</div>
+</section>
+<section class="symbol-entry" id="s-isvfxfieldtransform">
+<div class="symbol-head"><span class="symbol-name">isVfxFieldTransform</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is readonly number[] | Float32Array</div>
+<p>Affine transforms must remain representable and invertible in the GPU f32 ABI.</p>
+</section>
+<section class="symbol-entry" id="s-isvfxgpueffectasset">
+<div class="symbol-head"><span class="symbol-name">isVfxGpuEffectAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is VfxGpuEffectAsset</div>
+<p>Narrow an AssetRegistry payload without making editor consumers duplicate the cooked program shape.</p>
+</section>
+<section class="symbol-entry" id="s-isvfxstructuredinputdata">
+<div class="symbol-head"><span class="symbol-name">isVfxStructuredInputData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-loadvfxgpueffect">
+<div class="symbol-head"><span class="symbol-name">loadVfxGpuEffect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, guid: string | AssetGuid) =&gt; Promise&lt;Result&lt;AssetHandle&lt;&quot;particle-effect&quot;, VfxGpuEffectAsset&gt;, RuntimeAssetError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-parsegpuslotallocatorsource">
+<div class="symbol-head"><span class="symbol-name">parseGpuSlotAllocatorSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;GpuSlotAllocatorSource, GpuSlotAllocatorSourceError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-parseparticleeffectsourcev3">
+<div class="symbol-head"><span class="symbol-name">parseParticleEffectSourceV3</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, runtimeReferences?: boolean) =&gt; Result&lt;ParticleEffectSourceV3, ParticleCodeSourceError&gt;</div>
+<p>Parse the single Program v3 source shape.</p>
+</section>
+<section class="symbol-entry" id="s-parsevfxstagedeclarations">
+<div class="symbol-head"><span class="symbol-name">parseVfxStageDeclarations</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Result&lt;readonly ParticleStageSource[], ParticleCodeSourceError&gt;</div>
+<p>Parse compiler-owned stage metadata from authored WGSL comments.</p>
+</section>
+<section class="symbol-entry" id="s-particle-code-default-module-id">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_CODE_DEFAULT_MODULE_ID</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_vfx::default&quot;</div>
+<p>Engine-owned seed module used by newly-authored particle effects.</p>
+</section>
+<section class="symbol-entry" id="s-particle-managed-stage-ids">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_MANAGED_STAGE_IDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;spawn&quot;, &quot;update&quot;, &quot;scan&quot;, &quot;compact&quot;]</div>
+<p>Built-in managed dispatches a custom stage may depend on without declaring them.</p>
+</section>
+<section class="symbol-entry" id="s-particle-renderer-semantics">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_RENDERER_SEMANTICS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;&quot;mesh&quot; | &quot;billboard&quot; | &quot;ribbon&quot; | &quot;trail&quot; | &quot;beam&quot;, readonly ParticleRendererSemantic[]&gt;&gt;</div>
+<p>Renderer semantic vocabulary shared by source validation and compiler reflection.</p>
+</section>
+<section class="symbol-entry" id="s-particle-stage-resource-names">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_STAGE_RESOURCE_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;particles&quot;, &quot;runtime&quot;, &quot;aliveIndices&quot;, &quot;counters&quot;, &quot;indirect&quot;, &quot;scratch&quot;, &quot;billboardInstances&quot;, &quot;channelInputs&quot;, &quot;events&quot;, &quot;eventCounters&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-particleattributeref">
+<div class="symbol-head"><span class="symbol-name">ParticleAttributeRef</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleAttributeRef = | { readonly source: &#39;core&#39;; readonly name: VfxParticleCoreAttribute } | { readonly source: &#39;custom&#39;; readonly name: string }</div>
+</section>
+<section class="symbol-entry" id="s-particleboundssource">
+<div class="symbol-head"><span class="symbol-name">ParticleBoundsSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleBoundsSource = | { readonly kind: &#39;aabb&#39;; readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number]; } | { readonly kind: &#39;sphere&#39;; readonly center…</div>
+</section>
+<section class="symbol-entry" id="s-particlechanneloverflowpolicy">
+<div class="symbol-head"><span class="symbol-name">ParticleChannelOverflowPolicy</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleChannelOverflowPolicy = ParticleRendererOverflowPolicy</div>
+</section>
+<section class="symbol-entry" id="s-particlechannelsource">
+<div class="symbol-head"><span class="symbol-name">ParticleChannelSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleChannelSource { id; payload?; capacity; overflow }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>no</td><td><code>&#39;impact&#39;</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>overflow</code></td><td>yes</td><td><code>ParticleChannelOverflowPolicy</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodesourceerror">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeSourceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeSourceError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-source-invalid&#39; | &#39;vfx-source-version-unsupported&#39; | &#39;vfx-source-channel-invalid&#39; | &#39;vfx-sou…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>ParticleCodeSourceInvalidDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodesourceinvaliddetail">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeSourceInvalidDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeSourceInvalidDetail { path; emitterId?; stageId?; resource? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>emitterId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>stageId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>resource</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectasset">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectAsset { kind; schemaVersion; programFingerprint; emitters; program }</div>
+<p>Cooked particle effect payload shared by asset and ECS consumers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;particle-effect&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>programFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly ParticleEmitterDefinition[]</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>ParticleEffectProgram</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectassetv3">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectAssetV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectAssetV3 { schemaVersion; program }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>ParticleEffectProgramV3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectcontribution">
+<div class="symbol-head"><span class="symbol-name">particleEffectContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;VfxGpuEffectAsset, &quot;particle-effect&quot;&gt;</div>
+<p>VFX owner decoder contribution for the core registry&#39;s typed map.</p>
+</section>
+<section class="symbol-entry" id="s-particleeffectinstance">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectInstance</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ParticleEffectInstance { setChannelCapacity(), submit(), patch(), commit(), replay() }</div>
+</section>
+<section class="symbol-entry" id="s-particleeffectparametersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectParameterSourceV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectParameterSourceV3 { type; default? }</div>
+<p>One effect-declared, per-Player overridable parameter (typed uniform field).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>VfxValueType</code></td></tr>
+<tr><td><code>default</code></td><td>no</td><td><code>VfxValue</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectplayer">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectPlayer</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;ParticleEffectPlayer&quot;, { readonly effect: &quot;asset&lt;particle-effect&gt;&quot;; readonly playing: &quot;bool&quot;; readonly preparePipelines: &quot;bool&quot;; readonly seed: &quot;u32&quot;; readonly renderLayers: &quot;f64&quot;; readonl…</div>
+<p>ECS author intent for one shared particle effect.</p>
+</section>
+<section class="symbol-entry" id="s-particleeffectplayerdata">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectPlayerData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleEffectPlayerData = ShapeOf&lt;SchemaOf&lt;typeof ParticleEffectPlayer&gt;&gt;</div>
+<p>The serializable fields stored by {@link ParticleEffectPlayer}.</p>
+</section>
+<section class="symbol-entry" id="s-particleeffectprogramv3">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectProgramV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectProgramV3 { format }</div>
+<p>Narrow Program v3 payload used by the new code-first compiler boundary.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>yes</td><td><code>&#39;forgeax-vfx-program-5&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectsourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectSourceV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectSourceV3 { schemaVersion; parameters?; emitters }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>parameters</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, ParticleEffectParameterSourceV3&gt;&gt;</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly ParticleEmitterSourceV3[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectworldbounds">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectWorldBounds</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;ParticleEffectWorldBounds&quot;, { readonly min: &quot;array&lt;f32, 3&gt;&quot;; readonly max: &quot;array&lt;f32, 3&gt;&quot;; }&gt;</div>
+<p>Author-owned world visibility volume, independent of simulation coordinates.</p>
+</section>
+<section class="symbol-entry" id="s-particleemitterdefinition">
+<div class="symbol-head"><span class="symbol-name">ParticleEmitterDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEmitterDefinition { id; capacity }</div>
+<p>Runtime-ready definition for one cooked particle emitter.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleemittersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleEmitterSourceV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEmitterSourceV3 { pool?; renderers; waterGridEmission?; forceFields? }</div>
+<p>The structural emitter with its renderers refined to the v3 renderer vocabulary.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pool</code></td><td>no</td><td><code>GpuSlotAllocatorSource</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>readonly ParticleRendererSourceV3[]</code></td></tr>
+<tr><td><code>waterGridEmission</code></td><td>no</td><td><code>ParticleWaterGridEmissionSource</code></td></tr>
+<tr><td><code>forceFields</code></td><td>no</td><td><code>readonly VfxForceField[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeventsource">
+<div class="symbol-head"><span class="symbol-name">ParticleEventSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEventSource { id; channel; subEmitter; fanOut; recursionDepth }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>channel</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>subEmitter</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>fanOut</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>recursionDepth</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlerendereroverflowpolicy">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererOverflowPolicy</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererOverflowPolicy = &#39;drop-newest&#39; | &#39;drop-oldest&#39;</div>
+</section>
+<section class="symbol-entry" id="s-particlerenderersemantic">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSemantic</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSemantic = | &#39;position&#39; | &#39;color&#39; | &#39;size&#39; | &#39;rotation&#39; | &#39;subImage&#39; | &#39;age&#39; | &#39;sort&#39; | &#39;orientation&#39; | &#39;scale&#39; | &#39;visibility&#39; | &#39;width&#39; | &#39;taper&#39; | &#39;endpoint&#39;</div>
+<p>Renderer fields with a concrete Program v3 projection.</p>
+</section>
+<section class="symbol-entry" id="s-particlerenderersemanticmap">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSemanticMap</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSemanticMap = Readonly&lt; Partial&lt;Record&lt;ParticleRendererSemantic, ParticleAttributeRef&gt;&gt; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-particlerenderersortingv3">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSortingV3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSortingV3 = (typeof PARTICLE_RENDERER_SORTING_MODES_V3)[number]</div>
+</section>
+<section class="symbol-entry" id="s-particlerenderersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSourceV3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSourceV3 = | (ParticleRendererSourceV3Base &amp; { readonly kind: &#39;billboard&#39;; readonly blend?: &#39;additive&#39; | &#39;alpha&#39; | &#39;opaque-cutout&#39;; readonly textureSheet?: ParticleTextureSheetSo…</div>
+</section>
+<section class="symbol-entry" id="s-particlestagedomain">
+<div class="symbol-head"><span class="symbol-name">ParticleStageDomain</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleStageDomain = &#39;particle&#39;</div>
+</section>
+<section class="symbol-entry" id="s-particlestageresourceaccess">
+<div class="symbol-head"><span class="symbol-name">ParticleStageResourceAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleStageResourceAccess = &#39;read&#39; | &#39;write&#39; | &#39;read-write&#39;</div>
+</section>
+<section class="symbol-entry" id="s-particlestageresourcesource">
+<div class="symbol-head"><span class="symbol-name">ParticleStageResourceSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleStageResourceSource { name; access }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>access</code></td><td>yes</td><td><code>ParticleStageResourceAccess</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlestagesource">
+<div class="symbol-head"><span class="symbol-name">ParticleStageSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleStageSource { id; entry; domain; resources; dependsOn; iterationBudget }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>entry</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>domain</code></td><td>yes</td><td><code>ParticleStageDomain</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly ParticleStageResourceSource[]</code></td></tr>
+<tr><td><code>dependsOn</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>iterationBudget</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particletopologyrenderersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleTopologyRendererSourceV3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleTopologyRendererSourceV3 = Extract&lt; ParticleRendererSourceV3, { readonly capacity: number } &gt;</div>
+<p>Strip renderers (ribbon/trail/beam) own a topology buffer sized by their required capacity.</p>
+</section>
+<section class="symbol-entry" id="s-particlewatergridcriterionsource">
+<div class="symbol-head"><span class="symbol-name">ParticleWaterGridCriterionSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleWaterGridCriterionSource { range; multiplier }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>range</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>multiplier</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlewatergridemissionsource">
+<div class="symbol-head"><span class="symbol-name">ParticleWaterGridEmissionSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleWaterGridEmissionSource { scanCellCapacity; maxParticlesPerFrame; minimumWaterDepthM; minimumEmissionAmount; globalEmissionMultiplier; maximumEmissionPerCell; criteria; depthRestrictionRangeM, … (+2) }</div>
+<p>Bounded GPU cell scan appended to the ordinary particle spawn lifecycle.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>scanCellCapacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxParticlesPerFrame</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>minimumWaterDepthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>minimumEmissionAmount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>globalEmissionMultiplier</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maximumEmissionPerCell</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>criteria</code></td><td>yes</td><td><code>Readonly&lt;{ readonly curvature: ParticleWaterGridCriterionSource; readonly vorticity: ParticleWaterG…</code></td></tr>
+<tr><td><code>depthRestrictionRangeM</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>speedRestrictionRangeMPerSec</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>particle</code></td><td>yes</td><td><code>Readonly&lt;{ readonly normalSpeedMPerSec: number; readonly randomSpeedMPerSec: number; readonly accel…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparevfxgpueffect">
+<div class="symbol-head"><span class="symbol-name">prepareVfxGpuEffect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxProgramInput) =&gt; Promise&lt;Result&lt;VfxGpuEffectAsset, VfxGpuAssetError&gt;&gt;</div>
+<p>Validate cooked bytes before code-created or source-loaded effects are adopted.</p>
+</section>
+<section class="symbol-entry" id="s-requiresexactvfxrecovery">
+<div class="symbol-head"><span class="symbol-name">requiresExactVfxRecovery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(intent: Pick&lt;VfxGpuTickIntent, &quot;emitter&quot;&gt;) =&gt; boolean</div>
+<p>Pool recovery must consume exact inputs.</p>
+</section>
+<section class="symbol-entry" id="s-resolvevfxdatainterfaces">
+<div class="symbol-head"><span class="symbol-name">resolveVfxDataInterfaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(requirements: readonly VfxDataInterfaceRequirement[], providers: readonly VfxDataInterfaceProvider[], generation: number, context?: VfxDataInterfaceCaptureContext) =&gt; Result&lt;VfxDataInterfaceResoluti…</div>
+</section>
+<section class="symbol-entry" id="s-validatevfxforcefields">
+<div class="symbol-head"><span class="symbol-name">validateVfxForceFields</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, path?: string, runtime?: boolean) =&gt; Result&lt;readonly VfxForceField[], VfxForceFieldError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatevfxplayerparameters">
+<div class="symbol-head"><span class="symbol-name">validateVfxPlayerParameters</span><span class="badge">function</span></div>
+<div class="symbol-sig">(text: string, fields: readonly Pick&lt;VfxReflectedField, &quot;name&quot; | &quot;type&quot;&gt;[]) =&gt; Result&lt;Readonly&lt;Record&lt;string, VfxValue&gt;&gt;, VfxPlayerParametersError&gt;</div>
+<p>Parse and validate a Player `parameters` JSON text against an effect&#39;s declared parameter fields.</p>
+</section>
+<section class="symbol-entry" id="s-vfx-force-field-bytes-limit">
+<div class="symbol-head"><span class="symbol-name">VFX_FORCE_FIELD_BYTES_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-vfx-force-field-limit">
+<div class="symbol-head"><span class="symbol-name">VFX_FORCE_FIELD_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-event-output">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_EVENT_OUTPUT</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;VfxGpuEventOutput&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-output-channels">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_OUTPUT_CHANNELS</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-output-header-bytes">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_OUTPUT_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-program-artifact-key">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_PROGRAM_ARTIFACT_KEY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;particle-effect/program.json&quot;</div>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-program-format">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_PROGRAM_FORMAT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax-vfx-program-5&quot;</div>
+<p>The only cooked GPU program ABI exposed by the runtime.</p>
+</section>
+<section class="symbol-entry" id="s-vfx-gpu-runtime-resource-key">
+<div class="symbol-head"><span class="symbol-name">VFX_GPU_RUNTIME_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;VfxGpuRuntime&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vfx-parameter-max">
+<div class="symbol-head"><span class="symbol-name">VFX_PARAMETER_MAX</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-vfx-parameter-name">
+<div class="symbol-head"><span class="symbol-name">VFX_PARAMETER_NAME</span><span class="badge">const</span></div>
+<div class="symbol-sig">RegExp</div>
+<p>Parameter names are WGSL identifiers outside the reserved `forgeax_` namespace.</p>
+</section>
+<section class="symbol-entry" id="s-vfx-particle-core-layout">
+<div class="symbol-head"><span class="symbol-name">VFX_PARTICLE_CORE_LAYOUT</span><span class="badge">const</span></div>
+<div class="symbol-sig">VfxParticleCoreLayout</div>
+<p>Program v3 core layout.</p>
+</section>
+<section class="symbol-entry" id="s-vfx-particle-core-stride">
+<div class="symbol-head"><span class="symbol-name">VFX_PARTICLE_CORE_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-vfx-structured-input-bytes-limit">
+<div class="symbol-head"><span class="symbol-name">VFX_STRUCTURED_INPUT_BYTES_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-vfx-vector-field-resolution-limit">
+<div class="symbol-head"><span class="symbol-name">VFX_VECTOR_FIELD_RESOLUTION_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringcapabilitydescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringCapabilityDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringCapabilityDescriptor { id; state; reason? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>&#39;executable&#39; | &#39;partial&#39; | &#39;unavailable&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringdependencydescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringDependencyDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringDependencyDescriptor { kind; identity; sourcePath }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;asset&#39; | &#39;module&#39; | &#39;data-interface&#39;</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringdescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringDescriptor { version; assetGuid; schemaVersion; artifactFingerprint; emitters; timeline; dependencies; capabilities }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>assetGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>artifactFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly VfxAuthoringEmitterDescriptor[]</code></td></tr>
+<tr><td><code>timeline</code></td><td>yes</td><td><code>readonly VfxAuthoringTimelineDescriptor[]</code></td></tr>
+<tr><td><code>dependencies</code></td><td>yes</td><td><code>readonly VfxAuthoringDependencyDescriptor[]</code></td></tr>
+<tr><td><code>capabilities</code></td><td>yes</td><td><code>readonly VfxAuthoringCapabilityDescriptor[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringemitterdescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringEmitterDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringEmitterDescriptor { role; module }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>role</code></td><td>yes</td><td><code>&#39;emitter&#39;</code></td></tr>
+<tr><td><code>module</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringfielddescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringFieldDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringFieldDescriptor { path; label; value; valueType }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>VfxAuthoringValue</code></td></tr>
+<tr><td><code>valueType</code></td><td>yes</td><td><code>&#39;text&#39; | &#39;number&#39; | &#39;boolean&#39; | &#39;vector&#39; | &#39;object&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringnodedescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringNodeDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringNodeDescriptor { id; role; label; sourcePath; fields; children }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>VfxAuthoringNodeRole</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly VfxAuthoringFieldDescriptor[]</code></td></tr>
+<tr><td><code>children</code></td><td>yes</td><td><code>readonly VfxAuthoringNodeDescriptor[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringnoderole">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringNodeRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxAuthoringNodeRole = | &#39;emitter&#39; | &#39;program&#39; | &#39;parameters&#39; | &#39;custom&#39; | &#39;stage&#39; | &#39;channel&#39; | &#39;event&#39; | &#39;renderer&#39;</div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringtimelinedescriptor">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringTimelineDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxAuthoringTimelineDescriptor { emitterId; rate; bursts; loopDuration?; warmupSeconds?; randomness? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>emitterId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>rate</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bursts</code></td><td>yes</td><td><code>readonly { readonly time: number; readonly count: number; readonly spreadSeconds?: number; }[]</code></td></tr>
+<tr><td><code>loopDuration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>warmupSeconds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>randomness</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxauthoringvalue">
+<div class="symbol-head"><span class="symbol-name">VfxAuthoringValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxAuthoringValue = | null | string | number | boolean | readonly VfxAuthoringValue[] | { readonly [key: string]: VfxAuthoringValue }</div>
+</section>
+<section class="symbol-entry" id="s-vfxchannelcounters">
+<div class="symbol-head"><span class="symbol-name">VfxChannelCounters</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxChannelCounters { queued; produced; consumed; dropped; overflow; fanOut; recursionDepth; lastSequence }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>queued</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>produced</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>consumed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dropped</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>overflow</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fanOut</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>recursionDepth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastSequence</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxchannelinput">
+<div class="symbol-head"><span class="symbol-name">VfxChannelInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxChannelInput { channel; payload; sequence; tick? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>yes</td><td><code>VfxChannelPayload</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxchannelpayload">
+<div class="symbol-head"><span class="symbol-name">VfxChannelPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxChannelPayload { position; strength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>strength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxcustomlayout">
+<div class="symbol-head"><span class="symbol-name">VfxCustomLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxCustomLayout { name; stride; lanes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>&#39;VfxCustom&#39;</code></td></tr>
+<tr><td><code>stride</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lanes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacebindingtype">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceBindingType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxDataInterfaceBindingType = VfxDataInterfaceBindingTypeByKind[VfxDataInterfaceKind]</div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacecapturecontext">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceCaptureContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceCaptureContext { frameNumber }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameNumber</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceerror">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-data-interface-missing&#39; | &#39;vfx-data-interface-wrong-type&#39; | &#39;vfx-data-interface-stale&#39; | &#39;vf…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>VfxDataInterfaceErrorDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceerrordetail">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceErrorDetail { token; providerId?; expectedGeneration?; actualGeneration?; expectedBindingType?; actualBindingType?; expectedResourceKind?; actualResourceKind? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>token</code></td><td>yes</td><td><code>VfxDataInterfaceToken</code></td></tr>
+<tr><td><code>providerId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>actualGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>expectedBindingType</code></td><td>no</td><td><code>VfxDataInterfaceBindingType</code></td></tr>
+<tr><td><code>actualBindingType</code></td><td>no</td><td><code>VfxDataInterfaceBindingType</code></td></tr>
+<tr><td><code>expectedResourceKind</code></td><td>no</td><td><code>VfxDataInterfaceResourceKind</code></td></tr>
+<tr><td><code>actualResourceKind</code></td><td>no</td><td><code>VfxDataInterfaceResourceKind</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacekind">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxDataInterfaceKind = keyof VfxDataInterfaceBindingTypeByKind</div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacelifetime">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceLifetime</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxDataInterfaceLifetime = &#39;generation&#39;</div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceprovider">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceProvider</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxDataInterfaceProvider = { readonly id: string; readonly token: `vfx:${K}`; readonly kind: K; readonly bindingType: VfxDataInterfaceBindingTypeByKind[K]; readonly retainRecovery?: ( snapshot: …</div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacerecoverylease">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceRecoveryLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceRecoveryLease { release }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacerequirement">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceRequirement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceRequirement { token; kind; binding; solverNormalBinding?; domainBinding?; waterEmissionBinding?; bindingType; lifetime, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>token</code></td><td>yes</td><td><code>VfxDataInterfaceToken</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>VfxDataInterfaceKind</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>solverNormalBinding</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>domainBinding</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>waterEmissionBinding</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>bindingType</code></td><td>yes</td><td><code>VfxDataInterfaceBindingType</code></td></tr>
+<tr><td><code>lifetime</code></td><td>yes</td><td><code>VfxDataInterfaceLifetime</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>no</td><td><code>1</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceresolution">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceResolution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceResolution { generation; resources }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly VfxDataInterfaceResource[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceresource">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceResource { recovery?; token; kind; bindingType; generation; sampleCount?; waterSurface?; resource?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>recovery</code></td><td>no</td><td><code>{ readonly frameNumber: number; readonly version: string; readonly temporal?: { readonly timeline: …</code></td></tr>
+<tr><td><code>token</code></td><td>yes</td><td><code>VfxDataInterfaceToken</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>VfxDataInterfaceKind</code></td></tr>
+<tr><td><code>bindingType</code></td><td>yes</td><td><code>VfxDataInterfaceBindingType</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>waterSurface</code></td><td>no</td><td><code>VfxWaterSurfaceIdentity</code></td></tr>
+<tr><td><code>resource</code></td><td>no</td><td><code>{ readonly kind: | &#39;buffer&#39; | &#39;texture-view&#39; | &#39;sampler&#39; | &#39;feature-texture-reference&#39; | &#39;uniform-d…</code></td></tr>
+<tr><td><code>textureViewPair</code></td><td>no</td><td><code>{ readonly grid: VfxDataInterfaceTextureView; readonly solverNormal: VfxDataInterfaceTextureView; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacetextureview">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceTextureView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceTextureView { value; logicalTarget?; asset?; retainResidency? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>logicalTarget</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>asset</code></td><td>no</td><td><code>Readonly&lt;{ guid: string; revision: number }&gt;</code></td></tr>
+<tr><td><code>retainResidency</code></td><td>no</td><td><code>() =&gt; { release(evict?: boolean): void }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfacetoken">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceToken</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxDataInterfaceToken = `vfx:${VfxDataInterfaceKind}`</div>
+</section>
+<section class="symbol-entry" id="s-vfxeffectcontract">
+<div class="symbol-head"><span class="symbol-name">VfxEffectContract</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxEffectContract { reflection; fingerprint; packedSize; parameterSize; customStride; defaults; createValues; validateValues, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>VfxEffectReflection</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>packedSize</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>parameterSize</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>customStride</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>defaults</code></td><td>yes</td><td><code>Values</code></td></tr>
+<tr><td><code>createValues</code></td><td>yes</td><td><code>(initial?: Partial&lt;Values&gt;) =&gt; Result&lt;Values, VfxEffectContractError&gt;</code></td></tr>
+<tr><td><code>validateValues</code></td><td>yes</td><td><code>(values: VfxValueMap) =&gt; Result&lt;Values, VfxEffectContractError&gt;</code></td></tr>
+<tr><td><code>pack</code></td><td>yes</td><td><code>(values: Values) =&gt; Result&lt;Uint8Array, VfxEffectContractError&gt;</code></td></tr>
+<tr><td><code>packParameters</code></td><td>yes</td><td><code>(values: Values) =&gt; Result&lt;Uint8Array, VfxEffectContractError&gt;</code></td></tr>
+<tr><td><code>packCustom</code></td><td>yes</td><td><code>(values: VfxValueMap) =&gt; Result&lt;Uint8Array, VfxEffectContractError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxeffectcontracterror">
+<div class="symbol-head"><span class="symbol-name">VfxEffectContractError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxEffectContractError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-value-unknown-field&#39; | &#39;vfx-value-type-mismatch&#39; | &#39;vfx-value-not-finite&#39; | &#39;vfx-reflection-…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>VfxEffectContractErrorDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxeffectcontracterrordetail">
+<div class="symbol-head"><span class="symbol-name">VfxEffectContractErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxEffectContractErrorDetail { path; actual? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxeffectreflection">
+<div class="symbol-head"><span class="symbol-name">VfxEffectReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxEffectReflection { version; parameters; custom; core; customLayout; dataInterfaces?; fingerprint }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>parameters</code></td><td>yes</td><td><code>VfxReflectedStruct</code></td></tr>
+<tr><td><code>custom</code></td><td>yes</td><td><code>VfxReflectedStruct</code></td></tr>
+<tr><td><code>core</code></td><td>yes</td><td><code>VfxParticleCoreLayout</code></td></tr>
+<tr><td><code>customLayout</code></td><td>yes</td><td><code>VfxCustomLayout</code></td></tr>
+<tr><td><code>dataInterfaces</code></td><td>no</td><td><code>readonly VfxDataInterfaceRequirement[]</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxforcefield">
+<div class="symbol-head"><span class="symbol-name">VfxForceField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxForceField = | (VfxForceFieldBase &amp; { readonly kind: &#39;sphere&#39; | &#39;box&#39; }) | (VfxForceFieldBase &amp; { readonly kind: &#39;vector&#39;; readonly texture: string | AssetHandle&lt;&#39;texture&#39;&gt;; readonly sampling…</div>
+</section>
+<section class="symbol-entry" id="s-vfxforcefielderror">
+<div class="symbol-head"><span class="symbol-name">VfxForceFieldError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxForceFieldError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-field-invalid&#39; | &#39;vfx-field-asset-missing&#39; | &#39;vfx-field-payload-invalid&#39; | &#39;vfx-field-capaci…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly path: string; readonly guid?: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxforcefieldfailure">
+<div class="symbol-head"><span class="symbol-name">vfxForceFieldFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(code: VfxForceFieldError[&quot;code&quot;], path: string, expected: string, guid?: string) =&gt; Result&lt;never, VfxForceFieldError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuasseterror">
+<div class="symbol-head"><span class="symbol-name">VfxGpuAssetError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuAssetError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-asset-version-unsupported&#39; | &#39;vfx-asset-v3-invalid&#39; | &#39;vfx-asset-v3-program-missing&#39; | &#39;vfx-…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly guid: string; readonly path: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpueffectasset">
+<div class="symbol-head"><span class="symbol-name">VfxGpuEffectAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuEffectAsset { guid; program }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>VfxGpuProgram</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuemitterinspectsnapshot">
+<div class="symbol-head"><span class="symbol-name">VfxGpuEmitterInspectSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuEmitterInspectSnapshot { id; module; capacity; cameraVisible; sessionEnabled; phaseTick; tick; playCycle, … (+9) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cameraVisible</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>sessionEnabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>phaseTick</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>playCycle</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>spawnCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>firstParticleId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>schedule</code></td><td>yes</td><td><code>VfxGpuEmitterProgram[&#39;schedule&#39;]</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>VfxGpuEmitterProgram[&#39;bounds&#39;]</code></td></tr>
+<tr><td><code>simulationWhenCulled</code></td><td>yes</td><td><code>VfxGpuEmitterProgram[&#39;simulationWhenCulled&#39;]</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>readonly { readonly index: number; readonly kind: VfxGpuEmitterProgram[&#39;renderers&#39;][number][&#39;kind&#39;]…</code></td></tr>
+<tr><td><code>stages</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>dataInterfaces</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuemitterprogram">
+<div class="symbol-head"><span class="symbol-name">VfxGpuEmitterProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuEmitterProgram { schedule; bounds; waterGridEmission?; renderers; channels?; events?; simulationWhenCulled; instanceCompute?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schedule</code></td><td>yes</td><td><code>ParticleEmitterSourceV3[&#39;schedule&#39;]</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>ParticleEmitterSourceV3[&#39;bounds&#39;]</code></td></tr>
+<tr><td><code>waterGridEmission</code></td><td>no</td><td><code>ParticleWaterGridEmissionSource</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>readonly ParticleRendererSourceV3[]</code></td></tr>
+<tr><td><code>channels</code></td><td>no</td><td><code>readonly ParticleChannelSource[]</code></td></tr>
+<tr><td><code>events</code></td><td>no</td><td><code>readonly ParticleEventSource[]</code></td></tr>
+<tr><td><code>simulationWhenCulled</code></td><td>yes</td><td><code>NonNullable&lt;ParticleEmitterSourceV3[&#39;simulationWhenCulled&#39;]&gt;</code></td></tr>
+<tr><td><code>instanceCompute</code></td><td>no</td><td><code>VfxGpuInstanceComputeProgram</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>VfxGpuProgramReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuemittersource">
+<div class="symbol-head"><span class="symbol-name">VfxGpuEmitterSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuEmitterSource { forceFields?; instanceGeneration; player; emitter; effect }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forceFields</code></td><td>no</td><td><code>Result&lt;readonly VfxFieldTexture[], VfxForceFieldError&gt;</code></td></tr>
+<tr><td><code>instanceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>player</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>emitter</code></td><td>yes</td><td><code>VfxGpuEmitterProgram</code></td></tr>
+<tr><td><code>effect</code></td><td>yes</td><td><code>VfxGpuEffectAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpueventoutput">
+<div class="symbol-head"><span class="symbol-name">VfxGpuEventOutput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuEventOutput { epoch; capacity; channels; receive; acquire }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>epoch</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>readonly VfxGpuOutputChannel[]</code></td></tr>
+<tr><td><code>receive</code></td><td>yes</td><td><code>(generation: number, sequence: number, events: readonly VfxGpuOutputEvent[]) =&gt; void</code></td></tr>
+<tr><td><code>acquire</code></td><td>yes</td><td><code>(channel: number, capacity: number) =&gt; ReturnType&lt;typeof acquireChannel&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuinstancecomputeprogram">
+<div class="symbol-head"><span class="symbol-name">VfxGpuInstanceComputeProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuInstanceComputeProgram { format; jobBytes; wgsl; bindings }</div>
+<p>Explicit compiler-authored multi-instance compute contract.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>yes</td><td><code>&#39;forgeax-vfx-instance-compute-1&#39;</code></td></tr>
+<tr><td><code>jobBytes</code></td><td>yes</td><td><code>352</code></td></tr>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuoutputchannel">
+<div class="symbol-head"><span class="symbol-name">VfxGpuOutputChannel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuOutputChannel { channel; capacity; offset }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuoutputevent">
+<div class="symbol-head"><span class="symbol-name">VfxGpuOutputEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuOutputEvent { channel; particleId; position; strength; tick }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>particleId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>position</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>strength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuplayerinspectsnapshot">
+<div class="symbol-head"><span class="symbol-name">VfxGpuPlayerInspectSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuPlayerInspectSnapshot { player; assetGuid; programFingerprint; seed; delta; playing; values; queuedIntents, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>player</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>assetGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>programFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>delta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>playing</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>values</code></td><td>yes</td><td><code>{ readonly layoutFingerprint: string; readonly generation: number; readonly pendingPatchCount: numb…</code></td></tr>
+<tr><td><code>queuedIntents</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>queuedTicks</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastCommitted</code></td><td>yes</td><td><code>VfxGpuCommittedInspectSnapshot | null</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>VfxChannelCounters</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly VfxGpuEmitterInspectSnapshot[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly VfxGpuRuntimeDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuprogram">
+<div class="symbol-head"><span class="symbol-name">VfxGpuProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuProgram { emitters }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly VfxGpuEmitterProgram[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuprogramreflection">
+<div class="symbol-head"><span class="symbol-name">VfxGpuProgramReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuProgramReflection { hooks; imports; resources; entryPoints; entryPointBindings?; bindings; layout; dataInterfaces, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hooks</code></td><td>yes</td><td><code>readonly [&#39;vfx_spawn&#39;, &#39;vfx_update&#39;]</code></td></tr>
+<tr><td><code>imports</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>entryPoints</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>entryPointBindings</code></td><td>no</td><td><code>readonly ShaderEntryPointReads[]</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>layout</code></td><td>yes</td><td><code>VfxEffectReflection</code></td></tr>
+<tr><td><code>dataInterfaces</code></td><td>yes</td><td><code>readonly VfxDataInterfaceRequirement[]</code></td></tr>
+<tr><td><code>eventChannels</code></td><td>yes</td><td><code>readonly ParticleChannelSource[]</code></td></tr>
+<tr><td><code>events</code></td><td>yes</td><td><code>readonly ParticleEventSource[]</code></td></tr>
+<tr><td><code>eventEntryPoint</code></td><td>yes</td><td><code>&#39;forgeax_vfx_event_main&#39;</code></td></tr>
+<tr><td><code>stages</code></td><td>yes</td><td><code>readonly VfxGpuStageReflection[]</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>readonly VfxGpuRendererReflection[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpurecoverycontext">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRecoveryContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuRecoveryContext { frameNumber; localToWorld; dataInterfaces; error? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameNumber</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>localToWorld</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>dataInterfaces</code></td><td>yes</td><td><code>readonly VfxDataInterfaceResource[]</code></td></tr>
+<tr><td><code>error</code></td><td>no</td><td><code>VfxDataInterfaceError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpurecoveryerror">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRecoveryError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuRecoveryError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-recovery-history-overflow&#39; | &#39;vfx-recovery-history-start-missing&#39; | &#39;vfx-recovery-history-in…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly player: EntityHandle; readonly emitterId: string; readonly maxRecords?: number; readonly…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpurendererreflection">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRendererReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuRendererReflection { topology; resource; shaderInputs; materialInputDefinitions?; textureSheet?; pivot?; softParticle?; sorting?, … (+6) }</div>
+<p>Reflection of one executable renderer projection.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>topology</code></td><td>yes</td><td><code>ParticleRendererSourceV3[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>resource</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>shaderInputs</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>materialInputDefinitions</code></td><td>no</td><td><code>readonly MaterialParticleInput[]</code></td></tr>
+<tr><td><code>textureSheet</code></td><td>no</td><td><code>Required&lt;ParticleTextureSheetSource&gt;</code></td></tr>
+<tr><td><code>pivot</code></td><td>no</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>softParticle</code></td><td>no</td><td><code>ParticleSoftParticleSource &amp; { readonly requiresDepth: true }</code></td></tr>
+<tr><td><code>sorting</code></td><td>no</td><td><code>ParticleRendererSortingV3</code></td></tr>
+<tr><td><code>stripKey</code></td><td>no</td><td><code>&#39;alive-index&#39;</code></td></tr>
+<tr><td><code>historyLength</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>endpointField</code></td><td>no</td><td><code>&#39;velocity&#39;</code></td></tr>
+<tr><td><code>lighting</code></td><td>no</td><td><code>&#39;unlit&#39; | &#39;standard&#39;</code></td></tr>
+<tr><td><code>castShadows</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>receiveShadows</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuruntime">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRuntime</span><span class="badge">class</span></div>
+<div class="symbol-sig">class VfxGpuRuntime { effectVersion(), fieldTextureVersions(), #captureFields(), #releaseFields(), #releaseIntent(), #clearCommitted(), snapshot(), diagnostics() }</div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuruntimediagnostic">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRuntimeDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuRuntimeDiagnostic { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-intent-queue-overflow&#39; | &#39;vfx-effect-unavailable&#39; | &#39;vfx-player-invalid&#39; | &#39;vfx-instance-com…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly player: EntityHandle; readonly emitterId?: string; readonly maxRecords?: number; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuruntimeoptions">
+<div class="symbol-head"><span class="symbol-name">VfxGpuRuntimeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuRuntimeOptions { maxQueuedTicks?; maxRecoveryRecords?; maxRecoveryPayloadBytes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxQueuedTicks</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxRecoveryRecords</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxRecoveryPayloadBytes</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuruntimeplugin">
+<div class="symbol-head"><span class="symbol-name">vfxGpuRuntimePlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: VfxGpuRuntimeOptions) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-vfxgpustagereflection">
+<div class="symbol-head"><span class="symbol-name">VfxGpuStageReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuStageReflection { entryPoint }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entryPoint</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgputickintent">
+<div class="symbol-head"><span class="symbol-name">VfxGpuTickIntent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxGpuTickIntent { forceFields?; sequence; player; emitter; effect; programFingerprint; reset; recovering?, … (+21) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forceFields</code></td><td>no</td><td><code>Result&lt;readonly VfxFieldTexture[], VfxForceFieldError&gt;</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>player</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>emitter</code></td><td>yes</td><td><code>VfxGpuEmitterProgram</code></td></tr>
+<tr><td><code>effect</code></td><td>yes</td><td><code>VfxGpuEffectAsset</code></td></tr>
+<tr><td><code>programFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>recovering</code></td><td>no</td><td><code>true</code></td></tr>
+<tr><td><code>recoveryContext</code></td><td>no</td><td><code>VfxGpuRecoveryContext</code></td></tr>
+<tr><td><code>delta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>initialDelta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>warmup</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>warmupSteps</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>elapsed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worldElapsed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phaseTick</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>playCycle</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>spawnCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>waterGridEmission</code></td><td>no</td><td><code>VfxGpuEmitterProgram[&#39;waterGridEmission&#39;]</code></td></tr>
+<tr><td><code>firstParticleId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>instanceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>instancePatchCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>parameterBlock</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>canonicalPayload</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>replayInput</code></td><td>yes</td><td><code>VfxReplayInput&lt;VfxValueMap&gt;</code></td></tr>
+<tr><td><code>channelInputs</code></td><td>yes</td><td><code>VfxReplayInput&lt;VfxValueMap&gt;[&#39;channelInputs&#39;]</code></td></tr>
+<tr><td><code>eventCounters</code></td><td>yes</td><td><code>VfxChannelCounters</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxgpuupdate">
+<div class="symbol-head"><span class="symbol-name">VfxGpuUpdate</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-vfxinstancecommit">
+<div class="symbol-head"><span class="symbol-name">VfxInstanceCommit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxInstanceCommit { seed; tick; generation; sequence; values; parameterBlock; canonicalPayload; replayInput, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>values</code></td><td>yes</td><td><code>Values</code></td></tr>
+<tr><td><code>parameterBlock</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>canonicalPayload</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>replayInput</code></td><td>yes</td><td><code>VfxReplayInput&lt;Values&gt;</code></td></tr>
+<tr><td><code>patchCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channelInputs</code></td><td>yes</td><td><code>readonly VfxChannelInput[]</code></td></tr>
+<tr><td><code>droppedCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxinstancecommitoptions">
+<div class="symbol-head"><span class="symbol-name">VfxInstanceCommitOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxInstanceCommitOptions { seed; tick }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxinstanceerror">
+<div class="symbol-head"><span class="symbol-name">VfxInstanceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxInstanceError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| VfxEffectContractError[&#39;code&#39;] | &#39;vfx-instance-parent-mismatch&#39; | &#39;vfx-instance-replay-mismatch&#39; …</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly path: string; readonly actual?: unknown }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxinstanceoptions">
+<div class="symbol-head"><span class="symbol-name">VfxInstanceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxInstanceOptions { parent?; initialValues?; channels? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>parent</code></td><td>no</td><td><code>VfxInstanceParent&lt;Values&gt;</code></td></tr>
+<tr><td><code>initialValues</code></td><td>no</td><td><code>Partial&lt;Values&gt;</code></td></tr>
+<tr><td><code>channels</code></td><td>no</td><td><code>readonly ParticleChannelSource[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxinstanceparent">
+<div class="symbol-head"><span class="symbol-name">VfxInstanceParent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxInstanceParent { fingerprint; defaults }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>defaults</code></td><td>yes</td><td><code>Values</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxparticlecoreattribute">
+<div class="symbol-head"><span class="symbol-name">VfxParticleCoreAttribute</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxParticleCoreAttribute = (typeof CORE_FIELDS)[number][&#39;name&#39;]</div>
+<p>The particle core is a storage-buffer ABI, not a convenient object shape.</p>
+</section>
+<section class="symbol-entry" id="s-vfxparticlecorefield">
+<div class="symbol-head"><span class="symbol-name">vfxParticleCoreField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: VfxParticleCoreAttribute) =&gt; VfxParticleCoreField</div>
+</section>
+<section class="symbol-entry" id="s-vfxparticlecorefield">
+<div class="symbol-head"><span class="symbol-name">VfxParticleCoreField</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxParticleCoreField { name; type; offset; size; alignment }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>VfxParticleCoreAttribute</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>VfxValueType | &#39;u32&#39;</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>alignment</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxparticlecorelayout">
+<div class="symbol-head"><span class="symbol-name">VfxParticleCoreLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxParticleCoreLayout { name; fields; size; alignment; stride; fingerprint }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>&#39;VfxParticle&#39;</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly VfxParticleCoreField[]</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>alignment</code></td><td>yes</td><td><code>16</code></td></tr>
+<tr><td><code>stride</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxplayerparameters">
+<div class="symbol-head"><span class="symbol-name">vfxPlayerParameters</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: Readonly&lt;Record&lt;string, number | readonly number[]&gt;&gt;) =&gt; string</div>
+<p>Serialize per-Player parameter overrides for `ParticleEffectPlayer.parameters`.</p>
+</section>
+<section class="symbol-entry" id="s-vfxplayerparameterserror">
+<div class="symbol-head"><span class="symbol-name">VfxPlayerParametersError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxPlayerParametersError { expected; parameter?; actual?; validNames }</div>
+<p>Why a `ParticleEffectPlayer.parameters` text is not valid for an effect.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>parameter</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>validNames</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxreflectedfield">
+<div class="symbol-head"><span class="symbol-name">VfxReflectedField</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReflectedField { name; type; offset; size; alignment; defaultValue? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>VfxValueType</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>alignment</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>defaultValue</code></td><td>no</td><td><code>VfxValue</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxreflectedstruct">
+<div class="symbol-head"><span class="symbol-name">VfxReflectedStruct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReflectedStruct { name; fields; size; alignment }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly VfxReflectedField[]</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>alignment</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxreplayinput">
+<div class="symbol-head"><span class="symbol-name">VfxReplayInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReplayInput { seed; tick; generation; sequence; fingerprint; payload; values; channelInputs, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>values</code></td><td>yes</td><td><code>Values</code></td></tr>
+<tr><td><code>channelInputs</code></td><td>yes</td><td><code>readonly VfxChannelInput[]</code></td></tr>
+<tr><td><code>droppedCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxstructuredinputbank">
+<div class="symbol-head"><span class="symbol-name">VfxStructuredInputBank</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxStructuredInputBank { recordStrideBytes; capacity; write; clear; snapshot; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>recordStrideBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>capacity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>write</code></td><td>yes</td><td><code>(index: number, bytes: Uint8Array) =&gt; Result&lt;void, VfxDataInterfaceError&gt;</code></td></tr>
+<tr><td><code>clear</code></td><td>yes</td><td><code>(index?: number) =&gt; Result&lt;void, VfxDataInterfaceError&gt;</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>() =&gt; Uint8Array | undefined</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxvalue">
+<div class="symbol-head"><span class="symbol-name">VfxValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxValue = number | readonly number[]</div>
+</section>
+<section class="symbol-entry" id="s-vfxvaluemap">
+<div class="symbol-head"><span class="symbol-name">VfxValueMap</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxValueMap = Readonly&lt;Record&lt;string, VfxValue&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vfxvaluematches">
+<div class="symbol-head"><span class="symbol-name">vfxValueMatches</span><span class="badge">function</span></div>
+<div class="symbol-sig">(type: VfxValueType, value: unknown) =&gt; boolean</div>
+<p>Whether `value` is a finite, range-checked WGSL value of `type`.</p>
+</section>
+<section class="symbol-entry" id="s-vfxvaluetype">
+<div class="symbol-head"><span class="symbol-name">VfxValueType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VfxValueType = keyof typeof WGSL_NUMERIC_LAYOUT</div>
+</section>
+<section class="symbol-entry" id="s-vfxwatersurfaceidentity">
+<div class="symbol-head"><span class="symbol-name">VfxWaterSurfaceIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxWaterSurfaceIdentity { bodyGuid; bodyBindingGeneration; sourceBodyGeneration; source; sourceRecipeGuid; simulationGeneration; sequence; sourceFrame, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyBindingGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourceBodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>&#39;live&#39; | &#39;baked&#39;</code></td></tr>
+<tr><td><code>sourceRecipeGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>simulationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourceFrame</code></td><td>yes</td><td><code>Readonly&lt;{ readonly generation: number; readonly sequence: number; readonly step: number; readonly …</code></td></tr>
+<tr><td><code>completion</code></td><td>no</td><td><code>Readonly&lt;{ readonly frameId: number; readonly deviceGeneration: number; readonly graphGeneration: n…</code></td></tr>
+<tr><td><code>domain</code></td><td>yes</td><td><code>Readonly&lt;{ readonly originXZ: readonly [number, number]; readonly originY: number; readonly spacing…</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

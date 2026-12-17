@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/shader-compiler/program — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/shader-compiler--program.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>shader-compiler/program</span></nav>
+      <h1>@forgeax/engine/shader-compiler/program</h1>
+      <p class="summary">38 public exports (game tier) — Build-time WGSL → wgsl/glsl/bindings 三件套 + reflection 派生 (BindGroupLayoutDescriptor[]) — 纯函数 compileShader API，AI 用户独立可复用。</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="shader-compiler--program.md">Copy Markdown</button>
+  <a class="pill-btn" href="shader-compiler--program.md">View .md</a>
+</div>
+      <div class="body">
+<p>Build-time WGSL → wgsl/glsl/bindings 三件套 + reflection 派生 (BindGroupLayoutDescriptor[]) — 纯函数 compileShader API，AI 用户独立可复用。</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/shader-compiler/program';</code></pre>
+<h2 id="exports">Exports (38)</h2>
+<section class="symbol-entry" id="s-compilematerialselection">
+<div class="symbol-head"><span class="symbol-name">compileMaterialSelection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: MaterialCookRequest, compiler: PreparedShaderCompiler, selectedPasses: readonly string[]) =&gt; Result&lt;MaterialCookedAsset, MaterialCookError&gt;</div>
+<p>Compile only the requested passes under an initialized, portable compiler.</p>
+</section>
+<section class="symbol-entry" id="s-compileoptions">
+<div class="symbol-head"><span class="symbol-name">CompileOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompileOptions { computeEntry?; renderEntries?; id?; imports?; generatedParameters?; surfaceModel?; surfaceModule?; defines?, … (+2) }</div>
+<p>Options accepted by `compileShader`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>computeEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>renderEntries</code></td><td>no</td><td><code>{ readonly vertex: string; readonly fragment?: string; readonly colorFormats?: readonly GPUTextureF…</code></td></tr>
+<tr><td><code>id</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>no</td><td><code>Record&lt;string, string&gt;</code></td></tr>
+<tr><td><code>generatedParameters</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>no</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>defines</code></td><td>no</td><td><code>Record&lt;string, boolean&gt;</code></td></tr>
+<tr><td><code>dynamicOffsets</code></td><td>no</td><td><code>readonly { readonly group: number; readonly binding: number }[]</code></td></tr>
+<tr><td><code>valueMemberReads</code></td><td>no</td><td><code>&#39;shader-value-member-reads/1&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compileraymaterialselection">
+<div class="symbol-head"><span class="symbol-name">compileRayMaterialSelection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: RayMaterialCookRequest, compiler: PreparedShaderCompiler) =&gt; Result&lt;CookedRayMaterial, RayCookError&gt;</div>
+<p>Compile the selected Ray or Card context using the same MaterialAsset contract.</p>
+</section>
+<section class="symbol-entry" id="s-compileresult">
+<div class="symbol-head"><span class="symbol-name">CompileResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompileResult { wgsl; glsl; bindings; manifestEntry; deps; uvSetCount; reflection }</div>
+<p>Success-branch value of `compileShader`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>glsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>manifestEntry</code></td><td>yes</td><td><code>ManifestEntry</code></td></tr>
+<tr><td><code>deps</code></td><td>yes</td><td><code>string[]</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cookedraymaterial">
+<div class="symbol-head"><span class="symbol-name">CookedRayMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedRayMaterial { asset; program; sourceClosure }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>yes</td><td><code>MaterialAsset</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>RaySurfaceProgram</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginematerialartifactreceipt">
+<div class="symbol-head"><span class="symbol-name">engineMaterialArtifactReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, compiled: CompileResult, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Result&lt;MaterialProgramAbi | undefined, ShaderError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-enginematerialparamschema">
+<div class="symbol-head"><span class="symbol-name">engineMaterialParamSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">(identifier: string) =&gt; readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-engineshaderdefines">
+<div class="symbol-head"><span class="symbol-name">engineShaderDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(identifier: string, authored?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, selection?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, pointShadows?: boolean, schema?: readonly ParamSchemaEntry[]) =&gt; Record&lt;string, boole…</div>
+<p>One feature projection for build validation and runtime selection.</p>
+</section>
+<section class="symbol-entry" id="s-engineshadersource">
+<div class="symbol-head"><span class="symbol-name">EngineShaderSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineShaderSource { id; source; reservedIdentifier?; surfaceModule?; surfaceModel?; deformation?; program?; paramSchema? }</div>
+<p>Data required for Engine source lowering; independent of files, plugins and workers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reservedIdentifier</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>no</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>deformation</code></td><td>no</td><td><code>MaterialDeformationDeclaration</code></td></tr>
+<tr><td><code>program</code></td><td>no</td><td><code>MaterialProgram</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>no</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineshadersourceimports">
+<div class="symbol-head"><span class="symbol-name">engineShaderSourceImports</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, imports: Readonly&lt;Record&lt;string, string&gt;&gt;) =&gt; Record&lt;string, string&gt;</div>
+<p>Capture a program&#39;s semantic source dependencies, rather than the whole Engine catalog.</p>
+</section>
+<section class="symbol-entry" id="s-glslprogramoptions">
+<div class="symbol-head"><span class="symbol-name">GlslProgramOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslProgramOptions { defines?; webgl; fragmentEntry?; external? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>webgl</code></td><td>yes</td><td><code>WebGlDialectOptions</code></td></tr>
+<tr><td><code>fragmentEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>external</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glslstageargument">
+<div class="symbol-head"><span class="symbol-name">GlslStageArgument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslStageArgument { name; type; location }</div>
+<p>One input of a hosted stage function; a built-in has no location and is named by `name`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>location</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glslstageoptions">
+<div class="symbol-head"><span class="symbol-name">GlslStageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslStageOptions { stage; defines?; webgl?; entryPoint? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>yes</td><td><code>&#39;vertex&#39; | &#39;fragment&#39;</code></td></tr>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>webgl</code></td><td>no</td><td><code>WebGlDialectOptions</code></td></tr>
+<tr><td><code>entryPoint</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-material-raster-sources-path">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_RASTER_SOURCES_PATH</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;materials/raster-sources.json&quot;</div>
+</section>
+<section class="symbol-entry" id="s-materialcookedasset">
+<div class="symbol-head"><span class="symbol-name">MaterialCookedAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookedAsset { resolved; passes; layerPlan }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resolved</code></td><td>yes</td><td><code>ResolvedMaterial</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly MaterialCookedPass[]</code></td></tr>
+<tr><td><code>layerPlan</code></td><td>yes</td><td><code>StandardLayerPlan</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookerror">
+<div class="symbol-head"><span class="symbol-name">MaterialCookError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialCookError = MaterialError | ShaderError</div>
+</section>
+<section class="symbol-entry" id="s-materialcookrequest">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRequest { material; table; sources; context?; vertexColorAvailable? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>table</code></td><td>yes</td><td><code>MaterialTable</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>MaterialVariantContext</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialrastersourcepublication">
+<div class="symbol-head"><span class="symbol-name">MaterialRasterSourcePublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRasterSourcePublication { schemaVersion; programSetDigest; modules; vertexColorOverrides }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>typeof MATERIAL_RASTER_SOURCES_SCHEMA</code></td></tr>
+<tr><td><code>programSetDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>modules</code></td><td>yes</td><td><code>MaterialSourcePublication</code></td></tr>
+<tr><td><code>vertexColorOverrides</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialrastersourceselection">
+<div class="symbol-head"><span class="symbol-name">MaterialRasterSourceSelection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRasterSourceSelection { material; pass; context; address; artifactDigest; vertexColorAvailable? }</div>
+<p>Exact producer-selected compilation input with the expected output identity.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>context</code></td><td>yes</td><td><code>MaterialCookRasterContext</code></td></tr>
+<tr><td><code>address</code></td><td>yes</td><td><code>MaterialProgramAddress</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialsourceprogramrequest">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceProgramRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceProgramRequest { engine; selections }</div>
+<p>One demand group shares the original module closure across selected assets.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>engine</code></td><td>yes</td><td><code>EngineSources</code></td></tr>
+<tr><td><code>selections</code></td><td>yes</td><td><code>readonly MaterialRasterSourceSelection[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialsourcepublication">
+<div class="symbol-head"><span class="symbol-name">MaterialSourcePublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourcePublication { schemaVersion; modules }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;material-source-modules/1&#39;</code></td></tr>
+<tr><td><code>modules</code></td><td>yes</td><td><code>readonly ( | { readonly kind: &#39;engine&#39;; readonly module: string; readonly digest: string } | { read…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialvertexinputs">
+<div class="symbol-head"><span class="symbol-name">materialVertexInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, entry: string, canonicalMesh?: boolean) =&gt; readonly { readonly semantic: string; readonly location: number; readonly format: string; }[]</div>
+<p>Project geometry input facts from one selected, compiler-validated entry.</p>
+</section>
+<section class="symbol-entry" id="s-preparedengineshadersource">
+<div class="symbol-head"><span class="symbol-name">PreparedEngineShaderSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedEngineShaderSource { source; imports }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparedshadercompiler">
+<div class="symbol-head"><span class="symbol-name">PreparedShaderCompiler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedShaderCompiler { compile; program }</div>
+<p>One initialized compiler; program caching remains with the program consumer.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>compile</code></td><td>yes</td><td><code>(source: string, options?: CompileOptions) =&gt; Result&lt;CompileResult, ShaderErrorType&gt;</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>(source: string, options?: ProgramOptions) =&gt; Result&lt;CompileResult, ShaderErrorType&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareengineshadersource">
+<div class="symbol-head"><span class="symbol-name">prepareEngineShaderSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, imports: Readonly&lt;Record&lt;string, string&gt;&gt;, fallbackImports?: Readonly&lt;Record&lt;string, string&gt;&gt;, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, readImports?: (source: string, d…</div>
+<p>Lower the built-in Standard Surface slot before the standalone manifest compiler sees the source.</p>
+</section>
+<section class="symbol-entry" id="s-prepareshadercompiler">
+<div class="symbol-head"><span class="symbol-name">prepareShaderCompiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Result&lt;PreparedShaderCompiler, ShaderErrorType&gt;&gt;</div>
+<p>Browser-safe initialized composition, validation and reflection using the build semantics.</p>
+</section>
+<section class="symbol-entry" id="s-prepareshaderprogramcompiler">
+<div class="symbol-head"><span class="symbol-name">prepareShaderProgramCompiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Result&lt;ShaderProgramCompiler, ShaderError&gt;&gt;</div>
+<p>One initialized compiler service; source/reflection cache and GPU lifetime remain Registry-owned.</p>
+</section>
+<section class="symbol-entry" id="s-publishmaterialsourcemodules">
+<div class="symbol-head"><span class="symbol-name">publishMaterialSourceModules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(catalog: MaterialSourceCatalog, modules: readonly string[], engine: EngineSources | ReadonlySet&lt;string&gt;) =&gt; Result&lt;MaterialSourcePublication, MaterialCookError&gt;</div>
+<p>Publish original source modules before parameter, Surface and address lowering.</p>
+</section>
+<section class="symbol-entry" id="s-raymaterialcookrequest">
+<div class="symbol-head"><span class="symbol-name">RayMaterialCookRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayMaterialCookRequest { material; table; sources; context? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>table</code></td><td>yes</td><td><code>MaterialTable</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>RaySurfaceProgram[&#39;context&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readmaterialsourcemodules">
+<div class="symbol-head"><span class="symbol-name">readMaterialSourceModules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: unknown, engine: EngineSources) =&gt; Result&lt;MaterialSourceCatalog, MaterialCookError&gt;</div>
+<p>Admit the complete referenced source closure before a material can select any program.</p>
+</section>
+<section class="symbol-entry" id="s-rebuildmaterialrasterprogram">
+<div class="symbol-head"><span class="symbol-name">rebuildMaterialRasterProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(compiler: Pick&lt;PreparedShaderCompiler, &quot;compile&quot;&gt;, request: MaterialCookRequest, selection: { readonly pass: string; readonly address: MaterialProgramAddress; readonly artifactDigest: string; }, pre…</div>
+<p>Rebuild the exact raster program selected from an admitted material publication.</p>
+</section>
+<section class="symbol-entry" id="s-rebuildmaterialsourceprograms">
+<div class="symbol-head"><span class="symbol-name">rebuildMaterialSourcePrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(compiler: Pick&lt;PreparedShaderCompiler, &quot;compile&quot;&gt;, request: MaterialSourceProgramRequest) =&gt; Result&lt;readonly CompileResult[], MaterialCookError&gt;</div>
+<p>Compile exactly the requested programs, using the Pack producer&#39;s lowering.</p>
+</section>
+<section class="symbol-entry" id="s-selectmaterialrastersources">
+<div class="symbol-head"><span class="symbol-name">selectMaterialRasterSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: unknown, record: CookedMaterialRecord | SourceCookedMaterialRecord, keys: readonly string[]) =&gt; Result&lt;MaterialSourceProgramRequest[&quot;selections&quot;], ShaderError&gt;</div>
+<p>Project the demand from the exact Cook rows, without resolving unrelated programs.</p>
+</section>
+<section class="symbol-entry" id="s-translatedglslprogram">
+<div class="symbol-head"><span class="symbol-name">TranslatedGlslProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranslatedGlslProgram { wgsl; vertexInterface; fragmentInterface; vertexArguments; fragmentArguments; uniforms; reflection }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>vertexInterface</code></td><td>yes</td><td><code>TranslatedGlslStage[&#39;interface&#39;]</code></td></tr>
+<tr><td><code>fragmentInterface</code></td><td>yes</td><td><code>TranslatedGlslStage[&#39;interface&#39;]</code></td></tr>
+<tr><td><code>vertexArguments</code></td><td>yes</td><td><code>readonly GlslStageArgument[]</code></td></tr>
+<tr><td><code>fragmentArguments</code></td><td>yes</td><td><code>readonly GlslStageArgument[]</code></td></tr>
+<tr><td><code>uniforms</code></td><td>yes</td><td><code>readonly ShaderReflectionMember[]</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-translatedglslstage">
+<div class="symbol-head"><span class="symbol-name">TranslatedGlslStage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranslatedGlslStage { wgsl; interface; reflection }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>interface</code></td><td>yes</td><td><code>readonly { readonly name: string; readonly type: string; readonly location: number; readonly input:…</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-translateglslprogram">
+<div class="symbol-head"><span class="symbol-name">translateGlslProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertex: string, fragment: string, options: GlslProgramOptions) =&gt; Promise&lt;Result&lt;TranslatedGlslProgram, ShaderError&gt;&gt;</div>
+<p>Link a WebGL program&#39;s two stages into one WGSL module: uniforms are shared by name in one block, and the fragment stage reads the vertex stage&#39;s outputs by name.</p>
+</section>
+<section class="symbol-entry" id="s-translateglslstage">
+<div class="symbol-head"><span class="symbol-name">translateGlslStage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, options: GlslStageOptions) =&gt; Promise&lt;Result&lt;TranslatedGlslStage, ShaderError&gt;&gt;</div>
+<p>One GLSL stage -&gt; validated WGSL, its located interface and its reflection.</p>
+</section>
+<section class="symbol-entry" id="s-webgldialectoptions">
+<div class="symbol-head"><span class="symbol-name">WebGlDialectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WebGlDialectOptions { group; uniformBinding; nextBinding; samplerBindings?; inputLocations?; flippedSamplers?; reversedDepthSamplers?; hostUniforms?, … (+5) }</div>
+<p>The WebGL dialect (GLSL ES 1.00 / 3.00).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uniformBinding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nextBinding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samplerBindings</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>inputLocations</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>flippedSamplers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>reversedDepthSamplers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>hostUniforms</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>renderHeightUniform</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>samplerFirst</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>vertexFunction</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>fragmentFunction</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>uniformRows</code></td><td>no</td><td><code>{ readonly variable: string; readonly type: string; readonly prefix: string; readonly trailing?: re…</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

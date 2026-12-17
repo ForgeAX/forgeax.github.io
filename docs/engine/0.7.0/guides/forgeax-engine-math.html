@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-math — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-math.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-math</span></nav>
+      <h1>forgeax-engine-math</h1>
+      <p class="summary">ForgeAX allocation-explicit vector, matrix, quaternion, color, and picking math. Use when computing transforms, reading world pose, converting color, projecting, or casting rays.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-math.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-math.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<blockquote><p>Pure functions, out-parameter-first, SoA-friendly math. Functions that write output storage require an explicit <code>out</code> to reuse caller-owned buffers. Returning the same <code>out</code> is allowed; optional/default output allocation is forbidden. Covers <code>@forgeax/engine-math</code>.</p></blockquote>
+<h2 id="mental-model">Mental model</h2>
+<p>Namespaces (<code>vec3</code> / <code>mat4</code> / <code>quat</code> / <code>color</code> ...) group pure functions with <code>out</code> first: <code>vec3.add(out, a, b)</code> writes and returns <code>out</code>, allowing buffer reuse without GC. A common task is reading an entity&#39;s world pose: <code>GlobalTransform.world</code> is a derived column-major mat4 of 16 floats, updated every frame. Author local TRS; let the engine derive world transforms. Read position and basis vectors with <code>mat4.getTranslation/getForward/getUp/getRight</code> instead of unpacking matrices. Conversely, <code>screenToRay</code> constructs a world ray from screen coordinates and view/projection matrices.</p>
+<h2 id="core-api-quick-reference">Core API quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>Namespace / function</th><th>Form</th><th>Purpose</th></tr></thead><tbody><tr><td><code>vec3.add/sub/scale/cross/normalize/lerp(out, ...)</code></td><td>out-param</td><td>Vector operations (<code>vec2</code>/<code>vec4</code> follow the same pattern).</td></tr><tr><td><code>vec3.smoothDamp(out, current, target, decayRate, dt)</code></td><td><code>=&gt; Vec3</code></td><td>Frame-rate-independent exponential smoothing: <code>lerp(current, target, 1−exp(−decayRate·dt))</code>, equivalent to Bevy <code>Vec3::smooth_nudge</code> / Three.js <code>MathUtils.damp</code>; also available for <code>vec2</code>/<code>vec4</code>. Do not use <code>lerp(p, target, rate·dt)</code> for tracking: it varies between 30/60 fps and overshoots when <code>rate·dt&gt;1</code>.</td></tr><tr><td><code>vec3.catmullRom(out, p0, p1, p2, p3, t)</code></td><td><code>=&gt; Vec3</code></td><td>Catmull-Rom spline sampling through control points, tension 0.5: <code>t=0</code> selects <code>p1</code>, <code>t=1</code> selects <code>p2</code>; <code>p0</code>/<code>p3</code> determine endpoint tangents. Uniform mode, equivalent to Bevy <code>CubicCardinalSpline::new_catmull_rom</code> / Three.js explicit <code>catmullrom</code>; Three.js defaults to centripetal; also available for <code>vec2</code>. Use for camera/animation paths and procedural curves instead of hand-written cubic matrices. Slide a four-point window <code>[pts[i-1..i+2]]</code> along the polyline.</td></tr><tr><td><code>mat4.multiply/invert/lookAt/perspective/compose(out, ...)</code></td><td>out-param</td><td>Matrix operations.</td></tr><tr><td><code>mat4.getTranslation(out, m)</code></td><td><code>=&gt; Vec3</code></td><td>Read position from world mat4 column 3.</td></tr><tr><td><code>mat4.getForward/getUp/getRight(out, m)</code></td><td><code>=&gt; Vec3</code></td><td>Read basis vectors; forward is -Z.</td></tr><tr><td><code>mat4.unproject(out, ndcPoint, invVP)</code></td><td><code>=&gt; Vec3</code></td><td>NDC to world coordinates.</td></tr><tr><td><code>quat.fromEuler/slerp/multiply/transformVec3(out, ...)</code></td><td>out-param</td><td>Rotation.</td></tr><tr><td><code>quat.fromLookAt(out, eye, target, up)</code></td><td><code>=&gt; Quat</code></td><td>Orientation quaternion with local -Z toward target; replaces manual <code>lookAt→invert→mat3→fromRotationMatrix</code> composition.</td></tr><tr><td><code>quat.rotateAxis(out, q, axis, angleRadians)</code></td><td><code>=&gt; Quat</code></td><td>Incrementally rotate <code>q</code> around world <code>axis</code> by the angle in radians and renormalize. Use for per-frame spin/animation, like Bevy <code>Transform::rotate_y</code>/<code>rotate_axis</code>; premultiplying the delta uses world-axis order. Repeated manual <code>multiply(q, fromAxisAngle(...))</code> without normalization drifts away from a unit quaternion.</td></tr><tr><td><code>quat.right/up/forward(out, q)</code></td><td><code>=&gt; Vec3</code></td><td>Local basis vectors expressed in world space: right=q·+X / up=q·+Y / forward=q·−Z. Matches <code>mat4.getRight/getUp/getForward</code> and Bevy <code>Transform::local_x</code>/<code>local_y</code>/<code>forward</code>. Use for movement/aiming along local orientation instead of manual <code>transformVec3(out, q, [0,0,-1])</code>; unit quaternion input gives unit vectors.</td></tr><tr><td><code>color.srgbToLinear/linearToSrgb/fromHex/toHex</code></td><td>out-param / value</td><td>Color-space conversion.</td></tr><tr><td><code>easing.cubicInOut / smoothstep / smootherstep / elasticInOut(t)</code></td><td><code>=&gt; number</code></td><td>Scalar time remapping, clamped to [0,1]. <code>cubicInOut</code> / <code>smoothstep</code> / <code>smootherstep</code> ease in/out; <code>elasticInOut</code> preserves elastic overshoot, like Bevy <code>EaseFunction</code>. Use for animation/UI/camera transitions instead of hand-written polynomials; <code>easing</code> is an extensible namespace.</td></tr><tr><td><code>screenToRay(out, sx, sy, vpW, vpH, view, proj)</code></td><td><code>=&gt; Ray</code></td><td>Screen coordinates to world ray.</td></tr><tr><td><code>worldToScreen(out, worldPos, viewProj, canvasW, canvasH)</code></td><td><code>=&gt; { onScreen, behind }</code></td><td>World coordinates to screen pixels; dual of <code>screenToRay</code>.</td></tr><tr><td><code>rayAabbIntersects(ray, aabb)</code></td><td><code>=&gt; RayAabbResult</code></td><td>Ray/bounding-box intersection.</td></tr><tr><td><code>rayTriangleIntersects(r, a, b, c)</code></td><td><code>=&gt; RayTriResult</code></td><td>Double-sided Moller-Trumbore ray/triangle intersection.</td></tr><tr><td><code>mat4.computeViewProj(out, eye, target, up, fov, aspect, near, far)</code></td><td><code>=&gt; Mat4</code></td><td>Convenience composition: perspective * lookAt, plain numeric parameters, no dependencies.</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>Transform</code> stores authored local TRS only; transient <code>GlobalTransform.world</code> stores the resolved world matrix, written each frame by <code>propagateTransforms</code>. Raw <code>world.spawn</code> must attach both components; SceneAsset/mount helpers supply the pair automatically.</p></div>
+<h2 id="sample-a-path-by-distance">Sample a path by distance</h2>
+<p>Use <code>curve3.catmullRom(out, controls, t, { parameterization: &#39;centripetal&#39; })</code> (default) or explicit <code>uniform</code> / <code>chordal</code>. <code>closed: true</code> wraps controls without a duplicate endpoint. <code>curve3.catmullRomTangent</code> supplies the analytic direction. Build <code>curve3.arcLengths(new Float32Array(subdivisions + 1), sample)</code> once, then sample at <code>curve3.parameterAtDistance(lengths, travelledDistance)</code>. Rebuild after control edits; increase subdivisions until the application&#39;s error budget converges. The caller owns the table; no Scene/animation cache is introduced.</p>
+<h2 id="read-an-entity-pose">Read an entity pose</h2>
+<pre><code class="language-mermaid">flowchart LR
+  T[&quot;world.get(e, GlobalTransform).unwrap().world&lt;br/&gt;16 floats, column-major mat4&quot;] --&gt; G[&quot;mat4.getTranslation / getForward / getUp / getRight&quot;]
+  G --&gt; P[&quot;Use position and basis vectors in game logic&quot;]
+  S[&quot;screenX, screenY + view/proj&quot;] --&gt; R[&quot;screenToRay -&gt; Ray&quot;]
+  R --&gt; H[&quot;rayAabbIntersects -&gt; hit test&quot;]</code></pre>
+<h2 id="usage-skeleton">Usage skeleton</h2>
+<pre><code class="language-ts">import { mat4, vec3 } from &#39;@forgeax/engine-math&#39;;
+import { GlobalTransform } from &#39;@forgeax/engine-scene&#39;;
+
+// read world-space pose off GlobalTransform.world (a live 16-float column-major Float32Array)
+const worldMat = world.get(entity, GlobalTransform).unwrap().world;
+const pos = mat4.getTranslation(vec3.create(), worldMat); // m[12..14]
+const fwd = mat4.getForward(vec3.create(), worldMat);     // -Z basis
+const up = mat4.getUp(vec3.create(), worldMat);           // +Y basis
+
+// out-param idiom: allocate once, reuse across frames
+const tmp = vec3.create();
+vec3.scale(tmp, fwd, 5);          // tmp = fwd * 5
+vec3.add(pos, pos, tmp);          // pos = pos + tmp (writes into pos, returns it)</code></pre>
+<pre><code class="language-ts">import { screenToRay, rayAabbIntersects, ray as rayNs } from &#39;@forgeax/engine-math&#39;;
+
+const r = screenToRay(rayNs.create(new Float32Array(6)), mouseX, mouseY, vpW, vpH, viewMat, projMat);
+const hit = rayAabbIntersects(r, entityAabb); // hit.hit -&gt; boolean</code></pre>
+<pre><code class="language-ts">import { ray, mat4, vec2 } from &#39;@forgeax/engine-math&#39;;
+
+// world -&gt; screen: project a 3D point to pixels, y-down from top-left.
+const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, 0.1, 100);
+const out = vec2.create();
+const r = ray.worldToScreen(out, worldPos, vp, canvasW, canvasH);
+if (r.onScreen &amp;&amp; !r.behind) {
+  // out[0], out[1] are valid pixels for DOM overlays or HUD anchors.
+}</code></pre>
+<pre><code class="language-ts">import { pickVertexOnEntity, pickVertex } from &#39;@forgeax/engine-picking&#39;;
+
+// propagateTransforms must have run for this frame (D-9 precondition).
+propagateTransforms(world);
+
+// Nearest vertex on one entity; omitted limit -&gt; VertexHit|undefined.
+const hit = pickVertexOnEntity(world, cameraEntity, sx, sy, w, h, entity);
+if (hit) {
+  // hit.worldPos / vertexIndex / screenDist / worldDist / deformed
+}
+
+// Whole-scene query with limit -&gt; VertexHit[], ascending screenDist.
+const candidates = pickVertex(world, cameraEntity, sx, sy, w, h, { limit: 5 });</code></pre>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>pickTriangle</code> and <code>pickVertex*</code> read CPU mesh geometry. Loading a scene with <code>{ usage: &#39;render&#39; }</code> (the <code>game-3d</code> template default) releases CPU vertex/index buffers after upload, so <code>pickTriangle</code> returns <code>{ status: &#39;unavailable&#39;, reason: &#39;cpu-geometry-unavailable&#39; }</code>. Omit <code>{ usage: &#39;render&#39; }</code> or load pickable meshes with default usage.</p></div>
+<h2 id="worldtoscreen-world-coordinates-to-screen-pixels">worldToScreen: world coordinates to screen pixels</h2>
+<p><code>ray.worldToScreen</code> is the dual of <code>screenToRay</code>: project a world-space 3D point back to screen pixels. It computes <code>mat4 * vec4</code> internally to preserve pre-division <code>w</code>; <code>projectPoint</code> discards <code>w</code> and cannot be reused.</p>
+<pre><code class="language-ts">import { ray, mat4 } from &#39;@forgeax/engine-math&#39;;
+
+const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, near, far);
+const out = vec2.create();
+const result = ray.worldToScreen(out, worldPos, vp, canvas.width, canvas.height);
+// result.onScreen -- NDC xyz are all inside clip space.
+// result.behind -- behind the camera (w &lt; 0); out is meaningless.
+// !onScreen &amp;&amp; !behind: outside the frustum but in front; out remains valid for screen-edge clamping.</code></pre>
+<ul><li><strong>Out parameter</strong>: the first argument is <code>Vec2</code>, written with y-down, top-left pixel coordinates: <code>px = (ndc.x * 0.5 + 0.5) * w</code>, <code>py = (1 - (ndc.y * 0.5 + 0.5)) * h</code>.</li><li><strong>Plain-data flags</strong>: returns <code>{ onScreen: boolean, behind: boolean }</code>.</li><li><strong>Degenerate canvas</strong>: <code>canvasW &lt;= 0 || canvasH &lt;= 0</code> returns <code>{ onScreen: false, behind: false }</code>, leaving <code>out</code> unchanged.</li><li><strong>Barrel import</strong>: <code>import { ray } from &#39;@forgeax/engine-math&#39;; ray.worldToScreen(...)</code>; symmetric with the <code>screenToRay</code> namespace.</li></ul>
+<h2 id="computeviewproj-perspective-and-view-composition">computeViewProj: perspective and view composition</h2>
+<p><code>mat4.computeViewProj</code> composes <code>mat4.perspective * mat4.lookAt</code> using plain numbers and Vec3Like arguments. It has no runtime POD dependency and follows the abstraction of <code>lookAt</code> / <code>perspective</code> (charter P4).</p>
+<pre><code class="language-ts">const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, near, far);
+// Equivalent to:
+// const view = mat4.lookAt(mat4.create(), eye, target, up);
+// const proj = mat4.perspective(mat4.create(), fovY, aspect, near, far);
+// const vp = mat4.multiply(mat4.create(), proj, view);</code></pre>
+<ul><li><strong>Signature</strong>: <code>computeViewProj(out, eye, target, up, fovYRadians, aspect, near, far): Mat4</code>.</li><li><strong>Out-parameter style</strong>: writes and returns the first argument.</li><li><strong>Composition</strong>: a convenience operation, identified in JSDoc; internally <code>lookAt</code> + <code>perspective</code>, then <code>multiply</code>.</li><li><strong>Typical use</strong>: supply <code>worldToScreen</code> for 3D-to-2D projection, without coupling to engine components.</li></ul>
+<h2 id="screen-picking-vertex-queries-pickvertex-pickvertexonentity">Screen picking: vertex queries (pickVertex / pickVertexOnEntity)</h2>
+<blockquote><p>Vertex picking queries without editing. Import from <code>@forgeax/engine-runtime</code>; it composes <code>rayTriangleIntersects</code> and <code>screenToRay</code>.</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>Function / type</th><th>Form</th><th>Purpose</th></tr></thead><tbody><tr><td><code>pickVertexOnEntity(w, cam, sx, sy, vpW, vpH, e)</code></td><td><code>=&gt; VertexHit | undefined</code></td><td>Nearest vertex on one entity; omitted <code>options</code> returns one hit or <code>undefined</code>.</td></tr><tr><td><code>pickVertexOnEntity(w, cam, sx, sy, vpW, vpH, e, { limit })</code></td><td><code>=&gt; VertexHit[]</code></td><td>With <code>{ limit: N }</code>, returns up to N candidates in ascending <code>screenDist</code>.</td></tr><tr><td><code>pickVertex(w, cam, sx, sy, vpW, vpH)</code></td><td><code>=&gt; VertexHit | undefined</code></td><td>Whole scene: broad-phase AABB filtering, then per-entity <code>pickVertexOnEntity</code>; returns the globally nearest hit.</td></tr><tr><td><code>pickVertex(w, cam, sx, sy, vpW, vpH, { limit })</code></td><td><code>=&gt; VertexHit[]</code></td><td>Whole-scene multiple-candidate mode.</td></tr><tr><td><code>VertexHit</code></td><td><code>{ entity: EntityHandle; vertexIndex: number; worldPos: Vec3Like; screenDist: number; worldDist: number; deformed: boolean }</code></td><td><code>screenDist</code> is pixel distance; <code>worldDist</code> is perpendicular 3D distance to the ray. <code>worldPos</code> uses <code>Vec3Like</code> to avoid brand casts.</td></tr></tbody></table></div>
+<p><strong>Return contract</strong>: omitted <code>limit</code> returns <code>VertexHit | undefined</code>, supporting safe if-hit narrowing and direct <code>hit.worldPos</code> access without casts. With <code>limit</code>, returns <code>VertexHit[]</code>: empty means miss; a limit above the hit count returns all candidates. TypeScript distinguishes these forms; do not access <code>hit[0]</code> or <code>.length</code> when <code>limit</code> is omitted.</p>
+<p><strong>Ordering</strong>: ascending <code>screenDist</code> puts the nearest screen projection first. Use <code>worldDist</code> for world-space ordering or weighting. Behind-camera vertices (<code>behind=true</code>) are excluded; off-screen vertices in front remain candidates for edge snapping.</p>
+<p><strong>Degenerate input</strong>: skip triangle-strip, line, and point submeshes; only triangle-list participates. Without indices, use successive triples. Skip Uint16Array positions, matching <code>computeAABB</code>; exclude NaN/Inf vertices. Empty meshes return <code>undefined</code> / <code>[]</code>.</p>
+<p><strong>Errors</strong>: reuse <code>PickError</code>; the only thrown error is <code>camera-component-missing</code>. Missing/empty/degraded vertices return <code>undefined</code> / <code>[]</code> as recoverable misses without interrupting batch queries.</p>
+<pre><code class="language-ts">import { pickVertexOnEntity, pickVertex, type VertexHit } from &#39;@forgeax/engine-picking&#39;;
+
+const hit = pickVertexOnEntity(world, cameraEntity, sx, sy, w, h, entity);
+if (hit) {
+  const { entity, vertexIndex, worldPos, screenDist, worldDist, deformed } = hit;
+  // worldPos: Vec3Like (Float32Array-like), world-space coords
+  // deformed: true when mesh is Morph/Skin evaluated -&gt; worldPos is current pose
+}</code></pre>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul><li><strong>Out parameters overwrite buffers</strong>: <code>vec3.add(out, a, b)</code> writes and returns <code>out</code>. <code>const c = vec3.add(a, a, b)</code> overwrites <code>a</code>; use a separate buffer to preserve it.</li><li><strong>Column-major layout</strong>: <code>GlobalTransform.world</code> matches GPU/WGSL <code>mat4x4&lt;f32&gt;</code>; translation is column 3 (<code>world[12..14]</code>). A newly spawned <code>GlobalTransform</code> with <code>data: {}</code> is identity before its first propagation, not uninitialized data.</li><li><strong>Silent degenerate fallback</strong>: invalid math input (zero-length normalization, perspective division with <code>w&#39;=0</code>) falls back to safe values such as <code>(0,0,0)</code> without throwing. Callers own guards; this thin math layer prioritizes performance over charter P3. See the README&#39;s degenerate-input table.</li><li><strong>Check <code>worldToScreen.behind</code></strong> before screen-edge clamping: when true, <code>out</code> is meaningless and can project behind-camera points into an opposite quadrant.</li><li><strong>Run <code>propagateTransforms</code> before vertex picking</strong>, as with <code>pick()</code>. Queries read <code>GlobalTransform.world</code> directly without propagation; newly spawned entities otherwise retain identity and yield incorrect <code>worldPos</code> without crashing.</li><li><strong>Current CPU pose only</strong>: vertex and triangle queries share Morph-then-Skin projection. Unavailable vertex poses yield no candidates; use <code>pickTriangle</code> for a structured unavailable result. Propagate joints first. Custom shaders, displacement and alpha coverage are not reconstructed.</li><li>For higher-level rendering/picking symptoms, see `<code>forgeax-engine-debug</code>`.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Namespace/function quick reference, naming, degenerate-input policy, and three NDC projection modes: <code>packages/math/README.md</code>; README and <code>count-math-exports.mjs</code> own export counts.</li><li>Pose helpers (<code>getTranslation/getForward/getUp/getRight</code>): <code>packages/math/src/mat4.ts</code>.</li><li>Picking (<code>screenToRay</code> / <code>rayAabbIntersects</code> / <code>rayTriangleIntersects</code> / <code>mat4.unproject</code> / <code>worldToScreen</code>): <code>packages/math/src/ray.ts</code> and <code>packages/math/src/mat4.ts</code>; runtime <code>pick(...)</code>: <code>packages/runtime/README.md</code> Picking; vertex helpers: Vertex Picking.</li><li>Derived <code>GlobalTransform.world</code> contract: <code>packages/runtime/README.md</code>, Transform: local TRS + world mat4.</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

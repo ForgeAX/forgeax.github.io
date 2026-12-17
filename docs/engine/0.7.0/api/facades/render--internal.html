@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/internal — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/render--internal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render/internal</span></nav>
+      <h1>@forgeax/engine/render/internal</h1>
+      <p class="summary">208 public exports (game tier) — Canonical ECS render schemas and renderer boundary.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--internal.md">Copy Markdown</button>
+  <a class="pill-btn" href="render--internal.md">View .md</a>
+</div>
+      <div class="body">
+<p>Canonical ECS render schemas and renderer boundary.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/internal';</code></pre>
+<h2 id="exports">Exports (208)</h2>
+<section class="symbol-entry" id="s-admitprobecontributors">
+<div class="symbol-head"><span class="symbol-name">admitProbeContributors</span><span class="badge">function</span></div>
+<div class="symbol-sig">(candidates: readonly ProbeBlendContributor[], radiusMinimum?: number) =&gt; ProbeAdmissionResult</div>
+<p>Admission is the only owner allowed to order and bound probe candidates.</p>
+</section>
+<section class="symbol-entry" id="s-adoptworkerpublicationmaterials">
+<div class="symbol-head"><span class="symbol-name">adoptWorkerPublicationMaterials</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; RenderPublicationMessage</div>
+<p>A Worker message already owns its cloned values.</p>
+</section>
+<section class="symbol-entry" id="s-assertcameraprojectionoffset">
+<div class="symbol-head"><span class="symbol-name">assertCameraProjectionOffset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: ArrayLike&lt;number&gt;) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-asserttexturemipskip">
+<div class="symbol-head"><span class="symbol-name">assertTextureMipSkip</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; void</div>
+<p>Validate `RendererOptions.textureMipSkip`; zero keeps every authored level.</p>
+</section>
+<section class="symbol-entry" id="s-bakeirradiancevolume">
+<div class="symbol-head"><span class="symbol-name">bakeIrradianceVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: CompileShader, input: IrradianceBakeInput) =&gt; Promise&lt;Result&lt;IrradianceBakeResult, BakeFailure&gt;&gt;</div>
+<p>Bake the probe lattice with the exact reference path integrator: every probe traces the same spherical Fibonacci directions through `samples` converged paths of `maxBounces` vertices, and the CPU inte</p>
+</section>
+<section class="symbol-entry" id="s-blendlightprobes">
+<div class="symbol-head"><span class="symbol-name">blendLightProbes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: ProbeBlendInput) =&gt; ProbeBlendResult</div>
+<p>Evaluate the CPU analytic oracle.</p>
+</section>
+<section class="symbol-entry" id="s-buildrayreferencescene">
+<div class="symbol-head"><span class="symbol-name">buildRayReferenceScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(instances: readonly RayMeshInstance[]) =&gt; Result&lt;RayReferenceScene, RayReferenceError&gt;</div>
+<p>Builds a deterministic binned-SAH BVH in depth-first order.</p>
+</section>
+<section class="symbol-entry" id="s-buildraysurfacescene">
+<div class="symbol-head"><span class="symbol-name">buildRaySurfaceScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(instances: readonly RaySurfaceInstance[]) =&gt; Result&lt;RaySurfaceScene, RayReferenceError&gt;</div>
+<p>Geometry facts remain derived from the same indexed source as traversal.</p>
+</section>
+<section class="symbol-entry" id="s-buildrectareaworldframe">
+<div class="symbol-head"><span class="symbol-name">buildRectAreaWorldFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly center: ArrayLike&lt;number&gt;; readonly axisX: ArrayLike&lt;number&gt;; readonly axisY: ArrayLike&lt;number&gt;; readonly width: number; readonly height: number; }) =&gt; RectAreaWorldFrame</div>
+<p>Build the single normalized Rect frame shared by direct and cluster paths.</p>
+</section>
+<section class="symbol-entry" id="s-capturelevelmaterialprograms">
+<div class="symbol-head"><span class="symbol-name">captureLevelMaterialPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, rows: readonly RenderableSnapshot[], acknowledged: (key: string) =&gt; boolean) =&gt; RenderPublication[&quot;programs&quot;]</div>
+<p>Collect the immutable producer closure for candidate rows before sending them.</p>
+</section>
+<section class="symbol-entry" id="s-capturemeshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">captureMeshPipelinePreparation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly world: World; readonly entity: number; readonly meshHandle: AssetHandle&lt;&quot;mesh&quot;&gt;; readonly mesh: MeshAsset; readonly assets: AssetRegistry; readonly capabilities: RhiCaps; readonly …</div>
+<p>Extract one real candidate through the ordinary material owner, without rebinding ECS.</p>
+</section>
+<section class="symbol-entry" id="s-card-lookup-stride">
+<div class="symbol-head"><span class="symbol-name">CARD_LOOKUP_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">112</div>
+</section>
+<section class="symbol-entry" id="s-card-planes">
+<div class="symbol-head"><span class="symbol-name">CARD_PLANES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;albedoRoughness&quot;, &quot;normals&quot;, &quot;emissionMetallic&quot;, &quot;f0Validity&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-cardlookupstatus">
+<div class="symbol-head"><span class="symbol-name">CardLookupStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly notSurface: 0; readonly mapped: 1; readonly unmapped: 2; readonly stale: 3; }</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassethold">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetHold</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClosedLevelAssetHold { value; isCurrent; release }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>yes</td><td><code>Asset</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpayload">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPayload</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPayload = PublishedAssetVersion &amp; { readonly guid?: string }</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpublication">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPublication</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPublication = | ClosedLevelAssetPayload | Pick&lt;PublishedAssetVersion, &#39;handle&#39; | &#39;revision&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-collectpublicationdependencies">
+<div class="symbol-head"><span class="symbol-name">collectPublicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: DependencyRow, handles: Set&lt;number&gt;, exactVersionAvailable?: (handle: number, revision: number) =&gt; boolean) =&gt; void</div>
+<p>Append to the receiver&#39;s or stream&#39;s own set across all contributing rows.</p>
+</section>
+<section class="symbol-entry" id="s-creatediffusegi">
+<div class="symbol-head"><span class="symbol-name">createDiffuseGi</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, request: { readonly kernel: string; readonly kernelLut?: string; …</div>
+<p>Opt-in bounded GI experiment, no runtime compiler or implicit World/Renderer installation.</p>
+</section>
+<section class="symbol-entry" id="s-createdynamicgeometrysourcehost">
+<div class="symbol-head"><span class="symbol-name">createDynamicGeometrySourceHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: Omit&lt;DynamicGeometryHostOptions, &quot;currentGeneration&quot;&gt; &amp; { readonly currentGeneration: () =&gt; number | undefined; readonly residency: DynamicGeometryResidencyPort; }) =&gt; AsyncDynamicGeometryH…</div>
+<p>Use the same candidate/World owner with an asynchronous physical residency port.</p>
+</section>
+<section class="symbol-entry" id="s-createextendedlightingstate">
+<div class="symbol-head"><span class="symbol-name">createExtendedLightingState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(generation: number) =&gt; ExtendedLightingState</div>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfcardlookup">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfCardLookup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, composition: GlobalSdfComposition, query: GlobalSdfQuery, cache: …</div>
+<p>Frozen association diagnostic.</p>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfcardlookuprecorder">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfCardLookupRecorder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule) =&gt; Promise&lt;ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: GlobalSdfCardLookupInputs, rayCount: number, stage: (typeof CARD_STAGE…</div>
+<p>The same two Card kernels for reference and caller-owned resources.</p>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfcomposition">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfComposition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, source: readonly SdfMeshInstance[], grid: GlobalSdfGrid) =&gt; Promi…</div>
+<p>Frozen, single-region mesh-to-world composition.</p>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfcompositionrecorder">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfCompositionRecorder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule) =&gt; ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: GlobalSdfCompositionInputs, voxelCount: number, dispatchCount?: number): Resul…</div>
+<p>Borrowed compute-pass composition.</p>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfquery">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, composition: GlobalSdfComposition, rays: readonly ReferenceRay[],…</div>
+<p>Caller records composition before query, retains its buffers, then retires both after submission.</p>
+</section>
+<section class="symbol-entry" id="s-createglobalsdfqueryrecorder">
+<div class="symbol-head"><span class="symbol-name">createGlobalSdfQueryRecorder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule) =&gt; Promise&lt;ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: GlobalSdfQueryInputs, rayCount: number): Result&lt;void, RhiError&gt;; }&gt;&gt;</div>
+<p>One query kernel for CPU-authored and GPU-produced rays.</p>
+</section>
+<section class="symbol-entry" id="s-createirradiancevolumecooker">
+<div class="symbol-head"><span class="symbol-name">createIrradianceVolumeCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; NativeCooker&lt;IrradianceVolumeCookPayload, IrradianceVolumeCookInput&gt;</div>
+<p>Explicit build-time producer of an `irradiance-volume` asset.</p>
+</section>
+<section class="symbol-entry" id="s-createlightresourceunavailable">
+<div class="symbol-head"><span class="symbol-name">createLightResourceUnavailable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly entity: number; readonly feature: LightResourceUnavailableDetail[&quot;feature&quot;]; readonly generation: number; readonly sourceKey: string; readonly reason: LightResourceFailureReason; r…</div>
+</section>
+<section class="symbol-entry" id="s-createproberayrecorder">
+<div class="symbol-head"><span class="symbol-name">createProbeRayRecorder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule) =&gt; Promise&lt;ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: ProbeRayInputs, probeCount: number, resolution: number): Result&lt;void, …</div>
+<p>Borrowed-pass recorder.</p>
+</section>
+<section class="symbol-entry" id="s-createrasterprobeplacement">
+<div class="symbol-head"><span class="symbol-name">createRasterProbePlacement</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule) =&gt; ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: RasterProbePlacementInputs, probeCount: number): Result&lt;void, RhiError&gt;; }&gt;</div>
+<p>Records one 64-lane workgroup per probe.</p>
+</section>
+<section class="symbol-entry" id="s-createrasterraygenerator">
+<div class="symbol-head"><span class="symbol-name">createRasterRayGenerator</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, module: ShaderModule, entryPoint?: &quot;generateRasterRays&quot; | &quot;generateReflectionRays&quot;) =&gt; ResultErr&lt;RhiError&gt; | ResultOk&lt;{ record(pass: RhiComputePassEncoder, input: RasterRayInputs,…</div>
+<p>Unit-Lambert receiver rays produce D = E/pi independently of receiver albedo; `generateReflectionRays` produces the Lite reflection lobe from the same receivers.</p>
+</section>
+<section class="symbol-entry" id="s-createraydisplay">
+<div class="symbol-head"><span class="symbol-name">createRayDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, request: { kernel: string; buffer: Buffer; resolution: number; mo…</div>
+<p>One shared output transform for raw GI or independent PT buffers.</p>
+</section>
+<section class="symbol-entry" id="s-createraypathtracer">
+<div class="symbol-head"><span class="symbol-name">createRayPathTracer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: CompileShader, request: RayTransportInputs &amp; { readonly materials: readonly RayPathMaterial[]; readonly resolveTexture?: ResolveSurfaceTexture; }) =&gt; Promise&lt;Result&lt;RayPa…</div>
+<p>Frozen source/reference transport; materials cross the linear snapshot boundary once.</p>
+</section>
+<section class="symbol-entry" id="s-createrayreferencequery">
+<div class="symbol-head"><span class="symbol-name">createRayReferenceQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: CompileShader, kernel: string, scene: RayReferenceScene, rays: readonly ReferenceRay[]) =&gt; Promise&lt;Result&lt;RayReferenceQuery, RayReferenceError | RhiError&gt;&gt;</div>
+<p>One immutable scene/ray batch, one device owner.</p>
+</section>
+<section class="symbol-entry" id="s-createsdfcardlookup">
+<div class="symbol-head"><span class="symbol-name">createSdfCardLookup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, query: SdfQuery, cache: SurfaceCapture, expected: readonly Surfac…</div>
+<p>The expected sources are a frozen frame/batch input; stale captures stay explicit data.</p>
+</section>
+<section class="symbol-entry" id="s-createsdfquery">
+<div class="symbol-head"><span class="symbol-name">createSdfQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, source: readonly SdfMeshInstance[], rays: readonly ReferenceRay[]…</div>
+<p>One bounded snapshot.</p>
+</section>
+<section class="symbol-entry" id="s-createsoftwaresdfquery">
+<div class="symbol-head"><span class="symbol-name">createSoftwareSdfQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, composition: GlobalSdfComposition, source: readonly SdfMeshInstan…</div>
+<p>Frozen complete-roster detail traversal followed by GPU-gated Global continuation.</p>
+</section>
+<section class="symbol-entry" id="s-createsubmittedraypathtracer">
+<div class="symbol-head"><span class="symbol-name">createSubmittedRayPathTracer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: CompileShader, request: RayTransportInputs &amp; { readonly generationFence: RendererGenerationFence; readonly materials: readonly { readonly id: number; readonly snapshot: M…</div>
+<p>Accepted Renderer materials use the same transport without reconstructing author assets.</p>
+</section>
+<section class="symbol-entry" id="s-createsurfacecapture">
+<div class="symbol-head"><span class="symbol-name">createSurfaceCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, compile: (device: RhiDevice, desc: { code: string; label?: string; }) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;, sources: readonly SurfaceCardSource[], request?: SurfaceCaptureRe…</div>
+<p>Frozen real-mesh raster capture.</p>
+</section>
+<section class="symbol-entry" id="s-createwaterinfocapturedeferralprobe">
+<div class="symbol-head"><span class="symbol-name">createWaterInfoCaptureDeferralProbe</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Readonly&lt;{ feature: WaterInfoFeature; deferNextCapture(next: WaterInfoCaptureDeferralRequest): void; inspect(): Readonly&lt;{ request: Readonly&lt;{ viewIdentity: string; deviceGeneration: number; }&gt;…</div>
+<p>Internal native-test control; ordinary feature construction has no fault state.</p>
+</section>
+<section class="symbol-entry" id="s-createwaterinfosourcefeature">
+<div class="symbol-head"><span class="symbol-name">createWaterInfoSourceFeature</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RenderFeature&lt;WaterInfoPublicationInput&gt;</div>
+<p>Source-side WaterInfo feature.</p>
+</section>
+<section class="symbol-entry" id="s-createwaterunderwaterfeature">
+<div class="symbol-head"><span class="symbol-name">createWaterUnderwaterFeature</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RenderFeature&lt;UnderwaterFeatureFrame&gt;</div>
+<p>The selected ordinary cooked material owns transport; the feature owns only scene inputs.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">decodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(chunk: RenderPublicationRows) =&gt; Result&lt;readonly RenderableSnapshot[], RenderPublicationError&gt;</div>
+<p>Decode static rows whose payload ownership moved to this realm.</p>
+</section>
+<section class="symbol-entry" id="s-decodeirradiancevolume">
+<div class="symbol-head"><span class="symbol-name">decodeIrradianceVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;IrradianceVolume, IrradianceVolumeError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">decodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, accepted: RenderPublicationMetadata | undefined) =&gt; Result&lt;RenderPublication, RenderPublicationError&gt;</div>
+<p>The single decoder: the in-realm publication over the received record, completing omitted metadata from the receiver&#39;s last accepted publication.</p>
+</section>
+<section class="symbol-entry" id="s-deriveextendedlightingcapability">
+<div class="symbol-head"><span class="symbol-name">deriveExtendedLightingCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: Pick&lt;RhiDevice, &quot;caps&quot; | &quot;limits&quot;&gt;) =&gt; ExtendedLightingCapabilityResult</div>
+<p>Derive admission from the RHI facts; no backend-kind policy is involved.</p>
+</section>
+<section class="symbol-entry" id="s-deriveltcresourceplan">
+<div class="symbol-head"><span class="symbol-name">deriveLtcResourcePlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: LtcResourcePlanInput) =&gt; LtcResourcePlan</div>
+</section>
+<section class="symbol-entry" id="s-devicescope">
+<div class="symbol-head"><span class="symbol-name">DeviceScope</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DeviceScope { create(), createChild(), ref(), allocate(), accepts(), isAlive(), resourceDelta(), beginRetire() }</div>
+</section>
+<section class="symbol-entry" id="s-diffusegi">
+<div class="symbol-head"><span class="symbol-name">DiffuseGi</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffuseGi { buffers; view; cards; diagnostics; record; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>Readonly&lt;{ surface: Buffer; probes: Buffer; field: Buffer; reference: Buffer }&gt;</code></td></tr>
+<tr><td><code>view</code></td><td>yes</td><td><code>SurfaceCapture</code></td></tr>
+<tr><td><code>cards</code></td><td>yes</td><td><code>SurfaceCapture</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>Readonly&lt;{ bytes: number; rayDistance: number; surfaceBias: number; probeCount: number; iterations:…</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-diffusegisettings">
+<div class="symbol-head"><span class="symbol-name">DiffuseGiSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffuseGiSettings { view; resolution; cardResolution; probeOrigin; probeSpacing; probeCounts; samples; iterations, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>yes</td><td><code>SurfaceViewProjection</code></td></tr>
+<tr><td><code>resolution</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cardResolution</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>probeOrigin</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>probeSpacing</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>probeCounts</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>iterations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>environment</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-dynamicgeometryresidencyport">
+<div class="symbol-head"><span class="symbol-name">DynamicGeometryResidencyPort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DynamicGeometryResidencyPort { maxConcurrentPreparations; currentnessToken?; prepare }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxConcurrentPreparations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>currentnessToken</code></td><td>no</td><td><code>() =&gt; object | undefined</code></td></tr>
+<tr><td><code>prepare</code></td><td>yes</td><td><code>(input: { readonly world: World; readonly entity?: number; readonly meshHandle: …) =&gt; Promise&lt;Result&lt;DynamicGeometryResidency &amp; { isCurrent(): bo…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">encodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Pick&lt;PreparedMeshSource, &quot;renderables&quot; | &quot;dispatch&quot; | &quot;isCurrent&quot;&gt;, rowsPerChunk: number) =&gt; Generator&lt;{ upserts: Uint32Array&lt;ArrayBuffer&gt;; transformEntities: Uint32Array&lt;ArrayBuffer&gt;; transf…</div>
+<p>Pack the inactive extraction in bounded row batches.</p>
+</section>
+<section class="symbol-entry" id="s-encodeirradiancevolume">
+<div class="symbol-head"><span class="symbol-name">encodeIrradianceVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(volume: IrradianceVolumeContent) =&gt; Result&lt;Uint8Array, IrradianceVolumeError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-encoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">encodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packet: RenderPublication, accepted?: RenderPublicationMetadata) =&gt; RenderPublicationMessage</div>
+<p>The single encoder.</p>
+</section>
+<section class="symbol-entry" id="s-estimatessrspatialmemory">
+<div class="symbol-head"><span class="symbol-name">estimateSsrSpatialMemory</span><span class="badge">function</span></div>
+<div class="symbol-sig">(extent: DepthPyramidExtent, options?: { readonly execution?: &quot;compute&quot; | &quot;fragment&quot;; readonly forward?: boolean; readonly water?: boolean; readonly depthPyramidBytes?: number | undefined; readonly r…</div>
+<p>Derive descriptor bytes for one admitted full-resolution SSR frame.</p>
+</section>
+<section class="symbol-entry" id="s-extended-lighting-required-sampled-textures">
+<div class="symbol-head"><span class="symbol-name">EXTENDED_LIGHTING_REQUIRED_SAMPLED_TEXTURES</span><span class="badge">const</span></div>
+<div class="symbol-sig">27</div>
+<p>Minimum per-stage sampled-texture limit for the shared PBR + extended- lighting pipeline-layout topology.</p>
+</section>
+<section class="symbol-entry" id="s-extendedlightingcapabilityresult">
+<div class="symbol-head"><span class="symbol-name">ExtendedLightingCapabilityResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtendedLightingCapabilityResult { admitted; topology; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>admitted</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>topology</code></td><td>yes</td><td><code>typeof EXTENDED_LIGHTING_TOPOLOGY</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extendedlightingresourcecandidate">
+<div class="symbol-head"><span class="symbol-name">ExtendedLightingResourceCandidate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtendedLightingResourceCandidate { topology; generation; scope; iesSliceCount; cookieSliceCount; cookieMatrices; sampler; iesTexture, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>topology</code></td><td>yes</td><td><code>typeof EXTENDED_LIGHTING_TOPOLOGY</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>scope</code></td><td>yes</td><td><code>DeviceScope</code></td></tr>
+<tr><td><code>iesSliceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cookieSliceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cookieMatrices</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sampler</code></td><td>yes</td><td><code>Sampler</code></td></tr>
+<tr><td><code>iesTexture</code></td><td>yes</td><td><code>Texture | undefined</code></td></tr>
+<tr><td><code>cookieTexture</code></td><td>yes</td><td><code>Texture | undefined</code></td></tr>
+<tr><td><code>cookieMatrixBuffer</code></td><td>yes</td><td><code>Buffer | undefined</code></td></tr>
+<tr><td><code>descriptorBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uploadCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extendedlightingsampledtexturecapacityavailable">
+<div class="symbol-head"><span class="symbol-name">extendedLightingSampledTextureCapacityAvailable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(maxSampledTexturesPerShaderStage: number | undefined) =&gt; boolean</div>
+<p>Keep shader-variant selection and resource admission on one capability fact.</p>
+</section>
+<section class="symbol-entry" id="s-extendedlightingstate">
+<div class="symbol-head"><span class="symbol-name">ExtendedLightingState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtendedLightingState { enabled; generation; status; candidate; accepted; lastKnownGood; resourceCount; descriptorBytes, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>ExtendedLightingResourceStatus</code></td></tr>
+<tr><td><code>candidate</code></td><td>yes</td><td><code>ExtendedLightingResourceCandidate | undefined</code></td></tr>
+<tr><td><code>accepted</code></td><td>yes</td><td><code>ExtendedLightingResourceCandidate | undefined</code></td></tr>
+<tr><td><code>lastKnownGood</code></td><td>yes</td><td><code>ExtendedLightingResourceCandidate | undefined</code></td></tr>
+<tr><td><code>resourceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>descriptorBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uploadCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>passCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bindGroupCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failure</code></td><td>yes</td><td><code>LightResourceUnavailableError | undefined</code></td></tr>
+<tr><td><code>failureKeys</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fullscreenrenderfeaturedeclaration">
+<div class="symbol-head"><span class="symbol-name">fullscreenRenderFeatureDeclaration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(feature: RenderFeature&lt;unknown&gt;) =&gt; FullscreenRenderFeatureDeclaration | undefined</div>
+<p>Engine-owned projection; producer callbacks never cross the Worker boundary.</p>
+</section>
+<section class="symbol-entry" id="s-fullscreenrenderfeaturedeclaration">
+<div class="symbol-head"><span class="symbol-name">FullscreenRenderFeatureDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FullscreenRenderFeatureDeclaration { identity; source; stage?; reads?; params? }</div>
+<p>Host-owned fullscreen effect declaration carried by one RenderFeature.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>stage</code></td><td>no</td><td><code>FullscreenRenderFeatureStage</code></td></tr>
+<tr><td><code>reads</code></td><td>no</td><td><code>readonly RenderFeatureFullscreenRead[]</code></td></tr>
+<tr><td><code>params</code></td><td>no</td><td><code>{ readonly byteSize: number; readonly defaultValue: Uint8Array; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gi-pixel-stride">
+<div class="symbol-head"><span class="symbol-name">GI_PIXEL_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">80</div>
+</section>
+<section class="symbol-entry" id="s-gi-probe-sample-stride">
+<div class="symbol-head"><span class="symbol-name">GI_PROBE_SAMPLE_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-gi-surface-stride">
+<div class="symbol-head"><span class="symbol-name">GI_SURFACE_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-global-card-candidate-stride">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_CARD_CANDIDATE_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+<p>meta = retained count, refusal flags, query status, admitted count; then four instance IDs.</p>
+</section>
+<section class="symbol-entry" id="s-global-sdf-card-lookup-wgsl">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_SDF_CARD_LOOKUP_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-global-sdf-compose-wgsl">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_SDF_COMPOSE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-global-sdf-hit-stride">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_SDF_HIT_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-global-sdf-query-wgsl">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_SDF_QUERY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-global-sdf-voxel-stride">
+<div class="symbol-head"><span class="symbol-name">GLOBAL_SDF_VOXEL_STRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-globalcardcandidateflags">
+<div class="symbol-head"><span class="symbol-name">GlobalCardCandidateFlags</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly missingField: 1; readonly overflow: 2; readonly invalidNormal: 4; }</div>
+</section>
+<section class="symbol-entry" id="s-globalsdfcardlookup">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfCardLookup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlobalSdfCardLookup { buffer; candidateBuffer; record; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffer</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>candidateBuffer</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError | RhiError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-globalsdfcardlookupinputs">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfCardLookupInputs</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GlobalSdfCardLookupInputs = Readonly&lt; Record&lt; Exclude&lt;(typeof CARD_BUFFER_BINDINGS)[number][0], &#39;fields&#39; | &#39;bounds&#39;&gt;, { readonly buffer: Buffer; readonly offset?: number; readonly size: number }…</div>
+<p>Borrowed ranges in the existing Global query/composition and Card ABI.</p>
+</section>
+<section class="symbol-entry" id="s-globalsdfcomposition">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfComposition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlobalSdfComposition { grid; voxelCount; sources; buffers; record; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>grid</code></td><td>yes</td><td><code>GlobalSdfGrid</code></td></tr>
+<tr><td><code>voxelCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>readonly { readonly instanceId: number; readonly key: string; readonly geometryKey: string; }[]</code></td></tr>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>Readonly&lt;{ instances: Buffer; fields: Buffer; bounds: Buffer; settings: Buffer; voxels: Buffer; }&gt;</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError | RhiError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-globalsdfcompositioninputs">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfCompositionInputs</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GlobalSdfCompositionInputs = Readonly&lt; Record&lt; keyof GlobalSdfComposition[&#39;buffers&#39;], { readonly buffer: Buffer; readonly offset?: number; readonly size: number } &gt; &gt;</div>
+<p>Exact borrowed ranges in the unchanged reference composition ABI.</p>
+</section>
+<section class="symbol-entry" id="s-globalsdfgrid">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfGrid</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlobalSdfGrid { origin; dimensions; spacing; maxDistance; coverageDistance }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>FieldVec3</code></td></tr>
+<tr><td><code>dimensions</code></td><td>yes</td><td><code>FieldVec3</code></td></tr>
+<tr><td><code>spacing</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>coverageDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-globalsdfquery">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfQuery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlobalSdfQuery { rayCount; buffers; record; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rayCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>Readonly&lt;{ voxels: Buffer; grid: Buffer; rays: Buffer; hits: Buffer; settings: Buffer; }&gt;</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError | RhiError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-globalsdfqueryinputs">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfQueryInputs</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GlobalSdfQueryInputs = Readonly&lt; Record&lt; (typeof GLOBAL_QUERY_BUFFER_SLOTS)[number][0], { readonly buffer: Buffer; readonly offset?: number; readonly size: number } &gt; &gt;</div>
+<p>Exact borrowed ranges; the caller owns allocation, initialization and retirement.</p>
+</section>
+<section class="symbol-entry" id="s-globalsdfqueryoptions">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfQueryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlobalSdfQueryOptions { maxSteps?; minStepFactor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxSteps</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>minStepFactor</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-globalsdfquerystatus">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfQueryStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly miss: 0; readonly hit: 1; readonly negativeStart: 2; readonly stepBudget: 3; readonly missingField: 4; readonly outsideRegion: 5; }</div>
+<p>A frozen world region supplies approximate visibility, never a triangle or Card identity.</p>
+</section>
+<section class="symbol-entry" id="s-globalsdfvoxelstatus">
+<div class="symbol-head"><span class="symbol-name">GlobalSdfVoxelStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly unwritten: 0; readonly complete: 1; readonly missingField: 2; }</div>
+</section>
+<section class="symbol-entry" id="s-gpupasstimingintervalsummary">
+<div class="symbol-head"><span class="symbol-name">GpuPassTimingIntervalSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GpuPassTimingIntervalSummary { measuredPassCount; unmeasuredPassCount; sumNanoseconds; unionNanoseconds; envelopeNanoseconds; overlapNanoseconds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>measuredPassCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unmeasuredPassCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sumNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unionNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>envelopeNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>overlapNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtargetcapturereadbackvalidation">
+<div class="symbol-head"><span class="symbol-name">GraphTargetCaptureReadbackValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphTargetCaptureReadbackValidation = | { readonly ok: true } | { readonly ok: false; readonly code: | &#39;capture-readback-length&#39; | &#39;capture-readback-untouched-sentinel&#39; | &#39;capture-readback-empt…</div>
+</section>
+<section class="symbol-entry" id="s-installpublishedlevelprograms">
+<div class="symbol-head"><span class="symbol-name">installPublishedLevelPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: Renderer, programs: RenderPublication[&quot;programs&quot;]) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-integrateirradianceprobes">
+<div class="symbol-head"><span class="symbol-name">integrateIrradianceProbes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(lattice: IrradianceVolumeLattice, rays: IrradianceProbeRays) =&gt; Result&lt;IrradianceVolumeContent, IrradianceVolumeError&gt;</div>
+<p>Integrate traced probe rays into the field&#39;s probe records.</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-field-coverage-bytes">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_FIELD_COVERAGE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">96</div>
+<p>Coverage record of one diagnostic ray, 96 bytes: state (Global SDF status, candidate flags, candidates seen, Card lookup status), detail (Card index, instance id, march steps, Cards owned by the candi</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-field-coverage-wgsl">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_FIELD_COVERAGE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Diagnostic world-trace over caller rays: the exact Global SDF march, Card candidate search and lookup the probe and reflection kernels consume, with every intermediate outcome kept instead of folded i</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-volume-artifact">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_VOLUME_ARTIFACT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;volume&quot;</div>
+<p>Artifact name holding the encoded volume inside the asset.</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-volume-format">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_VOLUME_FORMAT</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+<p>Binary layout version; a change makes every cooked volume rebake.</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-volume-kind">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_VOLUME_KIND</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;irradiance-volume&quot;</div>
+<p>Pack asset kind of a baked irradiance volume.</p>
+</section>
+<section class="symbol-entry" id="s-irradiance-volume-media-type">
+<div class="symbol-head"><span class="symbol-name">IRRADIANCE_VOLUME_MEDIA_TYPE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;application/x-forgeax-irradiance-volume&quot;</div>
+</section>
+<section class="symbol-entry" id="s-irradiancebakefingerprint">
+<div class="symbol-head"><span class="symbol-name">irradianceBakeFingerprint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: IrradianceBakeInput) =&gt; string</div>
+<p>Canonical build key of a bake: geometry bytes, material identities and values, lights, lattice, settings, kernel source and the volume format.</p>
+</section>
+<section class="symbol-entry" id="s-irradiancebakeinput">
+<div class="symbol-head"><span class="symbol-name">IrradianceBakeInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceBakeInput { kernel; kernelLut?; scene; materials; lights; resolveTexture?; lattice; settings }</div>
+<p>Everything the bake reads; its canonical digest is the volume&#39;s input fingerprint.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kernelLut</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>scene</code></td><td>yes</td><td><code>RaySurfaceScene</code></td></tr>
+<tr><td><code>materials</code></td><td>yes</td><td><code>readonly RayPathMaterial[]</code></td></tr>
+<tr><td><code>lights</code></td><td>yes</td><td><code>readonly LightSnapshot[]</code></td></tr>
+<tr><td><code>resolveTexture</code></td><td>no</td><td><code>ResolveSurfaceTexture</code></td></tr>
+<tr><td><code>lattice</code></td><td>yes</td><td><code>IrradianceVolumeLattice</code></td></tr>
+<tr><td><code>settings</code></td><td>yes</td><td><code>IrradianceBakeSettings</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancebakeresult">
+<div class="symbol-head"><span class="symbol-name">IrradianceBakeResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceBakeResult { volume; bytes; digest; fingerprint; rays; batches }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>volume</code></td><td>yes</td><td><code>IrradianceVolumeContent</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>rays</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>batches</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancebakesettings">
+<div class="symbol-head"><span class="symbol-name">IrradianceBakeSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceBakeSettings { raysPerProbe; samples; maxBounces?; seed; environment; maxDistance }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>raysPerProbe</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxBounces</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>environment</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>maxDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradianceprobeposition">
+<div class="symbol-head"><span class="symbol-name">irradianceProbePosition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(lattice: IrradianceVolumeLattice, index: number) =&gt; readonly [number, number, number]</div>
+<p>World position of probe `index` (x fastest), matching the sample shader.</p>
+</section>
+<section class="symbol-entry" id="s-irradianceproberays">
+<div class="symbol-head"><span class="symbol-name">IrradianceProbeRays</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceProbeRays { directions; radiance; distance; status }</div>
+<p>Ray records of one bake, probe-major: `raysPerProbe` rays per probe.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>directions</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>radiance</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>distance</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolume">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolume</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceVolume { probeCount; irradiance; moments; meta; digest }</div>
+<p>Decoded volume in the irradiance-field probe vocabulary (D = E / pi).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>probeCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>irradiance</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>moments</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>meta</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumecontent">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeContent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type IrradianceVolumeContent = Omit&lt;IrradianceVolume, &#39;digest&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumecontribution">
+<div class="symbol-head"><span class="symbol-name">irradianceVolumeContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;IrradianceVolume, &quot;irradiance-volume&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumecookinput">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeCookInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceVolumeCookInput { guid; device; compile }</div>
+<p>Cook input: the bake request plus the existing volume GUID it publishes under.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>device</code></td><td>yes</td><td><code>RhiDevice</code></td></tr>
+<tr><td><code>compile</code></td><td>yes</td><td><code>CompileShader</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumecookpayload">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeCookPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceVolumeCookPayload { artifact; digest; dimensions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>typeof IRRADIANCE_VOLUME_ARTIFACT</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>dimensions</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumedigest">
+<div class="symbol-head"><span class="symbol-name">irradianceVolumeDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumeerror">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceVolumeError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>IrradianceVolumeErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly reason: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumeerrorcode">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type IrradianceVolumeErrorCode = | &#39;irradiance-volume-invalid-lattice&#39; | &#39;irradiance-volume-invalid-rays&#39; | &#39;irradiance-volume-corrupt&#39;</div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumekind">
+<div class="symbol-head"><span class="symbol-name">irradianceVolumeKind</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetKind&lt;IrradianceVolume, &quot;irradiance-volume&quot;&gt;</div>
+<p>Typed owner contribution; runtime assembly installs it with the other render decoders.</p>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumelattice">
+<div class="symbol-head"><span class="symbol-name">IrradianceVolumeLattice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IrradianceVolumeLattice { origin; spacing; dimensions }</div>
+<p>One fixed probe lattice: cell `c` sits at `origin + c * spacing`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>spacing</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dimensions</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-irradiancevolumeprobeblocks">
+<div class="symbol-head"><span class="symbol-name">irradianceVolumeProbeBlocks</span><span class="badge">function</span></div>
+<div class="symbol-sig">(volume: IrradianceVolumeContent) =&gt; Float32Array</div>
+<p>GPU probe blocks in the field&#39;s 144-texel stride; only the D level is baked.</p>
+</section>
+<section class="symbol-entry" id="s-isobsoletesourceviewfailure">
+<div class="symbol-head"><span class="symbol-name">isObsoleteSourceViewFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: SourceViewPreparation, cause: unknown) =&gt; boolean</div>
+<p>Only an obsolete View can retry its native admission after an ordinary frame changes demand.</p>
+</section>
+<section class="symbol-entry" id="s-isownedrenderfeatureprogramdata">
+<div class="symbol-head"><span class="symbol-name">isOwnedRenderFeatureProgramData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-ispackedrowsmesh">
+<div class="symbol-head"><span class="symbol-name">isPackedRowsMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; mesh is PackedRowsMesh</div>
+</section>
+<section class="symbol-entry" id="s-levelsourcehost">
+<div class="symbol-head"><span class="symbol-name">levelSourceHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: Renderer, world: World) =&gt; LevelSourceHost | undefined</div>
+</section>
+<section class="symbol-entry" id="s-levelsourcehost">
+<div class="symbol-head"><span class="symbol-name">LevelSourceHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LevelSourceHost { beginStagedGroup; current; prepareViews }</div>
+<p>Internal routing to the actual Renderer assembly; no residency or readiness is stored here.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>beginStagedGroup</code></td><td>yes</td><td><code>(observation: SceneRosterObservation, content: AssetContentLease) =&gt; Result&lt;StagedMeshSource, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>current</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>prepareViews</code></td><td>yes</td><td><code>(group: RenderResidencyGroup, current: () =&gt; boolean) =&gt; SourceViewPreparation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-localmeshsource">
+<div class="symbol-head"><span class="symbol-name">LocalMeshSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class LocalMeshSource { assertCurrent(), isCurrent(), extract(), advance(), stopped(), dispose() }</div>
+<p>Source-realm ECS capture.</p>
+</section>
+<section class="symbol-entry" id="s-ltcresourceplan">
+<div class="symbol-head"><span class="symbol-name">LtcResourcePlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LtcResourcePlan { topology; generation; rectAdmission; tableCount; uploadCount }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>topology</code></td><td>yes</td><td><code>typeof EXTENDED_LIGHTING_TOPOLOGY</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rectAdmission</code></td><td>yes</td><td><code>&#39;admitted&#39; | &#39;omitted&#39;</code></td></tr>
+<tr><td><code>tableCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uploadCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshattributechannels">
+<div class="symbol-head"><span class="symbol-name">meshAttributeChannels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; VertexAttributeMap</div>
+<p>Authoring/cold conversion only; raster uploads and runtime edits use rows.</p>
+</section>
+<section class="symbol-entry" id="s-meshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">MeshPipelinePreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPipelinePreparation { materials; entity; transform; template; programs }</div>
+<p>Same producer snapshot/program vocabulary as a scene publication, without scene admission.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materials</code></td><td>yes</td><td><code>RenderPublication[&#39;materials&#39;]</code></td></tr>
+<tr><td><code>entity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>RenderableSnapshot[&#39;transform&#39;]</code></td></tr>
+<tr><td><code>template</code></td><td>yes</td><td><code>RenderPublicationTemplate</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>RenderPublication[&#39;programs&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsourcecomponents">
+<div class="symbol-head"><span class="symbol-name">meshSourceComponents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; (Component&lt;&quot;Transform&quot;, { readonly pos: &quot;array&lt;f32, 3&gt;&quot;; readonly quat: &quot;array&lt;f32, 4&gt;&quot;; readonly scale: &quot;array&lt;f32, 3&gt;&quot;; }&gt; | Component&lt;&quot;MeshFilter&quot;, { readonly assetHandle: &quot;asset…</div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparation">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshSourcePreparation { members; authorDisabled; isCurrent; roster? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>yes</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>authorDisabled</code></td><td>yes</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>roster</code></td><td>no</td><td><code>SceneRosterObservation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparationerror">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparationError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MeshSourcePreparationError</div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparationreason">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparationReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshSourcePreparationReason = | &#39;stale-input&#39; | &#39;duplicate-member&#39; | &#39;missing-member&#39; | &#39;enabled-member&#39; | &#39;missing-transform&#39; | &#39;source-rejected&#39; | &#39;roster-mismatch&#39; | &#39;unsupported-component&#39; |…</div>
+</section>
+<section class="symbol-entry" id="s-meshtransfers">
+<div class="symbol-head"><span class="symbol-name">meshTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; ArrayBuffer[]</div>
+<p>Only detached snapshot storage is transferred; retained version data stays with assets.</p>
+</section>
+<section class="symbol-entry" id="s-ownreceivedpublicationmaterials">
+<div class="symbol-head"><span class="symbol-name">ownReceivedPublicationMaterials</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; RenderPublicationMessage</div>
+<p>Detach admitted material values and program facts at native receive; templates carry IDs.</p>
+</section>
+<section class="symbol-entry" id="s-ownrenderfeatureprogramdata">
+<div class="symbol-head"><span class="symbol-name">ownRenderFeatureProgramData</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; T</div>
+<p>Detach cooked program data once; mutable declarations still use exact checks.</p>
+</section>
+<section class="symbol-entry" id="s-packedrowseligible">
+<div class="symbol-head"><span class="symbol-name">packedRowsEligible</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; boolean</div>
+<p>Pure mesh-derived eligibility: a static raster-only triangle mesh whose Render consumers need only its packed rows, indices, bounds and key set.</p>
+</section>
+<section class="symbol-entry" id="s-packedrowsmesh">
+<div class="symbol-head"><span class="symbol-name">PackedRowsMesh</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackedRowsMesh = MeshAsset &amp; { readonly attributeStorage: &#39;interleaved&#39; }</div>
+<p>The renderer consumes the same single-row representation as managed assets.</p>
+</section>
+<section class="symbol-entry" id="s-packreferencerays">
+<div class="symbol-head"><span class="symbol-name">packReferenceRays</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rays: readonly ReferenceRay[]) =&gt; Result&lt;Uint8Array, RayReferenceError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-preparedmeshsource">
+<div class="symbol-head"><span class="symbol-name">PreparedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedMeshSource { world; renderables; dispatch; hiddenEntities; materialSnapshots; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>world</code></td><td>yes</td><td><code>World</code></td></tr>
+<tr><td><code>renderables</code></td><td>yes</td><td><code>readonly RenderableSnapshot[]</code></td></tr>
+<tr><td><code>dispatch</code></td><td>yes</td><td><code>readonly DispatchEntry[]</code></td></tr>
+<tr><td><code>hiddenEntities</code></td><td>yes</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>materialSnapshots</code></td><td>yes</td><td><code>MaterialSnapshotContexts</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareextractcontext">
+<div class="symbol-head"><span class="symbol-name">prepareExtractContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: ExtractContextOptions) =&gt; PreparedExtractContext</div>
+</section>
+<section class="symbol-entry" id="s-preparemeshsourcesteps">
+<div class="symbol-head"><span class="symbol-name">prepareMeshSourceSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, context: PreparedExtractContext, input: MeshSourcePreparation) =&gt; Generator&lt;void, Result&lt;PreparedMeshSource, Error&gt;&gt;</div>
+<p>Read the eligible Scene roster without making it query-visible.</p>
+</section>
+<section class="symbol-entry" id="s-preparepublishedlevel">
+<div class="symbol-head"><span class="symbol-name">preparePublishedLevel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: Renderer, input: PublishedLevelMeshInput) =&gt; PublishedLevelPreparation</div>
+</section>
+<section class="symbol-entry" id="s-preparerenderpublicationtransfer">
+<div class="symbol-head"><span class="symbol-name">prepareRenderPublicationTransfer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, budget: number) =&gt; { message: RenderPublicationMessage; transfers: ArrayBuffer[]; bytes: number; }</div>
+<p>A registry artifact may be one view into a whole shader library.</p>
+</section>
+<section class="symbol-entry" id="s-preparesourcemeshprograms">
+<div class="symbol-head"><span class="symbol-name">prepareSourceMeshPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: Pick&lt;NonNullable&lt;Parameters&lt;typeof prepareExtractContext&gt;[1]&gt;, &quot;assets&quot; | &quot;materialContext&quot; | &quot;materialProgramDemand&quot;&gt;) =&gt; void</div>
+<p>Select initial mesh programs without publishing a frame or routing scene errors.</p>
+</section>
+<section class="symbol-entry" id="s-probe-blend-record-capacity">
+<div class="symbol-head"><span class="symbol-name">PROBE_BLEND_RECORD_CAPACITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-probe-rays-wgsl">
+<div class="symbol-head"><span class="symbol-name">PROBE_RAYS_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-proberayinputs">
+<div class="symbol-head"><span class="symbol-name">ProbeRayInputs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProbeRayInputs { probes; candidate; settings; rays; diagnostics }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>probes</code></td><td>yes</td><td><code>GlobalSdfQueryInputs[&#39;rays&#39;]</code></td></tr>
+<tr><td><code>candidate</code></td><td>yes</td><td><code>GlobalSdfQueryInputs[&#39;rays&#39;]</code></td></tr>
+<tr><td><code>settings</code></td><td>yes</td><td><code>GlobalSdfQueryInputs[&#39;settings&#39;]</code></td></tr>
+<tr><td><code>rays</code></td><td>yes</td><td><code>GlobalSdfQueryInputs[&#39;rays&#39;]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>GlobalSdfQueryInputs[&#39;hits&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-proberaystatus">
+<div class="symbol-head"><span class="symbol-name">ProbeRayStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly emitted: 0; readonly untraced: 1; readonly invalidProbe: 2; readonly invalidRange: 3; }</div>
+<p>Emission facts only.</p>
+</section>
+<section class="symbol-entry" id="s-projectextendedlightinginspection">
+<div class="symbol-head"><span class="symbol-name">projectExtendedLightingInspection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: ExtendedLightingState) =&gt; LightInspection</div>
+</section>
+<section class="symbol-entry" id="s-promoteextendedlightingcandidate">
+<div class="symbol-head"><span class="symbol-name">promoteExtendedLightingCandidate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: ExtendedLightingState, candidate: ExtendedLightingResourceCandidate | undefined) =&gt; ExtendedLightingState</div>
+</section>
+<section class="symbol-entry" id="s-publicationassetpayloadtransfers">
+<div class="symbol-head"><span class="symbol-name">publicationAssetPayloadTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: Asset) =&gt; ArrayBuffer[]</div>
+<p>Caller owns the copied payload.</p>
+</section>
+<section class="symbol-entry" id="s-publicationdependencies">
+<div class="symbol-head"><span class="symbol-name">publicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: DependencyRow, exactVersionAvailable?: (handle: number, revision: number) =&gt; boolean) =&gt; number[]</div>
+<p>Detached roots for one row at the admission boundary.</p>
+</section>
+<section class="symbol-entry" id="s-publishedassetversion">
+<div class="symbol-head"><span class="symbol-name">PublishedAssetVersion</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PublishedAssetVersion = Extract&lt; NonNullable&lt;RenderPublication[&#39;assetVersions&#39;]&gt;[number], { readonly value: Asset } &gt;</div>
+<p>Exact CPU content in a publication namespace, independent of participation.</p>
+</section>
+<section class="symbol-entry" id="s-publishedlevelmeshinput">
+<div class="symbol-head"><span class="symbol-name">PublishedLevelMeshInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishedLevelMeshInput { members; chunks; content; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>chunks</code></td><td>yes</td><td><code>readonly (readonly RenderableSnapshot[])[]</code></td></tr>
+<tr><td><code>content</code></td><td>yes</td><td><code>MeshSourceContent</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-publishedlevelpreparation">
+<div class="symbol-head"><span class="symbol-name">PublishedLevelPreparation</span><span class="badge">class</span></div>
+<div class="symbol-sig">class PublishedLevelPreparation { step(), advanceView(), releaseView(), isCurrent(), select(), retireStep() }</div>
+<p>Advance the same scene and View owners used by local Levels at an idle render turn.</p>
+</section>
+<section class="symbol-entry" id="s-rasterprobeplacementinputs">
+<div class="symbol-head"><span class="symbol-name">RasterProbePlacementInputs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RasterProbePlacementInputs { probes; accepted; candidate; diagnostics; viewRect }</div>
+<p>Borrowed native Standard G-buffer inputs from one submitted perspective frame.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>probes</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>accepted</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>candidate</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>viewRect</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rasterrayinputs">
+<div class="symbol-head"><span class="symbol-name">RasterRayInputs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RasterRayInputs { depth; normal; identity; records; view; sample; rays }</div>
+<p>Attachments, rows and View must belong to one submitted raster frame.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>depth</code></td><td>yes</td><td><code>TextureView</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>TextureView</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>TextureView</code></td></tr>
+<tr><td><code>records</code></td><td>yes</td><td><code>{ readonly buffer: Buffer; readonly size: number }</code></td></tr>
+<tr><td><code>view</code></td><td>yes</td><td><code>Extract&lt;RhiBindingResource, { kind: &#39;buffer&#39; }&gt;[&#39;value&#39;]</code></td></tr>
+<tr><td><code>sample</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>rays</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raydisplaymode">
+<div class="symbol-head"><span class="symbol-name">RayDisplayMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RayDisplayMode = &#39;direct&#39; | &#39;gi&#39; | &#39;indirect&#39; | &#39;coverage&#39; | &#39;path&#39;</div>
+</section>
+<section class="symbol-entry" id="s-raymeshinstance">
+<div class="symbol-head"><span class="symbol-name">RayMeshInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayMeshInstance { instanceId; geometryId; materialId; mask; positions; indices; transform }</div>
+<p>Experimental opaque reference profile.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instanceId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>geometryId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mask</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>positions</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>indices</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raypathcamera">
+<div class="symbol-head"><span class="symbol-name">RayPathCamera</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayPathCamera { origin; target; up; verticalFov }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>up</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>verticalFov</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raypathinitialray">
+<div class="symbol-head"><span class="symbol-name">RayPathInitialRay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayPathInitialRay { origin; direction; coneWidth; coneSpread; active }</div>
+<p>An already located ray, including its carried texture footprint.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>direction</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>coneWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>coneSpread</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>active</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raypathmaterial">
+<div class="symbol-head"><span class="symbol-name">RayPathMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayPathMaterial { id; program; asset }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>RaySurfaceProgram</code></td></tr>
+<tr><td><code>asset</code></td><td>yes</td><td><code>MaterialAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raypathsettings">
+<div class="symbol-head"><span class="symbol-name">RayPathSettings</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RayPathSettings = { readonly width: number; readonly height: number; readonly maxBounces: number; readonly seed: number; readonly environment: readonly [number, number, number]; readonly maxDist…</div>
+</section>
+<section class="symbol-entry" id="s-raypathtracer">
+<div class="symbol-head"><span class="symbol-name">RayPathTracer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayPathTracer { buffers; pixelCount; dispatchCount; recordSample; addSampleToGraph; reset; updateScene; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;RayPathBufferName, Buffer&gt;&gt;</code></td></tr>
+<tr><td><code>pixelCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dispatchCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>recordSample</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError&gt;</code></td></tr>
+<tr><td><code>addSampleToGraph</code></td><td>yes</td><td><code>(graph: RenderGraphBuilder&lt;Frame&gt;, input: { readonly label: string; readonly buf…) =&gt; Result&lt;GraphBuffer, RenderGraphError | RayReferenceError&gt;</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError&gt;</code></td></tr>
+<tr><td><code>updateScene</code></td><td>yes</td><td><code>(scene: RaySurfaceScene, edit: { readonly triangles: readonly number[]; readonly…) =&gt; Result&lt;void, RhiError | RayReferenceError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rayreferenceerror">
+<div class="symbol-head"><span class="symbol-name">RayReferenceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayReferenceError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;ray-reference-invalid&#39; | &#39;ray-reference-limit&#39; | &#39;ray-reference-stale&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly cause: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rayreferencequery">
+<div class="symbol-head"><span class="symbol-name">RayReferenceQuery</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RayReferenceQuery = PackedRayQuery&lt;&#39;ray-reference&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rayreferencescene">
+<div class="symbol-head"><span class="symbol-name">RayReferenceScene</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayReferenceScene { nodes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raysurfaceinstance">
+<div class="symbol-head"><span class="symbol-name">RaySurfaceInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RaySurfaceInstance { uvSets?; colors?; normals?; tangents? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>uvSets</code></td><td>no</td><td><code>readonly ArrayLike&lt;number&gt;[]</code></td></tr>
+<tr><td><code>colors</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>tangents</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raysurfacescene">
+<div class="symbol-head"><span class="symbol-name">RaySurfaceScene</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RaySurfaceScene { instanceAttributes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instanceAttributes</code></td><td>yes</td><td><code>ReadonlyMap&lt; number, { readonly uvCount: number; readonly tangentFrame: boolean } &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rebuildcardownerindex">
+<div class="symbol-head"><span class="symbol-name">rebuildCardOwnerIndex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, cardCount: number) =&gt; void</div>
+<p>Keeps physical atlas tiles unchanged.</p>
+</section>
+<section class="symbol-entry" id="s-recordextendedlightingfailure">
+<div class="symbol-head"><span class="symbol-name">recordExtendedLightingFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: ExtendedLightingState, failure: LightResourceUnavailableError) =&gt; ExtendedLightingState</div>
+</section>
+<section class="symbol-entry" id="s-rectareafacespoint">
+<div class="symbol-head"><span class="symbol-name">rectAreaFacesPoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(frame: RectAreaWorldFrame, point: ArrayLike&lt;number&gt;) =&gt; boolean</div>
+<p>Return true only on the authored front side of a one-sided Rect.</p>
+</section>
+<section class="symbol-entry" id="s-referencehit">
+<div class="symbol-head"><span class="symbol-name">ReferenceHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReferenceHit { instanceId; geometryId; primitiveId; materialId; t; barycentrics; frontFace }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instanceId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>geometryId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>primitiveId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>t</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>barycentrics</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>frontFace</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-referenceray">
+<div class="symbol-head"><span class="symbol-name">ReferenceRay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReferenceRay { origin; direction; tMin; tMax; mask }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>direction</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>tMin</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tMax</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mask</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturenativeplanbuilder">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureNativePlanBuilder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureNativePlanBuilder { scope; resourceAdmission?; finish }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>scope</code></td><td>yes</td><td><code>(scope: RenderFeatureWorkScope) =&gt; RenderFeatureNativeScopeWork</code></td></tr>
+<tr><td><code>resourceAdmission</code></td><td>no</td><td><code>RenderFeatureNativeResourceAdmission | undefined</code></td></tr>
+<tr><td><code>finish</code></td><td>yes</td><td><code>(finalWork: readonly RenderFeatureWork[], sourceFeedback?: unknown, options?: { …) =&gt; RenderFeaturePlan</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturenativeplantoken">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureNativePlanToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureNativePlanToken { [RenderFeatureNativePlanBrand] }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[RenderFeatureNativePlanBrand]</code></td><td>yes</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphcompilecount">
+<div class="symbol-head"><span class="symbol-name">renderGraphCompileCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+<p>Realm-lifetime count of compiled or directly bound recordings (monotonic).</p>
+</section>
+<section class="symbol-entry" id="s-rendermaterialcontext">
+<div class="symbol-head"><span class="symbol-name">renderMaterialContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: Pick&lt;RhiCaps, &quot;backendKind&quot; | &quot;storageBuffer&quot;&gt;, limits?: Readonly&lt;{ maxSampledTexturesPerShaderStage?: number; }&gt;, visibleSurface?: boolean) =&gt; { readonly materialContext?: MaterialCookRasterC…</div>
+<p>The receiving device selects the immutable material program domain.</p>
+</section>
+<section class="symbol-entry" id="s-renderpublication">
+<div class="symbol-head"><span class="symbol-name">RenderPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderPublication { materials; retiredMaterials; revision; base; baseline; time; sampleTimeSeconds; temporalReset, … (+22) }</div>
+<p>One publication as its source prepared it and its receiver decoded it.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materials</code></td><td>yes</td><td><code>readonly { readonly id: number; readonly value: MaterialSnapshot; }[]</code></td></tr>
+<tr><td><code>retiredMaterials</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>base</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baseline</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>time</code></td><td>yes</td><td><code>TimeResource</code></td></tr>
+<tr><td><code>sampleTimeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>temporalReset</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>transparentSort</code></td><td>yes</td><td><code>TransparentSortConfig</code></td></tr>
+<tr><td><code>metadata</code></td><td>yes</td><td><code>RenderPublicationMetadata</code></td></tr>
+<tr><td><code>templates</code></td><td>yes</td><td><code>readonly RenderPublicationTemplate[]</code></td></tr>
+<tr><td><code>canvasFrames</code></td><td>no</td><td><code>readonly PublishedCanvasFrame[]</code></td></tr>
+<tr><td><code>videoFrames</code></td><td>yes</td><td><code>readonly { readonly entity: number; readonly clip: number; readonly frame: VideoFrame; }[]</code></td></tr>
+<tr><td><code>targets</code></td><td>yes</td><td><code>readonly PublishedRenderTarget[]</code></td></tr>
+<tr><td><code>targetSources</code></td><td>yes</td><td><code>readonly PublishedRenderTargetSource[]</code></td></tr>
+<tr><td><code>features</code></td><td>yes</td><td><code>readonly { readonly identity: string; readonly data: unknown; readonly failure?: RenderFeatureSourc…</code></td></tr>
+<tr><td><code>surfaceDynamicInputs</code></td><td>no</td><td><code>readonly PublishedSurfaceDynamicInput[]</code></td></tr>
+<tr><td><code>drawParameters</code></td><td>no</td><td><code>PublishedDrawParameters | undefined</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>readonly ( | { readonly key: string; readonly shader: MaterialShaderEntry; readonly artifact?: Mate…</code></td></tr>
+<tr><td><code>upserts</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>removed</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>retiredJoints</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>transformEntities</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>transforms</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>assets</code></td><td>yes</td><td><code>readonly { readonly handle: number; readonly revision: number; readonly guid?: string; readonly sou…</code></td></tr>
+<tr><td><code>preparedAssets</code></td><td>no</td><td><code>readonly { readonly handle: number; readonly revision: number; readonly guid?: string; readonly sou…</code></td></tr>
+<tr><td><code>assetVersions</code></td><td>no</td><td><code>readonly ({ readonly handle: number; readonly revision: number; } &amp; ( | { readonly value: Asset; re…</code></td></tr>
+<tr><td><code>retiredAssetVersions</code></td><td>no</td><td><code>readonly { readonly handle: number; readonly revision: number }[]</code></td></tr>
+<tr><td><code>assetPatches</code></td><td>yes</td><td><code>readonly PublishedAssetPatch[]</code></td></tr>
+<tr><td><code>retiredAssets</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderpublicationreceiver">
+<div class="symbol-head"><span class="symbol-name">RenderPublicationReceiver</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderPublicationReceiver { inspectMeshStorage(), keepReleasedPrepared(), dropReleasedPrepared(), releasePreparedMeshBytes(), findPreparedMesh(), preparedMeshBudgetError(), rejectRetired(), sameIdentity() }</div>
+</section>
+<section class="symbol-entry" id="s-renderpublicationrows">
+<div class="symbol-head"><span class="symbol-name">RenderPublicationRows</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPublicationRows = Pick&lt; RenderPublication, &#39;materials&#39; | &#39;templates&#39; | &#39;upserts&#39; | &#39;transformEntities&#39; | &#39;transforms&#39; &gt;</div>
+<p>One owned static row chunk.</p>
+</section>
+<section class="symbol-entry" id="s-renderpublicationtiming">
+<div class="symbol-head"><span class="symbol-name">renderPublicationTiming</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; { readonly sampleTimeSeconds: number; readonly temporalReset: boolean; }</div>
+<p>Transported sample time and temporal reset, read before the publication is adopted.</p>
+</section>
+<section class="symbol-entry" id="s-resolvemeshmaterialbindings">
+<div class="symbol-head"><span class="symbol-name">resolveMeshMaterialBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: Pick&lt;MeshAsset, &quot;materialSlots&quot;&gt;, rendererOverrides: ArrayLike&lt;number&gt;, deps: { readonly isValidOverride: (handle: number) =&gt; boolean; readonly resolveMeshDefault: (reference: AssetGuid | Asse…</div>
+<p>Single owner of the instance override -&gt; mesh default -&gt; engine default inheritance rule.</p>
+</section>
+<section class="symbol-entry" id="s-retainpublishedlevelasset">
+<div class="symbol-head"><span class="symbol-name">retainPublishedLevelAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: Renderer, identity: RenderPublicationIdentity, asset: ClosedLevelAssetPublication) =&gt; Result&lt;ClosedLevelAssetHold, RenderPublicationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sameclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">sameClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: RenderPublicationRows, right: RenderPublicationRows) =&gt; boolean</div>
+<p>A repeated receipt still represents the exact immutable received chunk.</p>
+</section>
+<section class="symbol-entry" id="s-scaledprobeweight">
+<div class="symbol-head"><span class="symbol-name">scaledProbeWeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(distance: number, radius: number, radiusMinimum?: number) =&gt; { readonly coverage: number; readonly q: number; }</div>
+</section>
+<section class="symbol-entry" id="s-scenecomposition">
+<div class="symbol-head"><span class="symbol-name">SceneComposition</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneComposition { localLightingGate(), queueSkin(), beginStagedGroup(), beginPublishedStagedGroup(), sourceStageHost(), withSourceEdit(), publishSourceRows(), maintainStagedSources() }</div>
+<p>The renderer&#39;s shared scene preparation.</p>
+</section>
+<section class="symbol-entry" id="s-sdfcardlookup">
+<div class="symbol-head"><span class="symbol-name">SdfCardLookup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SdfCardLookup { buffer; record; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffer</code></td><td>yes</td><td><code>Buffer</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sdfmeshinstance">
+<div class="symbol-head"><span class="symbol-name">SdfMeshInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SdfMeshInstance { instanceId; geometryId; mask; transform; surfaceCoverage?; fieldUpload?; field }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instanceId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>geometryId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mask</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>surfaceCoverage</code></td><td>no</td><td><code>SdfSurfaceCoverage</code></td></tr>
+<tr><td><code>fieldUpload</code></td><td>no</td><td><code>SdfFieldUpload</code></td></tr>
+<tr><td><code>field</code></td><td>yes</td><td><code>| MeshDistanceField | { readonly missing: true; readonly bounds: { readonly min: FieldVec3; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sdfquery">
+<div class="symbol-head"><span class="symbol-name">SdfQuery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SdfQuery { sources }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sources</code></td><td>yes</td><td><code>readonly { readonly instanceId: number; readonly key: string }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sdfqueryoptions">
+<div class="symbol-head"><span class="symbol-name">SdfQueryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SdfQueryOptions { maxSteps?; visibilityExpansion? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxSteps</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>visibilityExpansion</code></td><td>no</td><td><code>&#39;clearance&#39; | &#39;ray-distance&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sdfquerystatus">
+<div class="symbol-head"><span class="symbol-name">SdfQueryStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly miss: 0; readonly surfaceBand: 1; readonly insideStart: 2; readonly stepBudget: 3; readonly missingField: 4; readonly visibilityHit: 5; }</div>
+</section>
+<section class="symbol-entry" id="s-setviewdraworder">
+<div class="symbol-head"><span class="symbol-name">setViewDrawOrder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, order: ViewDrawOrderSelection | undefined) =&gt; void</div>
+<p>The local producer supplies a new immutable view selection for each submission.</p>
+</section>
+<section class="symbol-entry" id="s-softwaresdfquery">
+<div class="symbol-head"><span class="symbol-name">SoftwareSdfQuery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SoftwareSdfQuery { detail; global; record; dispose }</div>
+<p>Both stages retain their original result vocabulary; disabled Global work is not a scene miss.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>detail</code></td><td>yes</td><td><code>SdfQuery</code></td></tr>
+<tr><td><code>global</code></td><td>yes</td><td><code>GlobalSdfQuery</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>(encoder: RhiCommandEncoder) =&gt; Result&lt;void, RayReferenceError | RhiError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcematerialprogramdemand">
+<div class="symbol-head"><span class="symbol-name">sourceMaterialProgramDemand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(profile: RenderProfile | undefined) =&gt; SourceMaterialProgramDemand | undefined</div>
+<p>Unmanaged sources have no profile and retain the available program closure.</p>
+</section>
+<section class="symbol-entry" id="s-sourceviewpreparation">
+<div class="symbol-head"><span class="symbol-name">SourceViewPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourceViewPreparation { isCurrent; isObsolete; retire }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>isObsolete</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retire</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sphericalfibonacci">
+<div class="symbol-head"><span class="symbol-name">sphericalFibonacci</span><span class="badge">function</span></div>
+<div class="symbol-sig">(count: number) =&gt; Float32Array</div>
+<p>Deterministic spherical Fibonacci directions (unit, f32-rounded).</p>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsource">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedMeshSource { group; hasRasterRows; step; acceptSource; setActive; isCurrent; retireStep; inspect }</div>
+<p>Internal CPU source admission only.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>RenderResidencyGroup</code></td></tr>
+<tr><td><code>hasRasterRows</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>step</code></td><td>yes</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>acceptSource</code></td><td>yes</td><td><code>(next: SceneRosterObservation) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>setActive</code></td><td>yes</td><td><code>(active: boolean) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retireStep</code></td><td>yes</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>yes</td><td><code>() =&gt; StagedMeshSourceStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourceerror">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StagedMeshSourceError</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourcefailure">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StagedMeshSourceFailure = | &#39;source&#39; | &#39;session&#39; | &#39;collision&#39; | &#39;material&#39; | &#39;instances&#39; | &#39;successor&#39; | &#39;busy&#39; | &#39;closed&#39; | &#39;native-bridge-unavailable&#39; | &#39;view-obsolete&#39;</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourcestatus">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedMeshSourceStatus { phase; resources?; pending?; members; admitted; reserved }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>yes</td><td><code>| &#39;extracting&#39; | &#39;reserving-rows&#39; | &#39;preparing-resources&#39; | &#39;admitting&#39; | &#39;resident-input&#39; | &#39;faile…</code></td></tr>
+<tr><td><code>resources</code></td><td>no</td><td><code>MeshSourceResourceStatus</code></td></tr>
+<tr><td><code>pending</code></td><td>no</td><td><code>Promise&lt;void&gt; | undefined</code></td></tr>
+<tr><td><code>members</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>admitted</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reserved</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-streamingmaterialrejection">
+<div class="symbol-head"><span class="symbol-name">streamingMaterialRejection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: MaterialAsset) =&gt; StreamingMaterialRejection | undefined</div>
+<p>Content eligibility only; actual device, graph, bindings and pipelines still need staging.</p>
+</section>
+<section class="symbol-entry" id="s-streamingmaterialrejection">
+<div class="symbol-head"><span class="symbol-name">StreamingMaterialRejection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StreamingMaterialRejection = | &#39;blended-material&#39; | &#39;transmission-material&#39; | &#39;medium-material&#39; | &#39;sprite-material&#39;</div>
+</section>
+<section class="symbol-entry" id="s-summarizegpupasstimingintervals">
+<div class="symbol-head"><span class="symbol-name">summarizeGpuPassTimingIntervals</span><span class="badge">function</span></div>
+<div class="symbol-sig">(passes: readonly GpuPassTimingEntry[], timestampPeriodNanoseconds: number) =&gt; Result&lt;GpuPassTimingIntervalSummary, GpuPassTimingError&gt;</div>
+<p>Derive coverage from raw ticks; neither coverage nor a pass is exclusive cost.</p>
+</section>
+<section class="symbol-entry" id="s-surfacecapture">
+<div class="symbol-head"><span class="symbol-name">SurfaceCapture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceCapture { adoptMaterial; adoptAsset; prepareTiles; materialWork; primitiveIndex; receivers; recordReceiverFacts; commitReceiverCapture, … (+28) }</div>
+</section>
+<section class="symbol-entry" id="s-surfacecardsource">
+<div class="symbol-head"><span class="symbol-name">SurfaceCardSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceCardSource { instance; layout; sections }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instance</code></td><td>yes</td><td><code>Omit&lt;RaySurfaceInstance, &#39;materialId&#39;&gt;</code></td></tr>
+<tr><td><code>layout</code></td><td>yes</td><td><code>MeshCardLayout</code></td></tr>
+<tr><td><code>sections</code></td><td>yes</td><td><code>readonly { readonly indexOffset: number; readonly indexCount: number; readonly material: RayPathMat…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfaceviewprojection">
+<div class="symbol-head"><span class="symbol-name">SurfaceViewProjection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceViewProjection = | SurfaceCardProjection | { readonly camera: RayPathCamera; readonly near: number; readonly far: number; }</div>
+<p>Cards remain orthographic; the primary view can use the exact PT camera.</p>
+</section>
+<section class="symbol-entry" id="s-temporalframecoordinator">
+<div class="symbol-head"><span class="symbol-name">TemporalFrameCoordinator</span><span class="badge">class</span></div>
+<div class="symbol-sig">class TemporalFrameCoordinator { begin(), commit(), abort(), run(), inspect(), prepareTemporalView(), reset() }</div>
+<p>Renderer-owned temporal transaction.</p>
+</section>
+<section class="symbol-entry" id="s-tracereferenceray">
+<div class="symbol-head"><span class="symbol-name">traceReferenceRay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(scene: RayReferenceScene, ray: ReferenceRay) =&gt; ReferenceHit | null</div>
+<p>Independent f64 plane/Gram-matrix oracle: deliberately does not traverse the GPU BVH.</p>
+</section>
+<section class="symbol-entry" id="s-validatecameraperspectivefov">
+<div class="symbol-head"><span class="symbol-name">validateCameraPerspectiveFov</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; number</div>
+<p>Reject invalid Float32 lens angles before they invert or degenerate projection.</p>
+</section>
+<section class="symbol-entry" id="s-validategraphtargetcapturereadback">
+<div class="symbol-head"><span class="symbol-name">validateGraphTargetCaptureReadback</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly format: &quot;rgba8unorm&quot; | &quot;rgba16float&quot;; readonly bytes: Uint8Array; readonly expectedByteLength: number; readonly sentinel?: Uint8Array; readonly allowZero?: boolean; }) =&gt; GraphTarg…</div>
+<p>Validate a mapped color capture in its storage format before decoding.</p>
+</section>
+<section class="symbol-entry" id="s-validateirradiancelattice">
+<div class="symbol-head"><span class="symbol-name">validateIrradianceLattice</span><span class="badge">function</span></div>
+<div class="symbol-sig">(lattice: IrradianceVolumeLattice) =&gt; Result&lt;number, IrradianceVolumeError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validateirradiancevolume">
+<div class="symbol-head"><span class="symbol-name">validateIrradianceVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;IrradianceVolume, IrradianceVolumeError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-viewdrawordersource">
+<div class="symbol-head"><span class="symbol-name">ViewDrawOrderSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ViewDrawOrderSource { group; priority; x; y; z; tie; authoredWorld }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>priority</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>z</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tie</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>authoredWorld</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt; | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-water-info-feature-identity">
+<div class="symbol-head"><span class="symbol-name">WATER_INFO_FEATURE_IDENTITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;water-info-producer&quot;</div>
+</section>
+<section class="symbol-entry" id="s-water-underwater-feature-identity">
+<div class="symbol-head"><span class="symbol-name">WATER_UNDERWATER_FEATURE_IDENTITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;water-underwater-post-process&quot;</div>
+</section>
+<section class="symbol-entry" id="s-waterinfopublicationinput">
+<div class="symbol-head"><span class="symbol-name">WaterInfoPublicationInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterInfoPublicationInput { kind; version; sourceSession; sourceFrameGeneration; views }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;forgeax-water-info-input&#39;</code></td></tr>
+<tr><td><code>version</code></td><td>yes</td><td><code>6</code></td></tr>
+<tr><td><code>sourceSession</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceFrameGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>views</code></td><td>yes</td><td><code>readonly WaterInfoPublicationInputView[]</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

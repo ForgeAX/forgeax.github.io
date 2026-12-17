@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-modeling — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-modeling.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-modeling</span></nav>
+      <h1>forgeax-engine-modeling</h1>
+      <p class="summary">ForgeaX editable mesh modeling in .pack.ts builds: selectors, labeled operations, curves, surfaces, rigs, UVs, bakes, MeshAsset export and forgeax model tools. Use when creating, changing or checking a game mesh in code.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-modeling.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-modeling.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<p><code>@forgeax/engine/modeling</code> is a deterministic, editable n-gon mesh kernel in pure TypeScript. A <code>.pack.ts</code> build calls it as ordinary functions and returns <code>{ &#39;mesh/&lt;key&gt;&#39;: MeshAsset }</code> (plus a scene and clip for rigs) to the existing Pack, Catalog and Renderer owners.</p>
+<p>It is <strong>not</strong> an editor (no viewport to click in; you see your work only through <code>forgeax model render</code>), not a CAD B-rep kernel (curves and surfaces tessellate into the mesh), and not a runtime compiler (players load the exported mesh).</p>
+<p>For indexed triangle batches whose topology is already decided, use <code>Geometry MeshBuilder sections</code>. Choose a modeling session when the task needs editable faces, selections or topology operations.</p>
+<p>Contract SSOT: `<code>packages/modeling/README.md</code><code>: data model, selection, session contract and a reference map. Each consideration below links one </code>reference/*.md<code> file; open it when the task needs it. Examples, smallest first, with what each teaches: </code><code>examples/README.md</code>`.</p>
+<p>Professional know-how (what to look at, trade-offs, thresholds, recovery from failure codes) is in `<code>knowledge/</code>`; open the topic that matches the task:</p>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Topic</th></tr></thead><tbody><tr><td>Choosing an approach, blocking out from drawings</td><td><code>design-methodology</code>, <code>design-drawings</code></td></tr><tr><td>Vehicles, hard-surface bodies, panel gaps</td><td><code>vehicle-design</code></td></tr><tr><td>Smooth surfaces, patch networks, curvature quality</td><td><code>surface-quality</code>, <code>nsided-patches</code></td></tr><tr><td>Characters, stylized bodies, faces, hair</td><td><code>stylized-character</code></td></tr><tr><td>Mechanisms, joints, mobility</td><td><code>mechanism-design</code></td></tr><tr><td>Detail catalog, animation presentation</td><td><code>detail-catalog</code>, <code>animation-presentation</code></td></tr><tr><td>UV cuts, low poly, bakes</td><td><code>uv-cuts-lowpoly</code>, <code>baking-uv</code></td></tr><tr><td>Watertight meshes, tolerances</td><td><code>watertight-tolerance</code></td></tr></tbody></table></div>
+<h2 id="the-smallest-build">The smallest build</h2>
+<pre><code class="language-ts">import { definePack, definePackageId } from &#39;@forgeax/engine/pack/source&#39;;
+import { model, sel } from &#39;@forgeax/engine/modeling&#39;;
+
+export default definePack({
+  schemaVersion: &#39;2.0.0&#39;,
+  packageId: definePackageId(&#39;01900000-0000-7000-8000-00000000a0de&#39;),
+  parameters: [{ name: &#39;depth&#39;, type: &#39;f32&#39;, default: 0.03, minimum: 0.005, maximum: 0.1 }],
+  build: ({ values: p }) =&gt; {
+    const m = model();
+    m.box({ size: [0.42, 0.3, 0.36], tag: &#39;shell&#39; });
+    m.inset(sel.tag(&#39;shell&#39;).and(sel.facing(&#39;+z&#39;, 10)).largest().one(), {
+      thickness: 0.02, region: &#39;merged&#39;, label: &#39;visor&#39;,
+    });
+    m.extrude(sel.createdBy(&#39;visor&#39;, &#39;inner&#39;), { distance: -p.depth, region: &#39;merged&#39;, label: &#39;visor-depth&#39; });
+    m.markSharp(sel.edges.dihedral(&#39;&gt;&#39;, 40));
+    m.uv.project({ mode: &#39;box&#39;, scale: 0.5 });
+    m.assign(sel.createdBy(&#39;visor-depth&#39;, &#39;top&#39;), &#39;glow&#39;);
+    return m.finish({ key: &#39;helmet&#39;, normals: { mode: &#39;weighted&#39; } });
+  },
+});</code></pre>
+<p>Look at it: <code>forgeax model render --source &lt;file&gt;.pack.ts --json</code>, then read the PNGs it lists. <code>forgeax help model &lt;command&gt;</code> gives exact flags (<code>tools</code>).</p>
+<h2 id="invariants">Invariants</h2>
+<ul><li><strong>Y-up, +Z is front</strong>, meters, angles in degrees. <code>facing(&#39;+y&#39;)</code> is the top.</li><li><strong>Selectors are expressions</strong> re-evaluated at every call; never keep face or vertex ids. An empty selection fails (<code>model-selection-empty</code>); it never means &quot;all&quot; (<code>sel.all()</code>).</li><li><strong>Identity is yours to name</strong>: a <code>tag</code> survives derivation; an operation&#39;s <code>label</code> writes roles read back with <code>sel.createdBy(label, role)</code>. Unlabeled operations add no role.</li><li><strong>Magnitudes have no defaults</strong> (<code>distance</code>, <code>thickness</code>, sizes, segment counts).</li><li><strong>The first failure poisons the session</strong>; <code>finish()</code> returns that <code>ModelingError</code> with <code>code</code>, <code>hint</code> and <code>detail.site = { op, opIndex, label }</code>. Fix that call. <code>m.try(() =&gt; ...)</code> rolls back a block whose failure should pick another construction.</li><li><strong>Topology edits leave new faces without UVs</strong>: project or unwrap after the last edit; <code>finish()</code> requires complete <code>uv0</code>.</li><li><strong>Output depends only on source and parameters</strong>: no <code>Date</code>, <code>Math.random</code> or <code>fetch</code>; derive variation from a seed.</li><li><strong>Budgets</strong>: a Pack build has 15 s, each <code>forgeax model</code> rebuild 60 s, and a runtime rebuild should stay near 100 ms. Heavy work moves into a cooked <code>MeshJob</code> (<code>tools § Budgets</code>).</li></ul>
+<h2 id="considerations">Considerations</h2>
+<p>Each modeling task raises some of these. They have no fixed order, and most tasks skip some.</p>
+<p><strong>Purpose and viewing.</strong> Who sees the asset, from how far, and whether it moves decide the face budget, the detail level and whether it needs a rig or bakes. A prop seen at game distance needs a clear silhouette and material breaks, not support loops (<code>export § Performance tiers</code>); <code>node packages/modeling/bench/scale-f1.mjs --fixture f1 --out &lt;file&gt;</code> measures kernel scale on a large fixture).</p>
+<p><strong>Form source.</strong> Pack <code>parameters</code> hold the sizes worth tuning. Reference images become design drawings; <code>m.threeView</code> intersects 2-3 orthographic outlines into a blockout and <code>extrudeContour</code> turns one outline into a prism (<code>drawings</code>, example <code>body-blockout</code>).</p>
+<p><strong>Shape strategy.</strong> Match the construction to the form, and mix them freely:</p>
+<div class="table-wrap"><table><thead><tr><th>Form</th><th>Start from</th><th>Reference</th></tr></thead><tbody><tr><td>Boxy, machined, panelled</td><td>primitives, <code>inset</code>, <code>extrude</code>, <code>shell</code>, <code>mirror</code></td><td><code>operations</code></td></tr><tr><td>Cut-outs, holes, unions</td><td>booleans on closed operands</td><td><code>booleans</code></td></tr><tr><td>Tubes, frames, cables, springs, branches</td><td><code>sweep</code>, <code>loft</code>, <code>pipeNetwork</code>, <code>array</code></td><td><code>sweep-deform</code></td></tr><tr><td>Organic bodies, heads, creatures</td><td>a low cage, then <code>subdivide</code>, creases, <code>arap</code>, deformers; low poly: <code>loft</code> sections, flat normals</td><td><code>sweep-deform</code></td></tr><tr><td>Clothing, layers, hair cards</td><td><code>shrinkwrap</code>, <code>layer</code>, <code>strands</code>, <code>knife</code></td><td><code>artist-editing</code></td></tr><tr><td>Smooth class-A panels, car bodies</td><td>NURBS curves and surfaces, patch networks</td><td><code>surfaces</code></td></tr><tr><td>Blobby merges, low-poly facets, retopology</td><td><code>voxel</code>, <code>simplify</code>, <code>remesh</code>; <code>lowpoly({ slivers })</code> removes narrow faces</td><td><code>voxels-remesh</code></td></tr><tr><td>Grilles, vents, thin perforations too fine to model</td><td><code>thinHole</code> / <code>thinHoleCheck</code> (a bake recipe, not geometry)</td><td><code>uv-bake</code> (example <code>thin-vent</code>)</td></tr><tr><td>An existing mesh</td><td><code>lift</code></td><td><code>operations</code></td></tr></tbody></table></div>
+<p>Symmetric forms: model one half and <code>mirror</code>. Build parts in separate functions and <code>append</code> them; a function that builds into a session is the reuse unit (<code>export § Reuse</code>).</p>
+<p><strong>Detail.</strong> Edge treatment (<code>bevel</code>, fillets, blends, support loops), panel and shut lines, and the mechanical recipes (bolts, hinges, gears, pin joints) are in <code>detail</code>. <code>markSharp</code> sets hard normals as author intent; there is no weld-angle threshold.</p>
+<p><strong>Motion.</strong> Do not animate by rotating mesh faces. Bind parts to a <code>rig</code>, give joints limits and key a path; its <code>finish</code> exports part meshes, a scene and a clip. Interference, clearance and mobility checks belong to the same owner (<code>rig</code>, examples <code>limb-choreography</code>, <code>door-hinge</code>, <code>transforming-limb</code>).</p>
+<p><strong>Appearance.</strong> Assign material slots with <code>assign(faces, slot)</code>. Group faces with the same finish under one slot, choose each shading response with <code>Materials.surface</code>, and call <code>finish({ key, packageId, materials })</code> to bind used materials to the mesh. Compare a specialty finish under front and back lighting with identical geometry and textures (example <code>orchid-station</code>). Recipes, textures and text are in <code>materials</code>. UV projection, unwrapping, automatic charts (<code>uv.unwrap</code> / <code>uv.auto</code> accept opt-in <code>refine: &#39;slim&#39;</code>), trim sheets, and baking a detailed mesh onto a low one are in <code>uv-bake</code> (example <code>armor-bake</code>); <code>cage-clip</code> and <code>stray-detail</code> bake issues now carry clustered findings with a fix <code>hint</code>. For categorical surface masks, set <code>BakeSlot.materialId</code> explicitly and bake <code>materialId</code>; appearance colors and the repeating default palette do not establish material identity.</p>
+<p><strong>Seeing and verifying.</strong> Render often and look; numbers alone do not reveal a wrong shape. <code>forgeax model render</code> draws real Engine frames (orthographic sheets, wireframe, overlays, sections, x-ray, zebra and curvature). <code>replay</code> shows every step, <code>select</code> tries a selector, <code>history</code> maps faces to source lines, <code>validate</code> finds topology and self-intersection problems (<code>validate({ shells })</code> reports <code>shell-overlap</code> when a union-once solid still carries overlapping shells), <code>diff</code> compares variants, and <code>pose</code> / <code>interference</code> check rigs (<code>tools</code>, <code>validation</code>). <code>m.checkpoint(&#39;name&#39;)</code> marks states the tools can render or select.</p>
+<p><strong>Delivery.</strong> <code>finish({ key, normals })</code> exports the mesh; normal modes, LODs and cooked jobs are in <code>export</code>; skinned LODs reduce joints with <code>reduceSkinForLod</code> (<code>rig</code>). A rig scene needs the Pack to declare its <code>sceneComponents</code> (<code>rig</code>). <code>model render --materials auto</code> binds the Pack&#39;s <code>material/&lt;slot&gt;</code> outputs to slots of the same name (<code>materialBinding</code> reports each slot); <code>model render</code> also returns <code>renderer { backend, adapter, software }</code>; <code>software</code> is true on Lavapipe or SwiftShader, so label pixel-only findings from such a render; bakes and the full scene show in <code>forgeax project preview</code> inside a game project (see <code>forgeax-engine-cli</code>). An offline recipe producing meshes, materials and processed textures can use <code>AssetsJob</code> and <code>assetsJobSources</code>; register it with <code>createMeshJobCooker</code> and forward its <code>cache</code> to <code>bakeMaps</code>. Keep the recipe in the Pack&#39;s static import closure; one job serves its declared outputs through the existing Pack producer, without a project-owned cache or baked defaults.</p>
+<h2 id="failure-modes">Failure modes</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Usual cause</th></tr></thead><tbody><tr><td><code>model-selection-empty</code> on <code>+z</code></td><td>Z-up habit; the hint names the axis that would match</td></tr><tr><td>Faces picked by index break after an edit</td><td>Select by tag or label/role instead</td></tr><tr><td><code>finish</code> fails on <code>uv0</code></td><td>A topology edit after the UV call; project or unwrap last</td></tr><tr><td><code>model-degenerate</code> on inset, shell or bevel</td><td>The magnitude exceeds what the face or wall allows; read <code>expected</code></td></tr><tr><td><code>model-work-budget</code></td><td>Too many faces, or heavy work inside the build; reduce it or cook a <code>MeshJob</code></td></tr><tr><td>Validate passes but the shape looks wrong</td><td>Validation checks topology, not the brief; render and compare</td></tr><tr><td>Faces stay on an earlier rig part</td><td>A misspelled label in a binding selected nothing; compare <code>rig.parts()</code></td></tr><tr><td>Faceting or seams on curved forms</td><td>Missing sharp/smooth intent or too few segments; render <code>--overlays &#39;[&quot;sharp&quot;]&#39;</code></td></tr><tr><td><code>forgeax: command not found</code> in an Engine checkout</td><td>Run <code>node packages/engine/dist/bin/forgeax.mjs</code> from the Engine root</td></tr><tr><td><code>model-render-backend-unavailable</code></td><td>No Vulkan device; <code>tools § render</code> names the software driver</td></tr><tr><td>Render colors differ from the Pack&#39;s materials</td><td><code>model render</code> defaults to <code>--materials palette</code>; pass <code>--materials auto</code>, name outputs <code>material/&lt;slot&gt;</code>, and a rig needs <code>finish({ materials })</code> (<code>rig</code>)</td></tr><tr><td><code>pack-parameter-invalid</code> on load</td><td><code>parameters</code> must be a non-empty array; declare at least one tunable size</td></tr><tr><td><code>model-capability-unavailable</code></td><td>Outside this version (ABF/ARAP unwrap, native compute, MCP); build what exists</td></tr></tbody></table></div>
+<p>The closed failure union and its <code>detail</code> shapes: <code>README § Session contract and errors</code>.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

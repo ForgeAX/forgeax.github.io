@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX Engine authoring — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>ForgeAX Engine authoring</span></nav>
+      <h1>ForgeAX Engine authoring</h1>
+      <p class="summary">ForgeAX game authoring and capability discovery. Use when creating a project, selecting Engine features, or validating a playable game.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-authoring.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-authoring.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<h2 id="start-here-for-game-work">Start here for game work</h2>
+<p>The game-root <code>AGENTS.md</code> already gives the hard rules, default commands and routing. Reach a first correct edit with this short path, not by reading large skills up front:</p>
+<ol><li>Capabilities and boundaries: read <code>the engine overview</code> first. It maps each game need to its engine capability and lists what the engine does not do.</li><li>Signatures and import paths: <code>the API index</code> before searching <code>node_modules</code> READMEs or <code>.d.ts</code> files.</li><li>Use the Quick contract in <a href="./forgeax-engine-cli.html"><code>forgeax-engine-cli</code></a> for commands and <a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a> for camera and light effects.</li><li>Follow the game-root <code>AGENTS.md</code> for delivery. For visual work, run <code>forgeax dev look</code> and use the <a href="#visual-self-review">visual self-review</a> before running the playthrough.</li></ol>
+<h3 id="one-engine-plugin-and-one-hud-end-to-end">One engine plugin and one HUD, end to end</h3>
+<p>The engine root builds the scene and owns the game state; the frontend root owns the DOM. They talk over <code>gameHost.port</code>, and <code>project play</code> reads the registered projection. Export each plugin from a <code>*.pack.ts</code> as a <code>kind: &#39;plugin&#39;</code> output and select it in <code>forge.json#roots</code> (as the templates do).</p>
+<pre><code class="language-ts">import type {} from &#39;@forgeax/engine/app&#39;;
+import type {} from &#39;@forgeax/engine/assets-runtime&#39;;
+import { Update, defineSystem } from &#39;@forgeax/engine/ecs&#39;;
+import { createBoxGeometry } from &#39;@forgeax/engine/geometry&#39;;
+import type { Plugin } from &#39;@forgeax/engine/plugin&#39;;
+import { Materials, MeshFilter, MeshRenderer } from &#39;@forgeax/engine/render&#39;;
+import { Transform } from &#39;@forgeax/engine/scene&#39;;
+
+// Engine root: builds the scene, pushes HUD state and exposes a read projection.
+export const game: Plugin.Object&lt;{}&gt; = {
+  name: &#39;my-game/engine&#39;,
+  inject: [&#39;world&#39;, &#39;assets&#39;, &#39;gameHost&#39;],
+  apply(ctx) {
+    const { world, assets, gameHost: host } = ctx;
+    ctx.effect(function* () {
+      host!.setPointerLockAllowed?.(false); // cursor-aimed game: no mouse-look lock
+      const mesh = assets!.create(createBoxGeometry(1, 1, 1).unwrap()).unwrap();
+      yield () =&gt; assets!.release(mesh).unwrap();
+      const material = assets!.create(Materials.standard({ baseColor: [0.8, 0.3, 0.2, 1] })).unwrap();
+      yield () =&gt; assets!.release(material).unwrap();
+      const box = world.spawn(
+        { component: Transform, data: { pos: [0, 0.5, 0] } },
+        { component: MeshFilter, data: { assetHandle: mesh } },
+        { component: MeshRenderer, data: { materials: [material] } },
+      ).unwrap();
+      yield () =&gt; world.despawn(box).unwrap();
+      let score = 0;
+      const updateHud = defineSystem({
+        name: &#39;my-game/hud&#39;, queries: [],
+        fn: () =&gt; host!.port?.postMessage({ channel: &#39;hud&#39;, state: { score: ++score } }),
+      });
+      world.addSystem(Update, updateHud).unwrap();
+      yield () =&gt; world.removeSystem(Update, updateHud).unwrap();
+      const unregister = host!.gameProjection?.registerRead({ id: &#39;my-game.state&#39;, title: &#39;Score&#39;, read: () =&gt; ({ score }) });
+      if (unregister) yield unregister;
+    });
+  },
+};
+
+// Frontend root: owns the DOM and listens on the same channel.
+export const hud: Plugin.Object&lt;{}&gt; = {
+  name: &#39;my-game/hud&#39;,
+  inject: [&#39;gameHost&#39;],
+  apply(ctx) {
+    const host = ctx.gameHost!;
+    ctx.effect(function* () {
+      const port = host.presentationPort ?? host.port;
+      const label = host.uiRoot?.appendChild(document.createElement(&#39;div&#39;));
+      const receive = (event: MessageEvent) =&gt; {
+        if (event.data?.channel === &#39;hud&#39; &amp;&amp; label) label.textContent = `Score ${event.data.state.score}`;
+      };
+      port?.addEventListener(&#39;message&#39;, receive);
+      port?.start();
+      yield () =&gt; { port?.removeEventListener(&#39;message&#39;, receive); label?.remove(); };
+    });
+  },
+};</code></pre>
+<p>Large skills (<code>forgeax-engine-cli</code>, <code>forgeax-engine-render-pipeline</code>, <code>forgeax-engine-debug</code>, <code>forgeax-engine-material</code>, <code>forgeax-engine-app</code>) are references: search them for the needed heading instead of reading them whole, and reuse a file already in context.</p>
+<h2 id="visual-self-review">Visual self-review</h2>
+<p>For look-dev use <code>forgeax dev look --hide-ui true --json</code> after each lighting, material, fog or camera edit (seconds against a running <code>dev start --headless true</code>; it waits for your edit and flags only a renderer error or a flat frame; you judge the PNG); use <code>project play</code> only for gameplay acceptance. To look at a scene without playing or a running owner, use <code>forgeax asset preview --kind scene --guid &lt;guid&gt; --json</code>; it renders the SceneAsset through its authored camera. After the first look, and again before delivery, open the PNG and answer each question in one sentence; fix every &quot;no&quot;, then look again:</p>
+<ol><li>Brightness: does the frame read as the intended time of day (daylight bright, night dark with lit pools), with no blown-out white or crushed black areas? Judge the scene with <code>--hide-ui true</code>: a menu overlay darkens the frame and hides both.</li><li>Saturation: are colours as vivid as the intended look? A pale or grey frame usually means fog over the subject, a cool <code>Skylight</code> fill or AgX.</li><li>Contrast: does the subject stand out from its background? A flat slab or empty void behind it needs a <code>SkyboxBackground</code> with an authored sky asset or set dressing.</li><li>Mood: do palette and lighting match the intended mood (warm, eerie, neon, cosy)?</li><li>Framing: does the subject fill about half the frame, with nothing clipping the near plane or blocking the camera, and the HUD off the subject? For a follow camera, also look from a spot where a tree, rock or wall lies between the camera and the player.</li><li>Subject: do the player character and key props look like what the game is about? The template character is a placeholder robot; for any other hero, rebuild its mesh and materials in <code>character.pack.ts</code>.</li></ol>
+<h2 id="first-five-minutes-understand-before-authoring">First five minutes: understand before authoring</h2>
+<p>Start with <code>the engine overview</code>: it is the quick map of what the engine can and cannot do.</p>
+<p><code>forgeax project init</code> and <code>forgeax project new</code> return the local <code>AGENTS.md</code> and this skill in <code>onboarding.read</code>. Read those entries, select the requested delivery scope in the game&#39;s guide, and load only the focused skills/package contracts needed now. Use <code>the capability catalog</code> on demand for discovery; its historical audit snapshot is neither current-HEAD proof nor an enablement list.</p>
+<p>For a new or resumed game task, read the game&#39;s local <code>AGENTS.md</code> before editing. Its <strong>Run, test, build, and release</strong> section selects local playable delivery, game release or a specialized task. Follow that selected scope and stop condition. Engine package verification does not replace game acceptance.</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>Available is not enabled. An Engine capability is available for selection; a game enables it only through its <code>forge.json</code>, plugin composition, ECS components, assets, renderer features, or build configuration. Install and register only the capabilities the game uses.</p></div>
+<p>Before the first edit, translate the requested game into a capability adoption plan and save it as <code>docs/engine-plan.md</code> (one block per needed feature, about a page in total):</p>
+<pre><code class="language-text">Need: &lt;player-visible or production requirement&gt;
+Use: &lt;one ForgeAX capability and its owner&gt;
+Entry: &lt;focused skill, CLI operation, or package README&gt;
+Proof: &lt;test, asset verification, browser evidence, or package output&gt;
+Defer: &lt;available capabilities not needed now&gt;
+Gap: &lt;what the engine does not cover, and the smallest hand-written part&gt;</code></pre>
+<p>Build each feature on the capability its block names. Writing your own version of a capability the catalog or API index lists (meshes, camera rig, input, particles, collision, UI, post effects) is allowed only after a lookup that found no match; mark that block <code>Gap</code>, keep the custom part minimal and record it in <code>docs/feedback.md</code>. Skipping the plan to save time is the usual cause of hand-rolled replacements and of capabilities left unused.</p>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Start with</th><th>Proof before claiming it works</th></tr></thead><tbody><tr><td>Frame loop, execution tier, input, plugin assembly</td><td><code>forgeax-engine-app</code>, then <code>forgeax-engine-ecs</code> or <code>forgeax-engine-state</code></td><td>Real browser interaction; add a unit test only when playing cannot reach the case</td></tr><tr><td>Scene, imported files, code-first packs, GUID loading</td><td><code>forgeax-engine-assets</code>; discover operations through <code>forgeax-engine-cli</code></td><td><code>asset verify</code>, build catalog, runtime load by GUID</td></tr><tr><td>Code-authored props, hard-surface parts and kit meshes</td><td><code>forgeax-engine-modeling</code></td><td><code>m.validate()</code> closed/volume facts, exported MeshAsset, browser pixels</td></tr><tr><td>PBR, textures, custom WGSL</td><td><code>forgeax-engine-material</code>, then <code>forgeax-engine-shader</code></td><td>Shader check, material readiness, browser pixels</td></tr><tr><td>Lakes, rivers, oceans, waves, foam, underwater, queries, buoyancy, fluid, caustics, or GPU WaterMesh (explicit opt-in)</td><td><a href="./forgeax-engine-water.html"><code>forgeax-engine-water</code></a></td><td>Verify water surface, shoreline/junction continuity, foam, underwater, and GPU/CPU modes in completed browser frames</td></tr><tr><td>Lighting, shadows, sky, fog, AA, post effects, custom passes</td><td><code>forgeax-engine-render-pipeline</code></td><td>Requested pipeline active and real GPU/browser evidence</td></tr><tr><td>Programmable volumetric clouds, cloud material instances, moving cloud shadows</td><td><a href="./forgeax-engine-render-pipeline.html#volumetric-clouds">Volumetric clouds</a></td><td>Completed material adoption, visible clouds and shadows, temporal motion and fallback</td></tr><tr><td>Match a cloud reference or bake a new cloud texture set</td><td><a href="./forgeax-engine-cloud-authoring.html">Cloud Authoring</a></td><td>Hardware bake and Cook hashes agree for four slots; verify adoption and compare completed hardware frames at fixed runtime controls</td></tr><tr><td>Particles: rain, snow, sparks, dust, fire (<code>Points</code>, effects/particles-core.md); GPU particles, trails, ribbons, beams</td><td><code>forgeax-engine-vfx</code></td><td>Path choice; cooked effect, runtime playback, browser pixels</td></tr><tr><td>Bodies, colliders, character motion</td><td><code>forgeax-engine-physics</code></td><td>Fixed-step/collision test plus playable behavior</td></tr><tr><td>BGM, SFX, spatial audio</td><td><code>forgeax-engine-audio</code></td><td>Host playback, intent/cleanup evidence, user gesture handling</td></tr><tr><td>Black frame, wrong binding, GPU divergence</td><td><code>forgeax-engine-rhi-debug</code>; use <code>forgeax-engine-debug</code> for symptom routing</td><td>One capture artifact, inspect/replay or paired differential</td></tr><tr><td>Create, inspect, develop; build/preview/package when requested</td><td><code>forgeax-engine-cli</code></td><td>The selected game delivery scope passes</td></tr></tbody></table></div>
+<p>Create a game only after selecting its template: <code>forgeax project new &lt;dir&gt; --template game-3d</code> for every 3D game; use <code>--template empty</code> otherwise. Missing selection is <code>sdk-template-required</code>.</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>game-3d</code> is a runnable, contentful third-person reference, not an empty 3D scene. It copies authored scene/physics, character/animation, material/mesh, and UI examples into the new project; those examples affect visible composition, collision space, and asset closure. After creation, read the generated project&#39;s <code>README.md</code> and keep, adjust, replace, or remove starter content by game goal; update scene, runtime, and pack references together when removing it.</p></div>
+<p>Use <code>the full capability catalog</code> for less common areas such as animation/skinning, UI/font/video, picking, networking, intelligence, profiler, Remote, custom RenderGraph/RHI work, and source-mode Engine development. Then read only the focused skill and owning package README. The catalog is a discovery index, not a substitute for those precise contracts.</p>
+<p>For browser capture and local Engine binding, read the relevant CLI skill section.</p>
+<p>The default game-consumer route is:</p>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;Install @forgeax/engine&quot;] --&gt; B[Read onboarding paths]
+  B --&gt; C[Create external game]
+  C --&gt; D[Choose smallest capability set]
+  D --&gt; E[Author code and assets]
+  E --&gt; F[Test and asset verify]
+  F --&gt; G[Browser dev and visual proof]
+  G --&gt; H[&quot;Deliver local playable game&quot;]
+  H -. &quot;User requests release&quot; .-&gt; I[&quot;Game release route&quot;]</code></pre>
+<p>Run <code>forgeax help --tree --json</code>, then <code>forgeax help &lt;command-path&gt; --json</code>, before guessing authoring-operation inputs. Use the CLI skill for the command boundary. Start the seven-stage ForgeAX closed loop only when the user explicitly authorizes it for the current task.</p>
+<p>Project creation checks the selected <code>@forgeax/engine</code> channel and reports <code>engineUpdate</code>. Each project pins its Engine version. Read the release notes, then update and validate each game explicitly.</p>
+<p>For Engine work, use the matching source checkout and <code>forgeax project engine use-local</code>. The <code>Engine release procedure</code> covers package production.</p>
+<h2 id="plugin-asset-authoring">Plugin asset authoring</h2>
+<p>Create functional Packs: export small native behaviors from the same file, and split complex implementations into ordinary TypeScript modules. Follow the <code>Plugin contract</code>: persistent definitions live in Pack, and schema-v3 project <code>roots</code> select their GUIDs. Use <code>asset plugin inspect</code> to check sourceKey and definitions, then inspect native Fiber state to confirm activation. Verify a new session after code or configuration changes; engine and frontend effects own scene and DOM cleanup respectively. For source reuse, read <code>help asset source import</code> or <code>help asset source clone</code> and transfer the author closure.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

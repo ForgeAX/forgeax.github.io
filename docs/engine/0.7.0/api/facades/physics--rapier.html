@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/physics/rapier — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/physics--rapier.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>physics/rapier</span></nav>
+      <h1>@forgeax/engine/physics/rapier</h1>
+      <p class="summary">10 public exports (game tier) — Physics component schemas, resource contracts, and backend-neutral plugin lifetime.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="physics--rapier.md">Copy Markdown</button>
+  <a class="pill-btn" href="physics--rapier.md">View .md</a>
+</div>
+      <div class="body">
+<p>Physics component schemas, resource contracts, and backend-neutral plugin lifetime.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/physics/rapier';</code></pre>
+<h2 id="exports">Exports (10)</h2>
+<section class="symbol-entry" id="s-createnativerapierloader">
+<div class="symbol-head"><span class="symbol-name">createNativeRapierLoader</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;M&gt;(label: string, loadBinding: () =&gt; Promise&lt;{ initialize(host: PhysicsWasmHost): Promise&lt;M&gt;; }&gt;) =&gt; { initialize(host: PhysicsWasmHost): Promise&lt;M | PhysicsError&gt;; load(): Promise&lt;M | PhysicsError&gt;…</div>
+</section>
+<section class="symbol-entry" id="s-definephysicsstepsystem">
+<div class="symbol-head"><span class="symbol-name">definePhysicsStepSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: string, after: System&lt;readonly []&gt;, simulationSet: SystemSet, runIf: (world: World) =&gt; boolean, getWorld: (world: World) =&gt; { step(dt: number): void; } | undefined) =&gt; System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-physics-dt-max">
+<div class="symbol-head"><span class="symbol-name">PHYSICS_DT_MAX</span><span class="badge">const</span></div>
+<div class="symbol-sig">0.1</div>
+<p>dt upper bound (plan-strategy D-4): skip step if dt exceeds this.</p>
+</section>
+<section class="symbol-entry" id="s-physicsrigidbodyconfig">
+<div class="symbol-head"><span class="symbol-name">PhysicsRigidBodyConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PhysicsRigidBodyConfig { type; mass; linearDamping; angularDamping; gravityScale; ccdEnabled; canSleep?; lockRotation?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mass</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>linearDamping</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>angularDamping</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gravityScale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>ccdEnabled</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>canSleep</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>lockRotation</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>translationAxes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>rotationAxes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>additionalSolverIterations</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rapierbodytypefromstring">
+<div class="symbol-head"><span class="symbol-name">rapierBodyTypeFromString</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rapier: RapierBodyTypes, type: RigidBodyType) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-rapierbodytypetostring">
+<div class="symbol-head"><span class="symbol-name">rapierBodyTypeToString</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rapier: RapierBodyTypes, type: number) =&gt; RigidBodyType</div>
+</section>
+<section class="symbol-entry" id="s-rapiercharactercontrollers">
+<div class="symbol-head"><span class="symbol-name">RapierCharacterControllers</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RapierCharacterControllers { create(), configure(), reconcile(), removeFrom(), clear(), states() }</div>
+<p>The world is supplied at use time because worker snapshot acceptance replaces the native world.</p>
+</section>
+<section class="symbol-entry" id="s-registerrapiersystems">
+<div class="symbol-head"><span class="symbol-name">registerRapierSystems</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, physicsSet: SystemSet, registerComponents: (world: World) =&gt; () =&gt; void, systems: readonly System&lt;readonly []&gt;[], getWorld: (world: World) =&gt; { setMoveContext(world: World, transform: …</div>
+</section>
+<section class="symbol-entry" id="s-requirecharacterbody">
+<div class="symbol-head"><span class="symbol-name">requireCharacterBody</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;B extends { numColliders(): number; bodyType(): number; }&gt;(entity: number, body: B | null | undefined, rapier: RapierBodyTypes) =&gt; B</div>
+</section>
+<section class="symbol-entry" id="s-static-rigid-body-defaults">
+<div class="symbol-head"><span class="symbol-name">STATIC_RIGID_BODY_DEFAULTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">PhysicsRigidBodyConfig</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

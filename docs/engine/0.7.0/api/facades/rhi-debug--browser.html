@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi-debug/browser — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/rhi-debug--browser.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>rhi-debug/browser</span></nav>
+      <h1>@forgeax/engine/rhi-debug/browser</h1>
+      <p class="summary">5 public exports (game tier) — Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi-debug--browser.md">Copy Markdown</button>
+  <a class="pill-btn" href="rhi-debug--browser.md">View .md</a>
+</div>
+      <div class="body">
+<p>Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi-debug/browser';</code></pre>
+<h2 id="exports">Exports (5)</h2>
+<section class="symbol-entry" id="s-browserartifactref">
+<div class="symbol-head"><span class="symbol-name">BrowserArtifactRef</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserArtifactRef = Pick&lt;RawTapeArtifactRef, &#39;kind&#39; | &#39;digest&#39;&gt; &amp; Partial&lt;RawTapeArtifactRef&gt;</div>
+</section>
+<section class="symbol-entry" id="s-browsercaptureerror">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserCaptureError = | { readonly code: &#39;browser-capture-transport-unavailable&#39;; readonly expected: string; readonly hint: string; readonly detail: { readonly endpoint: string; readonly stage: …</div>
+</section>
+<section class="symbol-entry" id="s-browsercaptureoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureOptions { endpoint?; runId?; signal?; chunkBytes?; chunkAttempts? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>runId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>chunkBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>chunkAttempts</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browseruploadstage">
+<div class="symbol-head"><span class="symbol-name">BrowserUploadStage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserUploadStage = &#39;status&#39; | &#39;chunk&#39; | &#39;commit&#39;</div>
+</section>
+<section class="symbol-entry" id="s-uploadtape">
+<div class="symbol-head"><span class="symbol-name">uploadTape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Pick&lt;TapeArtifact, &quot;byteLength&quot; | &quot;chunks&quot;&gt;, options?: BrowserCaptureOptions) =&gt; Promise&lt;Result&lt;BrowserArtifactRef, BrowserCaptureError&gt;&gt;</div>
+<p>Resumable chunked upload.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

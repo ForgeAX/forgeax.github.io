@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/preview — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/preview.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>preview</span></nav>
+      <h1>@forgeax/engine/preview</h1>
+      <p class="summary">93 public exports (game tier) — Focused Engine preview host capability and typed binding primitives.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="preview.md">Copy Markdown</button>
+  <a class="pill-btn" href="preview.md">View .md</a>
+</div>
+      <div class="body">
+<p>Focused Engine preview host capability and typed binding primitives.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/preview';</code></pre>
+<h2 id="exports">Exports (93)</h2>
+<section class="symbol-entry" id="s-atomicpreviewpublisher">
+<div class="symbol-head"><span class="symbol-name">AtomicPreviewPublisher</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AtomicPreviewPublisher { stage; publish; discard; published }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>yes</td><td><code>(manifest: PreviewArtifactManifest) =&gt; void</code></td></tr>
+<tr><td><code>publish</code></td><td>yes</td><td><code>( requiredRoles: readonly PreviewArtifactRole[], ) =&gt; PreviewArtifactManifestValidation</code></td></tr>
+<tr><td><code>discard</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>published</code></td><td>yes</td><td><code>() =&gt; PreviewArtifactManifest | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindpreviewhost">
+<div class="symbol-head"><span class="symbol-name">bindPreviewHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(plugin: Plugin, host: PreviewHost) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-canonicalkitreceipt">
+<div class="symbol-head"><span class="symbol-name">CanonicalKitReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CanonicalKitReceipt { schemaVersion; producer; source; recipe; cooked; package; transport }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>producer</code></td><td>yes</td><td><code>&#39;packages/preview/scripts/build-canonical-kit.mjs&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>{ readonly sourceKey: string; readonly guid: string; readonly digest: string; readonly metaDigest: …</code></td></tr>
+<tr><td><code>recipe</code></td><td>yes</td><td><code>{ readonly digest: string; readonly value: { readonly schemaVersion: &#39;1.0.0&#39;; readonly rig: &#39;handle…</code></td></tr>
+<tr><td><code>cooked</code></td><td>yes</td><td><code>{ readonly importer: &#39;image&#39;; readonly kind: &#39;equirect&#39;; readonly sourceDigest: string; readonly me…</code></td></tr>
+<tr><td><code>package</code></td><td>yes</td><td><code>{ readonly name: &#39;@forgeax/engine-preview&#39;; readonly root: &#39;assets/canonical-kit&#39;; }</code></td></tr>
+<tr><td><code>transport</code></td><td>yes</td><td><code>{ readonly dev: &#39;pluginPack&#39;; readonly build: &#39;pluginPack&#39;; readonly sdk: &#39;files/assets/canonical-k…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-canonicalkitreceiptvalidation">
+<div class="symbol-head"><span class="symbol-name">CanonicalKitReceiptValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CanonicalKitReceiptValidation = | { readonly ok: true; readonly value: CanonicalKitReceipt } | { readonly ok: false; readonly error: { readonly code: &#39;preview-kit-receipt-invalid&#39;; readonly expe…</div>
+</section>
+<section class="symbol-entry" id="s-canonicalpresentation">
+<div class="symbol-head"><span class="symbol-name">canonicalPresentation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: PreviewSubjectKind) =&gt; PreviewPresentation</div>
+</section>
+<section class="symbol-entry" id="s-canonicalpreviewrecipe">
+<div class="symbol-head"><span class="symbol-name">CanonicalPreviewRecipe</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CanonicalPreviewRecipe { schemaVersion; rig; environment; skybox; skylight; directionalLight; stage; camera, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>rig</code></td><td>yes</td><td><code>| Extract&lt;PreviewPresentation, { readonly kind: &#39;lit-asset&#39; }&gt;[&#39;geometry&#39;] | &#39;asset-quad&#39;</code></td></tr>
+<tr><td><code>environment</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;black&#39;</code></td></tr>
+<tr><td><code>skybox</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>skylight</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>directionalLight</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>stage</code></td><td>yes</td><td><code>&#39;neutral-material-checker-unlit&#39; | &#39;texture-unlit-black&#39;</code></td></tr>
+<tr><td><code>camera</code></td><td>yes</td><td><code>&#39;bounds-derived&#39; | &#39;texture-orthographic&#39;</code></td></tr>
+<tr><td><code>recipeDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createatomicpreviewpublisher">
+<div class="symbol-head"><span class="symbol-name">createAtomicPreviewPublisher</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; AtomicPreviewPublisher</div>
+<p>In-memory atomic boundary shared by Browser, Dawn, and visible carriers.</p>
+</section>
+<section class="symbol-entry" id="s-createcanonicalpreviewrecipe">
+<div class="symbol-head"><span class="symbol-name">createCanonicalPreviewRecipe</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: PreviewSubjectKind) =&gt; CanonicalPreviewRecipe</div>
+</section>
+<section class="symbol-entry" id="s-creatematerialpreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createMaterialPreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runner?: PreviewDomainRunner&lt;MaterialPreviewRequest, MaterialPreviewReport&gt;) =&gt; ToolContribution&lt;MaterialPreviewRequest, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createmeshpreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createMeshPreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runner?: PreviewDomainRunner&lt;MeshPreviewRequest, MeshPreviewReport&gt;) =&gt; ToolContribution&lt;MeshPreviewRequest, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">createPreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest) =&gt; PreviewArtifactManifest</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewhost">
+<div class="symbol-head"><span class="symbol-name">createPreviewHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: PreviewHostMechanisms) =&gt; PreviewHost</div>
+</section>
+<section class="symbol-entry" id="s-createresourcepreviewreport">
+<div class="symbol-head"><span class="symbol-name">createResourcePreviewReport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Omit&lt;ResourcePreviewReport, &quot;mediaType&quot; | &quot;schemaVersion&quot;&gt;) =&gt; ResourcePreviewReport</div>
+</section>
+<section class="symbol-entry" id="s-createtexturepreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createTexturePreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runner?: PreviewDomainRunner&lt;TexturePreviewRequest, TexturePreviewReport&gt;) =&gt; ToolContribution&lt;TexturePreviewRequest, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createtextureviewmaterial">
+<div class="symbol-head"><span class="symbol-name">createTextureViewMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(dimension: TextureAsset[&quot;shape&quot;][&quot;viewDimension&quot;]) =&gt; MaterialAsset</div>
+<p>Shared by the build-time shader contract and the preview&#39;s runtime material.</p>
+</section>
+<section class="symbol-entry" id="s-createvfxpreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createVfxPreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runner?: PreviewDomainRunner&lt;VfxPreviewRequest, VfxPreviewReport&gt;) =&gt; ToolContribution&lt;VfxPreviewRequest, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-describeresourcepreviewfailure">
+<div class="symbol-head"><span class="symbol-name">describeResourcePreviewFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(failure: ToolRuntimeError) =&gt; ResourcePreviewRecovery | undefined</div>
+</section>
+<section class="symbol-entry" id="s-describetextureview">
+<div class="symbol-head"><span class="symbol-name">describeTextureView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: SampledTextureAsset | EquirectAsset) =&gt; TextureViewInfo</div>
+</section>
+<section class="symbol-entry" id="s-evaluatematerialoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateMaterialOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatemeshoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateMeshOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MeshOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatetextureoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateTextureOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: TextureOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatevfxoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateVfxOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-failedprevieworacle">
+<div class="symbol-head"><span class="symbol-name">failedPreviewOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly drawCalls?: number; readonly dispatches?: number; readonly rendererHealthy?: boolean; readonly detail: Record&lt;string, string | number | boolean&gt;; }) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-isresourcepreviewsize">
+<div class="symbol-head"><span class="symbol-name">isResourcePreviewSize</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is number</div>
+</section>
+<section class="symbol-entry" id="s-materialbinding">
+<div class="symbol-head"><span class="symbol-name">MaterialBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialBinding { guid; programDigest; bindings }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>programDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialoracleinput">
+<div class="symbol-head"><span class="symbol-name">MaterialOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly program: string; readonly pass: string; readonly binding…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>MaterialOracleInput[&#39;requested&#39;] &amp; { readonly rendererHealthy: boolean; readonly drawCalls: number;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialpreviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">materialPreviewDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ id: string; title: string; summary: string; realm: &quot;engine&quot;; argsSchema: ToolSchema&lt;MaterialPreviewRequest&gt;; resultSchema: ToolSchema&lt;unknown&gt;; evidence: readonly (&quot;rhi-tape&quot; | &quot;profile-capture&quot; | …</div>
+</section>
+<section class="symbol-entry" id="s-materialpreviewreport">
+<div class="symbol-head"><span class="symbol-name">MaterialPreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPreviewReport { kind; bindingGuid; programDigest; backgroundNonBlackPixels; subjectNonBlackPixels; presentation }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;material&#39;</code></td></tr>
+<tr><td><code>bindingGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>programDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>backgroundNonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>subjectNonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>presentation</code></td><td>yes</td><td><code>&#39;sphere-studio&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialpreviewrequest">
+<div class="symbol-head"><span class="symbol-name">MaterialPreviewRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPreviewRequest { subject; snapshot; binding }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>MaterialBinding</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshaabb">
+<div class="symbol-head"><span class="symbol-name">MeshAabb</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshAabb { min; max }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>max</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbinding">
+<div class="symbol-head"><span class="symbol-name">MeshBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBinding { guid; vertexDigest; indexDigest; submeshes; aabb }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>vertexDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>indexDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>submeshes</code></td><td>yes</td><td><code>readonly MeshSubmeshBinding[]</code></td></tr>
+<tr><td><code>aabb</code></td><td>yes</td><td><code>MeshAabb</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshoracleinput">
+<div class="symbol-head"><span class="symbol-name">MeshOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly vertexDigest: string; readonly indexDigest: string; read…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>MeshOracleInput[&#39;requested&#39;] &amp; { readonly rendererHealthy: boolean; readonly drawCalls: number; rea…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshpreviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">meshPreviewDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ id: string; title: string; summary: string; realm: &quot;engine&quot;; argsSchema: ToolSchema&lt;MeshPreviewRequest&gt;; resultSchema: ToolSchema&lt;unknown&gt;; evidence: readonly (&quot;rhi-tape&quot; | &quot;profile-capture&quot; | &quot;png…</div>
+</section>
+<section class="symbol-entry" id="s-meshpreviewreport">
+<div class="symbol-head"><span class="symbol-name">MeshPreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPreviewReport { kind; bindingGuid; submeshCount; expectedSubmeshCount; vertexCount; indexCount; framing }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;mesh&#39;</code></td></tr>
+<tr><td><code>bindingGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>submeshCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>expectedSubmeshCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>framing</code></td><td>yes</td><td><code>&#39;aabb&#39; | &#39;inverted-aabb&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshpreviewrequest">
+<div class="symbol-head"><span class="symbol-name">MeshPreviewRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPreviewRequest { subject; snapshot; binding }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>MeshBinding</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsubmeshbinding">
+<div class="symbol-head"><span class="symbol-name">MeshSubmeshBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshSubmeshBinding { id; vertexCount; indexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativepreviewplugin">
+<div class="symbol-head"><span class="symbol-name">NativePreviewPlugin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePreviewPlugin { name; inject }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>inject</code></td><td>yes</td><td><code>string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passedprevieworacle">
+<div class="symbol-head"><span class="symbol-name">passedPreviewOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly drawCalls: number; readonly dispatches?: number; readonly detail: Record&lt;string, string | number | boolean&gt;; }) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactidentity">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactIdentity { runId; snapshotDigest; subjectDigest; presentationDigest; captureId; frameId }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshotDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>subjectDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>presentationDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactkind">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactKind = (typeof PREVIEW_ROLE_KINDS)[PreviewArtifactRole]</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifest { schemaVersion; identity; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>PreviewArtifactIdentity</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly PreviewArtifactManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestentry">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifestEntry { kind; role; mediaType; derivedFrom }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>PreviewArtifactKind</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>PreviewArtifactRole</code></td></tr>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>derivedFrom</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestvalidation">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactManifestValidation = | { readonly ok: true; readonly value: PreviewArtifactManifest } | { readonly ok: false; readonly error: ReturnType&lt;typeof artifactManifestError&gt; }</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactrole">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactRole = keyof typeof PREVIEW_ROLE_KINDS</div>
+</section>
+<section class="symbol-entry" id="s-previewassetbinding">
+<div class="symbol-head"><span class="symbol-name">PreviewAssetBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewAssetBinding { guid; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewcapture">
+<div class="symbol-head"><span class="symbol-name">PreviewCapture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewCapture { digest; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewcleanuperror">
+<div class="symbol-head"><span class="symbol-name">PreviewCleanupError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class PreviewCleanupError</div>
+</section>
+<section class="symbol-entry" id="s-previewframeinput">
+<div class="symbol-head"><span class="symbol-name">PreviewFrameInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewFrameInput { frame; deltaSeconds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frame</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhost">
+<div class="symbol-head"><span class="symbol-name">PreviewHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHost { withSession }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>withSession</code></td><td>yes</td><td><code>&lt;T&gt;( execute: (mechanisms: PreviewHostMechanisms) =&gt; Promise&lt;T&gt;, ) =&gt; Promise&lt;T&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostadapter">
+<div class="symbol-head"><span class="symbol-name">PreviewHostAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostAdapter { open }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>open</code></td><td>yes</td><td><code>(request: PreviewHostRequest) =&gt; PreviewHostSession | Promise&lt;PreviewHostSession&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostcapability">
+<div class="symbol-head"><span class="symbol-name">previewHostCapability</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolCapability&lt;PreviewHost&gt;</div>
+</section>
+<section class="symbol-entry" id="s-previewhostmechanisms">
+<div class="symbol-head"><span class="symbol-name">PreviewHostMechanisms</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostMechanisms { runId; snapshot; projectRoot; backend; signal; subject?; renderer?; artifacts? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>projectRoot</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;webgpu&#39;</code></td></tr>
+<tr><td><code>signal</code></td><td>yes</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>subject</code></td><td>no</td><td><code>{ readonly guid: string; readonly asset: Readonly&lt;Record&lt;string, unknown&gt;&gt;; readonly digest?: strin…</code></td></tr>
+<tr><td><code>renderer</code></td><td>no</td><td><code>PreviewRenderRuntime</code></td></tr>
+<tr><td><code>artifacts</code></td><td>no</td><td><code>readonly ArtifactRef[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostplugin">
+<div class="symbol-head"><span class="symbol-name">previewHostPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: PreviewHost) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-previewhostrequest">
+<div class="symbol-head"><span class="symbol-name">PreviewHostRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostRequest { subject; snapshot }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostsession">
+<div class="symbol-head"><span class="symbol-name">PreviewHostSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostSession { subject; snapshot; loadAsset; frame; capture; census; dispose }</div>
+<p>The only resource surface exposed to a preview contribution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>loadAsset</code></td><td>yes</td><td><code>(guid: string) =&gt; Promise&lt;PreviewAssetBinding&gt;</code></td></tr>
+<tr><td><code>frame</code></td><td>yes</td><td><code>(input: PreviewFrameInput) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>capture</code></td><td>yes</td><td><code>() =&gt; Promise&lt;PreviewCapture &amp; { readonly artifact?: ArtifactRef }&gt;</code></td></tr>
+<tr><td><code>census</code></td><td>yes</td><td><code>() =&gt; ToolCleanupCensus</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previeworacle">
+<div class="symbol-head"><span class="symbol-name">PreviewOracle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewOracle = | { readonly status: &#39;passed&#39;; readonly subjectBound: true; readonly drawCalls: number; readonly dispatches: number; readonly rendererHealthy: true; readonly detail: Record&lt;strin…</div>
+</section>
+<section class="symbol-entry" id="s-previeworaclestatus">
+<div class="symbol-head"><span class="symbol-name">PreviewOracleStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewOracleStatus = PreviewOracle[&#39;status&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-previewpresentation">
+<div class="symbol-head"><span class="symbol-name">PreviewPresentation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewPresentation = | { readonly kind: &#39;lit-asset&#39;; readonly geometry: &#39;handle-sphere&#39; | &#39;asset-mesh&#39;; readonly skylight: &#39;engine-canonical&#39;; readonly directionalLight: &#39;engine-canonical&#39;; rea…</div>
+</section>
+<section class="symbol-entry" id="s-previewrenderruntime">
+<div class="symbol-head"><span class="symbol-name">PreviewRenderRuntime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewRenderRuntime { rendererReady; worldReady; drawCalls; nonBlackPixels; observation?; vfx?; texture? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rendererReady</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>worldReady</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>drawCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>observation</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string | number | boolean | readonly number[]&gt;&gt;</code></td></tr>
+<tr><td><code>vfx</code></td><td>no</td><td><code>{ readonly dispatches: number; readonly indirectDraws: number; readonly subjectOutputs: number; }</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>{ readonly drawCalls: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewruntimeunavailable">
+<div class="symbol-head"><span class="symbol-name">previewRuntimeUnavailable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(subject: ToolSubjectRef, snapshot: SnapshotRef, domain: string) =&gt; { readonly ok: false; readonly error: ToolDomainFailure; }</div>
+<p>The default contribution is deliberately fail-closed.</p>
+</section>
+<section class="symbol-entry" id="s-previewsubject">
+<div class="symbol-head"><span class="symbol-name">PreviewSubject</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewSubject = | { readonly kind: &#39;material&#39;; readonly guid: string; readonly digest: string } | { readonly kind: &#39;mesh&#39;; readonly guid: string; readonly digest: string } | { readonly kind: &#39;v…</div>
+</section>
+<section class="symbol-entry" id="s-previewsubjectkind">
+<div class="symbol-head"><span class="symbol-name">PreviewSubjectKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewSubjectKind = PreviewSubject[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-previewthumbnailinput">
+<div class="symbol-head"><span class="symbol-name">previewThumbnailInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: ReadonlyMap&lt;string, CatalogEntry&gt;, guid: string) =&gt; string | undefined</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-default-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_DEFAULT_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">512</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-max-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_MAX_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">4096</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-min-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_MIN_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewargs">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewArgs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewArgs { guid; size? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>size</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewfailure">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewFailure { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>ResourcePreviewFailureCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, JsonValue&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewfailurecode">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewFailureCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourcePreviewFailureCode = | &#39;resource-preview-kind-mismatch&#39; | &#39;resource-preview-subject-invalid&#39; | &#39;resource-preview-oracle-failed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewrecovery">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewRecovery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewRecovery { failure; suggestedOperation?; actions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>failure</code></td><td>yes</td><td><code>ResourcePreviewFailure</code></td></tr>
+<tr><td><code>suggestedOperation</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>actions</code></td><td>yes</td><td><code>readonly ToolRecoveryAction[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewreport">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewReport { mediaType; schemaVersion; runId; snapshot; subject; presentation; oracle; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>&#39;application/vnd.forgeax.resource-preview+json&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>subject</code></td><td>yes</td><td><code>PreviewSubject</code></td></tr>
+<tr><td><code>presentation</code></td><td>yes</td><td><code>PreviewPresentation</code></td></tr>
+<tr><td><code>oracle</code></td><td>yes</td><td><code>PreviewOracle</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly PreviewArtifactManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturebinding">
+<div class="symbol-head"><span class="symbol-name">TextureBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureBinding { guid; width; height; format; colorSpace; alpha; mipLevels; channels }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>TextureColorSpace</code></td></tr>
+<tr><td><code>alpha</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mipLevels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturecolorspace">
+<div class="symbol-head"><span class="symbol-name">TextureColorSpace</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureColorSpace = &#39;linear&#39; | &#39;srgb&#39; | &#39;hdr&#39;</div>
+</section>
+<section class="symbol-entry" id="s-textureoracleinput">
+<div class="symbol-head"><span class="symbol-name">TextureOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly boundDigest: string; readonly dimensions: readonly [numb…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>TextureOracleInput[&#39;requested&#39;] &amp; { readonly rendererHealthy: boolean; readonly drawCalls: number; …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">texturePreviewDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ id: string; title: string; summary: string; realm: &quot;engine&quot;; argsSchema: ToolSchema&lt;TexturePreviewRequest&gt;; resultSchema: ToolSchema&lt;unknown&gt;; evidence: readonly (&quot;rhi-tape&quot; | &quot;profile-capture&quot; | &quot;…</div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewreport">
+<div class="symbol-head"><span class="symbol-name">TexturePreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePreviewReport { kind; bindingGuid; width; height; format; colorSpace; alpha; mipLevels, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39;</code></td></tr>
+<tr><td><code>bindingGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>TextureColorSpace</code></td></tr>
+<tr><td><code>alpha</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mipLevels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>aspectRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>checkerPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>subjectNonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewrequest">
+<div class="symbol-head"><span class="symbol-name">TexturePreviewRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePreviewRequest { subject; snapshot; binding }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>TextureBinding</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewcontrol">
+<div class="symbol-head"><span class="symbol-name">TextureViewControl</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewControl { get; set }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>get</code></td><td>yes</td><td><code>() =&gt; TextureViewInfo | Promise&lt;TextureViewInfo&gt;</code></td></tr>
+<tr><td><code>set</code></td><td>yes</td><td><code>(options: unknown) =&gt; TextureViewInfo | Promise&lt;TextureViewInfo&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewinfo">
+<div class="symbol-head"><span class="symbol-name">TextureViewInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewInfo { kind; dimension; width; height; depth; format; colorSpace; mipCount, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39; | &#39;gpu-texture&#39; | &#39;equirect&#39;</code></td></tr>
+<tr><td><code>dimension</code></td><td>yes</td><td><code>TextureAsset[&#39;shape&#39;][&#39;viewDimension&#39;]</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>depth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mipCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourceBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>options</code></td><td>yes</td><td><code>TextureViewOptions</code></td></tr>
+<tr><td><code>generator</code></td><td>no</td><td><code>{ readonly guid: string; readonly outputs: readonly string[]; readonly status?: string; readonly er…</code></td></tr>
+<tr><td><code>storage</code></td><td>no</td><td><code>&#39;gpu-generated&#39; | &#39;bytes&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewoptions">
+<div class="symbol-head"><span class="symbol-name">TextureViewOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewOptions { output?; channels; mip; layer; projection; face; exposure; filter, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>output</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>readonly [boolean, boolean, boolean, boolean]</code></td></tr>
+<tr><td><code>mip</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>layer</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>projection</code></td><td>yes</td><td><code>&#39;flat&#39; | &#39;environment&#39; | &#39;cross&#39; | &#39;face&#39; | &#39;atlas&#39; | &#39;volume&#39;</code></td></tr>
+<tr><td><code>face</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>exposure</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>filter</code></td><td>yes</td><td><code>&#39;nearest&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>background</code></td><td>yes</td><td><code>&#39;checker&#39; | &#39;black&#39; | &#39;white&#39; | &#39;transparent&#39;</code></td></tr>
+<tr><td><code>desaturate</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>zoom</code></td><td>yes</td><td><code>&#39;fit&#39; | number</code></td></tr>
+<tr><td><code>pan</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>rotation</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewsource">
+<div class="symbol-head"><span class="symbol-name">textureViewSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (asset: EquirectAsset): TextureAsset; (asset: TextureAsset): TextureAsset; (asset: GpuTextureAsset): GpuTextureAsset; (asset: SampledTextureAsset | EquirectAsset): SampledTextureAsset; }</div>
+</section>
+<section class="symbol-entry" id="s-thumbnail-preview">
+<div class="symbol-head"><span class="symbol-name">THUMBNAIL_PREVIEW</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly size: 128; readonly background: &quot;transparent&quot;; readonly textureChannels: readonly [true, true, true, true]; readonly lighting: &quot;neutral&quot;; readonly antialias: 0; readonly bloom: 0; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-validatecanonicalkitreceipt">
+<div class="symbol-head"><span class="symbol-name">validateCanonicalKitReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; CanonicalKitReceiptValidation</div>
+</section>
+<section class="symbol-entry" id="s-validatepreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">validatePreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest, requiredRoles: readonly PreviewArtifactRole[]) =&gt; PreviewArtifactManifestValidation</div>
+</section>
+<section class="symbol-entry" id="s-validatetextureviewoptions">
+<div class="symbol-head"><span class="symbol-name">validateTextureViewOptions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(info: TextureViewInfo, input: unknown) =&gt; TextureViewOptions</div>
+</section>
+<section class="symbol-entry" id="s-vfxbinding">
+<div class="symbol-head"><span class="symbol-name">VfxBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxBinding { guid; effectDigest }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>effectDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdeterministicdigest">
+<div class="symbol-head"><span class="symbol-name">vfxDeterministicDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: VfxPreviewRequest) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-vfxoracleinput">
+<div class="symbol-head"><span class="symbol-name">VfxOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly programFingerprint: string; readonly emitterDigest: stri…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>VfxOracleInput[&#39;requested&#39;] &amp; { readonly rendererHealthy: boolean; readonly dispatches: number; rea…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxpreviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">vfxPreviewDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ id: string; title: string; summary: string; realm: &quot;engine&quot;; argsSchema: ToolSchema&lt;VfxPreviewRequest&gt;; resultSchema: ToolSchema&lt;unknown&gt;; evidence: readonly (&quot;rhi-tape&quot; | &quot;profile-capture&quot; | &quot;png&quot;…</div>
+</section>
+<section class="symbol-entry" id="s-vfxpreviewreport">
+<div class="symbol-head"><span class="symbol-name">VfxPreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxPreviewReport { kind; bindingGuid; seed; deltaSeconds; frames; computeSteps; drawCalls; subjectOutputDigest, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;vfx&#39;</code></td></tr>
+<tr><td><code>bindingGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>frames</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>computeSteps</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>drawCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>subjectOutputDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>deterministicDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureNonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxpreviewrequest">
+<div class="symbol-head"><span class="symbol-name">VfxPreviewRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxPreviewRequest { subject; snapshot; binding; simulation }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>VfxBinding</code></td></tr>
+<tr><td><code>simulation</code></td><td>yes</td><td><code>VfxSimulationInput</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxsimulationinput">
+<div class="symbol-head"><span class="symbol-name">VfxSimulationInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxSimulationInput { seed; deltaSeconds; frames }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>seed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>frames</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-withpreviewsession">
+<div class="symbol-head"><span class="symbol-name">withPreviewSession</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TResult&gt;(adapter: PreviewHostAdapter, request: PreviewHostRequest, run: (session: PreviewHostSession) =&gt; TResult | Promise&lt;TResult&gt;) =&gt; Promise&lt;{ readonly value: TResult; readonly cleanup: ToolClean…</div>
+<p>Open, use and dispose one adapter-owned resource lease.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/host/transport — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/host--transport.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>host/transport</span></nav>
+      <h1>@forgeax/engine/host/transport</h1>
+      <p class="summary">17 public exports (game tier) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="host--transport.md">Copy Markdown</button>
+  <a class="pill-btn" href="host--transport.md">View .md</a>
+</div>
+      <div class="body">
+<p>Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/host/transport';</code></pre>
+<h2 id="exports">Exports (17)</h2>
+<section class="symbol-entry" id="s-attachhostwebsocketserver">
+<div class="symbol-head"><span class="symbol-name">attachHostWebSocketServer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(socket: HostSocketLike, server: HostTransportServer, options?: HostTransportConnectOptions) =&gt; () =&gt; void</div>
+<p>Attach one accepted process-side socket to an Engine host transport server.</p>
+</section>
+<section class="symbol-entry" id="s-connecthostwebsocket">
+<div class="symbol-head"><span class="symbol-name">connectHostWebSocket</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string) =&gt; Promise&lt;HostTransportClient&gt;</div>
+<p>Open a browser-native WebSocket and install the typed host client.</p>
+</section>
+<section class="symbol-entry" id="s-createhosttransport">
+<div class="symbol-head"><span class="symbol-name">createHostTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; HostTransportServer</div>
+<p>Create the small typed transport seam used by host plugins.</p>
+</section>
+<section class="symbol-entry" id="s-createhostwebsocketclient">
+<div class="symbol-head"><span class="symbol-name">createHostWebSocketClient</span><span class="badge">function</span></div>
+<div class="symbol-sig">(socket: HostSocketLike) =&gt; Promise&lt;HostTransportClient&gt;</div>
+<p>Connect one browser WebSocket (or an already-open Node `ws`) to a host server.</p>
+</section>
+<section class="symbol-entry" id="s-host-activation-report-service">
+<div class="symbol-head"><span class="symbol-name">HOST_ACTIVATION_REPORT_SERVICE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;host/assembly.report&quot;</div>
+</section>
+<section class="symbol-entry" id="s-host-assembly-changed-topic">
+<div class="symbol-head"><span class="symbol-name">HOST_ASSEMBLY_CHANGED_TOPIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;host/assembly.changed&quot;</div>
+</section>
+<section class="symbol-entry" id="s-host-assembly-service">
+<div class="symbol-head"><span class="symbol-name">HOST_ASSEMBLY_SERVICE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;host/assembly.get&quot;</div>
+</section>
+<section class="symbol-entry" id="s-hostcalleridentity">
+<div class="symbol-head"><span class="symbol-name">HostCallerIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostCallerIdentity { connectionId; capability; kind; sourceId?; sourceGeneration? }</div>
+<p>Trusted identity created by the Host for one accepted connection.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>connectionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>capability</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;in-process&#39; | &#39;websocket&#39; | &#39;cli&#39; | &#39;frontend&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>sourceId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostpublishoptions">
+<div class="symbol-head"><span class="symbol-name">HostPublishOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostPublishOptions { excludeConnectionIds?; connectionId? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>excludeConnectionIds</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>connectionId</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostrequestoptions">
+<div class="symbol-head"><span class="symbol-name">HostRequestOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostRequestOptions { signal?; generation? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostservicehandler">
+<div class="symbol-head"><span class="symbol-name">HostServiceHandler</span><span class="badge">type</span></div>
+<div class="symbol-sig">type HostServiceHandler = ( request: HostServiceRequest&lt;TPayload&gt;, ) =&gt; Promise&lt;TResult&gt; | TResult</div>
+</section>
+<section class="symbol-entry" id="s-hostservicerequest">
+<div class="symbol-head"><span class="symbol-name">HostServiceRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostServiceRequest { service; payload; generation; signal; caller }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>service</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>yes</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>caller</code></td><td>yes</td><td><code>HostCallerIdentity</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostservicesnapshot">
+<div class="symbol-head"><span class="symbol-name">HostServiceSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostServiceSnapshot { service; generation }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>service</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostsocketlike">
+<div class="symbol-head"><span class="symbol-name">HostSocketLike</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostSocketLike { readyState?; send; close; addEventListener?; removeEventListener?; on?; off? }</div>
+<p>Minimal socket shape shared by browser WebSocket and Node `ws` instances.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>readyState</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>send</code></td><td>yes</td><td><code>(data: string) =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>(code?: number, reason?: string) =&gt; void</code></td></tr>
+<tr><td><code>addEventListener</code></td><td>no</td><td><code>(type: string, listener: (...args: unknown[]) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>removeEventListener</code></td><td>no</td><td><code>(type: string, listener: (...args: unknown[]) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>on</code></td><td>no</td><td><code>(type: string, listener: (...args: unknown[]) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>off</code></td><td>no</td><td><code>(type: string, listener: (...args: unknown[]) =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hosttransportclient">
+<div class="symbol-head"><span class="symbol-name">HostTransportClient</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostTransportClient { connected; generation; caller; request; subscribe; onDisconnect; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>connected</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>caller</code></td><td>yes</td><td><code>HostCallerIdentity</code></td></tr>
+<tr><td><code>request</code></td><td>yes</td><td><code>(service: string, payload: TPayload, options?: HostRequestOptions) =&gt; Promise&lt;TResult&gt;</code></td></tr>
+<tr><td><code>subscribe</code></td><td>yes</td><td><code>(topic: string, listener: (payload: T) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>onDisconnect</code></td><td>yes</td><td><code>(listener: (error: HostAssemblyError) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>(reason?: unknown) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hosttransportconnectoptions">
+<div class="symbol-head"><span class="symbol-name">HostTransportConnectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostTransportConnectOptions { kind?; sourceId?; sourceGeneration? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>no</td><td><code>HostCallerIdentity[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>sourceId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hosttransportserver">
+<div class="symbol-head"><span class="symbol-name">HostTransportServer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostTransportServer { connectedClients; isConnected; register; invalidate; snapshot; publish; connect; onClientConnect, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>connectedClients</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>isConnected</code></td><td>yes</td><td><code>(caller: HostCallerIdentity) =&gt; boolean</code></td></tr>
+<tr><td><code>register</code></td><td>yes</td><td><code>(service: string, handler: HostServiceHandler&lt;TPayload, TResult&gt;) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>invalidate</code></td><td>yes</td><td><code>(service: string) =&gt; void</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>(service: string) =&gt; HostServiceSnapshot | undefined</code></td></tr>
+<tr><td><code>publish</code></td><td>yes</td><td><code>(topic: string, payload: T, options?: HostPublishOptions) =&gt; void</code></td></tr>
+<tr><td><code>connect</code></td><td>yes</td><td><code>(options?: HostTransportConnectOptions) =&gt; HostTransportClient</code></td></tr>
+<tr><td><code>onClientConnect</code></td><td>yes</td><td><code>(listener: (caller: HostCallerIdentity) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>onClientDisconnect</code></td><td>yes</td><td><code>(listener: (caller: HostCallerIdentity) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>(reason?: unknown) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/app/configuration — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/app--configuration.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>app/configuration</span></nav>
+      <h1>@forgeax/engine/app/configuration</h1>
+      <p class="summary">17 public exports (game tier) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="app--configuration.md">Copy Markdown</button>
+  <a class="pill-btn" href="app--configuration.md">View .md</a>
+</div>
+      <div class="body">
+<p>Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/app/configuration';</code></pre>
+<h2 id="exports">Exports (17)</h2>
+<section class="symbol-entry" id="s-deviceprofiledefinition">
+<div class="symbol-head"><span class="symbol-name">DeviceProfileDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DeviceProfileDefinition { id; extends?; override?; match?; priority?; defaults?; settings?; constraints? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>extends</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>override</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>match</code></td><td>no</td><td><code>Partial&lt;HostDeviceFacts&gt;</code></td></tr>
+<tr><td><code>priority</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>defaults</code></td><td>no</td><td><code>{ readonly preset?: QualityLevel; readonly groups?: Partial&lt;QualityGroups&gt;; }</code></td></tr>
+<tr><td><code>settings</code></td><td>no</td><td><code>EngineSettings</code></td></tr>
+<tr><td><code>constraints</code></td><td>no</td><td><code>{ readonly maximumQuality?: Partial&lt;QualityGroups&gt; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineconfigurationdefinition">
+<div class="symbol-head"><span class="symbol-name">EngineConfigurationDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineConfigurationDefinition { schemaVersion?; settings?; quality?; deviceProfiles?; deviceProfile? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>no</td><td><code>1</code></td></tr>
+<tr><td><code>settings</code></td><td>no</td><td><code>EngineSettings</code></td></tr>
+<tr><td><code>quality</code></td><td>no</td><td><code>QualitySelection</code></td></tr>
+<tr><td><code>deviceProfiles</code></td><td>no</td><td><code>readonly DeviceProfileDefinition[]</code></td></tr>
+<tr><td><code>deviceProfile</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineconfigurationerror">
+<div class="symbol-head"><span class="symbol-name">EngineConfigurationError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineConfigurationError</div>
+<p>Configuration failures are data; producer failures retain their original cause.</p>
+</section>
+<section class="symbol-entry" id="s-engineconfigurationstore">
+<div class="symbol-head"><span class="symbol-name">EngineConfigurationStore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineConfigurationStore { read; write }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>yes</td><td><code>() =&gt; Promise&lt;QualitySelection | undefined&gt;</code></td></tr>
+<tr><td><code>write</code></td><td>yes</td><td><code>(selection: QualitySelection) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginesettings">
+<div class="symbol-head"><span class="symbol-name">EngineSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineSettings { presentation?; execution?; assets?; audio?; simulation?; rendering? }</div>
+<p>Domain-owned constructor options, without native objects or callbacks.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>presentation</code></td><td>no</td><td><code>{ readonly canvasPixelRatio?: number; readonly outputColorSpace?: OutputColorSpace; }</code></td></tr>
+<tr><td><code>execution</code></td><td>no</td><td><code>{ readonly workers?: ExecutionWorkersOptions; readonly taskWorkers?: number; readonly renderPipelin…</code></td></tr>
+<tr><td><code>assets</code></td><td>no</td><td><code>{ readonly assetBudgetBytes?: number }</code></td></tr>
+<tr><td><code>audio</code></td><td>no</td><td><code>{ readonly host?: HostAudioConsumerOptions; readonly publication?: { readonly maxPublishedBytes?: n…</code></td></tr>
+<tr><td><code>simulation</code></td><td>no</td><td><code>{ readonly time?: TimePolicy; readonly animation?: AnimationPlaybackOptions; readonly physics?: Pic…</code></td></tr>
+<tr><td><code>rendering</code></td><td>no</td><td><code>RenderingRequirements &amp; { readonly view?: { readonly maxRenderShortSide?: number }; readonly qualit…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginestartupplan">
+<div class="symbol-head"><span class="symbol-name">EngineStartupPlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineStartupPlan { schemaVersion; revision; facts; profileId; profileChain; settings; rendering; selection, … (+5) }</div>
+<p>Immutable construction intent.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>facts</code></td><td>yes</td><td><code>HostDeviceFacts</code></td></tr>
+<tr><td><code>profileId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>profileChain</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>settings</code></td><td>yes</td><td><code>EngineSettings</code></td></tr>
+<tr><td><code>rendering</code></td><td>yes</td><td><code>{ readonly profile: RenderProfile; readonly textureMipSkip: number }</code></td></tr>
+<tr><td><code>selection</code></td><td>yes</td><td><code>QualitySelection</code></td></tr>
+<tr><td><code>requestedGroups</code></td><td>yes</td><td><code>QualityGroups</code></td></tr>
+<tr><td><code>effectiveGroups</code></td><td>yes</td><td><code>QualityGroups</code></td></tr>
+<tr><td><code>preset</code></td><td>yes</td><td><code>QualityLevel | &#39;custom&#39;</code></td></tr>
+<tr><td><code>constraints</code></td><td>yes</td><td><code>readonly QualityConstraint[]</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostdevicefacts">
+<div class="symbol-head"><span class="symbol-name">HostDeviceFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostDeviceFacts { platform; runtime?; model? }</div>
+<p>Explicit Host observations; an absent model never matches a model rule.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>platform</code></td><td>yes</td><td><code>&#39;ios&#39; | &#39;android&#39; | &#39;macos&#39; | &#39;windows&#39; | &#39;linux&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>runtime</code></td><td>no</td><td><code>&#39;browser&#39; | &#39;wechat&#39; | &#39;native&#39;</code></td></tr>
+<tr><td><code>model</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quality-groups">
+<div class="symbol-head"><span class="symbol-name">QUALITY_GROUPS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;resolution&quot;, &quot;shadows&quot;, &quot;ambientOcclusion&quot;, &quot;reflections&quot;, &quot;globalIllumination&quot;, &quot;volumetrics&quot;, &quot;textures&quot;, &quot;shading&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-quality-levels">
+<div class="symbol-head"><span class="symbol-name">QUALITY_LEVELS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-qualityconstraint">
+<div class="symbol-head"><span class="symbol-name">QualityConstraint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QualityConstraint { group; requested; effective; profile }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>QualityGroup</code></td></tr>
+<tr><td><code>requested</code></td><td>yes</td><td><code>QualityLevel</code></td></tr>
+<tr><td><code>effective</code></td><td>yes</td><td><code>QualityLevel</code></td></tr>
+<tr><td><code>profile</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-qualitygroup">
+<div class="symbol-head"><span class="symbol-name">QualityGroup</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QualityGroup = (typeof QUALITY_GROUPS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-qualitygroups">
+<div class="symbol-head"><span class="symbol-name">QualityGroups</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QualityGroups = Readonly&lt;Record&lt;QualityGroup, QualityLevel&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-qualitylevel">
+<div class="symbol-head"><span class="symbol-name">QualityLevel</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QualityLevel = (typeof QUALITY_LEVELS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-qualitypreset">
+<div class="symbol-head"><span class="symbol-name">qualityPreset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(level: QualityLevel) =&gt; QualityGroups</div>
+</section>
+<section class="symbol-entry" id="s-qualityselection">
+<div class="symbol-head"><span class="symbol-name">QualitySelection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QualitySelection = { readonly base: | { readonly kind: &#39;device-default&#39; } | { readonly kind: &#39;preset&#39;; readonly preset: QualityLevel }; readonly groups?: Partial&lt;QualityGroups&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-resolveenginestartup">
+<div class="symbol-head"><span class="symbol-name">resolveEngineStartup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: unknown, facts: HostDeviceFacts, saved?: QualitySelection, revision?: number) =&gt; Result&lt;EngineStartupPlan, EngineConfigurationError&gt;</div>
+<p>Pure device/quality composition; no native object, environment read or global state.</p>
+</section>
+<section class="symbol-entry" id="s-withenginesettings">
+<div class="symbol-head"><span class="symbol-name">withEngineSettings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: EngineConfigurationDefinition, settings: EngineSettings) =&gt; EngineConfigurationDefinition</div>
+<p>Compose explicit Host overrides into project defaults before device resolution.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

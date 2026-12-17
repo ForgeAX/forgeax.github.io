@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/runtime.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>runtime</span></nav>
+      <h1>@forgeax/engine/runtime</h1>
+      <p class="summary">59 public exports (game tier) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime.md">Copy Markdown</button>
+  <a class="pill-btn" href="runtime.md">View .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime';</code></pre>
+<h2 id="exports">Exports (59)</h2>
+<section class="symbol-entry" id="s-acceptwaterscenezoneground">
+<div class="symbol-head"><span class="symbol-name">acceptWaterSceneZoneGround</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneGuid: string, generation: number) =&gt; Result&lt;boolean, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-acquirecanvascontext">
+<div class="symbol-head"><span class="symbol-name">acquireCanvasContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: RhiCanvasTarget) =&gt; Result&lt;RhiCanvasContext, RhiError&gt;</div>
+<p>Acquire a canvas rendering context from an HTMLCanvasElement (M3 / w15).</p>
+</section>
+<section class="symbol-entry" id="s-asseterror">
+<div class="symbol-head"><span class="symbol-name">AssetError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetError</div>
+<p>Structured asset error -- four-field surface (`.code` / `.expected` / `.hint` / `.message`) structurally parallel to `@forgeax/engine-rhi` `RhiError` + `@forgeax/engine-remote` `InspectorError` + `Met</p>
+</section>
+<section class="symbol-entry" id="s-asseterrorcode">
+<div class="symbol-head"><span class="symbol-name">AssetErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AssetErrorCode = keyof typeof assetErrorHints</div>
+<p>Closed `AssetErrorCode` union — 23 members (D-P1 + feat-20260518 D-1 minor evolution + feat-20260520-skylight-ibl-cubemap 5 members + feat-20260523 mesh-upload-fix 1 member + feat-20260523-shader-temp</p>
+</section>
+<section class="symbol-entry" id="s-createdevimporttransport">
+<div class="symbol-head"><span class="symbol-name">createDevImportTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding?: DevImportTransportBinding) =&gt; ImportTransport</div>
+<p>Build a dev-only {@link ImportTransport} that POSTs single-GUID imports to the dev server.</p>
+</section>
+<section class="symbol-entry" id="s-createrenderer">
+<div class="symbol-head"><span class="symbol-name">createRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: RhiCanvasTarget, options?: RendererOptions, bundler?: BundlerOptions) =&gt; Promise&lt;Result&lt;Renderer, EngineEnvironmentError | RenderError&gt;&gt;</div>
+<p>Assemble the sole public renderer host.</p>
+</section>
+<section class="symbol-entry" id="s-defaultassetdecodercontributions">
+<div class="symbol-head"><span class="symbol-name">defaultAssetDecoderContributions</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly AssetDecoderContributionRef[]</div>
+</section>
+<section class="symbol-entry" id="s-engineenvironmenterror">
+<div class="symbol-head"><span class="symbol-name">EngineEnvironmentError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineEnvironmentError</div>
+</section>
+<section class="symbol-entry" id="s-handle">
+<div class="symbol-head"><span class="symbol-name">Handle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Handle = number &amp; { readonly __handle: { readonly target: T; readonly mode: M }; }</div>
+<p>Phantom-branded Handle: a `number` carrying two type tags.</p>
+</section>
+<section class="symbol-entry" id="s-invalidatewaterscenezoneground">
+<div class="symbol-head"><span class="symbol-name">invalidateWaterSceneZoneGround</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneGuid: string, zoneGeneration: number) =&gt; Result&lt;Readonly&lt;{ readonly zoneGuid: string; readonly zoneGeneration: number; readonly generation: number; readonly providers: readonly Wat…</div>
+</section>
+<section class="symbol-entry" id="s-limitexceededdetail">
+<div class="symbol-head"><span class="symbol-name">LimitExceededDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LimitExceededDetail { maxStorageBufferBindingSize; requestedBytes }</div>
+<p>Detail structure exclusive to the `limit-exceeded` path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxStorageBufferBindingSize</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>requestedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-material-param-types">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_PARAM_TYPES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;f32&quot;, &quot;i32&quot;, &quot;u32&quot;, &quot;vec2&quot;, &quot;vec3&quot;, &quot;vec4&quot;, &quot;color&quot;, &quot;texture2d&quot;, &quot;texture2d_array&quot;, &quot;texture3d&quot;, &quot;texture_cube&quot;, &quot;texture_depth_2d&quot;, &quot;texture_cube_array&quot;, &quot;texture_external&quot;, &quot;sampler&quot;, &quot;…</div>
+<p>v2 material parameter type whitelist — 17 ordered literal tuple (D-7).</p>
+</section>
+<section class="symbol-entry" id="s-materialasset">
+<div class="symbol-head"><span class="symbol-name">MaterialAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialAsset = MaterialRootAsset | MaterialChildAsset</div>
+<p>One authored material subject.</p>
+</section>
+<section class="symbol-entry" id="s-materialpass">
+<div class="symbol-head"><span class="symbol-name">MaterialPass</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPass { name; program; outputs?; renderState? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>MaterialProgram</code></td></tr>
+<tr><td><code>outputs</code></td><td>no</td><td><code>readonly MaterialColorOutput[]</code></td></tr>
+<tr><td><code>renderState</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-paramschemaentry">
+<div class="symbol-head"><span class="symbol-name">ParamSchemaEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParamSchemaEntry = | NumericParamSchemaEntry | TextureBindingParamSchemaEntry | StorageBindingParamSchemaEntry</div>
+<p>Single material parameter schema entry — discriminated union over the three families (Numeric / TextureBinding / StorageBinding).</p>
+</section>
+<section class="symbol-entry" id="s-publishwaterriverbake">
+<div class="symbol-head"><span class="symbol-name">publishWaterRiverBake</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, guid: string, bodyGeneration: number, grid: WaterBakedQueryGrid, normalTextureHandle: AssetHandle&lt;&quot;texture&quot;&gt;) =&gt; Result&lt;void, AssetError | WaterError&gt;</div>
+<p>Publish a decoded /2 pair while Runtime holds its exact normal Asset version through admission.</p>
+</section>
+<section class="symbol-entry" id="s-quat">
+<div class="symbol-head"><span class="symbol-name">quat</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof import(&quot;./quat&quot;)</div>
+</section>
+<section class="symbol-entry" id="s-registrywatermaterialreference">
+<div class="symbol-head"><span class="symbol-name">registryWaterMaterialReference</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, guid: string) =&gt; WaterMaterialResolution</div>
+<p>Resolve admitted material references through the Registry&#39;s owned asset closure.</p>
+</section>
+<section class="symbol-entry" id="s-renderqueue">
+<div class="symbol-head"><span class="symbol-name">RenderQueue</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly Background: 1000; readonly Geometry: 2000; readonly AlphaTest: 2450; readonly Transparent: 3000; readonly Overlay: 4000; }</div>
+<p>Standard render queue constants (AC-04).</p>
+</section>
+<section class="symbol-entry" id="s-rhiassetnotregistereddetail">
+<div class="symbol-head"><span class="symbol-name">RhiAssetNotRegisteredDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiAssetNotRegisteredDetail { assetHandle }</div>
+<p>Detail structure exclusive to the `asset-not-registered` path (D-S6).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>assetHandle</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhierror">
+<div class="symbol-head"><span class="symbol-name">RhiError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RhiError { runtimeFailure(), invalidDescriptor(), alreadyDestroyed(), featureNotEnabled(), unavailable() }</div>
+<p>Structured RHI error.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrorcode">
+<div class="symbol-head"><span class="symbol-name">RhiErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorCode = | &#39;adapter-unavailable&#39; | &#39;feature-not-enabled&#39; | &#39;limit-exceeded&#39; | &#39;shader-compile-failed&#39; | &#39;rhi-not-available&#39; | &#39;webgpu-runtime-error&#39; | &#39;command-encoder-finished&#39; | &#39;render-…</div>
+<p>Closed RhiErrorCode union.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrordetail">
+<div class="symbol-head"><span class="symbol-name">RhiErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorDetail = | RhiPipelineLibraryLimitDetail | RhiShaderCompileDetail | RhiAssetNotRegisteredDetail | RhiWebgpuRuntimeDetail | LimitExceededDetail | RhiMultiLightDetail | RhiInstancingExceed…</div>
+</section>
+<section class="symbol-entry" id="s-rhishadercompiledetail">
+<div class="symbol-head"><span class="symbol-name">RhiShaderCompileDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiShaderCompileDetail { compilerMessages }</div>
+<p>Detail structure exclusive to the `shader-compile-failed` path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>compilerMessages</code></td><td>yes</td><td><code>readonly GPUCompilationMessage[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimecause">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeCause</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeCause { code; message; name?; detail? }</div>
+<p>Structured non-RHI causes carried by a `webgpu-runtime-error` wrapper.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>no</td><td><code>object</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimedetail">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeDetail { error }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>error</code></td><td>yes</td><td><code>RhiError | RhiWebgpuRuntimeCause</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rootstosceneasset">
+<div class="symbol-head"><span class="symbol-name">rootsToSceneAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: SceneAssetGuidLookup, world: World, roots: EntityHandle[]) =&gt; Result&lt;SceneAsset, CollectError&gt;</div>
+<p>Collect a forest of entity subtrees into a self-contained SceneAsset.</p>
+</section>
+<section class="symbol-entry" id="s-samplerasset">
+<div class="symbol-head"><span class="symbol-name">SamplerAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SamplerAsset { kind; magFilter?; minFilter?; mipmapFilter?; addressModeU?; addressModeV?; addressModeW?; lodMinClamp?, … (+3) }</div>
+<p>Sampler asset POD shape aligned with `@webgpu/types ^0.1.69` `GPUSamplerDescriptor` subset.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;sampler&#39;</code></td></tr>
+<tr><td><code>magFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>minFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>mipmapFilter</code></td><td>no</td><td><code>GPUMipmapFilterMode</code></td></tr>
+<tr><td><code>addressModeU</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeV</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeW</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>lodMinClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lodMaxClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>compare</code></td><td>no</td><td><code>GPUCompareFunction</code></td></tr>
+<tr><td><code>maxAnisotropy</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sceneassetguidlookup">
+<div class="symbol-head"><span class="symbol-name">SceneAssetGuidLookup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneAssetGuidLookup { guidOf }</div>
+<p>The collector needs identity lookup, not an authoring registry implementation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guidOf</code></td><td>yes</td><td><code>(handle: number) =&gt; string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-serializesceneassettopack">
+<div class="symbol-head"><span class="symbol-name">serializeSceneAssetToPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sceneAsset: SceneAsset, components: ReadonlyMap&lt;string, EcsComponent&gt;, guid?: string) =&gt; Result&lt;Record&lt;string, unknown&gt;, SceneCollectAssetGuidUnresolvedError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-spriteanimationinvaliderror">
+<div class="symbol-head"><span class="symbol-name">SpriteAnimationInvalidError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SpriteAnimationInvalidError { resolvePolicy() }</div>
+</section>
+<section class="symbol-entry" id="s-spriteanimationticksystem">
+<div class="symbol-head"><span class="symbol-name">spriteAnimationTickSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; Result&lt;void, SpriteAnimationInvalidError&gt;</div>
+<p>Advance every `SpriteAnimation` entity and write its current UV slice to `SpriteRegionOverride`.</p>
+</section>
+<section class="symbol-entry" id="s-spriteparamvalues">
+<div class="symbol-head"><span class="symbol-name">SpriteParamValues</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SpriteParamValues = { baseColorTexture: string; colorTint?: readonly [number, number, number, number]; region?: readonly [number, number, number, number]; pivotAndSize?: readonly [number, number…</div>
+<p>Typed `MaterialAsset.values` shape for the `forgeax::sprite` shader.</p>
+</section>
+<section class="symbol-entry" id="s-textureasset">
+<div class="symbol-head"><span class="symbol-name">TextureAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureAsset { kind; shape; format; data; encoding?; colorSpace; mips; skippableMips? }</div>
+<p>One logical texture identity; shape and mips are the only dimension facts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39;</code></td></tr>
+<tr><td><code>shape</code></td><td>yes</td><td><code>TextureShape</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>encoding</code></td><td>no</td><td><code>&#39;basis&#39; | &#39;ktx2&#39;</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mips</code></td><td>yes</td><td><code>TextureMipPolicy</code></td></tr>
+<tr><td><code>skippableMips</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vertexattributemap">
+<div class="symbol-head"><span class="symbol-name">VertexAttributeMap</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexAttributeMap { position?; normal?; uv?; tangent?; skinIndex?; skinWeight?; uv1?; uv2?, … (+7) }</div>
+<p>VertexAttributeMap — 14-key closed set (feat-20260823 vertex-color asset closure).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>normal</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>tangent</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>skinIndex</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>skinWeight</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint8Array | Uint16Array</code></td></tr>
+<tr><td><code>uv1</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv2</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv3</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv4</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv5</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv6</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv7</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>color</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tangentFrame</code></td><td>no</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-water-buoyancy-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_BUOYANCY_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterBuoyancyState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-water-scene-status-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_SCENE_STATUS_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterSceneStatus&gt;</div>
+</section>
+<section class="symbol-entry" id="s-water-system-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_SYSTEM_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterSystem&gt;</div>
+<p>Shared producer/consumer identities.</p>
+</section>
+<section class="symbol-entry" id="s-water-visual-contacts-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_VISUAL_CONTACTS_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterVisualContactState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancy">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancy</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancycompletion">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyCompletion</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancystate">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyState { asyncEnabled; async; steps; forceEvents; splashWakeEvents }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>asyncEnabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>async</code></td><td>yes</td><td><code>Readonly&lt;{ execution: &#39;disabled&#39; | &#39;worker-solver&#39; | &#39;unsupported&#39;; submitted: number; completed: n…</code></td></tr>
+<tr><td><code>steps</code></td><td>yes</td><td><code>readonly Readonly&lt;{ entity: number; result: Result&lt;WaterBuoyancyStep, WaterBuoyancyFailure&gt;; }&gt;[]</code></td></tr>
+<tr><td><code>forceEvents</code></td><td>yes</td><td><code>readonly WaterBuoyancyForceEvent[]</code></td></tr>
+<tr><td><code>splashWakeEvents</code></td><td>yes</td><td><code>readonly WaterSplashWakeEvent[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-watercontactprobes">
+<div class="symbol-head"><span class="symbol-name">WaterContactProbes</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-waterscenebuildmeshview">
+<div class="symbol-head"><span class="symbol-name">waterSceneBuildMeshView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneEntity: number, view: WaterMeshViewInput) =&gt; Result&lt;WaterZoneMeshPublication, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterscenebuildmeshviews">
+<div class="symbol-head"><span class="symbol-name">waterSceneBuildMeshViews</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, view: WaterMeshViewInput) =&gt; readonly WaterZoneMeshPublication[]</div>
+</section>
+<section class="symbol-entry" id="s-waterscenedependencyfailure">
+<div class="symbol-head"><span class="symbol-name">WaterSceneDependencyFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSceneDependencyFailure = Readonly&lt;{ guid: string; kind: string; code: string; expected: string; hint: string; detail?: unknown; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterscenemeshview">
+<div class="symbol-head"><span class="symbol-name">waterSceneMeshView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneGuid: string, viewId: string) =&gt; WaterZoneMeshPublication | undefined</div>
+</section>
+<section class="symbol-entry" id="s-watersceneplugin">
+<div class="symbol-head"><span class="symbol-name">waterScenePlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: WaterScenePluginOptions) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-waterscenereconcile">
+<div class="symbol-head"><span class="symbol-name">WaterSceneReconcile</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-watersceneriverbakenormaltexture">
+<div class="symbol-head"><span class="symbol-name">waterSceneRiverBakeNormalTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: number) =&gt; WaterSceneRiverBakeNormalTexture | undefined</div>
+</section>
+<section class="symbol-entry" id="s-watersceneriverbakenormaltexture">
+<div class="symbol-head"><span class="symbol-name">WaterSceneRiverBakeNormalTexture</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSceneRiverBakeNormalTexture = Readonly&lt;{ guid: string; handle: AssetHandle&lt;&#39;texture&#39;&gt;; revision: number; texture: TextureAsset; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterscenesnapshot">
+<div class="symbol-head"><span class="symbol-name">waterSceneSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: number) =&gt; WaterBodySnapshot | undefined</div>
+</section>
+<section class="symbol-entry" id="s-waterscenestatus">
+<div class="symbol-head"><span class="symbol-name">WaterSceneStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSceneStatus = { duplicateZoneAssetGuids: readonly string[]; invalidBodyTransforms: readonly string[]; invalidZoneTransforms: readonly string[]; invalidExclusionTransforms: readonly string[]…</div>
+</section>
+<section class="symbol-entry" id="s-waterscenewaterinfogeometry">
+<div class="symbol-head"><span class="symbol-name">waterSceneWaterInfoGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: number) =&gt; WaterSceneWaterInfoGeometry | undefined</div>
+</section>
+<section class="symbol-entry" id="s-waterscenewaterinfogeometry">
+<div class="symbol-head"><span class="symbol-name">WaterSceneWaterInfoGeometry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSceneWaterInfoGeometry = Readonly&lt;{ bodyEntity: number; bodyGuid: string; sourceAssetGuid: string; bodyTransformM: readonly number[]; geometryGeneration: number; geometryReceipt: NonNullabl…</div>
+</section>
+<section class="symbol-entry" id="s-waterscenewaterinfomesh">
+<div class="symbol-head"><span class="symbol-name">WaterSceneWaterInfoMesh</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSceneWaterInfoMesh = Readonly&lt;{ guid: string; version: string; mesh: MeshAsset }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterscenewatersurfacesource">
+<div class="symbol-head"><span class="symbol-name">waterSceneWaterSurfaceSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, bodyGuid: string, source: &quot;live&quot; | &quot;baked&quot;, sourceRecipeGuid?: string) =&gt; WaterSurfaceSourceDescriptor | undefined</div>
+</section>
+<section class="symbol-entry" id="s-waterscenezoneground">
+<div class="symbol-head"><span class="symbol-name">waterSceneZoneGround</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneGuid: string) =&gt; ResultErr&lt;WaterError&gt; | ResultOk&lt;Readonly&lt;{ readonly zoneGuid: string; readonly zoneGeneration: number; readonly generation: number; readonly providers: readonly W…</div>
+<p>Zone-owned Landscape input state for WaterInfo ground capture.</p>
+</section>
+<section class="symbol-entry" id="s-waterscenezonesnapshot">
+<div class="symbol-head"><span class="symbol-name">waterSceneZoneSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, zoneGuid: string) =&gt; Readonly&lt;{ guid: string; sourceRevision: number; generation: number; worldMatrixM: readonly number[]; asset: WaterZoneSource; }&gt; | undefined</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

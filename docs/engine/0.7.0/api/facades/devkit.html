@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/devkit — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/devkit.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>devkit</span></nav>
+      <h1>@forgeax/engine/devkit</h1>
+      <p class="summary">291 public exports (game tier) — ForgeAX external game project CLI and build orchestration.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="devkit.md">Copy Markdown</button>
+  <a class="pill-btn" href="devkit.md">View .md</a>
+</div>
+      <div class="body">
+<p>ForgeAX external game project CLI and build orchestration.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/devkit';</code></pre>
+<h2 id="exports">Exports (291)</h2>
+<section class="symbol-entry" id="s-acquirebrowsercarrierpage">
+<div class="symbol-head"><span class="symbol-name">acquireBrowserCarrierPage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(carrier: BrowserCarrierAdapter, request: BrowserCarrierRequest, options?: BrowserCarrierAcquireOptions) =&gt; Promise&lt;BrowserCarrierAcquireResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-allocateloopbackport">
+<div class="symbol-head"><span class="symbol-name">allocateLoopbackPort</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port?: number) =&gt; Promise&lt;number&gt;</div>
+<p>Vite treats port zero as its default port; ask the OS for a loopback port.</p>
+</section>
+<section class="symbol-entry" id="s-analyzepreviewartifacts">
+<div class="symbol-head"><span class="symbol-name">analyzePreviewArtifacts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: OfflineAnalysisRequest) =&gt; { readonly ok: true; readonly value: OfflineAnalysisResult; } | { readonly ok: false; readonly error: ToolDomainFailure; }</div>
+</section>
+<section class="symbol-entry" id="s-artifactref">
+<div class="symbol-head"><span class="symbol-name">ArtifactRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ArtifactRef { kind; digest; source; path? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>typeof RHI_TAPE_ARTIFACT_KIND</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assertbrowsercarrierattachment">
+<div class="symbol-head"><span class="symbol-name">assertBrowserCarrierAttachment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(attachment: BrowserCarrierAttachment) =&gt; BrowserCarrierAttachment</div>
+</section>
+<section class="symbol-entry" id="s-assertbrowsercarriersurface">
+<div class="symbol-head"><span class="symbol-name">assertBrowserCarrierSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(attachment: BrowserCarrierAttachment) =&gt; Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-assertbrowsercarriertarget">
+<div class="symbol-head"><span class="symbol-name">assertBrowserCarrierTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: BrowserCarrierTarget) =&gt; BrowserCarrierTarget</div>
+</section>
+<section class="symbol-entry" id="s-assertbrowsercarriertargetforrequest">
+<div class="symbol-head"><span class="symbol-name">assertBrowserCarrierTargetForRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: BrowserCarrierRequest, target: BrowserCarrierTarget) =&gt; BrowserCarrierTarget</div>
+</section>
+<section class="symbol-entry" id="s-assertbrowsercarriertargetmatch">
+<div class="symbol-head"><span class="symbol-name">assertBrowserCarrierTargetMatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(expected: BrowserCarrierTarget, actual: BrowserCarrierTarget) =&gt; BrowserCarrierTarget</div>
+</section>
+<section class="symbol-entry" id="s-assetaddcommand">
+<div class="symbol-head"><span class="symbol-name">assetAddCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: AssetAddOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-assetaddoptions">
+<div class="symbol-head"><span class="symbol-name">AssetAddOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetAddOptions { path; dryRun? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetguidcommand">
+<div class="symbol-head"><span class="symbol-name">assetGuidCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: { readonly packageId?: string; readonly key?: string; } &amp; Record&lt;string, unknown&gt;) =&gt; Promise&lt;CommandResult&lt;{ packageId: string; key: string; guid: string; }&gt;&gt;</div>
+<p>Derive the stable AssetGuid of a Pack subject: UUIDv5 of sourceKey in packageId namespace.</p>
+</section>
+<section class="symbol-entry" id="s-assetinspectcommand">
+<div class="symbol-head"><span class="symbol-name">assetInspectCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: AssetInspectOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-assetinspectinputschema">
+<div class="symbol-head"><span class="symbol-name">assetInspectInputSchema</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolJsonSchema</div>
+</section>
+<section class="symbol-entry" id="s-assetinspectoptions">
+<div class="symbol-head"><span class="symbol-name">AssetInspectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetInspectOptions { catalog?; parametersOnly?; subject; sourceKey? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>catalog</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>parametersOnly</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>subject</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetlibrarysourceidentity">
+<div class="symbol-head"><span class="symbol-name">assetLibrarySourceIdentity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(libraries: readonly ProjectAssetLibrary[], path: string) =&gt; string | undefined</div>
+<p>Catalog identity of a library source: `&lt;specifier&gt;/&lt;path inside the library&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-assetlistcommand">
+<div class="symbol-head"><span class="symbol-name">assetListCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: AssetListOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-assetlistinputschema">
+<div class="symbol-head"><span class="symbol-name">assetListInputSchema</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolJsonSchema</div>
+<p>The public asset read paths use the same schema in the command tree and in their Pack domain descriptors.</p>
+</section>
+<section class="symbol-entry" id="s-assetlistoptions">
+<div class="symbol-head"><span class="symbol-name">AssetListOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetListOptions { type?; limit?; cursor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>limit</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>cursor</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetresolveinputschema">
+<div class="symbol-head"><span class="symbol-name">assetResolveInputSchema</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolJsonSchema</div>
+</section>
+<section class="symbol-entry" id="s-assetsourceimportcommand">
+<div class="symbol-head"><span class="symbol-name">assetSourceImportCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SourceTransferOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+<p>An author transfer is prepared in isolation and commits only after validation and revision fences.</p>
+</section>
+<section class="symbol-entry" id="s-assetverifycommand">
+<div class="symbol-head"><span class="symbol-name">assetVerifyCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-assetverifyinputschema">
+<div class="symbol-head"><span class="symbol-name">assetVerifyInputSchema</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolJsonSchema</div>
+</section>
+<section class="symbol-entry" id="s-authenticatedloopbackservice">
+<div class="symbol-head"><span class="symbol-name">AuthenticatedLoopbackService</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AuthenticatedLoopbackService { endpoint; transport; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>transport</code></td><td>yes</td><td><code>AuthenticatedLoopbackTransport</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-authenticatedloopbackserviceoptions">
+<div class="symbol-head"><span class="symbol-name">AuthenticatedLoopbackServiceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AuthenticatedLoopbackServiceOptions { bearerToken; handler; host?; expectedDescriptorDigest?; expectedRecipeDigest? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bearerToken</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>handler</code></td><td>yes</td><td><code>ServiceWireHandler</code></td></tr>
+<tr><td><code>host</code></td><td>no</td><td><code>&#39;127.0.0.1&#39; | &#39;localhost&#39;</code></td></tr>
+<tr><td><code>expectedDescriptorDigest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedRecipeDigest</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-authenticatedloopbacktransport">
+<div class="symbol-head"><span class="symbol-name">AuthenticatedLoopbackTransport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AuthenticatedLoopbackTransport { endpoint; connected; request; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>connected</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>request</code></td><td>yes</td><td><code>( request: ServiceWireRequest, bearerToken: string, options?: { readonly signal?: AbortSignal }, ) …</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-authenticatedloopbacktransportoptions">
+<div class="symbol-head"><span class="symbol-name">AuthenticatedLoopbackTransportOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AuthenticatedLoopbackTransportOptions { endpoint; bearerToken }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bearerToken</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-authorplugincreatedescriptor">
+<div class="symbol-head"><span class="symbol-name">authorPluginCreateDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;PluginCreateOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-authorplugininspectdescriptor">
+<div class="symbol-head"><span class="symbol-name">authorPluginInspectDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;PluginInspectOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-authorpluginrootdescriptor">
+<div class="symbol-head"><span class="symbol-name">authorPluginRootDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;PluginRootOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-bootstraproot">
+<div class="symbol-head"><span class="symbol-name">BootstrapRoot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BootstrapRoot = &#39;project-bootstrap&#39; | &#39;resource-bootstrap&#39;</div>
+<p>Physical preview root that a browser host boots.</p>
+</section>
+<section class="symbol-entry" id="s-browseprojectdirectories">
+<div class="symbol-head"><span class="symbol-name">browseProjectDirectories</span><span class="badge">function</span></div>
+<div class="symbol-sig">(inputPath?: any) =&gt; Promise&lt;KnownProjectResult&lt;ProjectDirectoryListing&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-browsercapture">
+<div class="symbol-head"><span class="symbol-name">BrowserCapture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCapture { open; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>open</code></td><td>yes</td><td><code>(options: BrowserCaptureOpenOptions) =&gt; Promise&lt;BrowserCaptureSession&gt;</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturecheckpointoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureCheckpointOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureCheckpointOptions { purpose?; timeoutMs?; output?; waitMs?; requireUi?; afterFrameId? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>purpose</code></td><td>no</td><td><code>&#39;observe&#39; | &#39;validate&#39;</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>output</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>waitMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>requireUi</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>afterFrameId</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturecommand">
+<div class="symbol-head"><span class="symbol-name">browserCaptureCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BrowserCaptureOptions) =&gt; Promise&lt;CommandResult&lt;BrowserCaptureRunReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-browsercaptureopenoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureOpenOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureOpenOptions { outputDir?; report?; runId?; target?; serverUrl?; host?; launchProfile?; onExternalRequest?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>outputDir</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>report</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>runId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>target</code></td><td>no</td><td><code>BrowserCaptureTarget</code></td></tr>
+<tr><td><code>serverUrl</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>host</code></td><td>no</td><td><code>DevKitHostBinding</code></td></tr>
+<tr><td><code>launchProfile</code></td><td>no</td><td><code>BrowserLaunchProfile</code></td></tr>
+<tr><td><code>onExternalRequest</code></td><td>no</td><td><code>(url: string) =&gt; void</code></td></tr>
+<tr><td><code>startupTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>viteCacheDir</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>generatedRoot</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercaptureoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureOptions { backend?; output?; browser?; width?; height?; waitMs?; requireUi?; deterministic?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>no</td><td><code>CaptureBackend</code></td></tr>
+<tr><td><code>output</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>browser</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>waitMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>requireUi</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>deterministic</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>headless</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>carrier</code></td><td>no</td><td><code>BrowserCarrierAdapter</code></td></tr>
+<tr><td><code>carrierRun</code></td><td>no</td><td><code>BrowserCarrierRunIdentity</code></td></tr>
+<tr><td><code>carrierGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturerecord">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureRecord { index; checkpoint; ok; output; digest; pixels; runtime }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>index</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>ok</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>output</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>pixels</code></td><td>yes</td><td><code>CapturePixelWitness</code></td></tr>
+<tr><td><code>runtime</code></td><td>yes</td><td><code>BrowserCaptureRuntimeWitness</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturerequestreport">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureRequestReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureRequestReport { total; documents; http; https; failed; resourceMisses; pending; notable, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>total</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>documents</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>http</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>https</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>resourceMisses</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pending</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>notable</code></td><td>yes</td><td><code>readonly BrowserCaptureRequestWitness[]</code></td></tr>
+<tr><td><code>entries</code></td><td>no</td><td><code>readonly BrowserCaptureRequestWitness[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturerequestwitness">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureRequestWitness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureRequestWitness { url; resourceType; status; failed; failure; resourceMiss; timing?; freshnessMs? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>url</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resourceType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>failed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>failure</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>resourceMiss</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>timing</code></td><td>no</td><td><code>{ readonly startTime: number; readonly requestStart: number; readonly responseStart: number; readon…</code></td></tr>
+<tr><td><code>freshnessMs</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturerunreport">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureRunReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureRunReport { schemaVersion; runId; ok; mode; root; url; target; carrier, … (+20) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;3.0.0&#39;</code></td></tr>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>ok</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;browser-compositor&#39; | &#39;advanced-cpu-only-development&#39;</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>url</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>BrowserCaptureTarget</code></td></tr>
+<tr><td><code>carrier</code></td><td>yes</td><td><code>&#39;private-browser&#39; | &#39;borrowed&#39;</code></td></tr>
+<tr><td><code>carrierTarget</code></td><td>no</td><td><code>BrowserCarrierTarget</code></td></tr>
+<tr><td><code>carrierFallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>launchProfile</code></td><td>yes</td><td><code>BrowserLaunchProfile</code></td></tr>
+<tr><td><code>report</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>backendRequested</code></td><td>yes</td><td><code>CaptureBackend</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>CaptureBackendObserved</code></td></tr>
+<tr><td><code>fallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>deterministicRequested</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>viewport</code></td><td>yes</td><td><code>{ readonly width: number; readonly height: number; readonly deviceScaleFactor: number; readonly col…</code></td></tr>
+<tr><td><code>browser</code></td><td>yes</td><td><code>{ readonly version: string; readonly executable: string }</code></td></tr>
+<tr><td><code>display</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>lavapipeIcd</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>captures</code></td><td>yes</td><td><code>readonly BrowserCaptureRecord[]</code></td></tr>
+<tr><td><code>requests</code></td><td>yes</td><td><code>BrowserCaptureRequestReport</code></td></tr>
+<tr><td><code>singleHtml</code></td><td>yes</td><td><code>BrowserCaptureRuntimeWitness[&#39;singleHtml&#39;]</code></td></tr>
+<tr><td><code>consoleErrors</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>pageErrors</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>inputWarnings</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>closedAt</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>boundary</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercaptureruntimewitness">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureRuntimeWitness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureRuntimeWitness { title; canvas; domUi; adapter; adapterError; engineFrameId; captureReady; fatalError, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>canvas</code></td><td>yes</td><td><code>{ readonly width: number; readonly height: number } | null</code></td></tr>
+<tr><td><code>domUi</code></td><td>yes</td><td><code>{ readonly rootChildren: number; readonly openShadowRoots: number; readonly textWitness: string; }</code></td></tr>
+<tr><td><code>adapter</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt; | null</code></td></tr>
+<tr><td><code>adapterError</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>engineFrameId</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>captureReady</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>fatalError</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>rendererError</code></td><td>yes</td><td><code>CaptureRendererError | null</code></td></tr>
+<tr><td><code>singleHtml</code></td><td>yes</td><td><code>{ readonly ready: boolean; readonly resourceHits: number; readonly resourceMisses: readonly Readonl…</code></td></tr>
+<tr><td><code>userAgent</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturesession">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCaptureSession { page; execution?; url; reportPath; capture; report; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>page</code></td><td>yes</td><td><code>Page</code></td></tr>
+<tr><td><code>execution</code></td><td>no</td><td><code>BrowserExecutionTarget</code></td></tr>
+<tr><td><code>url</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reportPath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>capture</code></td><td>yes</td><td><code>(checkpoint?: string, options?: BrowserCaptureCheckpointOptions) =&gt; Promise&lt;BrowserCaptureRecord&gt;</code></td></tr>
+<tr><td><code>report</code></td><td>yes</td><td><code>() =&gt; BrowserCaptureRunReport</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercapturetarget">
+<div class="symbol-head"><span class="symbol-name">BrowserCaptureTarget</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserCaptureTarget = | { readonly kind: &#39;project&#39; } | { readonly kind: &#39;single-html&#39;; readonly path: string }</div>
+</section>
+<section class="symbol-entry" id="s-browsercarrieracquireoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierAcquireOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierAcquireOptions { signal?; releaseReason? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>releaseReason</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrieracquireresult">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierAcquireResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierAcquireResult { attachment?; fallbackReason? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>attachment</code></td><td>no</td><td><code>BrowserCarrierAttachment</code></td></tr>
+<tr><td><code>fallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrieradapter">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierAdapter { select; attach }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>select</code></td><td>yes</td><td><code>( request: BrowserCarrierRequest, options?: { readonly signal?: AbortSignal }, ) =&gt; Promise&lt;Browser…</code></td></tr>
+<tr><td><code>attach</code></td><td>yes</td><td><code>( selection: BrowserCarrierLeaseSelection, options?: { readonly signal?: AbortSignal }, ) =&gt; Promis…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierattachment">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierAttachment</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierAttachment { page; target; execution; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>page</code></td><td>yes</td><td><code>Page</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>BrowserCarrierTarget</code></td></tr>
+<tr><td><code>execution</code></td><td>yes</td><td><code>BrowserExecutionTarget</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>(reason?: string) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierfallback">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierFallback</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierFallback { carrier; fallbackReason; message? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>carrier</code></td><td>yes</td><td><code>&#39;private-browser&#39;</code></td></tr>
+<tr><td><code>fallbackReason</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierleaseselection">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierLeaseSelection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierLeaseSelection { carrier; target; release }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>carrier</code></td><td>yes</td><td><code>&#39;borrowed&#39;</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>BrowserCarrierTarget</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(reason?: string) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierrequest">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierRequest { headless; url }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>headless</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>url</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierrunidentity">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierRunIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierRunIdentity { serviceId; runId }</div>
+<p>Identity owned by the Engine run service and echoed by a borrowed carrier.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>serviceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browsercarrierselection">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierSelection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserCarrierSelection = BrowserCarrierFallback | BrowserCarrierLeaseSelection</div>
+</section>
+<section class="symbol-entry" id="s-browsercarriertarget">
+<div class="symbol-head"><span class="symbol-name">BrowserCarrierTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserCarrierTarget { leaseId; targetId; kind; surfaceId; run; generation; width; height, … (+1) }</div>
+<p>Stable identity returned by a display carrier; never infer it from URL/page order.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>leaseId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>BrowserCarrierRunIdentity</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gpu</code></td><td>yes</td><td><code>&#39;auto&#39; | &#39;hardware&#39; | &#39;software&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browserexecutiontarget">
+<div class="symbol-head"><span class="symbol-name">BrowserExecutionTarget</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserExecutionTarget = | { readonly kind: &#39;page&#39;; readonly ownerPage: Page; readonly realm: Page } | { readonly kind: &#39;frame&#39;; readonly ownerPage: Page; readonly realm: Frame; readonly surface…</div>
+</section>
+<section class="symbol-entry" id="s-browserhostoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserHostOptions { publish? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>publish</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browserhostresult">
+<div class="symbol-head"><span class="symbol-name">BrowserHostResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserHostResult = | { readonly ok: true; readonly value: PreviewHostResult } | { readonly ok: false; readonly error: ToolDomainFailure; readonly artifacts?: readonly ArtifactRef[]; }</div>
+</section>
+<section class="symbol-entry" id="s-browserlaunchprofile">
+<div class="symbol-head"><span class="symbol-name">BrowserLaunchProfile</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserLaunchProfile = &#39;development&#39; | &#39;release&#39;</div>
+</section>
+<section class="symbol-entry" id="s-buildcommand">
+<div class="symbol-head"><span class="symbol-name">buildCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: BuildOptions, initialSources?: PluginSourceInventory) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildoptions">
+<div class="symbol-head"><span class="symbol-name">BuildOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildOptions { htmlHead?; materialProfile?; target?; platform?; arch?; appid?; base?; outDir?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>htmlHead</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>materialProfile</code></td><td>no</td><td><code>&#39;webgpu-storage&#39;</code></td></tr>
+<tr><td><code>target</code></td><td>no</td><td><code>&#39;browser&#39; | &#39;wechat&#39; | &#39;tauri&#39; | &#39;native&#39;</code></td></tr>
+<tr><td><code>platform</code></td><td>no</td><td><code>&#39;windows&#39; | &#39;macos&#39; | &#39;linux&#39;</code></td></tr>
+<tr><td><code>arch</code></td><td>no</td><td><code>&#39;x64&#39; | &#39;arm64&#39;</code></td></tr>
+<tr><td><code>appid</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>base</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>outDir</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>animation</code></td><td>no</td><td><code>AnimationPlaybackOptions</code></td></tr>
+<tr><td><code>sourcemap</code></td><td>no</td><td><code>&#39;hidden&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bundlesinglehtmlentry">
+<div class="symbol-head"><span class="symbol-name">bundleSingleHtmlEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(distRootInput: string, indexHtml: string, projectRoot?: string) =&gt; Promise&lt;CommandResult&lt;SingleHtmlBundle&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-calldevkitbackend">
+<div class="symbol-head"><span class="symbol-name">callDevKitBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string, operation: string, args?: unknown) =&gt; Promise&lt;unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-capturebackend">
+<div class="symbol-head"><span class="symbol-name">CaptureBackend</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CaptureBackend = &#39;auto&#39; | &#39;software&#39; | &#39;hardware&#39;</div>
+</section>
+<section class="symbol-entry" id="s-capturebrowserexecutionsurface">
+<div class="symbol-head"><span class="symbol-name">captureBrowserExecutionSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(execution: BrowserExecutionTarget, deadline: number, extent: { readonly width: number; readonly height: number; }) =&gt; Promise&lt;Uint8Array&gt;</div>
+</section>
+<section class="symbol-entry" id="s-capturedrhitape">
+<div class="symbol-head"><span class="symbol-name">CapturedRhiTape</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CapturedRhiTape { bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-capturepixelwitness">
+<div class="symbol-head"><span class="symbol-name">CapturePixelWitness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CapturePixelWitness { width; height; sampledPixels; lumaMin; lumaMax; lumaRange; varyingPixels; rendered }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sampledPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lumaMin</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lumaMax</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lumaRange</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>varyingPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rendered</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-carrierproviderservice">
+<div class="symbol-head"><span class="symbol-name">CarrierProviderService</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CarrierProviderService { endpoint; offer; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>offer</code></td><td>yes</td><td><code>CarrierOffer</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-carrierproviderserviceoptions">
+<div class="symbol-head"><span class="symbol-name">CarrierProviderServiceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CarrierProviderServiceOptions { machine; descriptorDigest; recipeDigest; execute; host? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>machine</code></td><td>yes</td><td><code>CarrierStateMachine</code></td></tr>
+<tr><td><code>descriptorDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>recipeDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>execute</code></td><td>yes</td><td><code>( request: CarrierExecutionRequest, ) =&gt; Promise&lt;ToolTerminal&lt;unknown&gt;&gt; | ToolTerminal&lt;unknown&gt;</code></td></tr>
+<tr><td><code>host</code></td><td>no</td><td><code>&#39;127.0.0.1&#39; | &#39;localhost&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-command">
+<div class="symbol-head"><span class="symbol-name">command</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TArgs extends Record&lt;string, unknown&gt;&gt;(id: string, title: string, summary: string, execute: (args: TArgs, context: ToolExecutionContext) =&gt; Promise&lt;CommandValue&gt;, realm?: ToolRealm, options?: { read…</div>
+</section>
+<section class="symbol-entry" id="s-commanderror">
+<div class="symbol-head"><span class="symbol-name">CommandError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CommandError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-commandresult">
+<div class="symbol-head"><span class="symbol-name">CommandResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CommandResult = | { readonly ok: true; readonly value: T; readonly artifacts?: readonly ArtifactRef[] } | { readonly ok: false; readonly error: CommandError; readonly artifacts?: readonly Artifa…</div>
+</section>
+<section class="symbol-entry" id="s-composeboundhostassembly">
+<div class="symbol-head"><span class="symbol-name">composeBoundHostAssembly</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding: DevKitHostBinding, project: HostAssembly) =&gt; HostAssembly</div>
+</section>
+<section class="symbol-entry" id="s-createauthenticatedloopbackservice">
+<div class="symbol-head"><span class="symbol-name">createAuthenticatedLoopbackService</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: AuthenticatedLoopbackServiceOptions) =&gt; Promise&lt;AuthenticatedLoopbackService&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createauthenticatedloopbacktransport">
+<div class="symbol-head"><span class="symbol-name">createAuthenticatedLoopbackTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: AuthenticatedLoopbackTransportOptions) =&gt; AuthenticatedLoopbackTransport</div>
+</section>
+<section class="symbol-entry" id="s-createauthorcontribution">
+<div class="symbol-head"><span class="symbol-name">createAuthorContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any) =&gt; ToolContribution&lt;PluginCreateOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createauthorinspectcontribution">
+<div class="symbol-head"><span class="symbol-name">createAuthorInspectContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any) =&gt; ToolContribution&lt;PluginInspectOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createbrowsercapture">
+<div class="symbol-head"><span class="symbol-name">createBrowserCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string, options?: { readonly retainBrowser?: boolean; }) =&gt; BrowserCapture</div>
+<p>`retainBrowser` keeps each launched browser for the owner&#39;s next session (a live reload opens a fresh page in the warm browser); `close` releases it.</p>
+</section>
+<section class="symbol-entry" id="s-createbuildcontribution">
+<div class="symbol-head"><span class="symbol-name">createBuildContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any, takeInitialSources?: () =&gt; PluginSourceInventory | undefined) =&gt; ToolContribution&lt;BuildOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createcarrierproviderservice">
+<div class="symbol-head"><span class="symbol-name">createCarrierProviderService</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CarrierProviderServiceOptions) =&gt; Promise&lt;CarrierProviderService&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createclirhidebugoperationcontext">
+<div class="symbol-head"><span class="symbol-name">createCliRhiDebugOperationContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RhiDebugOperationContext</div>
+</section>
+<section class="symbol-entry" id="s-createdefaultcontributions">
+<div class="symbol-head"><span class="symbol-name">createDefaultContributions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any, takeInitialSources?: () =&gt; PluginSourceInventory | undefined) =&gt; (ToolContribution&lt;unknown, unknown&gt; | ToolContribution&lt;BuildOptions, unknown&gt; | ToolContribution&lt;PluginCreateOptio…</div>
+</section>
+<section class="symbol-entry" id="s-createdevkitbackend">
+<div class="symbol-head"><span class="symbol-name">createDevKitBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options?: { readonly hostPack?: string; readonly restoreWorkspace?: boolean; readonly signal?: AbortSignal; readonly viewBootstrap?: DevKitBackend[&quot;viewBootstrap&quot;]; }) =&gt; Promise&lt;…</div>
+<p>The resident workspace owns domain plugins; a Pack-owned host root remains optional.</p>
+</section>
+<section class="symbol-entry" id="s-createdevkitworkspaceprovider">
+<div class="symbol-head"><span class="symbol-name">createDevKitWorkspaceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: DevKitWorkspaceProviderOptions) =&gt; EngineWorkspaceProvider</div>
+<p>Create the DevKit workspace provider used by a real project server.</p>
+</section>
+<section class="symbol-entry" id="s-createforgeaxdesktopnativerenderer">
+<div class="symbol-head"><span class="symbol-name">createForgeaxDesktopNativeRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, assets: AssetRegistry, options?: ForgeaxDesktopNativeRendererOptions) =&gt; Result&lt;ForgeaxDesktopNativeRenderer, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createinitplan">
+<div class="symbol-head"><span class="symbol-name">createInitPlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(facts: ProjectFacts, sdk?: Pick&lt;SdkManifest, &quot;sdkVersion&quot; | &quot;packages&quot; | &quot;requirements&quot;&gt;, embedded?: boolean) =&gt; CommandResult&lt;InitPlan&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnodepackprogramhost">
+<div class="symbol-head"><span class="symbol-name">createNodePackProgramHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(directory: string) =&gt; PackProgramHost</div>
+<p>Persistent native ESM files.</p>
+</section>
+<section class="symbol-entry" id="s-createnodepackprogramimports">
+<div class="symbol-head"><span class="symbol-name">createNodePackProgramImports</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string, specifiers?: readonly string[]) =&gt; Promise&lt;Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;&gt;</div>
+<p>Native Node imports resolve to the same Engine selection as native compilation.</p>
+</section>
+<section class="symbol-entry" id="s-createofflineanalysiscontribution">
+<div class="symbol-head"><span class="symbol-name">createOfflineAnalysisContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; ToolContribution&lt;OfflineAnalysisRequest, OfflineAnalysisResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createoperationhistorystore">
+<div class="symbol-head"><span class="symbol-name">createOperationHistoryStore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, directoryInput?: string) =&gt; Promise&lt;{ root: any; list({ limit, before, }?: { limit?: number; before?: string; }): Promise&lt;OperationHistoryPage&gt;; get: (id: string) =&gt; Promise&lt;Opera…</div>
+<p>Node-owned durable command receipts; no renderer, View, background game, or parallel run authority.</p>
+</section>
+<section class="symbol-entry" id="s-createoperationhistorytools">
+<div class="symbol-head"><span class="symbol-name">createOperationHistoryTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defaultRoot?: string) =&gt; ToolContribution&lt;unknown, unknown&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-createpackauthoringcontributions">
+<div class="symbol-head"><span class="symbol-name">createPackAuthoringContributions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any) =&gt; readonly ToolContribution&lt;unknown, unknown&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createPreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; ToolContribution&lt;PreviewHostRequest, PreviewHostResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewcontributions">
+<div class="symbol-head"><span class="symbol-name">createPreviewContributions</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; readonly ToolContribution&lt;unknown, unknown&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-createprojectcataloguetools">
+<div class="symbol-head"><span class="symbol-name">createProjectCatalogueTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; readonly ToolContribution[]</div>
+</section>
+<section class="symbol-entry" id="s-createprojectrootcontribution">
+<div class="symbol-head"><span class="symbol-name">createProjectRootContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any) =&gt; ToolContribution&lt;PluginRootOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createprojecttoolcatalogauthority">
+<div class="symbol-head"><span class="symbol-name">createProjectToolCatalogAuthority</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, descriptors?: readonly ToolDescriptor[]) =&gt; ToolCatalogAuthority</div>
+</section>
+<section class="symbol-entry" id="s-createrhidebugoperationcontext">
+<div class="symbol-head"><span class="symbol-name">createRhiDebugOperationContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: RhiDebugOperationHost) =&gt; RhiDebugOperationContext</div>
+</section>
+<section class="symbol-entry" id="s-createtoolclient">
+<div class="symbol-head"><span class="symbol-name">createToolClient</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ToolClientOptions) =&gt; Promise&lt;ToolClient&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createunifiedcommandcontributions">
+<div class="symbol-head"><span class="symbol-name">createUnifiedCommandContributions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot?: any) =&gt; readonly ToolContribution[]</div>
+</section>
+<section class="symbol-entry" id="s-createviteconfig">
+<div class="symbol-head"><span class="symbol-name">createViteConfig</span><span class="badge">function</span></div>
+<div class="symbol-sig">(facts: ProjectFacts, command: &quot;serve&quot; | &quot;build&quot;, base?: string, options?: { readonly initialSources?: PluginSourceInventory; readonly programDelivery?: &quot;native&quot;; readonly materialProfile?: BuildOpti…</div>
+</section>
+<section class="symbol-entry" id="s-currentlivedevbuild">
+<div class="symbol-head"><span class="symbol-name">currentLiveDevBuild</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;string&gt;</div>
+<p>The build identity of this DevKit, recorded by owners and compared by `dev start`.</p>
+</section>
+<section class="symbol-entry" id="s-decorateresourcepreviewterminal">
+<div class="symbol-head"><span class="symbol-name">decorateResourcePreviewTerminal</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TResult&gt;(terminal: ToolTerminal&lt;TResult&gt;) =&gt; ToolTerminal&lt;TResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-defaulttooldescriptors">
+<div class="symbol-head"><span class="symbol-name">defaultToolDescriptors</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ToolDescriptor&lt;unknown, unknown&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-describetool">
+<div class="symbol-head"><span class="symbol-name">describeTool</span><span class="badge">function</span></div>
+<div class="symbol-sig">(catalog: ToolCatalog, id: string) =&gt; ToolCatalogEntry | undefined</div>
+</section>
+<section class="symbol-entry" id="s-desktoprenderkerneladdon">
+<div class="symbol-head"><span class="symbol-name">desktopRenderKernelAddon</span><span class="badge">function</span></div>
+<div class="symbol-sig">(platform: NodeJS.Platform, arch: string, options?: { readonly required?: boolean | undefined; }) =&gt; Promise&lt;DesktopRenderKernelAddonHandle | undefined&gt;</div>
+<p>Resolves the opt-in native Rust wgpu 30 RenderKernel desktop addon (`forgeax-render-kernel.&lt;platform&gt;-&lt;arch&gt;.node`).</p>
+</section>
+<section class="symbol-entry" id="s-desktoprenderkerneladdonhandle">
+<div class="symbol-head"><span class="symbol-name">DesktopRenderKernelAddonHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DesktopRenderKernelAddonHandle { fileName; path; module; read }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>fileName</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Buffer&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-devcommand">
+<div class="symbol-head"><span class="symbol-name">devCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-devkitbackend">
+<div class="symbol-head"><span class="symbol-name">DevKitBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DevKitBackend { host; root; hostPack?; hostPackageRoot?; viewBootstrap?; assertCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>host</code></td><td>yes</td><td><code>BackendHost</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hostPack</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>hostPackageRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>viewBootstrap</code></td><td>no</td><td><code>{ readonly viewerUrl: string; readonly publishSource: (url: string) =&gt; void; readonly publishFailur…</code></td></tr>
+<tr><td><code>assertCurrent</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-devkitbackendstatus">
+<div class="symbol-head"><span class="symbol-name">devKitBackendStatus</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, signal?: AbortSignal) =&gt; Promise&lt;{ root: any; phase: &quot;stopped&quot;; } | { viewUrl?: undefined; hostPack?: string | undefined; pid: number; root: any; phase: string; } | { viewUrl: str…</div>
+</section>
+<section class="symbol-entry" id="s-devkithostbinding">
+<div class="symbol-head"><span class="symbol-name">DevKitHostBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DevKitHostBinding { authoringSourceChanged?; backend; pages?; frontendAssembly?; scenePreviewLighting?; frontendModule?; workspace? }</div>
+<p>A project server borrows transport and authority; it never disposes the owner.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>authoringSourceChanged</code></td><td>no</td><td><code>(sourcePath: string) =&gt; boolean | Promise&lt;boolean&gt;</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>BackendHost</code></td></tr>
+<tr><td><code>pages</code></td><td>no</td><td><code>DevKitProjectPages</code></td></tr>
+<tr><td><code>frontendAssembly</code></td><td>no</td><td><code>HostAssembly | undefined</code></td></tr>
+<tr><td><code>scenePreviewLighting</code></td><td>no</td><td><code>true | undefined</code></td></tr>
+<tr><td><code>frontendModule</code></td><td>no</td><td><code>| { readonly specifier: string; readonly export?: string; readonly prepare?: string; } | undefined</code></td></tr>
+<tr><td><code>workspace</code></td><td>no</td><td><code>{ readonly execution?: &#39;preview&#39; | &#39;game&#39;; readonly sessionId: string; readonly targetId: string; r…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-devkitworkspaceerror">
+<div class="symbol-head"><span class="symbol-name">DevKitWorkspaceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DevKitWorkspaceError</div>
+<p>A structured failure from the one browser-page workspace transport.</p>
+</section>
+<section class="symbol-entry" id="s-devkitworkspaceplugin">
+<div class="symbol-head"><span class="symbol-name">devKitWorkspacePlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ name: string; inject: string[]; provide: string[]; apply(ctx: Context, options: DevKitWorkspacePluginOptions): void; }</div>
+<p>Engine domain owner, independent of any product frontend or browser launcher.</p>
+</section>
+<section class="symbol-entry" id="s-devkitworkspacepluginoptions">
+<div class="symbol-head"><span class="symbol-name">DevKitWorkspacePluginOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DevKitWorkspacePluginOptions { hostBinding; provider?; selection?; runAccess?; authorize? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hostBinding</code></td><td>yes</td><td><code>DevKitHostBinding</code></td></tr>
+<tr><td><code>provider</code></td><td>no</td><td><code>EngineWorkspaceProvider</code></td></tr>
+<tr><td><code>selection</code></td><td>no</td><td><code>ReturnType&lt;typeof createWorkspaceSelection&gt;</code></td></tr>
+<tr><td><code>runAccess</code></td><td>no</td><td><code>&#39;control&#39; | &#39;observe&#39;</code></td></tr>
+<tr><td><code>authorize</code></td><td>no</td><td><code>(input: { readonly operation: string; readonly args: unknown; readonly caller: ToolExecutionContext…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-devkitworkspaceprovideroptions">
+<div class="symbol-head"><span class="symbol-name">DevKitWorkspaceProviderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DevKitWorkspaceProviderOptions { width?; height?; headed?; port?; readyTimeoutMs?; onTargetChanged?; backendFactory?; hostBinding?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>headed</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>port</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>readyTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>onTargetChanged</code></td><td>no</td><td><code>() =&gt; void | Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>backendFactory</code></td><td>no</td><td><code>() =&gt; Promise&lt;BackendHost&gt;</code></td></tr>
+<tr><td><code>hostBinding</code></td><td>no</td><td><code>DevKitHostBinding</code></td></tr>
+<tr><td><code>viteServerFactory</code></td><td>no</td><td><code>(config: InlineConfig) =&gt; Promise&lt;ViteDevServer&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-devkitworkspacetargetoptions">
+<div class="symbol-head"><span class="symbol-name">DevKitWorkspaceTargetOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DevKitWorkspaceTargetOptions { sessionId; targetId; width; height; headed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sessionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>headed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-discoverrhidebugoperations">
+<div class="symbol-head"><span class="symbol-name">discoverRhiDebugOperations</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; readonly RhiDebugOperationDescriptor[]</div>
+</section>
+<section class="symbol-entry" id="s-doctorcommand">
+<div class="symbol-head"><span class="symbol-name">doctorCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;DoctorReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engine-binding-schema-version">
+<div class="symbol-head"><span class="symbol-name">ENGINE_BINDING_SCHEMA_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;1.0.0&quot;</div>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-call-service">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_CALL_SERVICE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;engine.workspace.call&quot;</div>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-capabilities-service">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_CAPABILITIES_SERVICE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;engine.workspace.capabilities&quot;</div>
+</section>
+<section class="symbol-entry" id="s-enginebinding">
+<div class="symbol-head"><span class="symbol-name">EngineBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineBinding { schemaVersion; path }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>typeof ENGINE_BINDING_SCHEMA_VERSION</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginebindingcommandoptions">
+<div class="symbol-head"><span class="symbol-name">EngineBindingCommandOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineBindingCommandOptions { path?; dryRun? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginebindingmode">
+<div class="symbol-head"><span class="symbol-name">EngineBindingMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineBindingMode = &#39;sdk&#39; | &#39;local&#39;</div>
+</section>
+<section class="symbol-entry" id="s-enginedoctorcommand">
+<div class="symbol-head"><span class="symbol-name">engineDoctorCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: EngineBindingCommandOptions) =&gt; Promise&lt;CommandResult&lt;EngineStatusReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-enginepackagestatus">
+<div class="symbol-head"><span class="symbol-name">EnginePackageStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EnginePackageStatus { name; root; version; entry; built; entryDigest; manifestDigest; runtimeDigest, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>version</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>entry</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>built</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>entryDigest</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>manifestDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>runtimeDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>runtimeFiles</code></td><td>yes</td><td><code>readonly EngineRuntimeFile[]</code></td></tr>
+<tr><td><code>builtAt</code></td><td>yes</td><td><code>string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-enginestatuscommand">
+<div class="symbol-head"><span class="symbol-name">engineStatusCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: EngineBindingCommandOptions) =&gt; Promise&lt;CommandResult&lt;EngineStatusReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-enginestatusreport">
+<div class="symbol-head"><span class="symbol-name">EngineStatusReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineStatusReport { schemaVersion; root; binding; mode; resolved; workspace; projectDependencies; npmCompatible, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>typeof ENGINE_BINDING_SCHEMA_VERSION</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>EngineBinding | null</code></td></tr>
+<tr><td><code>mode</code></td><td>yes</td><td><code>EngineBindingMode</code></td></tr>
+<tr><td><code>resolved</code></td><td>yes</td><td><code>{ readonly root: string | null; readonly version: string | null; readonly entry: string | null; rea…</code></td></tr>
+<tr><td><code>workspace</code></td><td>yes</td><td><code>EngineWorkspaceStatus | null</code></td></tr>
+<tr><td><code>projectDependencies</code></td><td>yes</td><td><code>&#39;registry&#39; | &#39;workspace&#39; | &#39;mixed&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>npmCompatible</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>healthy</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>next</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>diagnostic</code></td><td>no</td><td><code>CommandError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineunlinkcommand">
+<div class="symbol-head"><span class="symbol-name">engineUnlinkCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: EngineBindingCommandOptions) =&gt; Promise&lt;CommandResult&lt;EngineStatusReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engineuselocalcommand">
+<div class="symbol-head"><span class="symbol-name">engineUseLocalCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: EngineBindingCommandOptions) =&gt; Promise&lt;CommandResult&lt;EngineStatusReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacestatus">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceStatus { root; packageCount; builtPackages; missingBuilds; versions; packages; digest; builtAt }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>packageCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>builtPackages</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>missingBuilds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>versions</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>packages</code></td><td>yes</td><td><code>readonly EnginePackageStatus[]</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>builtAt</code></td><td>yes</td><td><code>string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ensuredevkitview">
+<div class="symbol-head"><span class="symbol-name">ensureDevKitView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options: { readonly hostPack: string; readonly lifetime?: &quot;clients&quot;; readonly project?: string; readonly startupTimeoutMs?: number | null; readonly signal?: AbortSignal; }) =&gt; Pro…</div>
+<p>Ensure the selected resident backend and its View shell through Engine-owned control.</p>
+</section>
+<section class="symbol-entry" id="s-forgeaxdesktopnativerenderer">
+<div class="symbol-head"><span class="symbol-name">ForgeaxDesktopNativeRenderer</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ForgeaxDesktopNativeRenderer { readAsset(), ensureEcsMesh(), ensureEcsTexture(), ensureOptionalEcsTexture(), registerMaterialCustomShader(), resolveMaterialTextureKeys(), ensureEcsMaterial(), ensureDirtyTransformBuffer() }</div>
+<p>Drives a real ForgeAX ECS `World` + `AssetRegistry` directly on NativeRenderKernel&#39;s dedicated Rust OS render thread (wgpu 30 Metal / DX12 / Vulkan).</p>
+</section>
+<section class="symbol-entry" id="s-forgeaxdesktopnativerendereroptions">
+<div class="symbol-head"><span class="symbol-name">ForgeaxDesktopNativeRendererOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeaxDesktopNativeRendererOptions { ambientColor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ambientColor</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-forgeaxdesktopnativestats">
+<div class="symbol-head"><span class="symbol-name">ForgeaxDesktopNativeStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeaxDesktopNativeStats { thread; trackedObjects; cachedMeshes; cachedMaterials; cachedTextures; sceneRevision; framesSubmitted; lastDirtyTransformCount, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>thread</code></td><td>yes</td><td><code>NativeThreadStats</code></td></tr>
+<tr><td><code>trackedObjects</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cachedMeshes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cachedMaterials</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cachedTextures</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sceneRevision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>framesSubmitted</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastDirtyTransformCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastUpsertCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastRemoveCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostbindingerror">
+<div class="symbol-head"><span class="symbol-name">hostBindingError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reason: string) =&gt; never</div>
+</section>
+<section class="symbol-entry" id="s-initcommand">
+<div class="symbol-head"><span class="symbol-name">initCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: InitOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-initoptions">
+<div class="symbol-head"><span class="symbol-name">InitOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InitOptions { dryRun?; install? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>install</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inspectengineworkspace">
+<div class="symbol-head"><span class="symbol-name">inspectEngineWorkspace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(workspaceInput: string) =&gt; Promise&lt;CommandResult&lt;EngineWorkspaceStatus&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-knownproject">
+<div class="symbol-head"><span class="symbol-name">KnownProject</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KnownProject = Readonly&lt;{ root: string; id: string; name: string; lastOpenedAt: string; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-knownprojectentry">
+<div class="symbol-head"><span class="symbol-name">KnownProjectEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KnownProjectEntry = KnownProject &amp; ( | { readonly availability: &#39;available&#39; } | { readonly availability: &#39;unavailable&#39;; readonly failure: CommandError } )</div>
+</section>
+<section class="symbol-entry" id="s-knownprojecterror">
+<div class="symbol-head"><span class="symbol-name">KnownProjectError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KnownProjectError = | KnownProjectSourceError | Readonly&lt;{ code: &#39;known-project-store-cleanup-failed&#39;; expected: string; hint: string; detail: Readonly&lt;{ path: string; primary: KnownProjectSourc…</div>
+</section>
+<section class="symbol-entry" id="s-knownprojecterrorcode">
+<div class="symbol-head"><span class="symbol-name">KnownProjectErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KnownProjectErrorCode = | &#39;known-project-store-corrupt&#39; | &#39;known-project-store-lock-timeout&#39; | &#39;known-project-directory-invalid&#39; | &#39;known-project-identity-changed&#39; | &#39;known-project-store-io&#39; | &#39;…</div>
+</section>
+<section class="symbol-entry" id="s-knownprojectresult">
+<div class="symbol-head"><span class="symbol-name">KnownProjectResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KnownProjectResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: KnownProjectError | CommandError }</div>
+</section>
+<section class="symbol-entry" id="s-knownprojectstoreerror">
+<div class="symbol-head"><span class="symbol-name">KnownProjectStoreError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KnownProjectStoreError</div>
+</section>
+<section class="symbol-entry" id="s-knownprojectstorepath">
+<div class="symbol-head"><span class="symbol-name">knownProjectStorePath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(env?: NodeJS.ProcessEnv, platform?: any) =&gt; any</div>
+</section>
+<section class="symbol-entry" id="s-linksinglehtmlmodules">
+<div class="symbol-head"><span class="symbol-name">linkSingleHtmlModules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(resources: readonly SingleHtmlBundleArtifact[]) =&gt; SingleHtmlBundleArtifact[]</div>
+<p>Relocate native static ESM specifiers; execution and live bindings remain browser-owned.</p>
+</section>
+<section class="symbol-entry" id="s-listknownprojects">
+<div class="symbol-head"><span class="symbol-name">listKnownProjects</span><span class="badge">function</span></div>
+<div class="symbol-sig">({ path, }?: { path?: string; }) =&gt; Promise&lt;KnownProjectResult&lt;readonly KnownProjectEntry[]&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-listtools">
+<div class="symbol-head"><span class="symbol-name">listTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(catalog: ToolCatalog) =&gt; readonly ToolCatalogEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-livedevbackend">
+<div class="symbol-head"><span class="symbol-name">LiveDevBackend</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LiveDevBackend = &#39;auto&#39; | &#39;hardware&#39; | &#39;software&#39;</div>
+</section>
+<section class="symbol-entry" id="s-livedevcontrol">
+<div class="symbol-head"><span class="symbol-name">liveDevControl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, operation: Exclude&lt;LiveOperation, &quot;status&quot;&gt;, value?: unknown, options?: { readonly snapshot?: boolean; readonly requestTimeoutMs?: number; readonly signal?: AbortSignal; }) =&gt; Pro…</div>
+</section>
+<section class="symbol-entry" id="s-livedevdaemonoptions">
+<div class="symbol-head"><span class="symbol-name">LiveDevDaemonOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LiveDevDaemonOptions { snapshot?; signal?; onReady?; headless?; backend?; workers?; animation?; rhiCapture?, … (+2) }</div>
+<p>Optional process-local carrier injection for an embedding Engine owner.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshot</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>onReady</code></td><td>no</td><td><code>(status: LiveDevStatus) =&gt; void</code></td></tr>
+<tr><td><code>headless</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>LiveDevBackend</code></td></tr>
+<tr><td><code>workers</code></td><td>no</td><td><code>ExecutionWorkersOptions</code></td></tr>
+<tr><td><code>animation</code></td><td>no</td><td><code>AnimationPlaybackOptions</code></td></tr>
+<tr><td><code>rhiCapture</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>carrier</code></td><td>no</td><td><code>BrowserCarrierAdapter</code></td></tr>
+<tr><td><code>carrierRun</code></td><td>no</td><td><code>BrowserCarrierRunIdentity</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-livedevstatus">
+<div class="symbol-head"><span class="symbol-name">liveDevStatus</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options?: { readonly snapshot?: boolean; }, requestTimeoutMs?: number) =&gt; Promise&lt;unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-livedevstatus">
+<div class="symbol-head"><span class="symbol-name">LiveDevStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LiveDevStatus { schemaVersion; inputVersion?; runId?; root; endpoint; pid; generation; revision, … (+18) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>inputVersion</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>runId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>pid</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>loadId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>phase</code></td><td>yes</td><td><code>&#39;starting&#39; | &#39;ready&#39; | &#39;waiting&#39; | &#39;reloading&#39; | &#39;failed&#39; | &#39;stopped&#39;</code></td></tr>
+<tr><td><code>url</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>unfinishedEval</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>worldIdentity</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>workers</code></td><td>yes</td><td><code>ExecutionSelection | undefined</code></td></tr>
+<tr><td><code>execution</code></td><td>no</td><td><code>ExecutionReport | undefined</code></td></tr>
+<tr><td><code>backendRequested</code></td><td>yes</td><td><code>LiveDevBackend</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;hardware&#39; | &#39;software&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>fallbackReason</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>carrier</code></td><td>yes</td><td><code>&#39;private-browser&#39; | &#39;borrowed&#39;</code></td></tr>
+<tr><td><code>carrierTarget</code></td><td>yes</td><td><code>BrowserCarrierTarget | undefined</code></td></tr>
+<tr><td><code>carrierFallbackReason</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>headless</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>bridgeConnected</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>rhiCapture</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loadtoolcatalog">
+<div class="symbol-head"><span class="symbol-name">loadToolCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(authority: ToolCatalogAuthority, descriptors?: readonly ToolDescriptor[]) =&gt; Promise&lt;ToolCatalogLoadResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-materializetoolcatalog">
+<div class="symbol-head"><span class="symbol-name">materializeToolCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ &lt;TArgs, TResult&gt;(contributions: readonly ToolContribution&lt;TArgs, TResult&gt;[], authority: ToolCatalogAuthority): ToolCatalog; (contributions: readonly unknown[], authority: ToolCatalogAuthority): Too…</div>
+</section>
+<section class="symbol-entry" id="s-materializetooldescriptorcatalog">
+<div class="symbol-head"><span class="symbol-name">materializeToolDescriptorCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(descriptors: readonly ToolDescriptor[], authority: ToolCatalogAuthority) =&gt; ToolCatalog</div>
+</section>
+<section class="symbol-entry" id="s-newcommand">
+<div class="symbol-head"><span class="symbol-name">newCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: NewOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-newoptions">
+<div class="symbol-head"><span class="symbol-name">NewOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NewOptions { dryRun?; template?; id?; name?; packageName? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>template</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>id</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>packageName</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-offlineanalysisrequest">
+<div class="symbol-head"><span class="symbol-name">OfflineAnalysisRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OfflineAnalysisRequest { manifest; required? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>manifest</code></td><td>yes</td><td><code>PreviewArtifactManifest | ToolArtifactManifest</code></td></tr>
+<tr><td><code>required</code></td><td>no</td><td><code>readonly (PreviewArtifactRole | ToolEvidenceKind)[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-offlineanalysisresult">
+<div class="symbol-head"><span class="symbol-name">OfflineAnalysisResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OfflineAnalysisResult { runId; captureId; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly { readonly kind: string; readonly digest: string }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-operationhistoryentry">
+<div class="symbol-head"><span class="symbol-name">OperationHistoryEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OperationHistoryEntry { schemaVersion; id; root; operation; startedAt; completedAt?; durationMs?; state, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>operation</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>startedAt</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>completedAt</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>durationMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>&#39;running&#39; | &#39;succeeded&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>args</code></td><td>yes</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>result</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>failure</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>(ArtifactRef &amp; { available: boolean; unavailableReason?: string })[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-operationhistorypage">
+<div class="symbol-head"><span class="symbol-name">OperationHistoryPage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OperationHistoryPage { root; items; nextCursor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>items</code></td><td>yes</td><td><code>OperationHistorySummary[]</code></td></tr>
+<tr><td><code>nextCursor</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-operationhistorysummary">
+<div class="symbol-head"><span class="symbol-name">OperationHistorySummary</span><span class="badge">type</span></div>
+<div class="symbol-sig">type OperationHistorySummary = Omit&lt; OperationHistoryEntry, &#39;args&#39; | &#39;result&#39; | &#39;failure&#39; | &#39;artifacts&#39; &gt; &amp; { artifactCount: number; imageCount: number }</div>
+</section>
+<section class="symbol-entry" id="s-packagecommand">
+<div class="symbol-head"><span class="symbol-name">packageCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: PackageOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packageformat">
+<div class="symbol-head"><span class="symbol-name">PackageFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackageFormat = &#39;web-zip&#39; | &#39;single-html&#39; | &#39;tauri&#39; | &#39;native&#39;</div>
+</section>
+<section class="symbol-entry" id="s-packageformaterror">
+<div class="symbol-head"><span class="symbol-name">packageFormatError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(format: string) =&gt; CommandResult&lt;never&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packageoptions">
+<div class="symbol-head"><span class="symbol-name">PackageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackageOptions { output?; format?; platform?; arch?; publisher?; version?; channel?; nodeDist?, … (+9) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>output</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>format</code></td><td>no</td><td><code>PackageFormat</code></td></tr>
+<tr><td><code>platform</code></td><td>no</td><td><code>TauriPlatform</code></td></tr>
+<tr><td><code>arch</code></td><td>no</td><td><code>&#39;x64&#39; | &#39;arm64&#39;</code></td></tr>
+<tr><td><code>publisher</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>version</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>channel</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>nodeDist</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>vcRuntime</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signThumbprint</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signStore</code></td><td>no</td><td><code>&#39;user&#39; | &#39;machine&#39;</code></td></tr>
+<tr><td><code>timestampUrl</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>bundleId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signIdentity</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>notaryKeychainProfile</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>prepareOnly</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>compress</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packageoutputerror">
+<div class="symbol-head"><span class="symbol-name">packageOutputError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(output: string, format: &quot;web-zip&quot; | &quot;single-html&quot;) =&gt; CommandResult&lt;never&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packauthoringtooldescriptors">
+<div class="symbol-head"><span class="symbol-name">packAuthoringToolDescriptors</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ToolDescriptor&lt;PackAuthoringOperation, unknown&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-packprogramhostfactory">
+<div class="symbol-head"><span class="symbol-name">PackProgramHostFactory</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackProgramHostFactory = ( imports: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;, loadImport: (specifier: string) =&gt; Promise&lt;Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;, ) =&gt; PackProgramHost</div>
+<p>A realm host borrows the executing Engine&#39;s actual module namespaces.</p>
+</section>
+<section class="symbol-entry" id="s-play-context-reference">
+<div class="symbol-head"><span class="symbol-name">PLAY_CONTEXT_REFERENCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;keyof PlayContext, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-playadvanceoptions">
+<div class="symbol-head"><span class="symbol-name">PlayAdvanceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayAdvanceOptions { stepSeconds?; render?; read? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stepSeconds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>render</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>read</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playclockreport">
+<div class="symbol-head"><span class="symbol-name">PlayClockReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayClockReport {  }</div>
+<p>The page clock of a `--time-scale` run, read when the script ended.</p>
+</section>
+<section class="symbol-entry" id="s-playcommand">
+<div class="symbol-head"><span class="symbol-name">playCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PlayOptions, run?: { readonly signal?: AbortSignal; readonly sessionHost?: PlaySessionHost; }) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+<p>Runs one playthrough module against a temporary development runtime and a private sandboxed browser, then applies the runtime verification gate to the final frame.</p>
+</section>
+<section class="symbol-entry" id="s-playcontext">
+<div class="symbol-head"><span class="symbol-name">PlayContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayContext { page; signal; release; step; state; waitFor; advance; keyboard, … (+4) }</div>
+<p>The helper passed to a playthrough module&#39;s default export.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>page</code></td><td>yes</td><td><code>Page</code></td></tr>
+<tr><td><code>signal</code></td><td>yes</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>step</code></td><td>yes</td><td><code>(name: string, run: () =&gt; Promise&lt;T&gt; | T, options?: PlayStepOptions) =&gt; Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>(read?: string) =&gt; Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>waitFor</code></td><td>yes</td><td><code>(predicate: (state: T) =&gt; boolean, options?: PlayWaitOptions) =&gt; Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>advance</code></td><td>yes</td><td><code>(seconds: number, options?: PlayAdvanceOptions) =&gt; Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>keyboard</code></td><td>yes</td><td><code>{ press(key: string): Promise&lt;void&gt;; hold&lt;T = unknown&gt;( keys: string | readonly string[], until: nu…</code></td></tr>
+<tr><td><code>mouse</code></td><td>yes</td><td><code>{ click( at: PlayPoint, options?: { readonly button?: &#39;left&#39; | &#39;right&#39; | &#39;middle&#39; }, ): Promise&lt;voi…</code></td></tr>
+<tr><td><code>wait</code></td><td>yes</td><td><code>(ms: number) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>screenshot</code></td><td>yes</td><td><code>(name: string) =&gt; Promise&lt;PlayScreenshot&gt;</code></td></tr>
+<tr><td><code>reload</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playerrorcode">
+<div class="symbol-head"><span class="symbol-name">PlayErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayErrorCode = | &#39;play-script-invalid&#39; | &#39;play-not-ready&#39; | &#39;play-step-failed&#39; | &#39;play-timeout&#39; | &#39;play-runtime-failed&#39;</div>
+<p>Closed failure codes of `forgeax project play`.</p>
+</section>
+<section class="symbol-entry" id="s-playfailure">
+<div class="symbol-head"><span class="symbol-name">PlayFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayFailure = { readonly message: string; readonly step?: string; readonly action?: string; readonly screenshot?: string; readonly rerunFrom?: string; readonly stepWithoutSetup?: string; readonl…</div>
+<p>One closed failure: `reason` narrows per `code`.</p>
+</section>
+<section class="symbol-entry" id="s-playnotreadyreason">
+<div class="symbol-head"><span class="symbol-name">PlayNotReadyReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayNotReadyReason = | &#39;session-failed&#39; | &#39;startup-failed&#39; | &#39;input-closed&#39; | &#39;busy&#39; | &#39;lock-unavailable&#39; | &#39;session-unavailable&#39; | &#39;release-missing&#39; | &#39;release-invalid&#39;</div>
+<p>`busy`: another play of the project held its lock for the whole wait; `lock-unavailable`: the lock file could not be created or inspected.</p>
+</section>
+<section class="symbol-entry" id="s-playoptions">
+<div class="symbol-head"><span class="symbol-name">PlayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayOptions { script?; backend?; headless?; viewports?; requireUi?; timeoutMs?; from?; steps?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>script</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>CaptureBackend</code></td></tr>
+<tr><td><code>headless</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>viewports</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>requireUi</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>from</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>steps</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>timeScale</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>detail</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>progress</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>session</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>release</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>dist</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>headers</code></td><td>no</td><td><code>ReleaseHeaders</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playpoint">
+<div class="symbol-head"><span class="symbol-name">PlayPoint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayPoint = | readonly [x: number, y: number] | { readonly x: number; readonly y: number }</div>
+<p>Canvas-normalized point: `[0, 0]` is the canvas top-left corner, `[1, 1]` its bottom-right.</p>
+</section>
+<section class="symbol-entry" id="s-playreport">
+<div class="symbol-head"><span class="symbol-name">PlayReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayReport { schemaVersion; passed; mode; dist?; headers?; externalRequests?; root; script, … (+22) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.1.0&#39;</code></td></tr>
+<tr><td><code>passed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;private&#39; | &#39;session&#39; | &#39;release&#39;</code></td></tr>
+<tr><td><code>dist</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>headers</code></td><td>no</td><td><code>ReleaseHeaders</code></td></tr>
+<tr><td><code>externalRequests</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>script</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>outputDir</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>report</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureReport</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>url</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>timings</code></td><td>yes</td><td><code>{ readonly lockMs?: number; readonly openMs?: number; readonly readyMs?: number; readonly scriptMs?…</code></td></tr>
+<tr><td><code>steps</code></td><td>yes</td><td><code>readonly PlayStepRecord[]</code></td></tr>
+<tr><td><code>screenshots</code></td><td>yes</td><td><code>readonly PlayScreenshot[]</code></td></tr>
+<tr><td><code>viewports</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>returned</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>state</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>execution</code></td><td>no</td><td><code>ExecutionHealth | &#39;unavailable&#39;</code></td></tr>
+<tr><td><code>rendererError</code></td><td>no</td><td><code>CaptureRendererError</code></td></tr>
+<tr><td><code>errors</code></td><td>yes</td><td><code>{ readonly console: readonly string[]; readonly page: readonly string[]; readonly inputWarnings: nu…</code></td></tr>
+<tr><td><code>warnings</code></td><td>no</td><td><code>readonly PlayWarning[]</code></td></tr>
+<tr><td><code>log</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>range</code></td><td>no</td><td><code>PlayStepRange</code></td></tr>
+<tr><td><code>timeScale</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>clock</code></td><td>no</td><td><code>PlayClockReport</code></td></tr>
+<tr><td><code>final</code></td><td>no</td><td><code>false</code></td></tr>
+<tr><td><code>nonFinal</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>failure</code></td><td>no</td><td><code>PlayFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playruntimecheck">
+<div class="symbol-head"><span class="symbol-name">PlayRuntimeCheck</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayRuntimeCheck = | &#39;fatal&#39; | &#39;renderer-error&#39; | &#39;browser-errors&#39; | &#39;flat-canvas&#39; | &#39;ui-missing&#39; | &#39;execution-unhealthy&#39; | &#39;execution-unavailable&#39; | &#39;final-frame-timeout&#39; | &#39;external-request&#39;</div>
+<p>The first final runtime check that failed after a passing script.</p>
+</section>
+<section class="symbol-entry" id="s-playscreenshot">
+<div class="symbol-head"><span class="symbol-name">PlayScreenshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayScreenshot { name; path; rendered; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>rendered</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playscript">
+<div class="symbol-head"><span class="symbol-name">PlayScript</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayScript = (play: PlayContext) =&gt; unknown</div>
+</section>
+<section class="symbol-entry" id="s-playscriptinvalidreason">
+<div class="symbol-head"><span class="symbol-name">PlayScriptInvalidReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayScriptInvalidReason = &#39;missing&#39; | &#39;import-failed&#39; | &#39;no-default-export&#39;</div>
+</section>
+<section class="symbol-entry" id="s-playstepfailurereason">
+<div class="symbol-head"><span class="symbol-name">PlayStepFailureReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlayStepFailureReason = | &#39;script-error&#39; | &#39;wait-timeout&#39; | &#39;state-unavailable&#39; | &#39;advance-invalid&#39; | &#39;advance-failed&#39; | &#39;setup-missing&#39; | &#39;range-unmatched&#39; | &#39;clock-failed&#39;</div>
+<p>Why a playthrough step threw; `script-error` covers assertions and any other script throw.</p>
+</section>
+<section class="symbol-entry" id="s-playstepoptions">
+<div class="symbol-head"><span class="symbol-name">PlayStepOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayStepOptions { setup? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>setup</code></td><td>no</td><td><code>(play: PlayContext) =&gt; unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playsteprange">
+<div class="symbol-head"><span class="symbol-name">PlayStepRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayStepRange { from; to? }</div>
+<p>A run of consecutive top-level steps: `from` and `to` each name a step or give its 1-based position among the top-level `play.step` calls; `to` defaults to the last.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>to</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playwaitoptions">
+<div class="symbol-head"><span class="symbol-name">PlayWaitOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayWaitOptions { read?; timeoutMs? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-playwarning">
+<div class="symbol-head"><span class="symbol-name">PlayWarning</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlayWarning { kind; count; screenshots; message; others? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>screenshots</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>message</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>others</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-plugincreatecommand">
+<div class="symbol-head"><span class="symbol-name">pluginCreateCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PluginCreateOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-plugincreateoptions">
+<div class="symbol-head"><span class="symbol-name">PluginCreateOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginCreateOptions { path; module?; export?; packageId?; sourceKey?; config?; dryRun? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>export</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>config</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-plugininspectcommand">
+<div class="symbol-head"><span class="symbol-name">pluginInspectCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: PluginInspectOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-plugininspectoptions">
+<div class="symbol-head"><span class="symbol-name">PluginInspectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginInspectOptions { guid? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginmigratecommand">
+<div class="symbol-head"><span class="symbol-name">pluginMigrateCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PluginMigrationOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-pluginmigrationdescriptor">
+<div class="symbol-head"><span class="symbol-name">pluginMigrationDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;PluginMigrationOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-pluginmigrationoptions">
+<div class="symbol-head"><span class="symbol-name">PluginMigrationOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginMigrationOptions { output }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>output</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginrootcommand">
+<div class="symbol-head"><span class="symbol-name">pluginRootCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PluginRootOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+<p>Replaces one root reference.</p>
+</section>
+<section class="symbol-entry" id="s-pluginrootoptions">
+<div class="symbol-head"><span class="symbol-name">PluginRootOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginRootOptions { realm; guid; dryRun? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>realm</code></td><td>yes</td><td><code>keyof GameProjectRoots</code></td></tr>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>dryRun</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewcarrierroute">
+<div class="symbol-head"><span class="symbol-name">PreviewCarrierRoute</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewCarrierRoute { lookup; lease; started; execute; exit; now? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lookup</code></td><td>yes</td><td><code>() =&gt; CarrierOffer | undefined</code></td></tr>
+<tr><td><code>lease</code></td><td>yes</td><td><code>(request: CarrierLeaseRequest) =&gt; CarrierResult&lt;{ readonly leaseId: string }&gt;</code></td></tr>
+<tr><td><code>started</code></td><td>yes</td><td><code>(leaseId: string) =&gt; CarrierResult&lt;CarrierState&gt;</code></td></tr>
+<tr><td><code>execute</code></td><td>yes</td><td><code>( leaseId: string, request: Omit&lt;PreviewHostRequest, &#39;carrier&#39;&gt;, context: Pick&lt;ToolExecutionContext…</code></td></tr>
+<tr><td><code>exit</code></td><td>yes</td><td><code>(leaseId: string) =&gt; CarrierResult&lt;CarrierState&gt;</code></td></tr>
+<tr><td><code>now</code></td><td>no</td><td><code>() =&gt; number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewcommand">
+<div class="symbol-head"><span class="symbol-name">previewCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: PreviewOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+<p>Start static dist preview under one DevKit plugin and verify its manifest first.</p>
+</section>
+<section class="symbol-entry" id="s-previewhostrequest">
+<div class="symbol-head"><span class="symbol-name">PreviewHostRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostRequest { recipe; projectRoot?; carrier? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>recipe</code></td><td>yes</td><td><code>ToolPreviewRecipeOptions</code></td></tr>
+<tr><td><code>projectRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>carrier</code></td><td>no</td><td><code>PreviewCarrierRoute</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostresult">
+<div class="symbol-head"><span class="symbol-name">PreviewHostResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostResult { actualCarrier; backendRequested?; backendObserved?; backendFallbackReason?; carrierTarget?; carrierFallbackReason?; capabilityFailure? }</div>
+<p>The browser run result plus the host-observed carrier and backend lane.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>actualCarrier</code></td><td>yes</td><td><code>&#39;headless-private&#39; | &#39;headed-private&#39; | &#39;visible-consumer&#39;</code></td></tr>
+<tr><td><code>backendRequested</code></td><td>no</td><td><code>CaptureBackend</code></td></tr>
+<tr><td><code>backendObserved</code></td><td>no</td><td><code>CaptureBackendObserved</code></td></tr>
+<tr><td><code>backendFallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>carrierTarget</code></td><td>no</td><td><code>BrowserCarrierTarget</code></td></tr>
+<tr><td><code>carrierFallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>capabilityFailure</code></td><td>no</td><td><code>ToolDomainFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostrunner">
+<div class="symbol-head"><span class="symbol-name">PreviewHostRunner</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewHostRunner = ( request: PreviewHostRequest, context: ToolExecutionContext, ) =&gt; Promise&lt; | { readonly ok: true; readonly value: PreviewHostResult } | { readonly ok: false; readonly error:…</div>
+</section>
+<section class="symbol-entry" id="s-previewofflineanalysisdescriptor">
+<div class="symbol-head"><span class="symbol-name">previewOfflineAnalysisDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;OfflineAnalysisRequest, OfflineAnalysisResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-previewoptions">
+<div class="symbol-head"><span class="symbol-name">PreviewOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewOptions { dist? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>dist</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewrundescriptor">
+<div class="symbol-head"><span class="symbol-name">previewRunDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;PreviewHostRequest, PreviewHostResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectbuilddescriptor">
+<div class="symbol-head"><span class="symbol-name">projectBuildDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolDescriptor&lt;BuildOptions, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectcatalogueoperations">
+<div class="symbol-head"><span class="symbol-name">projectCatalogueOperations</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ list: () =&gt; Promise&lt;KnownProjectResult&lt;readonly KnownProjectEntry[]&gt;&gt;; register: (path: unknown) =&gt; Promise&lt;KnownProjectResult&lt;Readonly&lt;{ root: string; id: string; name: string; lastOpenedAt: strin…</div>
+</section>
+<section class="symbol-entry" id="s-projectcommandoptions">
+<div class="symbol-head"><span class="symbol-name">ProjectCommandOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectCommandOptions { root?; json?; port?; viewportDebugView? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>json</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>port</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>viewportDebugView</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectdirectoryentry">
+<div class="symbol-head"><span class="symbol-name">ProjectDirectoryEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProjectDirectoryEntry = Readonly&lt;{ path: string; name: string; hasForgeManifest: boolean; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectdirectorylisting">
+<div class="symbol-head"><span class="symbol-name">ProjectDirectoryListing</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProjectDirectoryListing = Readonly&lt;{ path: string; parent: string | null; directories: readonly ProjectDirectoryEntry[]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectfacts">
+<div class="symbol-head"><span class="symbol-name">ProjectFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectFacts { root; id; name; roots; startupTimeoutMs?; frameTimeoutMs?; pointShadows?; shaderPublication?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>roots</code></td><td>yes</td><td><code>GameProjectRoots</code></td></tr>
+<tr><td><code>startupTimeoutMs</code></td><td>no</td><td><code>number | null</code></td></tr>
+<tr><td><code>frameTimeoutMs</code></td><td>no</td><td><code>number | null</code></td></tr>
+<tr><td><code>pointShadows</code></td><td>no</td><td><code>true</code></td></tr>
+<tr><td><code>shaderPublication</code></td><td>no</td><td><code>&#39;compiled&#39; | &#39;source&#39;</code></td></tr>
+<tr><td><code>assetRoots</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>assetLibraries</code></td><td>yes</td><td><code>readonly ProjectAssetLibrary[]</code></td></tr>
+<tr><td><code>packageJson</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectlintcommand">
+<div class="symbol-head"><span class="symbol-name">projectLintCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;ProjectLintResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectlintdiagnostic">
+<div class="symbol-head"><span class="symbol-name">ProjectLintDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectLintDiagnostic { ruleId; ownerPath; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ruleId</code></td><td>yes</td><td><code>ProjectLintRuleId</code></td></tr>
+<tr><td><code>ownerPath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectlinterror">
+<div class="symbol-head"><span class="symbol-name">ProjectLintError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectLintError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;project-lint-failed&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly root: string; readonly diagnostics: readonly ProjectLintDiagnostic[]; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectlintreport">
+<div class="symbol-head"><span class="symbol-name">ProjectLintReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectLintReport { root }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectlintresult">
+<div class="symbol-head"><span class="symbol-name">ProjectLintResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProjectLintResult = | { readonly ok: true; readonly value: ProjectLintReport } | { readonly ok: false; readonly error: ProjectLintError }</div>
+</section>
+<section class="symbol-entry" id="s-projectlintruleid">
+<div class="symbol-head"><span class="symbol-name">ProjectLintRuleId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProjectLintRuleId = | &#39;project-legacy-field&#39; | &#39;project-schema-invalid&#39; | &#39;project-reader-error&#39; | &#39;project-realm-invalid&#39; | &#39;project-ownership-orphan&#39;</div>
+</section>
+<section class="symbol-entry" id="s-projectownershipgraph">
+<div class="symbol-head"><span class="symbol-name">ProjectOwnershipGraph</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectOwnershipGraph { ownership; diagnostics }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ownership</code></td><td>yes</td><td><code>readonly ProjectOwnershipNode[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly ProjectLintDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectownershipnode">
+<div class="symbol-head"><span class="symbol-name">ProjectOwnershipNode</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProjectOwnershipNode { module; ownerPath; realm; source }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>module</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>ownerPath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>realm</code></td><td>yes</td><td><code>PluginBuildTarget</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>&#39;plugin-asset&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-publishfailedpreviewcapture">
+<div class="symbol-head"><span class="symbol-name">publishFailedPreviewCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, runId: string, capture: ToolPreviewCaptureResult) =&gt; Promise&lt;readonly ArtifactRef[]&gt;</div>
+<p>A failed replay still owns the real capture evidence; it has no successful preview manifest.</p>
+</section>
+<section class="symbol-entry" id="s-publishpreviewartifacts">
+<div class="symbol-head"><span class="symbol-name">publishPreviewArtifacts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, runId: string, result: PreviewHostResult, reportInput?: ResourcePreviewReportInput) =&gt; Promise&lt;PreviewHostResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-readenginebinding">
+<div class="symbol-head"><span class="symbol-name">readEngineBinding</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput?: any) =&gt; Promise&lt;CommandResult&lt;EngineBinding | null&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-readprojectfacts">
+<div class="symbol-head"><span class="symbol-name">readProjectFacts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput?: any) =&gt; Promise&lt;CommandResult&lt;ProjectFacts&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rebuildtoolcatalog">
+<div class="symbol-head"><span class="symbol-name">rebuildToolCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TArgs, TResult&gt;(contributions: readonly ToolContribution&lt;TArgs, TResult&gt;[], current: ToolCatalog | undefined, authority: ToolCatalogAuthority) =&gt; ToolCatalog</div>
+</section>
+<section class="symbol-entry" id="s-recoverrhidebugerror">
+<div class="symbol-head"><span class="symbol-name">recoverRhiDebugError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(error: RhiDebugError) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-registerknownproject">
+<div class="symbol-head"><span class="symbol-name">registerKnownProject</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string, options?: { path?: string; }) =&gt; Promise&lt;KnownProjectResult&lt;KnownProject&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rememberknownproject">
+<div class="symbol-head"><span class="symbol-name">rememberKnownProject</span><span class="badge">function</span></div>
+<div class="symbol-sig">(project: ValidatedProject, { path }?: { path?: string; }) =&gt; Promise&lt;KnownProjectResult&lt;KnownProject&gt;&gt;</div>
+<p>Publish facts already validated by the project owner; no runtime/session state is stored.</p>
+</section>
+<section class="symbol-entry" id="s-removelivedevsession">
+<div class="symbol-head"><span class="symbol-name">removeLiveDevSession</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options?: { readonly snapshot?: boolean; }) =&gt; Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-renderrhidebughelp">
+<div class="symbol-head"><span class="symbol-name">renderRhiDebugHelp</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-replaybackendlease">
+<div class="symbol-head"><span class="symbol-name">ReplayBackendLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayBackendLease { release; adapterInfo?; timestampQuantization? }</div>
+<p>A replay backend the operation owns; `release` ends the fresh device after replay.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>adapterInfo</code></td><td>no</td><td><code>ReplayAdapterInfo</code></td></tr>
+<tr><td><code>timestampQuantization</code></td><td>no</td><td><code>TimestampQuantization</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolveprojectport">
+<div class="symbol-head"><span class="symbol-name">resolveProjectPort</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: number | undefined) =&gt; ProjectPortOptions</div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewreportinput">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewReportInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewReportInput { snapshot; subject; presentation; oracle }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ResourcePreviewReport[&#39;subject&#39;]</code></td></tr>
+<tr><td><code>presentation</code></td><td>yes</td><td><code>ResourcePreviewReport[&#39;presentation&#39;]</code></td></tr>
+<tr><td><code>oracle</code></td><td>yes</td><td><code>ResourcePreviewReport[&#39;oracle&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-retainbackendlifetime">
+<div class="symbol-head"><span class="symbol-name">retainBackendLifetime</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string) =&gt; Promise&lt;{ close(): Promise&lt;void&gt;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-retryable">
+<div class="symbol-head"><span class="symbol-name">retryable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(outcome: LiveOutcome, operation: string, args: Record&lt;string, unknown&gt;) =&gt; boolean</div>
+<p>A rejection is retried only when repeating it cannot duplicate an effect or change its target: an unadmitted request never touched the instance, and an admitted observation that names no revision targ</p>
+</section>
+<section class="symbol-entry" id="s-rhi-debug-operation-manifest">
+<div class="symbol-head"><span class="symbol-name">RHI_DEBUG_OPERATION_MANIFEST</span><span class="badge">const</span></div>
+<div class="symbol-sig">RhiDebugOperationManifest</div>
+</section>
+<section class="symbol-entry" id="s-rhicaptureframevalue">
+<div class="symbol-head"><span class="symbol-name">RhiCaptureFrameValue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCaptureFrameValue { kind; digest; bytes; source?; path? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>typeof RHI_TAPE_ARTIFACT_KIND</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>source</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhidebugoperationcontext">
+<div class="symbol-head"><span class="symbol-name">RhiDebugOperationContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiDebugOperationContext { captureFrame; readArtifact; createReplayBackend?; writeFile? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>captureFrame</code></td><td>yes</td><td><code>( input?: RhiCaptureInput, ) =&gt; Promise&lt;Result&lt;CapturedRhiTape, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>readArtifact</code></td><td>yes</td><td><code>(artifact: ArtifactRef) =&gt; Promise&lt;CommandResult&lt;Uint8Array&gt;&gt;</code></td></tr>
+<tr><td><code>createReplayBackend</code></td><td>no</td><td><code>(tape: V7Tape) =&gt; Promise&lt;CommandResult&lt;ReplayBackendLease&gt;&gt;</code></td></tr>
+<tr><td><code>writeFile</code></td><td>no</td><td><code>(path: string, bytes: Uint8Array) =&gt; Promise&lt;CommandResult&lt;string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhidebugoperationdescriptor">
+<div class="symbol-head"><span class="symbol-name">RhiDebugOperationDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiDebugOperationDescriptor { name; summary; inputSchema; outputSchema; recoveryCodes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>RhiDebugOperationName</code></td></tr>
+<tr><td><code>summary</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>inputSchema</code></td><td>yes</td><td><code>ToolJsonSchema</code></td></tr>
+<tr><td><code>outputSchema</code></td><td>yes</td><td><code>ToolJsonSchema</code></td></tr>
+<tr><td><code>recoveryCodes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhidebugoperationinput">
+<div class="symbol-head"><span class="symbol-name">RhiDebugOperationInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugOperationInput = RhiOperationContracts[Name][0]</div>
+</section>
+<section class="symbol-entry" id="s-rhidebugoperationname">
+<div class="symbol-head"><span class="symbol-name">RhiDebugOperationName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugOperationName = keyof RhiOperationContracts</div>
+</section>
+<section class="symbol-entry" id="s-rhidebugoperationoutput">
+<div class="symbol-head"><span class="symbol-name">RhiDebugOperationOutput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugOperationOutput = RhiOperationContracts[Name][1]</div>
+</section>
+<section class="symbol-entry" id="s-rhiinspectinput">
+<div class="symbol-head"><span class="symbol-name">RhiInspectInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiInspectInput { artifact; workIndex; fields?; buffer? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ArtifactRef</code></td></tr>
+<tr><td><code>workIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fields</code></td><td>no</td><td><code>readonly InspectField[]</code></td></tr>
+<tr><td><code>buffer</code></td><td>no</td><td><code>{ readonly resourceId: string; readonly layout: BufferRecordLayout; readonly first: number; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiinspectoutput">
+<div class="symbol-head"><span class="symbol-name">RhiInspectOutput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiInspectOutput { artifact; inspection; bufferRecords? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ArtifactRef</code></td></tr>
+<tr><td><code>inspection</code></td><td>yes</td><td><code>Omit&lt;WorkInspection, &#39;outputs&#39;&gt; &amp; { readonly outputs?: readonly RhiInspectOutputRead[]; }</code></td></tr>
+<tr><td><code>bufferRecords</code></td><td>no</td><td><code>BufferRecords</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhisummaryinput">
+<div class="symbol-head"><span class="symbol-name">RhiSummaryInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiSummaryInput { artifact; passes?; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ArtifactRef</code></td></tr>
+<tr><td><code>passes</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>label</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhisummaryoutput">
+<div class="symbol-head"><span class="symbol-name">RhiSummaryOutput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiSummaryOutput { artifact; summary }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ArtifactRef</code></td></tr>
+<tr><td><code>summary</code></td><td>yes</td><td><code>FrameSummary | RhiPassesSummary</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runbrowserpreviewhost">
+<div class="symbol-head"><span class="symbol-name">runBrowserPreviewHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, recipe: ToolPreviewRecipe, snapshot: SnapshotRef, runId: string, signal: AbortSignal, bootstrapRoot?: BootstrapRoot, resource?: ToolPreviewResourceRequest, options?: BrowserHost…</div>
+</section>
+<section class="symbol-entry" id="s-runbrowserresourcepreviewhost">
+<div class="symbol-head"><span class="symbol-name">runBrowserResourcePreviewHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, recipe: ToolPreviewRecipe, snapshot: SnapshotRef, runId: string, signal: AbortSignal, resource: ToolPreviewResourceRequest, options?: BrowserHostOptions) =&gt; Promise&lt;BrowserHostR…</div>
+</section>
+<section class="symbol-entry" id="s-runcarrierpreviewroute">
+<div class="symbol-head"><span class="symbol-name">runCarrierPreviewRoute</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(presentation: ToolPreviewRecipeOptions[&quot;presentation&quot;], carrier: PreviewCarrierRoute | undefined, executePrivate: () =&gt; Promise&lt;PreviewRouteResult&lt;T&gt;&gt;, executeConsumer?: (leaseId: string) =&gt; Prom…</div>
+</section>
+<section class="symbol-entry" id="s-rungenerictool">
+<div class="symbol-head"><span class="symbol-name">runGenericTool</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runtime: ToolRuntime, id: string, encodedArgs: string) =&gt; Promise&lt;ToolTerminal&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runlibrarytool">
+<div class="symbol-head"><span class="symbol-name">runLibraryTool</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TArgs, TResult&gt;(contribution: ToolContribution&lt;TArgs, TResult&gt;, args: TArgs, options?: ToolRunOptions) =&gt; Promise&lt;ToolTerminal&lt;TResult&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runlivedevdaemon">
+<div class="symbol-head"><span class="symbol-name">runLiveDevDaemon</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, port: number, sessionFile?: string | undefined, options?: LiveDevDaemonOptions) =&gt; Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runliveprojectprocess">
+<div class="symbol-head"><span class="symbol-name">runLiveProjectProcess</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, generationInput: string, projectPortInput?: string) =&gt; Promise&lt;void&gt;</div>
+<p>Internal dev resource entry; it is never a public command.</p>
+</section>
+<section class="symbol-entry" id="s-runnamedtool">
+<div class="symbol-head"><span class="symbol-name">runNamedTool</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runtime: ToolRuntime, id: string, args: unknown) =&gt; Promise&lt;ToolTerminal&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runpreviewhost">
+<div class="symbol-head"><span class="symbol-name">runPreviewHost</span><span class="badge">const</span></div>
+<div class="symbol-sig">PreviewHostRunner</div>
+</section>
+<section class="symbol-entry" id="s-runrhidebugoperation">
+<div class="symbol-head"><span class="symbol-name">runRhiDebugOperation</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ &lt;Name extends RhiDebugOperationName&gt;(name: Name, input: RhiDebugOperationInput&lt;NoInfer&lt;Name&gt;&gt;, context: RhiDebugOperationContext): Promise&lt;CommandResult&lt;RhiDebugOperationOutput&lt;Name&gt;&gt;&gt;; (name: RhiD…</div>
+</section>
+<section class="symbol-entry" id="s-rununifiedcli">
+<div class="symbol-head"><span class="symbol-name">runUnifiedCli</span><span class="badge">function</span></div>
+<div class="symbol-sig">(argv: readonly string[], options?: UnifiedCliOptions) =&gt; Promise&lt;UnifiedCliResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sdkinstallcommand">
+<div class="symbol-head"><span class="symbol-name">sdkInstallCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SdkInstallOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-servicewirehandler">
+<div class="symbol-head"><span class="symbol-name">ServiceWireHandler</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ServiceWireHandler = ( request: ServiceWireRequest, ) =&gt; Promise&lt;ToolTerminal&lt;unknown&gt;&gt; | ToolTerminal&lt;unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-servicewirerequest">
+<div class="symbol-head"><span class="symbol-name">ServiceWireRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ServiceWireRequest { descriptorDigest; recipeDigest; args }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>descriptorDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>recipeDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>args</code></td><td>yes</td><td><code>JsonValue</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadercheckcommand">
+<div class="symbol-head"><span class="symbol-name">shaderCheckCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ShaderCheckOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-shadercheckoptions">
+<div class="symbol-head"><span class="symbol-name">ShaderCheckOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderCheckOptions { path? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-singlehtmlbundle">
+<div class="symbol-head"><span class="symbol-name">SingleHtmlBundle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SingleHtmlBundle { entrySource; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entrySource</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly SingleHtmlBundleArtifact[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-singlehtmlbundleartifact">
+<div class="symbol-head"><span class="symbol-name">SingleHtmlBundleArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SingleHtmlBundleArtifact { path; bytes; mediaType; moduleLinks? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>moduleLinks</code></td><td>no</td><td><code>readonly { readonly kind: &#39;import&#39; | &#39;url&#39;; readonly start: number; readonly end: number; readonly …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-singlehtmlpackageoptions">
+<div class="symbol-head"><span class="symbol-name">SingleHtmlPackageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SingleHtmlPackageOptions { distRoot; output; manifest; bundle }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>distRoot</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>output</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>manifest</code></td><td>yes</td><td><code>DistManifest</code></td></tr>
+<tr><td><code>bundle</code></td><td>yes</td><td><code>SingleHtmlBundle</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-singlehtmlpackageresult">
+<div class="symbol-head"><span class="symbol-name">SingleHtmlPackageResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SingleHtmlPackageResult { schemaVersion; format; target; project; base; html; checksumPath; distManifestSha256, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>typeof SINGLE_HTML_FORMAT</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>&#39;file&#39;</code></td></tr>
+<tr><td><code>project</code></td><td>yes</td><td><code>DistManifest[&#39;project&#39;]</code></td></tr>
+<tr><td><code>base</code></td><td>yes</td><td><code>DistManifest[&#39;base&#39;]</code></td></tr>
+<tr><td><code>html</code></td><td>yes</td><td><code>{ readonly path: string; readonly bytes: number; readonly sha256: string }</code></td></tr>
+<tr><td><code>checksumPath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>distManifestSha256</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>embeddedAssets</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>{ readonly local: string; readonly shared: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skillinstallcommand">
+<div class="symbol-head"><span class="symbol-name">skillInstallCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;SkillInstallReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-skillverifycommand">
+<div class="symbol-head"><span class="symbol-name">skillVerifyCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;SkillInstallReport&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sourcetransferoptions">
+<div class="symbol-head"><span class="symbol-name">SourceTransferOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourceTransferOptions { sourceRoot; sourcePath; targetPath; cloneIdentities?; expectedRevision? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sourceRoot</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>targetPath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>cloneIdentities</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>expectedRevision</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-startdevkitbackend">
+<div class="symbol-head"><span class="symbol-name">startDevKitBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options?: { readonly hostPack?: string; readonly startupTimeoutMs?: number | null; readonly signal?: AbortSignal; readonly viewShell?: boolean; readonly lifetime?: &quot;clients&quot;; read…</div>
+</section>
+<section class="symbol-entry" id="s-startlivedev">
+<div class="symbol-head"><span class="symbol-name">startLiveDev</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string, options?: LiveStartOptions) =&gt; Promise&lt;unknown&gt;</div>
+<p>`dev start` is idempotent: it reuses a healthy owner of this build with the requested options and replaces any other recorded owner (dead, unresponsive, failed, from another DevKit build or with diffe</p>
+</section>
+<section class="symbol-entry" id="s-startonpreferredport">
+<div class="symbol-head"><span class="symbol-name">startOnPreferredPort</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(port: number, start: (port: number) =&gt; Promise&lt;CommandResult&lt;T&gt;&gt;) =&gt; Promise&lt;CommandResult&lt;T&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-stopdevkitbackend">
+<div class="symbol-head"><span class="symbol-name">stopDevKitBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string) =&gt; Promise&lt;{ root: any; phase: string; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-tauriplatform">
+<div class="symbol-head"><span class="symbol-name">TauriPlatform</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TauriPlatform = &#39;windows&#39; | &#39;macos&#39; | &#39;linux&#39; | &#39;android&#39; | &#39;ios&#39;</div>
+</section>
+<section class="symbol-entry" id="s-testcommand">
+<div class="symbol-head"><span class="symbol-name">testCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProjectCommandOptions) =&gt; Promise&lt;CommandResult&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-toolcatalog">
+<div class="symbol-head"><span class="symbol-name">ToolCatalog</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCatalog { schemaVersion; authorityDigest; digest; entries }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>authorityDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>entries</code></td><td>yes</td><td><code>readonly ToolCatalogEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcatalogauthority">
+<div class="symbol-head"><span class="symbol-name">ToolCatalogAuthority</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCatalogAuthority { authorityDigest?; root?; read?; projectionPath? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>authorityDigest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>read</code></td><td>no</td><td><code>() =&gt; Promise&lt;ToolCatalogAuthoritySnapshot&gt;</code></td></tr>
+<tr><td><code>projectionPath</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcatalogauthoritysnapshot">
+<div class="symbol-head"><span class="symbol-name">ToolCatalogAuthoritySnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCatalogAuthoritySnapshot { authorityDigest; descriptors }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>authorityDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>descriptors</code></td><td>yes</td><td><code>readonly ToolDescriptor[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcatalogentry">
+<div class="symbol-head"><span class="symbol-name">ToolCatalogEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCatalogEntry { path; argsSchema?; resultSchema? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>argsSchema</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>resultSchema</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcatalogloadresult">
+<div class="symbol-head"><span class="symbol-name">ToolCatalogLoadResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolCatalogLoadResult = | { readonly ok: true; readonly value: ToolCatalog; } | { readonly ok: false; readonly error: { readonly code: &#39;tool-catalog-authority-unreadable&#39; | &#39;tool-catalog-project…</div>
+</section>
+<section class="symbol-entry" id="s-toolclient">
+<div class="symbol-head"><span class="symbol-name">ToolClient</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolClient { list; describe; runPath; run; dispose? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>list</code></td><td>yes</td><td><code>() =&gt; readonly ToolCatalogEntry[]</code></td></tr>
+<tr><td><code>describe</code></td><td>yes</td><td><code>(id: string) =&gt; ToolCatalogEntry | undefined</code></td></tr>
+<tr><td><code>runPath</code></td><td>yes</td><td><code>&lt;TResult = unknown&gt;( path: readonly string[] | string, args: unknown, options?: ToolRunOptions, ) =…</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>&lt;TResult = unknown&gt;( id: string, args: unknown, options?: ToolRunOptions, ) =&gt; Promise&lt;ToolTerminal…</code></td></tr>
+<tr><td><code>dispose</code></td><td>no</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolclientoptions">
+<div class="symbol-head"><span class="symbol-name">ToolClientOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolClientOptions { projectRoot; context?; realmOwners?; baseContributions?; projectDiscovery?; toolApi? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>projectRoot</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>Context</code></td></tr>
+<tr><td><code>realmOwners</code></td><td>no</td><td><code>readonly ToolRealmOwner[]</code></td></tr>
+<tr><td><code>baseContributions</code></td><td>no</td><td><code>readonly ToolContribution[]</code></td></tr>
+<tr><td><code>projectDiscovery</code></td><td>no</td><td><code>(projectRoot: string) =&gt; Promise&lt;readonly ProjectToolBinding[]&gt;</code></td></tr>
+<tr><td><code>toolApi</code></td><td>no</td><td><code>ToolApi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolrealmowner">
+<div class="symbol-head"><span class="symbol-name">ToolRealmOwner</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolRealmOwner { contributions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>contributions</code></td><td>yes</td><td><code>ToolApiProviderInput[&#39;tools&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unifiedcliresult">
+<div class="symbol-head"><span class="symbol-name">UnifiedCliResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UnifiedCliResult { ok; command?; value?; artifacts?; error?; omitted? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>command</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>artifacts</code></td><td>no</td><td><code>readonly ArtifactRef[]</code></td></tr>
+<tr><td><code>error</code></td><td>no</td><td><code>{ readonly code: string; readonly expected?: string; readonly hint?: string; readonly detail?: unkn…</code></td></tr>
+<tr><td><code>omitted</code></td><td>no</td><td><code>{ readonly fields: readonly string[]; readonly flag: &#39;--detail&#39; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validatehostbinding">
+<div class="symbol-head"><span class="symbol-name">validateHostBinding</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding: DevKitHostBinding) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-verifydist">
+<div class="symbol-head"><span class="symbol-name">verifyDist</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rootInput: string) =&gt; Promise&lt;CommandResult&lt;DistManifest&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waitforbrowsertoolhost">
+<div class="symbol-head"><span class="symbol-name">waitForBrowserToolHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(realm: Page | Frame, name: &quot;__forgeaxToolHost&quot; | &quot;__forgeaxToolReplayHost&quot;, timeoutMs?: number) =&gt; Promise&lt;void&gt;</div>
+<p>Observe the generated Host&#39;s readiness within its existing startup budget.</p>
+</section>
+<section class="symbol-entry" id="s-waitforfirstframe">
+<div class="symbol-head"><span class="symbol-name">waitForFirstFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(session: BrowserCaptureSession, timeoutMs?: number | null) =&gt; Promise&lt;boolean&gt;</div>
+</section>
+<section class="symbol-entry" id="s-writedistmanifest">
+<div class="symbol-head"><span class="symbol-name">writeDistManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(facts: ProjectFacts, base: string, rootInput?: any, target?: NonNullable&lt;BuildOptions[&quot;target&quot;]&gt;, materialProfile?: BuildOptions[&quot;materialProfile&quot;]) =&gt; Promise&lt;DistManifest&gt;</div>
+</section>
+<section class="symbol-entry" id="s-writesinglehtml">
+<div class="symbol-head"><span class="symbol-name">writeSingleHtml</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SingleHtmlPackageOptions) =&gt; Promise&lt;CommandResult&lt;SingleHtmlPackageResult&gt;&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

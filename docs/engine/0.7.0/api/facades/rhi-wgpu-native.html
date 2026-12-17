@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi-wgpu-native — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/rhi-wgpu-native.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>rhi-wgpu-native</span></nav>
+      <h1>@forgeax/engine/rhi-wgpu-native</h1>
+      <p class="summary">18 public exports (game tier) — Node RHI over native wgpu with hardware Ray Query — a WebGPU-shaped GPU from an opt-in napi addon, consumed through @forgeax/engine-rhi-webgpu.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi-wgpu-native.md">Copy Markdown</button>
+  <a class="pill-btn" href="rhi-wgpu-native.md">View .md</a>
+</div>
+      <div class="body">
+<p>Node RHI over native wgpu with hardware Ray Query — a WebGPU-shaped GPU from an opt-in napi addon, consumed through @forgeax/engine-rhi-webgpu.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi-wgpu-native';</code></pre>
+<h2 id="exports">Exports (18)</h2>
+<section class="symbol-entry" id="s-bindnativewindow">
+<div class="symbol-head"><span class="symbol-name">bindNativeWindow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(native: NativeWindowBinding) =&gt; NativeWindow</div>
+<p>Bind an opaque same-process native Surface created by an external GUI host.</p>
+</section>
+<section class="symbol-entry" id="s-creategpu">
+<div class="symbol-head"><span class="symbol-name">createGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Result&lt;NativeGPU, RhiError&gt;</div>
+<p>The process-wide native `GPU`; `adapter-unavailable` when the addon is not built.</p>
+</section>
+<section class="symbol-entry" id="s-createnativewindow">
+<div class="symbol-head"><span class="symbol-name">createNativeWindow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: NativeWindowOptions) =&gt; Result&lt;NativeWindow, RhiError&gt;</div>
+<p>Create an opt-in same-process native presentation target; no WebView or Rust World is involved.</p>
+</section>
+<section class="symbol-entry" id="s-globals">
+<div class="symbol-head"><span class="symbol-name">globals</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly GPUValidationError: typeof GPUValidationError; readonly GPUOutOfMemoryError: typeof GPUOutOfMemoryError; readonly GPUInternalError: typeof GPUInternalError; readonly GPUPipelineError: type…</div>
+<p>W3C global constants and classes a WebGPU consumer may read from `globalThis`.</p>
+</section>
+<section class="symbol-entry" id="s-installnavigatorgpu">
+<div class="symbol-head"><span class="symbol-name">installNavigatorGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target?: NativeGPU) =&gt; Result&lt;NativeGPU, RhiError&gt;</div>
+<p>Install the native `GPU` as `navigator.gpu` with the W3C globals, the Node shape `webgpu` (dawn.node) consumers use.</p>
+</section>
+<section class="symbol-entry" id="s-native-addon-path">
+<div class="symbol-head"><span class="symbol-name">NATIVE_ADDON_PATH</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Where `pnpm --filter</p>
+</section>
+<section class="symbol-entry" id="s-nativegpu">
+<div class="symbol-head"><span class="symbol-name">NativeGPU</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeGPU { requestAdapter(), getPreferredCanvasFormat() }</div>
+</section>
+<section class="symbol-entry" id="s-nativegpuadapter">
+<div class="symbol-head"><span class="symbol-name">NativeGPUAdapter</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeGPUAdapter { requestDevice() }</div>
+</section>
+<section class="symbol-entry" id="s-nativegpudevice">
+<div class="symbol-head"><span class="symbol-name">NativeGPUDevice</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeGPUDevice { hasAsyncPoller(), registerWaiter(), releaseWaiterKeepalive(), drainWaiters(), toJSON(), attachSurface(), presentSurfaces(), retireSurfaces() }</div>
+</section>
+<section class="symbol-entry" id="s-nativepresentmode">
+<div class="symbol-head"><span class="symbol-name">NativePresentMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativePresentMode = | &#39;fifo&#39; | &#39;fifo-relaxed&#39; | &#39;mailbox&#39; | &#39;immediate&#39; | &#39;auto-vsync&#39; | &#39;auto-no-vsync&#39;</div>
+</section>
+<section class="symbol-entry" id="s-nativewgpuversion">
+<div class="symbol-head"><span class="symbol-name">nativeWgpuVersion</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; string | null</div>
+<p>The wgpu release the addon was built from, or `null` without the addon.</p>
+</section>
+<section class="symbol-entry" id="s-nativewindow">
+<div class="symbol-head"><span class="symbol-name">NativeWindow</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeWindow { facts(), pollEvents(), requestRedraw(), setPointerLock(), setFullscreen(), gamepads(), setImeArea(), resize() }</div>
+<p>Host-owned native window.</p>
+</section>
+<section class="symbol-entry" id="s-nativewindowbinding">
+<div class="symbol-head"><span class="symbol-name">NativeWindowBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowBinding { requestAdapter; preferredFormat; supportedAlphaModes; supportedTextureUsages?; configure; acquireTexture; present; unconfigure, … (+9) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requestAdapter</code></td><td>yes</td><td><code>(powerPreference: string | null, forceFallbackAdapter: boolean | null) =&gt; NativeAdapter | null</code></td></tr>
+<tr><td><code>preferredFormat</code></td><td>yes</td><td><code>() =&gt; GPUTextureFormat</code></td></tr>
+<tr><td><code>supportedAlphaModes</code></td><td>yes</td><td><code>() =&gt; GPUCanvasAlphaMode[]</code></td></tr>
+<tr><td><code>supportedTextureUsages</code></td><td>no</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>configure</code></td><td>yes</td><td><code>(device: NativeDevice, descriptor: string) =&gt; void</code></td></tr>
+<tr><td><code>acquireTexture</code></td><td>yes</td><td><code>(device: NativeDevice) =&gt; number</code></td></tr>
+<tr><td><code>present</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>unconfigure</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>facts</code></td><td>yes</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>resize</code></td><td>yes</td><td><code>(width: number, height: number) =&gt; void</code></td></tr>
+<tr><td><code>requestRedraw</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>setPointerLock</code></td><td>yes</td><td><code>(locked: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>setFullscreen</code></td><td>no</td><td><code>(fullscreen: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>gamepads</code></td><td>yes</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>setImeArea</code></td><td>yes</td><td><code>(area: string | null) =&gt; number</code></td></tr>
+<tr><td><code>pollEvents</code></td><td>yes</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowcanvas">
+<div class="symbol-head"><span class="symbol-name">NativeWindowCanvas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowCanvas { getContext }</div>
+<p>A native target with the existing canvas-context shape, without DOM identity or GPU readback.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>getContext</code></td><td>yes</td><td><code>(kind: string) =&gt; NativeCanvasContext | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowevent">
+<div class="symbol-head"><span class="symbol-name">NativeWindowEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeWindowEvent = | { readonly kind: &#39;redraw&#39; | &#39;display&#39; | &#39;close-requested&#39; | &#39;surface-lost&#39; } | { readonly kind: &#39;visibility&#39;; readonly visible: boolean } | { readonly kind: &#39;key-down&#39; | &#39;k…</div>
+</section>
+<section class="symbol-entry" id="s-nativewindowfacts">
+<div class="symbol-head"><span class="symbol-name">NativeWindowFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowFacts { width; height; scaleFactor; visible; fullscreen? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>scaleFactor</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>visible</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>fullscreen</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowoptions">
+<div class="symbol-head"><span class="symbol-name">NativeWindowOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowOptions { title?; addonPath?; width; height; presentMode?; fullscreen? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>addonPath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>presentMode</code></td><td>no</td><td><code>NativePresentMode</code></td></tr>
+<tr><td><code>fullscreen</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhi">
+<div class="symbol-head"><span class="symbol-name">rhi</span><span class="badge">const</span></div>
+<div class="symbol-sig">RhiInstance &amp; { createShaderModule: typeof createShaderModule; prepareShaderModule: typeof prepareShaderModule; createShaderModuleImmediate: typeof createShaderModuleImmediate; acquireCanvasContext: …</div>
+<p>The RHI instance: the WebGPU shim with adapters from the native `GPU`.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

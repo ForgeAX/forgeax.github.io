@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-app — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-app.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-app</span></nav>
+      <h1>forgeax-engine-app</h1>
+      <p class="summary">ForgeAX App assembly, worker policies, and browser frame ownership. Use when bootstrapping a game, selecting time or worker policy, wiring plugins/input/profiling, or diagnosing execution and rebuild reports.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-app.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-app.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<p>For mounted HUD layout and actions, use the <code>UI contract</code>. <code>mountUi</code> gives percentage-height content the host viewport height; keep scrolling on the authored element. Its <code>onAction</code> delegation reads <code>data-ui-action</code>, not an arbitrary <code>data-action</code> attribute. Verify real click acknowledgement and visible geometry rather than the presence of HTML text.</p>
+<h2 id="configuration-route">Configuration route</h2>
+<p>Declare project settings in a build configuration plugin providing <code>devkitAppOptions.configuration</code>; use the <code>App configuration entry</code> and <code>game-3d plugin</code>. Keep bootstrap/native bindings outside the data definition. Supply actual Host facts and storage through <code>configurationHost</code>; do not guess model names. Use <code>app.configuration.setQuality</code> for preset/group requests and inspect the requested/applied plans, constraints, sources and submitted/completed revision. A texture-residency change returns <code>configuration-recreate-required</code> before any hot field applies; retain pending restart intent. A setter ACK or UI-only picture is not ready-scene evidence. Do not call <code>renderer.setProfile</code> to bypass a managed App&#39;s configuration; <code>settings.rendering.renderPath</code> is startup-owned, so switching <code>renderPath</code> on a managed App requires recreating the App with the new configuration. Verify A-to-B-to-A and replacement-realm adoption on actual Browser/Worker frames; native assembly must resolve before constructing domains.</p>
+<h2 id="render-happy-path">Render happy path</h2>
+<p>Supply optional host tools through the App host adapter. Keep environment and HMR interpretation in DevKit or the bundler adapter; App, Renderer and animation consume explicit capabilities and diagnostic subscriptions. Follow the <code>runtime boundary contracts</code> when adding an adapter or diagnosing a boundary gate failure. The built-in Water Scene plugin installs synchronous <code>WaterPontoonSet</code> physics between backend sync and simulation and publishes splash/wake only after collision completion. Read runtime <code>WaterBuoyancy</code> for full numerical evidence; a render tape does not prove forces. Follow the Water README for saved relative/socket anchors and specified-body CPU particle DI. CPU DI requires a <code>WaterParticleQueryInstance</code> tick at the system position; particle query pins select independent execution, depth and wave branches. Inspect the exported system and particle request positions rather than presentation transforms.</p>
+<p>Water application ordering uses Runtime&#39;s exported <code>WaterSceneReconcile</code>, <code>WaterContactProbes</code>, <code>WaterBuoyancy</code> and <code>WaterBuoyancyCompletion</code> tokens. Use Physics&#39;s <code>PhysicsSync</code>/<code>PhysicsSimulation</code> around fixed motion and Input&#39;s <code>InputFrameStartScan</code> before camera input. Keep the same <code>defineSystem</code> token for registration and removal; diagnostic names do not identify schedule edges. Read status from <code>WATER_SCENE_STATUS_RESOURCE</code> and Physics from <code>PhysicsWorldResource</code>, deriving their complete owner types from the tokens.</p>
+<p>The app host follows <code>RenderScene -&gt; Standard Pipeline -&gt; DeviceScope -&gt; FrameReceipt</code>. Feature texture completion carries the receipt&#39;s frame, device and graph identity; the final returned draw receipt owns credit and retirement. Preserve host completion holds without requiring object identity across this boundary. Use <code>createApp</code>, then let the host perform <code>attach -&gt; draw</code>; use <code>inspect</code>, <code>observe</code>, and <code>recover</code> with the returned receipt. Domain producers keep their own assets, input, audio, and plugin owners.</p>
+<h2 id="recovery-route">Recovery route</h2>
+<p>Index renderer recovery as <code>renderer.state() -&gt; renderer.inspect() -&gt; renderer.recover() -&gt; FrameReceipt</code>. Renderer is the unique recovery owner; App only admits a frame when the renderer is <code>alive</code>. <code>device-lost</code> and <code>recovering</code> keep the Host/rAF heartbeat but freeze World update and submit when logic and rendering are co-located. With a Render Worker, inspect <code>report.render</code>: App replaces the GPU owner with a fresh epoch/baseline while retaining the source World identity. World updates wait until the replacement is ready and has publication capacity. For confirmed device loss with resident meshes, wait for the receiver&#39;s bounded disposal acknowledgment before reusing the source World. Cleanup failure, timeout or transport loss remains fatal with <code>meshReleaseUnconfirmed</code>; treat Worker termination as no evidence of GPU release. Recheck both together after asynchronous waits: loss clears the old queue before the replacement can admit a source frame. Read <code>app.canvas</code> after replacement and rebind any caller-owned DOM listeners. For picture acceptance, count <code>forgeax:frame-completed</code> events whose <code>presentation</code> is <code>ready</code> on that canvas and current World. The report <code>render.completedFrame</code> is a source publication identifier; subtracting identifiers does not count completed pictures or exclude preparation. <code>recover()</code> is single-flight, so concurrent calls share one Promise. A <code>faulted</code> renderer must be disposed and recreated; <code>disposed</code> is terminal.</p>
+<p>Branch on the closed <code>RenderError</code> code and read <code>expected</code>, <code>hint</code>, and typed <code>detail</code>. Use its guidance to wait for the active flight, explicitly retry, repair the named producer or capability, or rebuild the Renderer. After a successful recovery, retry the same request and require its <code>FrameReceipt</code> and device generation as submit evidence. Target/history identities survive, but new-generation contents are uninitialized until that receipt; fallback output is not real Browser/Dawn proof. Do not scan the factory for a hidden retry loop, add a RecoveryManager, switch backend, destroy the old device, or create a second submit path.</p>
+<p>Browser display consumers can subscribe with <code>subscribeBrowserFrameSubmitted(canvas, listener)</code>. The callback carries the accepted frame/device/graph identity and the deeply frozen output mapping, including identity distortion. Use it for display picking and world labels; discard it on loss, retirement, or zero-size output and reacquire context only after the existing Renderer recovery route succeeds. Worker execution carries the same serializable facts through its frame-complete message.</p>
+<blockquote><p><strong><code>createApp</code> is a host adapter, not a second scheduler.</strong> It measures one native host delta, calls <code>world.update(deltaSeconds)</code>, then draws. Game behavior belongs in ECS <code>Update</code> or <code>FixedUpdate</code> systems.</p></blockquote>
+<h2 id="one-screen-takeoff">One-screen takeoff</h2>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine/app/browser&#39;;
+import { defineSystem, Time, Update } from &#39;@forgeax/engine/ecs&#39;;
+import { forgeaxBundlerAdapter } from &#39;virtual:forgeax/bundler&#39;;
+
+const result = await createApp(canvas, {}, forgeaxBundlerAdapter());
+if (!result.ok) {
+  console.error(result.error.code, result.error.hint);
+  throw result.error;
+}
+
+const app = result.value;
+app.world.addSystem(Update, defineSystem({
+  name: &#39;move-player&#39;,
+  queries: [],
+  fn: (world) =&gt; {
+    const delta = world.getResource(Time).delta;
+    void delta;
+  },
+})).unwrap();
+app.start().unwrap();</code></pre>
+<p>Import browser construction from <code>@forgeax/engine/app/browser</code>; the root <code>app</code> entry requires an explicit borrowed <code>platform</code>, <code>renderer</code>, and <code>world</code>. The browser entry creates its World, renderer, default plugins, browser input backend, and frame loop. <code>app.start()</code> only arms the browser loop after the factory Result is successful.</p>
+<p>CSS-sized drawing buffers default to a 720-pixel short side on Android and iOS browsers, preserving the canvas aspect ratio without multiplying by DPR. Desktop browsers default to one physical pixel per CSS pixel. An explicit <code>canvasPixelRatio</code> overrides either default; use <code>1</code> for CSS resolution or <code>window.devicePixelRatio</code> for device resolution. Render&#39;s authored <code>DynamicResolution</code> remains a separate opt-in. Device texture limits still clamp the resulting physical extent proportionally.</p>
+<p>Choose <code>animation: { cadence: &#39;fixed&#39; }</code> at App assembly when using skeletal motion. Ordinary DevKit projects forward that same option through <code>forgeax dev start --animation &#39;{&quot;cadence&quot;:&quot;fixed&quot;}&#39;</code> and <code>forgeax project build --animation &#39;{&quot;cadence&quot;:&quot;fixed&quot;}&#39;</code>; public <code>startLiveDev</code> and <code>buildCommand</code> accept <code>animation</code> unchanged. Main and Worker use one App-installed animation owner. A Pack behavior must consume it rather than installing a second playback plugin with a different cadence.</p>
+<h2 id="worker-execution">Worker execution</h2>
+<pre><code class="language-ts">const result = await createApp(canvas, {
+  execution: {
+    bootstrap: new URL(&#39;./game-bootstrap.mjs&#39;, import.meta.url),
+    // Omitted policies are auto: enable every supported worker.
+    workers: { engine: &#39;auto&#39;, render: &#39;auto&#39;, kernels: &#39;auto&#39; },
+  },
+}, forgeaxBundlerAdapter());
+if (!result.ok) throw result.error;
+result.value.start().unwrap();
+const report = result.value.execution.report();</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Action</th></tr></thead><tbody><tr><td>Default parallel execution</td><td>Omit <code>workers</code>; inspect each <code>report.workers</code> decision</td></tr><tr><td>Fixed skeletal animation</td><td>Set <code>animation: { cadence: &#39;fixed&#39; }</code> and World fixed time; App forwards the Animation-owned POD to Host/Engine Worker, including rebuild. Add the motion plugin without duplicating default animation.</td></tr><tr><td>Require a worker</td><td>Set its policy to <code>true</code>; handle <code>app-execution-worker-unavailable</code></td></tr><tr><td>Disable independent rendering</td><td>Set <code>render: false</code>; configure the co-located Renderer</td></tr><tr><td>WebGPU adapter cannot be acquired</td><td>Keep <code>auto</code>; usable Worker WebGL2 remains eligible. Inspect <code>report.capabilities.workerWebGpu</code> for admission and <code>report.render.capabilities.backendKind</code> for the actual backend</td></tr><tr><td>Shared numeric kernels</td><td>Leave <code>kernels: &#39;auto&#39;</code>, serve COOP/COEP and inspect actual <code>kernelDispatch</code></td></tr><tr><td>Host-only bootstrap</td><td>Set <code>engine: false</code>; leave dependent policies auto or false</td></tr><tr><td>Immutable native local carrier</td><td>With <code>engine: false</code>, pass the same-graph <code>localBootstrap</code> entry to preserve decoder/component identity; retain <code>bootstrap</code> as the Worker URL. See the <code>execution contract</code>.</td></tr><tr><td>Partial Kernel write</td><td>Call <code>app.execution.rebuild()</code> and use the new World identity</td></tr><tr><td>Fixed presentation rate (e.g. 30 FPS)</td><td><code>app.execution.setFrameRateLimit(30)</code>; <code>null</code> removes it. Admission stays on display callbacks and World time is unchanged</td></tr></tbody></table></div>
+<p>World and Assets stay in the Engine Worker. With <code>render</code> enabled, a child owns Renderer/WebGPU; source plugins inject World/Assets and use bootstrap <code>configureRenderer</code> for GPU setup. Declare Feature implementations through the bootstrap. Native Worker and Host display callbacks serve one frame demand; the first callback cancels the other lease. A delayed Worker clock does not hold a live Host clock, and frame credit, input sampling and time remain Host-owned. A healthy split session continues simulation with full Render slots. Level visibility and physics membership wait for a frame admitted for a picture. The next picture uses the latest World state and resets temporal history. Kernel workers receive eligible shared numeric spans, independently of render placement. Their initialization and module preflight inherit App <code>startupTimeoutMs</code>; the first source frame uses that same startup policy. Later source admissions retain their <code>frameTimeoutMs</code> bound, and running kernel dispatch retains its own deadline. Missing isolation disables auto kernels only. Canvas/assemble calls without a bootstrap explicitly construct local objects and remain local. DevKit generates that bootstrap for ordinary projects automatically; both templates therefore default to auto with browser UI (<code>roots.frontend</code>) and Engine gameplay (<code>roots.engine</code>) assets. <code>roots.host</code> remains the resident Node backend. Use the <code>App contract</code> for placement, recovery and the report schema, and <a href="./forgeax-engine-ecs.html">ECS</a> for kernel eligibility.</p>
+<p>When a host temporarily hands the presentation surface to another carrier (for example, a disposable Play iframe or Tauri WebView), use <code>await app.releaseSurfacePreserveWorld()</code> before mounting the new owner and <code>await app.restoreSurface()</code> after it is destroyed. This preserves the exact Edit World and Renderer identity; <code>app.stop()</code> and <code>renderer.dispose()</code> are not relocation APIs. <code>app.stop()</code> only stops frame scheduling; <code>app.dispose()</code> drains the plugin realm and releases the renderer.</p>
+<h2 id="webgpu-stub-for-gpu-less-cpu-diagnostics">WebGPU stub for GPU-less CPU diagnostics</h2>
+<p><code>createApp(canvas, { gpuStub: profile })</code> installs the <code>rhi-webgpu</code> stub in the main realm before execution capability probing and forwards the profile to the Engine and Render Workers, which install it before their Renderer exists. Worker WebGPU counts as available, so the selected topology matches a GPU host. Generated hosts map <code>?forgeax-gpu-stub=1</code> to <code>DEFAULT_WEBGPU_STUB_PROFILE</code>. CPU attribution only; see the performance skill.</p>
+<h2 id="optional-cpu-profiling">Optional CPU profiling</h2>
+<p>Attach <code>@forgeax/engine-profiler</code> to the App or Renderer assembly when a bounded CPU artifact is needed. The default is off: no profiler means no capture records or profiler-owned event objects.</p>
+<pre><code class="language-ts">import { createProfiler } from &#39;@forgeax/engine/profiler&#39;;
+import { createApp } from &#39;@forgeax/engine/app&#39;;
+
+const profiler = createProfiler();
+const result = await createApp({ platform, renderer, world, profiler });
+if (!result.ok) throw result.error;
+
+const capture = profiler.startCapture({ frameLimit: 120, eventLimit: 1024 });
+if (!capture.ok) throw capture.error;
+// Drive the App, then call capture.value.finish() and validate the artifact.</code></pre>
+<p>Read <code>profiler.phaseCatalog</code> for the App/Render owner relation. Use <code>validateProfileCapture</code> and <code>buildProfileModel</code> from the profiler package for offline analysis; do not recreate phase lists or turn this capability into an ECS, GPU, UI, or RPC surface.</p>
+<h2 id="load-timeline">Load timeline</h2>
+<p>Loading is recorded by default at negligible cost; nothing needs to be attached. Mark game milestones with <code>markLoadTimeline(&#39;home-ready&#39;)</code> / <code>markLoadTimeline(&#39;map-ready&#39;)</code> from <code>@forgeax/engine/app</code> in any realm, and read every realm with <code>await collectLoadTimeline()</code> or <code>globalThis.__forgeaxLoadTimeline.collect()</code>. Record kinds and limits: performance measurement.</p>
+<h2 id="render-owned-evidence-boundary">Render-owned evidence boundary</h2>
+<p>Render inspection and profiling are the evidence boundary. App exposes the renderer <code>inspect</code> and <code>observe</code> projections and forwards the opt-in profiler; it does not define a timing controller, timestamp vocabulary, or membership-specific option.</p>
+<p><code>gpuPassTiming</code> is a transparent option projection to Runtime and Render. The App does not admit the capability, own the <code>frameId</code>, create a timing session, or own a <code>FrameReceipt</code>; it only keeps the existing realm and worker gate. The Render route is <code>gpuPassTiming</code> opt-in -&gt; <code>draw()</code> receipt -&gt; <code>observe(receipt, { include: [&#39;timings&#39;] })</code> -&gt; status/code/hint. Membership timing remains producer-specific and is not generic accepted evidence. Link to the Render contract and validator before adding any new diagnostic surface.</p>
+<h2 id="renderer-feature-assembly">Renderer feature assembly</h2>
+<p>When a producer owns an optional render contribution, pass it through the single renderer assembly seam. Game-author code uses the public umbrella facades (<code>@forgeax/engine/&lt;package-directory&gt;</code>); the physical <code>@forgeax/engine-*</code> names are repository ownership units for package source and tests. <code>RenderFeature</code> and its <code>FrameData</code> type come from <code>@forgeax/engine/render</code>; <code>createRenderer</code> comes from <code>@forgeax/engine/runtime</code>.</p>
+<pre><code class="language-ts">import { ok } from &#39;@forgeax/engine/types&#39;;
+import type { RenderFeature } from &#39;@forgeax/engine/render&#39;;
+import { createRenderer } from &#39;@forgeax/engine/runtime&#39;;
+
+type FrameData = { readonly visibleCount: number };
+const feature = {
+  identity: &#39;package.feature&#39;,
+  extract: ({ owner }) =&gt; ok&lt;FrameData&gt;({ visibleCount: owner }),
+  plan: (data, context) =&gt; {
+    void data.visibleCount;
+    void context;
+    return ok({ resources: [], passes: [] });
+  },
+} satisfies RenderFeature&lt;FrameData&gt;;
+
+const created = await createRenderer(canvas, { features: [feature] });
+if (!created.ok) throw created.error;
+const renderer = created.value;</code></pre>
+<p><code>createApp(canvas, { outputColorSpace: &#39;display-p3&#39; })</code> forwards the same option unchanged, including under Worker execution. App owns no colour policy: read the negotiated result, or the structured sRGB fallback, from <code>renderer.inspect().output.colorSpace</code> in the Renderer&#39;s realm.</p>
+<h3 id="declarative-graphics-and-recovery">Declarative graphics and recovery</h3>
+<p>For a producer that needs graphics or compute, declare the work in its plan. The public imports stay split by owner: <code>RenderFeature</code> and plan declarations come from <code>@forgeax/engine/render</code>; <code>createRenderer</code> comes from <code>@forgeax/engine/runtime</code>.</p>
+<pre><code class="language-ts">import { ok } from &#39;@forgeax/engine/types&#39;;
+import type { RenderFeature } from &#39;@forgeax/engine/render&#39;;
+import { createRenderer } from &#39;@forgeax/engine/runtime&#39;;
+interface PreparedFrame {
+  readonly visibleCount: number;
+}
+
+const frame: PreparedFrame = { visibleCount: 0 };
+const feature = {
+  identity: &#39;package.prepared-feature&#39;,
+  extract: () =&gt; ok(frame),
+  plan: (_data, context) =&gt; {
+    return ok({
+      resources: [{
+        kind: &#39;graphics-program&#39;,
+        name: &#39;package.pipeline&#39;,
+        program: {
+          shader: &#39;package.shader&#39;,
+          vertexLayout: &#39;package.vertices&#39;,
+          colorFormats: [context.targets[0]?.format ?? &#39;rgba8unorm-srgb&#39;],
+          sampleCount: 1,
+          topology: &#39;triangle-list&#39;,
+        },
+      }],
+      passes: [],
+    });
+  },
+} satisfies RenderFeature&lt;PreparedFrame&gt;;
+
+const created = await createRenderer(canvas, { features: [feature] });
+if (!created.ok) throw created.error;
+const renderer = created.value;</code></pre>
+<p>The host derives opaque GPU resources and graph access from this declaration. The producer owns extracted facts; it never receives a device, encoder, queue, or submit callback.</p>
+<p>Use <code>renderer.inspect()</code> and the single <code>renderer.subscribe()</code> stream as the recovery surface. Branch on the closed <code>RenderError</code> code and read its structured detail; do not parse console messages or import a private assembly seam. Call <code>renderer.recover()</code> after device loss and treat <code>disposed</code> as terminal. <code>renderer.dispose()</code> is idempotent.</p>
+<p>For terminology and the public context boundary, use `<code>@forgeax/engine/render</code><code> and its </code><code>declarative feature plan</code><code>. For the runtime host contract, use </code><code>packages/runtime/README.md</code><code>. For code-first GPU particles, use </code><code>packages/vfx-render/README.md</code>`.</p>
+<h2 id="frame-loop-contract">Frame-loop contract</h2>
+<p>Each frame has one host-owned sequence:</p>
+<pre><code class="language-text">measured deltaSeconds -&gt; world.update(deltaSeconds) -&gt; renderer.draw({ source: lease })</code></pre>
+<p><code>createApp</code> measures the delta once. A <code>World</code> owns time integration, fixed-step catch-up, and <code>Time</code> / <code>FixedTime</code> resources. Do not add a callback list, app-owned elapsed clock, app-side time clamp, or a second requestAnimationFrame loop.</p>
+<p>The frame loop reports a failed world update or draw through <code>app.onError</code>. It does not swallow structured failures.</p>
+<p>Native startup Hosts with screen UI return <code>ui-only</code> from <code>sceneAdmission</code> until the existing root activation transaction commits. This submits UI-only pending frames even after shader initialization. Return <code>scene</code> to admit the primary source, and withdraw it on failure; take readiness from this return value, not from Camera presence or opaque UI pixels. The same App loop keeps World updates, UI, input, and Reload alive.</p>
+<pre><code class="language-ts">const stopListening = app.onError((error) =&gt; {
+  console.error(error.code, error.hint);
+});
+
+const started = app.start();
+if (!started.ok) console.error(started.error.code, started.error.hint);
+
+// Later: stopListening(); app.stop();</code></pre>
+<h2 id="time-policy-wiring">Time policy wiring</h2>
+<p>Canvas-form callers configure the new World at creation. The policy lives with the World, not with App.</p>
+<pre><code class="language-ts">const result = await createApp(canvas, {
+  time: {
+    fixedDeltaSeconds: 1 / 60,
+    maxStepsPerUpdate: 4,
+    maxDeltaSeconds: 0.1,
+  },
+});</code></pre>
+<p><code>Time.delta</code> is the validated variable delta, <code>Time.elapsed</code> is its accumulated time, and <code>FixedTime</code> exposes the fixed delta, tick count, and truncation metrics. Read those resources in systems. <code>FixedTime.droppedSeconds</code> and <code>FixedTime.droppedUpdates</code> report a capped catch-up; they are not an invitation to restore an app-level clamp.</p>
+<p>For the assemble form, the host creates the World first. Its existing policy is authoritative.</p>
+<pre><code class="language-ts">import { World } from &#39;@forgeax/engine/ecs&#39;;
+import { createApp } from &#39;@forgeax/engine/app&#39;;
+
+const world = new World({ time: { fixedDeltaSeconds: 1 / 120, maxStepsPerUpdate: 8 } });
+const result = await createApp({ platform, renderer, world, plugins: [myPlugin] });
+if (!result.ok) throw result.error;
+result.value.start().unwrap();</code></pre>
+<h2 id="callback-deletion-migration">Callback deletion migration</h2>
+<p>The former <code>registerUpdate</code> callback surface is deleted. Convert each callback into a named <code>Update</code> system. The system reads time from the World and participates in schedule ordering.</p>
+<pre><code class="language-ts">import { Time, Update, defineSystem } from &#39;@forgeax/engine/ecs&#39;;
+
+const AnimateHud = defineSystem({
+  name: &#39;animate-hud&#39;,
+  queries: [],
+  fn: (world) =&gt; {
+    const elapsed = world.getResource(Time).elapsed;
+    updateHud(Math.sin(elapsed));
+  },
+});
+
+app.world.addSystem(Update, AnimateHud).unwrap();</code></pre>
+<p>For deterministic simulation, register the behavior on <code>FixedUpdate</code> instead. Use schedule edges or sets for ordering; never recreate an app callback queue.</p>
+<pre><code class="language-ts">import { defineSystem, FixedUpdate } from &#39;@forgeax/engine/ecs&#39;;
+
+app.world.addSystem(FixedUpdate, defineSystem({
+  name: &#39;step-combat&#39;,
+  queries: [],
+  fn: () =&gt; stepCombat(),
+})).unwrap();</code></pre>
+<h2 id="input-and-plugin-wiring">Input and plugin wiring</h2>
+<p>For ordinary gamepad dual-rumble, read <code>feedbackTarget</code> and <code>dualRumble</code> from the frozen gamepad reader, then use the optional <code>GamepadFeedback</code> World resource under <code>GAMEPAD_FEEDBACK_KEY</code>. Poll its bounded results and branch on admission capacity. Host input owns the actuator; App transports POD through existing Worker frames. Read the <code>Input feedback contract</code> for target fencing, replacement, cancellation and native timeout. API completion does not establish physical vibration; acceptance needs a real controller.</p>
+<p>The canvas form inserts the input backend and activates the input scan on <code>Update</code> before user systems. User systems read the frozen <code>InputSnapshot</code>; they do not install gameplay DOM listeners.</p>
+<p>Pointer-lock FPS / mouse look (reference: <code>templates/game-3d/assets/camera/camera.pack.ts</code>):</p>
+<ul><li>Gate from the Engine realm with <code>gameHost.setPointerLockAllowed(allowed)</code> (send it on change, e.g. <code>allowed = phase === &#39;playing&#39;</code>). The Host requests the lock on the next trusted canvas click; gameplay never calls <code>requestPointerLock</code> or listens for DOM events.</li><li>The gate defaults to allowed. A cursor game (top-down, RTS, tower defense, UI-driven) closes it once with <code>gameHost.setPointerLockAllowed(false)</code> in its plugin <code>apply</code>; the latest command is the effective state whenever the browser input backend is created, including during Worker startup and after canvas replacement.</li><li>Consume <code>input.mouse.movementDelta</code> and fire buttons only while <code>input.mouse.pointerLocked</code>; the click that acquires the lock is not a shot. Clicks while locked keep the lock, so left-button fire is safe.</li><li>Treat <code>pointerLocked</code> turning false (Esc, window blur, tab hide) as pause; resume needs a new click. Browsers refuse a relock shortly after a user Esc, so close the gate for about one second after a loss instead of relying on the refusal.</li><li>A refusal is <code>app-pointer-lock-failed</code>, recoverable: the game keeps running unlocked and the next click retries. Never route it to a fatal handler.</li><li>A game crosshair must admit touch gameplay as well as pointer lock; touch mode does not acquire a mouse pointer lock.</li><li>Desktop touch overlays (look pad, virtual stick) must not cover the canvas under the cursor, or they swallow the locking click; hide them unless the last pointer was touch.</li></ul>
+<pre><code class="language-ts">import { INPUT_SNAPSHOT_RESOURCE_KEY, type InputSnapshot } from &#39;@forgeax/engine/input&#39;;
+import { Update, defineSystem } from &#39;@forgeax/engine/ecs&#39;;
+
+const ReadInput = defineSystem({
+  name: &#39;read-input&#39;,
+  queries: [],
+  fn: (world) =&gt; {
+    const input = world.getResource(INPUT_SNAPSHOT_RESOURCE_KEY);
+    if (input.keyboard.down(&#39;KeyW&#39;)) moveForward();
+  },
+});
+app.world.addSystem(Update, ReadInput).unwrap();</code></pre>
+<p>Use <code>plugins</code> to compose optional capability packages such as physics and audio. These are native DeepSeek Cordis plugins: declare <code>inject</code>/<code>provide</code>, register every reversible side effect through <code>ctx.effect</code>, and let the App-owned <code>pluginContext</code> own their Fibers.</p>
+<pre><code class="language-ts">import type { Plugin } from &#39;@forgeax/engine/plugin&#39;;
+
+const gameplay: Plugin = {
+  name: &#39;gameplay&#39;,
+  inject: [&#39;world&#39;],
+  apply(ctx) {
+    ctx.effect(() =&gt; installGameplaySystems(ctx.world));
+  },
+};
+
+const fiber = await app.pluginContext.plugin(gameplay);
+await fiber.dispose();
+await app.dispose();</code></pre>
+<p><code>app.stop()</code> only stops frame scheduling. <code>app.dispose()</code> drains the Cordis realm and then releases simulation/Host/renderer ownership. An assemble-form host supplies its own World, renderer, input backend, and plugin set explicitly; the App still owns the Context it assembled around them.</p>
+<h2 id="boundaries">Boundaries</h2>
+<ul><li><code>createApp</code> returns <code>Result</code>; handle <code>.ok</code>, <code>.error.code</code>, and <code>.error.hint</code> before starting.</li><li><code>createRenderer</code> is lower level. A host using it directly owns <code>world.update(deltaSeconds)</code> and <code>renderer.draw</code> itself.</li><li>The app owns browser lifecycle and error fan-out; the World owns game scheduling and time.</li><li>A demo that freezes after migration exposes an engine or schedule integration failure. Fix the engine or schedule integration instead of a demo-side callback or manual loop.</li></ul>
+<p>For exact option, Result, lifecycle, input, and renderer contracts, read <code>packages/app/README.md</code>, <code>packages/app/src/types.ts</code>, and <code>packages/app/src/internal/frame-loop.ts</code>.</p>
+<h2 id="simulation-inspection">Simulation inspection</h2>
+<p>Pass already-created, ready simulation participants to <code>createApp</code>; App registers them with the World and exposes one read-only inspection summary. Use <code>app.simulationInspection()</code> for participant/readiness, baseline, trace, report, tolerance, and structured error diagnostics. The schema is <code>packages/app/schema/simulation-inspection.schema.json</code>.</p>
+<p>App does not define record/schema/component state or restore policy. Preview and Remote only consume the summary through existing read/eval paths. Expose only the summary; restore/replay actions and raw World, Rapier, or Web Audio objects stay out of transport.</p>
+<h2 id="plugin-asset-authoring">Plugin asset authoring</h2>
+<p>Create functional Packs: export small native behaviors from the same file, and split complex implementations into ordinary TypeScript modules. Follow the <code>Plugin contract</code>: persistent definitions live in Pack, and schema-v3 project <code>roots</code> select their GUIDs. Use <code>asset plugin inspect</code> to check sourceKey and definitions, then inspect native Fiber state to confirm activation. Verify a new session after code or configuration changes; engine and frontend effects own scene and DOM cleanup respectively. For source reuse, read <code>help asset source import</code> or <code>help asset source clone</code> and transfer the author closure.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-wechat — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-wechat.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-wechat</span></nav>
+      <h1>forgeax-engine-wechat</h1>
+      <p class="summary">ForgeAX WeChat Mini Game development and diagnosis. Use when building or running an ordinary game with official AI DevTools, validating simulator/phone behavior, or investigating native UI, rendering, performance and memory.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-wechat.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-wechat.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<p>Use Tencent&#39;s installed <code>wechatide-skill</code> for the exact official CLI contract. This skill supplies Engine integration, reusable tools and field-tested diagnosis. Start with the relevant row; the historical observations in Sources are scoped results, not a requirement to repeat every past experiment.</p>
+<h2 id="choose-the-next-action">Choose the next action</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Read</th></tr></thead><tbody><tr><td>New session or an unfamiliar symptom</td><td>Field guide</td></tr><tr><td>Install/find official tools; connect a remote machine</td><td>Setup</td></tr><tr><td>Login QR, client authorization, pending tasks and tool-result handling</td><td>Tooling</td></tr><tr><td>Build, compress, validate and transfer the ordinary publication</td><td>Build</td></tr><tr><td>Own one simulator, find the actual game realm, inspect UI and drive controls</td><td>Simulator</td></tr><tr><td>Discover a phone, use official preview, capture original failures and edit forms</td><td>Android device</td></tr><tr><td>Startup stalls, missing native error fields, package reads or plugin waits</td><td>Structured startup workflow</td></tr><tr><td>Prepare independent native contacts on Android</td><td>Multi-touch</td></tr><tr><td>WASM growth, native completion or resources not retiring</td><td>Memory diagnosis</td></tr><tr><td>Slow frames, host contention, UI/scene CPU and GPU attribution</td><td>Performance</td></tr><tr><td>Reusable Engine optimization techniques or offline CPU/GPU and A/B analysis</td><td><code>Engine performance</code></td></tr><tr><td>Repeatable walk/run/jump and camera rotation with completed-frame timing</td><td>Gameplay benchmark</td></tr><tr><td>HTML/CSS layout, glyphs, controls and GPU UI parity</td><td>Blitz</td></tr><tr><td>Joystick, run, jump, camera and input cancellation</td><td>Mobile game</td></tr><tr><td>Clipped/missing pixels or an unexplained backend difference</td><td>Canvas positive control, then RHI capture and shader sources</td></tr><tr><td>Native clock/display, missing globals, resource startup or Host lifecycle</td><td>Engine integration</td></tr><tr><td>Local execution, classic Worker or V2 admission and integration</td><td>Worker execution</td></tr><tr><td>Native sockets, audio, remote resources or disk cache</td><td>Native services</td></tr><tr><td>Select a reusable script or its regression suite</td><td>Toolbox</td></tr><tr><td>Decide what a result proves and publish evidence</td><td>Verification</td></tr><tr><td>Check official authorities or dated qualification</td><td>Sources</td></tr></tbody></table></div>
+<h2 id="keep-the-actual-game-authoritative">Keep the actual game authoritative</h2>
+<p>Confirm <code>compileType: &quot;game&quot;</code>, the project path on the DevTools machine, AppID and intended target. Reuse supplied values. Read the installed official skill version, check its status, and resolve actual login/client setup through its UI. For a QR that needs the user, show the real image and send an explicit input notification; a progress image alone can be missed.</p>
+<p>Build through the owning Engine/DevKit producer. Preserve the complete matched WASM/glue/provenance and artifact inventory. A successful import, preview upload, fixture or standalone GL fence cannot substitute for the ordinary App/World/Catalog path and completed Renderer scene frames.</p>
+<p>Choose the cheapest environment that reproduces the failure. A Mac browser using hardware WebGL can accelerate owner fixes; an official simulator checks its native Host, and a phone checks its own runtime/driver. A phone-only failure needs direct phone evidence without an unchanged simulator detour. Record the actual target and backend on every result. Honor the user&#39;s current priority.</p>
+<p>Default iteration is an owner regression, then the complete ordinary game in the official simulator, then the phone. Shared CPU work, Bundle validation and startup logic should be reproduced locally before another long phone cycle. Once that simulator path is healthy, use the phone for native download/network, device GPU, touch, lifecycle and final FPS evidence; simulator throughput cannot qualify a phone&#39;s budget. If a failure is already proven phone-only, retain that simulator control and diagnose the failing target directly.</p>
+<p>Rendering failures without a named startup/asset cause follow <a href="./forgeax-engine-rhi-debug.html">forgeax-engine-rhi-debug</a>: capture the failing frame and inspect its work/resources before speculative shader changes. For performance, first establish host headroom and a repeatable workload; separate correctness capture, intrusive profiling and uninstrumented acceptance.</p>
+<p>Keep one owned simulator active and close it when unused. Preserve other sessions&#39; projects and phone activity. Observe foreground before native input and stop when the target changes. Match input coordinates to a reviewed current screenshot.</p>
+<p>Turn reproduced owner failures into narrow regressions; reuse unchanged builds and assets. Keep commands, source identity, actual interactions, completed frames, original failures and reviewed screenshots together. Publish only sanitized results with accessible image links. Account state, AppIDs, device identities, QR images and raw logs remain outside tracked sources.</p>
+<p>Extend the owning diagnostic entrypoint when evidence is missing. Keep collection, bounded transport, cleanup, tests and interpretation together in this directory; graduate a successful temporary probe into that path before relying on it again. Do not make routine investigations depend on generated-chunk edits or private globals. Keep unavailable capabilities and incomplete reports visible.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

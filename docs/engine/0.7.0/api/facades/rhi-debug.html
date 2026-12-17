@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi-debug — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/rhi-debug.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>rhi-debug</span></nav>
+      <h1>@forgeax/engine/rhi-debug</h1>
+      <p class="summary">151 public exports (game tier) — Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi-debug.md">Copy Markdown</button>
+  <a class="pill-btn" href="rhi-debug.md">View .md</a>
+</div>
+      <div class="body">
+<p>Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi-debug';</code></pre>
+<h2 id="exports">Exports (151)</h2>
+<section class="symbol-entry" id="s-atlastile">
+<div class="symbol-head"><span class="symbol-name">AtlasTile</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AtlasTile { tileWidth; tileHeight; index; border?; columns? }</div>
+<p>One tile of a row-major atlas, e.g.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>tileWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tileHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>index</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>border</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>columns</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-attachrecorder">
+<div class="symbol-head"><span class="symbol-name">attachRecorder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: RecordableBackend, options?: RecorderOptions) =&gt; Result&lt;RecorderAttachment, RhiDebugError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-batchreadrequest">
+<div class="symbol-head"><span class="symbol-name">BatchReadRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BatchReadRequest { resourceId; workIndex?; subresource? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>workIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>subresource</code></td><td>no</td><td><code>ReadbackSubresource</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-batchreadresults">
+<div class="symbol-head"><span class="symbol-name">BatchReadResults</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BatchReadResults = readonly Result&lt;ReplayReadbackResult, RhiDebugError&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-benchmarkconvergence">
+<div class="symbol-head"><span class="symbol-name">BenchmarkConvergence</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BenchmarkConvergence { metric; targetNanoseconds; widthNanoseconds; met }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>metric</code></td><td>yes</td><td><code>&#39;base-union-p50&#39; | &#39;delta-union-p50&#39;</code></td></tr>
+<tr><td><code>targetNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>widthNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>met</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindingaccess">
+<div class="symbol-head"><span class="symbol-name">BindingAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindingAccess = &#39;read&#39; | &#39;write&#39; | &#39;read-write&#39; | &#39;unknown&#39;</div>
+<p>How a work may touch one bound resource.</p>
+</section>
+<section class="symbol-entry" id="s-bindingreadrequest">
+<div class="symbol-head"><span class="symbol-name">bindingReadRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(work: WorkEntry, group: number, binding: number) =&gt; Result&lt;BatchReadRequest, RhiDebugError&gt;</div>
+<p>The read request for what one work bound at `@group(group)</p>
+</section>
+<section class="symbol-entry" id="s-bootstrapmedianinterval">
+<div class="symbol-head"><span class="symbol-name">bootstrapMedianInterval</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: readonly number[]) =&gt; ConfidenceInterval</div>
+<p>Percentile bootstrap of the median with a fixed seed, so reruns on the same samples agree.</p>
+</section>
+<section class="symbol-entry" id="s-bootstrapresource">
+<div class="symbol-head"><span class="symbol-name">BootstrapResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BootstrapResource { handleId; kind; create; initialData; seed? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>handleId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ResourceKind</code></td></tr>
+<tr><td><code>create</code></td><td>yes</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>initialData</code></td><td>yes</td><td><code>readonly InitialDataSlice[]</code></td></tr>
+<tr><td><code>seed</code></td><td>no</td><td><code>&#39;omitted&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferfieldtype">
+<div class="symbol-head"><span class="symbol-name">BufferFieldType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BufferFieldType = &#39;f32&#39; | &#39;u32&#39; | &#39;i32&#39; | &#39;f16&#39;</div>
+<p>`f16` reads IEEE half floats (packed `vec2&lt;f16&gt;` / `pack2x16float` payloads).</p>
+</section>
+<section class="symbol-entry" id="s-bufferrecordlayout">
+<div class="symbol-head"><span class="symbol-name">BufferRecordLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BufferRecordLayout { stride; fields }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stride</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly { readonly name: string; readonly offset: number; readonly type: BufferFieldType; readonly…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferrecords">
+<div class="symbol-head"><span class="symbol-name">BufferRecords</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BufferRecords { provenance; records }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>provenance</code></td><td>yes</td><td><code>ReplayReadbackResult[&#39;provenance&#39;]</code></td></tr>
+<tr><td><code>records</code></td><td>yes</td><td><code>readonly { readonly index: number; readonly fields: Readonly&lt;Record&lt;string, readonly BufferScalar[]…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferscalar">
+<div class="symbol-head"><span class="symbol-name">BufferScalar</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BufferScalar = number | &#39;NaN&#39; | &#39;+Infinity&#39; | &#39;-Infinity&#39;</div>
+</section>
+<section class="symbol-entry" id="s-buildframemodel">
+<div class="symbol-head"><span class="symbol-name">buildFrameModel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: V7Tape) =&gt; FrameModel</div>
+</section>
+<section class="symbol-entry" id="s-buildresourcelifecycle">
+<div class="symbol-head"><span class="symbol-name">buildResourceLifecycle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Pick&lt;V7Tape, &quot;bootstrap&quot; | &quot;events&quot;&gt;) =&gt; ResourceLifecycleSummary</div>
+<p>Join initial v7 ownership to frame events; bootstrap creation has no frame event index.</p>
+</section>
+<section class="symbol-entry" id="s-buildtapeindex">
+<div class="symbol-head"><span class="symbol-name">buildTapeIndex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Tape) =&gt; TapeIndex</div>
+</section>
+<section class="symbol-entry" id="s-bytespertexel">
+<div class="symbol-head"><span class="symbol-name">bytesPerTexel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(format: GPUTextureFormat | undefined) =&gt; number | undefined</div>
+<p>Bytes per texel for uncompressed color formats and depth32float.</p>
+</section>
+<section class="symbol-entry" id="s-captureframeoptions">
+<div class="symbol-head"><span class="symbol-name">CaptureFrameOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureFrameOptions { snapshotTimeoutMs?; byteBudget?; signal?; seed? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshotTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteBudget</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>seed</code></td><td>no</td><td><code>{ readonly maxResourceBytes?: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-categoryfor">
+<div class="symbol-head"><span class="symbol-name">categoryFor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: EventKind) =&gt; EventCategory</div>
+</section>
+<section class="symbol-entry" id="s-channeltype">
+<div class="symbol-head"><span class="symbol-name">ChannelType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ChannelType = &#39;unorm&#39; | &#39;snorm&#39; | &#39;uint&#39; | &#39;sint&#39; | &#39;float&#39; | &#39;ufloat&#39;</div>
+<p>How a channel&#39;s bits are interpreted (drives the host-side decode-to-RGBA8).</p>
+</section>
+<section class="symbol-entry" id="s-chunk-digest-header">
+<div class="symbol-head"><span class="symbol-name">CHUNK_DIGEST_HEADER</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;x-forgeax-chunk-digest&quot;</div>
+</section>
+<section class="symbol-entry" id="s-commandentry">
+<div class="symbol-head"><span class="symbol-name">CommandEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CommandEntry { eventIndex; passIndex; kind; category; isWork; params; group; marker? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>eventIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>category</code></td><td>yes</td><td><code>EventCategory</code></td></tr>
+<tr><td><code>isWork</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>params</code></td><td>yes</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>group</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>marker</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-comparedpass">
+<div class="symbol-head"><span class="symbol-name">ComparedPass</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComparedPass { label; occurrence; baselinePassIndex; candidatePassIndex; baselineP50; candidateP50; deltaP50 }</div>
+<p>A pass present in both tapes, matched by label and occurrence.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>occurrence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baselinePassIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>candidatePassIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baselineP50</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>candidateP50</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>deltaP50</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-comparedreplay">
+<div class="symbol-head"><span class="symbol-name">ComparedReplay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComparedReplay { restore; timestampCoverage; passes; benchmark }</div>
+<p>One side of a comparison: its own restore mode, passes and frame distribution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>restore</code></td><td>yes</td><td><code>ReplayRestore</code></td></tr>
+<tr><td><code>timestampCoverage</code></td><td>yes</td><td><code>TimestampCoverage</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly PassBenchmark[]</code></td></tr>
+<tr><td><code>benchmark</code></td><td>yes</td><td><code>ReplayVariantBenchmark</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-confidenceinterval">
+<div class="symbol-head"><span class="symbol-name">ConfidenceInterval</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ConfidenceInterval { confidence; low; high; width }</div>
+<p>Two-sided confidence interval of a median, in the unit of the samples.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>confidence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>low</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>high</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createdhandles">
+<div class="symbol-head"><span class="symbol-name">createdHandles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(event: RhiCallEvent) =&gt; readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-createrhidebugerror">
+<div class="symbol-head"><span class="symbol-name">createRhiDebugError</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends RhiDebugErrorCode&gt;(code: C, detail: RhiDebugDetailByCode[C]) =&gt; RhiDebugErrorFor&lt;C&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createshadermodulefn">
+<div class="symbol-head"><span class="symbol-name">CreateShaderModuleFn</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CreateShaderModuleFn = ( device: RhiDevice, desc: { code: string; label?: string | undefined }, ) =&gt; Promise&lt;Result&lt;ShaderModule, RhiError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createshadermoduleimmediatefn">
+<div class="symbol-head"><span class="symbol-name">CreateShaderModuleImmediateFn</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CreateShaderModuleImmediateFn = ( device: RhiDevice, desc: { code: string; label?: string | undefined }, ) =&gt; Result&lt;ShaderModule, RhiError&gt;</div>
+<p>Synchronous shader-module factory used by the render path&#39;s immediate adapter.</p>
+</section>
+<section class="symbol-entry" id="s-decodebufferrecords">
+<div class="symbol-head"><span class="symbol-name">decodeBufferRecords</span><span class="badge">function</span></div>
+<div class="symbol-sig">(read: ReplayReadbackResult, layout: BufferRecordLayout, range: { readonly first: number; readonly count: number; }) =&gt; Result&lt;BufferRecords, RhiDebugError&gt;</div>
+<p>Preserve mixed integer/floating fields and nonfinite values without converting IDs to floats.</p>
+</section>
+<section class="symbol-entry" id="s-decodeimage">
+<div class="symbol-head"><span class="symbol-name">decodeImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, layout: ImageLayout) =&gt; Result&lt;FloatImage, RhiDebugError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodetape">
+<div class="symbol-head"><span class="symbol-name">decodeTape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;Tape, TapeDecodeError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodetapecontainerindex">
+<div class="symbol-head"><span class="symbol-name">decodeTapeContainerIndex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(prefix: Uint8Array, byteLength: number) =&gt; Result&lt;TapeContainerIndex, TapeDecodeError&gt;</div>
+<p>Decodes and structurally validates the container index without touching blob payloads.</p>
+</section>
+<section class="symbol-entry" id="s-decodetexelraw">
+<div class="symbol-head"><span class="symbol-name">decodeTexelRaw</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, format: string, width: number, height: number, texelX: number, texelY: number) =&gt; [number, number, number, number] | null</div>
+<p>Decode a single texel from tight raw GPU bytes into raw float RGBA values without the display clamp (D-4: raw byte bypass for HDR fidelity).</p>
+</section>
+<section class="symbol-entry" id="s-decodetorgba8">
+<div class="symbol-head"><span class="symbol-name">decodeToRgba8</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, format: string, width: number, height: number, aspect?: GPUTextureAspect) =&gt; Uint8ClampedArray&lt;ArrayBuffer&gt; | null</div>
+<p>Decode tight raw GPU bytes of a supported color or depth/stencil plane into RGBA8 the canvas can paint via putImageData.</p>
+</section>
+<section class="symbol-entry" id="s-depthimage">
+<div class="symbol-head"><span class="symbol-name">depthImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(image: FloatImage, projection?: DepthProjection) =&gt; FloatImage</div>
+<p>A depth readback as a grey image: the raw [0,1] depth, or with `projection` the linear view distance, broadcast to RGB with alpha 1.</p>
+</section>
+<section class="symbol-entry" id="s-depthprojection">
+<div class="symbol-head"><span class="symbol-name">DepthProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DepthProjection { near; far; reverseZ?; orthographic? }</div>
+<p>The camera that wrote a depth plane.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>near</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>far</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reverseZ</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>orthographic</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-displayoptions">
+<div class="symbol-head"><span class="symbol-name">DisplayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DisplayOptions { exposure?; range?; tonemap? }</div>
+<p>Display mapping: `exposure` scales RGB (default 1), then `range` remaps linearly to 0..1 (default [0, 1]; &#39;auto&#39; spans the finite exposed RGB min..max), then `tonemap` &#39;reinhard&#39; compresses HDR or &#39;cl</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>exposure</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>range</code></td><td>no</td><td><code>readonly [number, number] | &#39;auto&#39;</code></td></tr>
+<tr><td><code>tonemap</code></td><td>no</td><td><code>&#39;clamp&#39; | &#39;reinhard&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-driftstats">
+<div class="symbol-head"><span class="symbol-name">driftStats</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: readonly number[]) =&gt; DriftStats</div>
+</section>
+<section class="symbol-entry" id="s-driftstats">
+<div class="symbol-head"><span class="symbol-name">DriftStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DriftStats { slopePerSample; relativeDrift; firstHalfP50; secondHalfP50; halfShift; lag1Autocorrelation; stable }</div>
+<p>Trend of a measured quantity across consecutive replays.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>slopePerSample</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>relativeDrift</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>firstHalfP50</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>secondHalfP50</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>halfShift</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lag1Autocorrelation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>stable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodedtape">
+<div class="symbol-head"><span class="symbol-name">EncodedTape</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EncodedTape { tape }</div>
+<p>One captured container; decoding is lazy so ordinary uploads retain no raw blob pool.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>tape</code></td><td>yes</td><td><code>V7Tape</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodetape">
+<div class="symbol-head"><span class="symbol-name">encodeTape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Tape, options?: TapeEncodeOptions) =&gt; Result&lt;Uint8Array, TapeInvalid&gt;</div>
+</section>
+<section class="symbol-entry" id="s-estimatesnapshotbytes">
+<div class="symbol-head"><span class="symbol-name">estimateSnapshotBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(recorder: DebugRhiInstance, maxResourceBytes?: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-eventcategory">
+<div class="symbol-head"><span class="symbol-name">EventCategory</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EventCategory = &#39;resource&#39; | &#39;pass&#39; | &#39;state&#39; | &#39;work&#39; | &#39;copy&#39; | &#39;submit&#39; | &#39;marker&#39;</div>
+</section>
+<section class="symbol-entry" id="s-eventkinds">
+<div class="symbol-head"><span class="symbol-name">eventKinds</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;frameMark&quot;, &quot;createBuffer&quot;, &quot;createTexture&quot;, &quot;createQuerySet&quot;, &quot;destroyBuffer&quot;, &quot;destroyTexture&quot;, &quot;destroyQuerySet&quot;, &quot;createBlas&quot;, &quot;createTlas&quot;, &quot;destroyBlas&quot;, &quot;destroyTlas&quot;, &quot;createTextur…</div>
+</section>
+<section class="symbol-entry" id="s-extracttile">
+<div class="symbol-head"><span class="symbol-name">extractTile</span><span class="badge">function</span></div>
+<div class="symbol-sig">(image: FloatImage, tile: AtlasTile) =&gt; Result&lt;FloatImage, RhiDebugError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-floatimage">
+<div class="symbol-head"><span class="symbol-name">FloatImage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FloatImage { width; height; data }</div>
+<p>Raw decoded RGBA texels, row-major from the top-left texel.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-formatinfo">
+<div class="symbol-head"><span class="symbol-name">formatInfo</span><span class="badge">function</span></div>
+<div class="symbol-sig">(format: GPUTextureFormat | string | undefined) =&gt; FormatInfo | undefined</div>
+<p>Per-channel layout of an uncompressed color format for host-side decode.</p>
+</section>
+<section class="symbol-entry" id="s-formatinfo">
+<div class="symbol-head"><span class="symbol-name">FormatInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FormatInfo { channels; channelType; bgra?; packed? }</div>
+<p>Per-channel layout of an uncompressed color format, enough to decode its raw GPU bytes into displayable RGBA8 on the host (no GPU).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>channels</code></td><td>yes</td><td><code>1 | 2 | 3 | 4</code></td></tr>
+<tr><td><code>channelType</code></td><td>yes</td><td><code>ChannelType</code></td></tr>
+<tr><td><code>bgra</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>packed</code></td><td>no</td><td><code>&#39;rgb10a2unorm&#39; | &#39;rg11b10ufloat&#39; | &#39;rgb9e5ufloat&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framebenchmark">
+<div class="symbol-head"><span class="symbol-name">FrameBenchmark</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameBenchmark { sum; union; envelope }</div>
+<p>Sum, union and envelope distributions over measured replays, in nanoseconds.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sum</code></td><td>yes</td><td><code>TimingStats</code></td></tr>
+<tr><td><code>union</code></td><td>yes</td><td><code>TimingStats</code></td></tr>
+<tr><td><code>envelope</code></td><td>yes</td><td><code>TimingStats</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framemodel">
+<div class="symbol-head"><span class="symbol-name">FrameModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameModel { unseededResources; commands; passes; resources; resourceLifecycle; works }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unseededResources</code></td><td>yes</td><td><code>readonly UnseededResource[]</code></td></tr>
+<tr><td><code>commands</code></td><td>yes</td><td><code>readonly CommandEntry[]</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly FramePass[]</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly ResourceEntry[]</code></td></tr>
+<tr><td><code>resourceLifecycle</code></td><td>yes</td><td><code>ResourceLifecycleSummary</code></td></tr>
+<tr><td><code>works</code></td><td>yes</td><td><code>readonly WorkEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framepass">
+<div class="symbol-head"><span class="symbol-name">FramePass</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FramePass { endEventIndex; commandIndices; colorAttachmentViewHandleIds; colorAttachmentResolveViewHandleIds; colorAttachmentDepthSlices; depthStencilViewHandleId }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endEventIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>commandIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>colorAttachmentViewHandleIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>colorAttachmentResolveViewHandleIds</code></td><td>yes</td><td><code>readonly (string | null)[]</code></td></tr>
+<tr><td><code>colorAttachmentDepthSlices</code></td><td>yes</td><td><code>readonly (number | null)[]</code></td></tr>
+<tr><td><code>depthStencilViewHandleId</code></td><td>yes</td><td><code>string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framesummary">
+<div class="symbol-head"><span class="symbol-name">FrameSummary</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FrameSummary = ReturnType&lt;typeof summarizeFrame&gt;</div>
+</section>
+<section class="symbol-entry" id="s-frametimes">
+<div class="symbol-head"><span class="symbol-name">FrameTimes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameTimes { sum; union; envelope }</div>
+<p>Whole-frame GPU time of one replay, three ways.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sum</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>union</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>envelope</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-frametiming">
+<div class="symbol-head"><span class="symbol-name">FrameTiming</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameTiming { passes; totalGpuNanoseconds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly PassTiming[]</code></td></tr>
+<tr><td><code>totalGpuNanoseconds</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-handleaccess">
+<div class="symbol-head"><span class="symbol-name">handleAccess</span><span class="badge">function</span></div>
+<div class="symbol-sig">(event: RhiCallEvent) =&gt; HandleAccess</div>
+<p>Handles an event names, which must therefore be declared before it (`read`), and the subset whose contents it changes (`written`).</p>
+</section>
+<section class="symbol-entry" id="s-imagelayout">
+<div class="symbol-head"><span class="symbol-name">ImageLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImageLayout { format; width; height; offset?; bytesPerRow? }</div>
+<p>How texels sit in a byte range.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>offset</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>bytesPerRow</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-imagestats">
+<div class="symbol-head"><span class="symbol-name">imageStats</span><span class="badge">function</span></div>
+<div class="symbol-sig">(image: FloatImage) =&gt; ImageStats</div>
+</section>
+<section class="symbol-entry" id="s-imagestats">
+<div class="symbol-head"><span class="symbol-name">ImageStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImageStats { min; max; mean; nonFinite }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>max</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>mean</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>nonFinite</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-initialdataslice">
+<div class="symbol-head"><span class="symbol-name">InitialDataSlice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InitialDataSlice { hash; byteOffset; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hash</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inspectbufferrecords">
+<div class="symbol-head"><span class="symbol-name">inspectBufferRecords</span><span class="badge">function</span></div>
+<div class="symbol-sig">(session: ReplaySession, resourceId: string, workIndex: number, layout: BufferRecordLayout, range: { readonly first: number; readonly count: number; }, signal?: AbortSignal) =&gt; Promise&lt;Result&lt;BufferR…</div>
+<p>Explicit layout interpretation of one bounded post-work buffer range; no second artifact.</p>
+</section>
+<section class="symbol-entry" id="s-inspectfield">
+<div class="symbol-head"><span class="symbol-name">InspectField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type InspectField = &#39;bindings&#39; | &#39;pipeline&#39; | &#39;pixels&#39; | &#39;outputs&#39;</div>
+<p>`pixels` reads the work&#39;s first color output, else its depth attachment, else its first writable storage texture.</p>
+</section>
+<section class="symbol-entry" id="s-isworkevent">
+<div class="symbol-head"><span class="symbol-name">isWorkEvent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: EventKind) =&gt; kind is (typeof workEventKinds)[number]</div>
+</section>
+<section class="symbol-entry" id="s-jsonvalue">
+<div class="symbol-head"><span class="symbol-name">JsonValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type JsonValue = | JsonPrimitive | readonly JsonValue[] | { readonly [key: string]: JsonValue }</div>
+</section>
+<section class="symbol-entry" id="s-medianinterval">
+<div class="symbol-head"><span class="symbol-name">medianInterval</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: readonly number[]) =&gt; ConfidenceInterval</div>
+<p>Distribution-free interval of the median from order statistics (normal approximation to the binomial ranks).</p>
+</section>
+<section class="symbol-entry" id="s-missingpasstimestamps">
+<div class="symbol-head"><span class="symbol-name">MissingPassTimestamps</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MissingPassTimestamps { passIndex; label; kind; variant; reason; replays }</div>
+<p>An executed pass that lacked a usable interval in some measured replays.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;render&#39; | &#39;compute&#39;</code></td></tr>
+<tr><td><code>variant</code></td><td>yes</td><td><code>&#39;base&#39; | &#39;ablated&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>MissingTimestampReason</code></td></tr>
+<tr><td><code>replays</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-missingtimestampreason">
+<div class="symbol-head"><span class="symbol-name">MissingTimestampReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MissingTimestampReason = &#39;unwritten&#39; | &#39;zero&#39; | &#39;inverted&#39;</div>
+<p>Why an executed pass has no usable interval in a replay.</p>
+</section>
+<section class="symbol-entry" id="s-openreplay">
+<div class="symbol-head"><span class="symbol-name">openReplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Tape, backend: ReplayBackend) =&gt; Promise&lt;Result&lt;ReplaySession, RhiDebugError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-paireddeltaverdict">
+<div class="symbol-head"><span class="symbol-name">pairedDeltaVerdict</span><span class="badge">function</span></div>
+<div class="symbol-sig">(deltas: readonly number[]) =&gt; PairedDeltaVerdict</div>
+</section>
+<section class="symbol-entry" id="s-paireddeltaverdict">
+<div class="symbol-head"><span class="symbol-name">PairedDeltaVerdict</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PairedDeltaVerdict { ci; significant }</div>
+<p>A paired difference with a bootstrap interval of its median.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ci</code></td><td>yes</td><td><code>ConfidenceInterval</code></td></tr>
+<tr><td><code>significant</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passbenchmark">
+<div class="symbol-head"><span class="symbol-name">PassBenchmark</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassBenchmark { passIndex; kind; label; workIndices; gpu; ablatedGpu?; skipped }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;render&#39; | &#39;compute&#39;</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>workIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>gpu</code></td><td>yes</td><td><code>TimingStats | null</code></td></tr>
+<tr><td><code>ablatedGpu</code></td><td>no</td><td><code>TimingStats | null</code></td></tr>
+<tr><td><code>skipped</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passline">
+<div class="symbol-head"><span class="symbol-name">passLine</span><span class="badge">function</span></div>
+<div class="symbol-sig">(pass: PassSummary) =&gt; string</div>
+<p>One scannable line per pass; the same facts as `PassSummary`, for terminals and agents.</p>
+</section>
+<section class="symbol-entry" id="s-passpipelinecount">
+<div class="symbol-head"><span class="symbol-name">PassPipelineCount</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassPipelineCount { label; count }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passsummary">
+<div class="symbol-head"><span class="symbol-name">PassSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassSummary { passIndex; kind; label; colorTargets; depthTarget; workCounts; workRange; pipelines }</div>
+<p>One render or compute pass: what it draws or dispatches, and into which targets.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>FramePass[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>colorTargets</code></td><td>yes</td><td><code>readonly PassTargetSummary[]</code></td></tr>
+<tr><td><code>depthTarget</code></td><td>yes</td><td><code>PassTargetSummary | null</code></td></tr>
+<tr><td><code>workCounts</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>workRange</code></td><td>yes</td><td><code>readonly [number, number] | null</code></td></tr>
+<tr><td><code>pipelines</code></td><td>yes</td><td><code>readonly PassPipelineCount[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passtargetsummary">
+<div class="symbol-head"><span class="symbol-name">PassTargetSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassTargetSummary { viewId; textureId; label; width; height; format }</div>
+<p>A color or depth attachment resolved through its view to the texture it renders into.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>textureId</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passtiming">
+<div class="symbol-head"><span class="symbol-name">PassTiming</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassTiming { passIndex; kind; label; workIndices; gpuNanoseconds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;render&#39; | &#39;compute&#39;</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>workIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>gpuNanoseconds</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raw-tape-route">
+<div class="symbol-head"><span class="symbol-name">RAW_TAPE_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/tape&quot;</div>
+</section>
+<section class="symbol-entry" id="s-rawtapeartifactref">
+<div class="symbol-head"><span class="symbol-name">RawTapeArtifactRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawTapeArtifactRef { kind; digest; path; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;rhi-tape&#39;</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readbackimage">
+<div class="symbol-head"><span class="symbol-name">readbackImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(read: ReplayReadbackResult, layout?: Partial&lt;ImageLayout&gt;) =&gt; Result&lt;FloatImage, RhiDebugError&gt;</div>
+<p>Decode a readback; textures use their recorded format and extent unless overridden.</p>
+</section>
+<section class="symbol-entry" id="s-readbacksubresource">
+<div class="symbol-head"><span class="symbol-name">ReadbackSubresource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReadbackSubresource = TextureSubresource | BufferReadbackRange</div>
+</section>
+<section class="symbol-entry" id="s-readbacktexturepixels">
+<div class="symbol-head"><span class="symbol-name">readbackTexturePixels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, texture: unknown, texWidth: number, texHeight: number, opts?: { bytesPerTexel?: number; bytesPerBlock?: number; blockWidth?: number; blockHeight?: number; mipLevel?: number; baseA…</div>
+</section>
+<section class="symbol-entry" id="s-readtapepreamble">
+<div class="symbol-head"><span class="symbol-name">readTapePreamble</span><span class="badge">function</span></div>
+<div class="symbol-sig">(preamble: Uint8Array) =&gt; Result&lt;{ readonly indexEnd: number; readonly byteLength: number; }, TapeDecodeError&gt;</div>
+<p>Reads the preamble and returns where the index ends and how long the container is.</p>
+</section>
+<section class="symbol-entry" id="s-recordablebackend">
+<div class="symbol-head"><span class="symbol-name">RecordableBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecordableBackend { rhi; createShaderModule; createShaderModuleImmediate?; translateErrorEventToRhiError?; _internal_getRawDevice?; disposeDevice? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rhi</code></td><td>yes</td><td><code>RhiInstance &amp; { readonly acquireCanvasContext?: (canvas: RhiCanvasTarget) =&gt; Result&lt;RhiCanvasContex…</code></td></tr>
+<tr><td><code>createShaderModule</code></td><td>yes</td><td><code>CreateShaderModuleFn</code></td></tr>
+<tr><td><code>createShaderModuleImmediate</code></td><td>no</td><td><code>CreateShaderModuleImmediateFn</code></td></tr>
+<tr><td><code>translateErrorEventToRhiError</code></td><td>no</td><td><code>(event: unknown) =&gt; { readonly ok: false; readonly error: RhiError; }</code></td></tr>
+<tr><td><code>_internal_getRawDevice</code></td><td>no</td><td><code>(device: RhiDevice) =&gt; unknown | undefined</code></td></tr>
+<tr><td><code>disposeDevice</code></td><td>no</td><td><code>(device: RhiDevice) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-recorderattachment">
+<div class="symbol-head"><span class="symbol-name">RecorderAttachment</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecorderAttachment { backend; captureGeneration; isRecordingCapture; readPipelineReference; captureFrame; captureFrames?; frameBoundary; deviceLost, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>yes</td><td><code>RecorderBackend</code></td></tr>
+<tr><td><code>captureGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>isRecordingCapture</code></td><td>yes</td><td><code>(generation: number) =&gt; boolean</code></td></tr>
+<tr><td><code>readPipelineReference</code></td><td>yes</td><td><code>(device: RhiDevice, pipeline: RenderPipeline, generation: number) =&gt; { readonly captureGeneration: number; readonly handleId: st…</code></td></tr>
+<tr><td><code>captureFrame</code></td><td>yes</td><td><code>(options?: CaptureFrameOptions) =&gt; Promise&lt;Result&lt;EncodedTape, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>captureFrames</code></td><td>no</td><td><code>(frames: number, options?: CaptureFrameOptions) =&gt; Promise&lt;Result&lt;EncodedTape, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>frameBoundary</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>deviceLost</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiDebugError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-recorderbackend">
+<div class="symbol-head"><span class="symbol-name">RecorderBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecorderBackend { unwrapDeviceForSurface }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unwrapDeviceForSurface</code></td><td>yes</td><td><code>(device: RhiDevice) =&gt; Result&lt;RhiDevice, RhiDebugError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-recorderoptions">
+<div class="symbol-head"><span class="symbol-name">RecorderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecorderOptions { snapshotTimeoutMs?; byteBudget? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshotTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteBudget</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayablation">
+<div class="symbol-head"><span class="symbol-name">ReplayAblation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayAblation { passIndices; workIndices; delta; unionVerdict }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>workIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>delta</code></td><td>yes</td><td><code>FrameBenchmark</code></td></tr>
+<tr><td><code>unionVerdict</code></td><td>yes</td><td><code>PairedDeltaVerdict</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replaybackend">
+<div class="symbol-head"><span class="symbol-name">ReplayBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayBackend { device; createShaderModule }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>device</code></td><td>yes</td><td><code>RhiDevice</code></td></tr>
+<tr><td><code>createShaderModule</code></td><td>yes</td><td><code>CreateShaderModuleFn</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replaybenchmark">
+<div class="symbol-head"><span class="symbol-name">ReplayBenchmark</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayBenchmark { warmup; repeat; isolate; restore; convergence?; timestampCoverage; passes; base, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>warmup</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>repeat</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>isolate</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>restore</code></td><td>yes</td><td><code>ReplayRestore</code></td></tr>
+<tr><td><code>convergence</code></td><td>no</td><td><code>BenchmarkConvergence</code></td></tr>
+<tr><td><code>timestampCoverage</code></td><td>yes</td><td><code>TimestampCoverage</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly PassBenchmark[]</code></td></tr>
+<tr><td><code>base</code></td><td>yes</td><td><code>ReplayVariantBenchmark</code></td></tr>
+<tr><td><code>ablated</code></td><td>no</td><td><code>ReplayAblation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replaybenchmarkoptions">
+<div class="symbol-head"><span class="symbol-name">ReplayBenchmarkOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayBenchmarkOptions { warmup?; repeat?; isolate?; skip?; restore?; pipelineDepth?; ciTargetNanoseconds?; maxRepeat? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>warmup</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>repeat</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>isolate</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>skip</code></td><td>no</td><td><code>ReplaySkip</code></td></tr>
+<tr><td><code>restore</code></td><td>no</td><td><code>ReplayRestoreMode</code></td></tr>
+<tr><td><code>pipelineDepth</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>ciTargetNanoseconds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxRepeat</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replaycomparison">
+<div class="symbol-head"><span class="symbol-name">ReplayComparison</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayComparison { warmup; repeat; isolate; chunk; convergence?; baseline; candidate; delta, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>warmup</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>repeat</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>isolate</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>chunk</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>convergence</code></td><td>no</td><td><code>BenchmarkConvergence</code></td></tr>
+<tr><td><code>baseline</code></td><td>yes</td><td><code>ComparedReplay</code></td></tr>
+<tr><td><code>candidate</code></td><td>yes</td><td><code>ComparedReplay</code></td></tr>
+<tr><td><code>delta</code></td><td>yes</td><td><code>FrameBenchmark</code></td></tr>
+<tr><td><code>unionVerdict</code></td><td>yes</td><td><code>PairedDeltaVerdict</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly ComparedPass[]</code></td></tr>
+<tr><td><code>unmatchedPasses</code></td><td>yes</td><td><code>{ readonly baseline: readonly string[]; readonly candidate: readonly string[]; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replaycomparisonoptions">
+<div class="symbol-head"><span class="symbol-name">ReplayComparisonOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplayComparisonOptions = Omit&lt;ReplayBenchmarkOptions, &#39;skip&#39;&gt;</div>
+<p>Options of `compareReplays`; a comparison times whole frames, so it takes no skip.</p>
+</section>
+<section class="symbol-entry" id="s-replaydevicerequest">
+<div class="symbol-head"><span class="symbol-name">replayDeviceRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Tape, adapterFeatures: ReadonlySet&lt;GPUFeatureName&gt;, adapterLimits: Readonly&lt;Record&lt;string, number&gt;&gt;) =&gt; GPUDeviceDescriptor</div>
+<p>Build the strongest fresh WebGPU device the current adapter can provide for a recorded tape.</p>
+</section>
+<section class="symbol-entry" id="s-replayreadbackresult">
+<div class="symbol-head"><span class="symbol-name">ReplayReadbackResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayReadbackResult { resourceId; kind; format?; width?; height?; bytes; provenance }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;buffer&#39; | &#39;texture&#39;</code></td></tr>
+<tr><td><code>format</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>provenance</code></td><td>yes</td><td><code>ReplayReadbackProvenance</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayrestore">
+<div class="symbol-head"><span class="symbol-name">ReplayRestore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayRestore { mode; fallbackReason?; steady?; pipelineDepth }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>ReplayRestoreMode</code></td></tr>
+<tr><td><code>fallbackReason</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>steady</code></td><td>no</td><td><code>SteadyRestoreSummary</code></td></tr>
+<tr><td><code>pipelineDepth</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayrestoremode">
+<div class="symbol-head"><span class="symbol-name">ReplayRestoreMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplayRestoreMode = &#39;steady&#39; | &#39;reload&#39;</div>
+</section>
+<section class="symbol-entry" id="s-replaysession">
+<div class="symbol-head"><span class="symbol-name">ReplaySession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplaySession { generation; inspectWork; readResource; readResourceAtWork; readAtWorks; timePasses; benchmarkPasses; compareWith, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>inspectWork</code></td><td>yes</td><td><code>(workIndex: number, fields?: readonly InspectField[], signal?: AbortSignal) =&gt; Promise&lt;Result&lt;WorkInspection, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>readResource</code></td><td>yes</td><td><code>(resourceId: string, subresource?: ReadbackSubresource, signal?: AbortSignal) =&gt; Promise&lt;Result&lt;ReplayReadbackResult, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>readResourceAtWork</code></td><td>yes</td><td><code>(resourceId: string, workIndex: number, subresource?: ReadbackSubresource, signa…) =&gt; Promise&lt;Result&lt;ReplayReadbackResult, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>readAtWorks</code></td><td>yes</td><td><code>(requests: readonly BatchReadRequest[], signal?: AbortSignal) =&gt; Promise&lt;Result&lt;BatchReadResults, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>timePasses</code></td><td>yes</td><td><code>(signal?: AbortSignal) =&gt; Promise&lt;Result&lt;FrameTiming, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>benchmarkPasses</code></td><td>yes</td><td><code>(options?: ReplayBenchmarkOptions, signal?: AbortSignal) =&gt; Promise&lt;Result&lt;ReplayBenchmark, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>compareWith</code></td><td>yes</td><td><code>(candidate: ReplaySession, options?: ReplayComparisonOptions, signal?: AbortSign…) =&gt; Promise&lt;Result&lt;ReplayComparison, RhiDebugError&gt;&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiDebugError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayskip">
+<div class="symbol-head"><span class="symbol-name">ReplaySkip</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplaySkip { passLabel?; passIndices?; workIndices? }</div>
+<p>Work a replay leaves out to estimate its cost.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passLabel</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>passIndices</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>workIndices</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayvariantbenchmark">
+<div class="symbol-head"><span class="symbol-name">ReplayVariantBenchmark</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayVariantBenchmark { frame; unionP50Interval; drift; samples }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frame</code></td><td>yes</td><td><code>FrameBenchmark</code></td></tr>
+<tr><td><code>unionP50Interval</code></td><td>yes</td><td><code>ConfidenceInterval</code></td></tr>
+<tr><td><code>drift</code></td><td>yes</td><td><code>DriftStats</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>readonly FrameTimes[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcebyteestimate">
+<div class="symbol-head"><span class="symbol-name">ResourceByteEstimate</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourceByteEstimate = | { readonly status: &#39;known&#39;; readonly bytes: number; readonly basis: &#39;buffer-descriptor&#39; | &#39;texture-tight-layout&#39;; } | { readonly status: &#39;unavailable&#39;; readonly reason: …</div>
+<p>A byte estimate that distinguishes known descriptor size from unavailable GPU facts.</p>
+</section>
+<section class="symbol-entry" id="s-resourceconsumer">
+<div class="symbol-head"><span class="symbol-name">ResourceConsumer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceConsumer { eventIndex; workIndex; access }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>eventIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>workIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>access</code></td><td>yes</td><td><code>&#39;read&#39; | &#39;write&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourceentry">
+<div class="symbol-head"><span class="symbol-name">ResourceEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceEntry { resourceId; kind; origin; createEventIndex; destroyEventIndex; descriptor; consumers; lifecycle }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>&#39;bootstrap&#39; | &#39;frame&#39;</code></td></tr>
+<tr><td><code>createEventIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>destroyEventIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>descriptor</code></td><td>yes</td><td><code>JsonValue | null</code></td></tr>
+<tr><td><code>consumers</code></td><td>yes</td><td><code>readonly ResourceConsumer[]</code></td></tr>
+<tr><td><code>lifecycle</code></td><td>yes</td><td><code>{ readonly state: &#39;live&#39; | &#39;destroyed&#39; | &#39;unavailable&#39;; readonly byteEstimate: ResourceByteEstimate…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcekind">
+<div class="symbol-head"><span class="symbol-name">ResourceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourceKind = | &#39;buffer&#39; | &#39;texture&#39; | &#39;texture-view&#39; | &#39;sampler&#39; | &#39;bind-group-layout&#39; | &#39;bind-group&#39; | &#39;pipeline-layout&#39; | &#39;render-pipeline&#39; | &#39;compute-pipeline&#39; | &#39;shader-module&#39;</div>
+</section>
+<section class="symbol-entry" id="s-resourcekindforevent">
+<div class="symbol-head"><span class="symbol-name">resourceKindForEvent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: EventKind) =&gt; ResourceKind | undefined</div>
+</section>
+<section class="symbol-entry" id="s-resourcelifecycleentry">
+<div class="symbol-head"><span class="symbol-name">ResourceLifecycleEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceLifecycleEntry { handleId; kind; origin; state; createdEventIndex; destroyedEventIndex?; byteEstimate }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>handleId</code></td><td>yes</td><td><code>HandleId</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ResourceKind</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>ResourceOrigin</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>&#39;live&#39; | &#39;destroyed&#39;</code></td></tr>
+<tr><td><code>createdEventIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>destroyedEventIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteEstimate</code></td><td>yes</td><td><code>ResourceByteEstimate</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcelifecyclesummary">
+<div class="symbol-head"><span class="symbol-name">ResourceLifecycleSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceLifecycleSummary { scope; counts; bytes; originBreakdown; availability; resources }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>scope</code></td><td>yes</td><td><code>&#39;captured-tape-resource-closure&#39;</code></td></tr>
+<tr><td><code>counts</code></td><td>yes</td><td><code>{ readonly created: number; readonly destroyed: number; readonly live: number; readonly peakLive: n…</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>{ readonly knownCreated: number; readonly knownDestroyed: number; readonly knownLive: number; reado…</code></td></tr>
+<tr><td><code>originBreakdown</code></td><td>yes</td><td><code>Readonly&lt; Record&lt; ResourceOrigin, { readonly created: number; readonly destroyed: number; readonly …</code></td></tr>
+<tr><td><code>availability</code></td><td>yes</td><td><code>{ readonly destroy: &#39;observed-buffer-texture&#39;; readonly retire: &#39;unavailable&#39;; readonly driverAlloc…</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly ResourceLifecycleEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcesummary">
+<div class="symbol-head"><span class="symbol-name">ResourceSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceSummary { resourceId; kind; label; width; height; format }</div>
+<p>A labelled resource row for `--label` lookups.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-retiredhandles">
+<div class="symbol-head"><span class="symbol-name">retiredHandles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(event: RhiCallEvent) =&gt; readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-rhidebugerror">
+<div class="symbol-head"><span class="symbol-name">RhiDebugError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugError = { [C in RhiDebugErrorCode]: RhiDebugErrorFor&lt;C&gt;; }[RhiDebugErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-rhidebugerrorcode">
+<div class="symbol-head"><span class="symbol-name">RhiDebugErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugErrorCode = keyof RhiDebugDetailByCode</div>
+<p>The only error vocabulary crossing the RHI-debug core boundary.</p>
+</section>
+<section class="symbol-entry" id="s-rhidebugerrorfor">
+<div class="symbol-head"><span class="symbol-name">RhiDebugErrorFor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDebugErrorFor = { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: RhiDebugDetailByCode[C]; }</div>
+</section>
+<section class="symbol-entry" id="s-rhitape-mime">
+<div class="symbol-head"><span class="symbol-name">RHITAPE_MIME</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;application/x-forgeax-rhitape&quot;</div>
+</section>
+<section class="symbol-entry" id="s-snapshotframe">
+<div class="symbol-head"><span class="symbol-name">snapshotFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(recorder: DebugRhiInstance, options: { readonly snapshotTimeoutMs: number; readonly byteBudget: number; readonly maxResourceBytes?: number; }) =&gt; Promise&lt;Result&lt;void, RhiDebugError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-steadyrestoresummary">
+<div class="symbol-head"><span class="symbol-name">SteadyRestoreSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SteadyRestoreSummary { buffers; textures; bytes; unrestored }</div>
+<p>What steady replay restores between replays, for the benchmark report.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>textures</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unrestored</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-summarizeframe">
+<div class="symbol-head"><span class="symbol-name">summarizeFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(model: FrameModel) =&gt; { commandCount: number; passCount: number; resourceCount: number; passes: readonly PassSummary[]; unseededResources: readonly UnseededResource[]; works: { workIndex: number; ev…</div>
+<p>A bounded per-pass and per-work inventory with pipeline and target labels.</p>
+</section>
+<section class="symbol-entry" id="s-summarizepasses">
+<div class="symbol-head"><span class="symbol-name">summarizePasses</span><span class="badge">function</span></div>
+<div class="symbol-sig">(model: FrameModel) =&gt; readonly PassSummary[]</div>
+<p>One row per render/compute pass, in submission order.</p>
+</section>
+<section class="symbol-entry" id="s-summarizeresources">
+<div class="symbol-head"><span class="symbol-name">summarizeResources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(model: FrameModel, pattern: RegExp) =&gt; readonly ResourceSummary[]</div>
+<p>Textures, buffers and views whose own or source label matches `pattern`.</p>
+</section>
+<section class="symbol-entry" id="s-tape-magic">
+<div class="symbol-head"><span class="symbol-name">TAPE_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;RHITAPE&quot;</div>
+</section>
+<section class="symbol-entry" id="s-tape-preamble-bytes">
+<div class="symbol-head"><span class="symbol-name">TAPE_PREAMBLE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Fixed container preamble: magic, version, index length, payload length.</p>
+</section>
+<section class="symbol-entry" id="s-tapeartifact">
+<div class="symbol-head"><span class="symbol-name">tapeArtifact</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parts: readonly Uint8Array[], byteLength?: number) =&gt; TapeArtifact</div>
+<p>Wrap container parts (or one contiguous container) without copying them.</p>
+</section>
+<section class="symbol-entry" id="s-tapeartifact">
+<div class="symbol-head"><span class="symbol-name">TapeArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeArtifact { byteLength; digest; bytes; chunks }</div>
+<p>A streamable `.rhitape` container.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>chunks</code></td><td>yes</td><td><code>(chunkBytes: number) =&gt; Iterable&lt;{ readonly offset: number; readonly bytes: Uint8Ar…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapeblobcompression">
+<div class="symbol-head"><span class="symbol-name">TapeBlobCompression</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TapeBlobCompression = &#39;none&#39; | &#39;gzip&#39;</div>
+</section>
+<section class="symbol-entry" id="s-tapeblobentry">
+<div class="symbol-head"><span class="symbol-name">TapeBlobEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeBlobEntry { hash; offset; length; compression; digest }</div>
+<p>One blob-table row: where a payload lives in the container and its SHA-256.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hash</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>compression</code></td><td>yes</td><td><code>TapeBlobCompression</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapechunk">
+<div class="symbol-head"><span class="symbol-name">TapeChunk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeChunk { offset; length; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapecontainerindex">
+<div class="symbol-head"><span class="symbol-name">TapeContainerIndex</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeContainerIndex { header; bootstrap; events; blobs; payloadStart; byteLength }</div>
+<p>The validated container index; blob payloads are located, not resident.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>yes</td><td><code>Tape[&#39;header&#39;]</code></td></tr>
+<tr><td><code>bootstrap</code></td><td>yes</td><td><code>Tape[&#39;bootstrap&#39;]</code></td></tr>
+<tr><td><code>events</code></td><td>yes</td><td><code>readonly RhiCallEvent[]</code></td></tr>
+<tr><td><code>blobs</code></td><td>yes</td><td><code>readonly TapeBlobEntry[]</code></td></tr>
+<tr><td><code>payloadStart</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapedigest">
+<div class="symbol-head"><span class="symbol-name">tapeDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-tapeencodeoptions">
+<div class="symbol-head"><span class="symbol-name">TapeEncodeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeEncodeOptions { compression? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>compression</code></td><td>no</td><td><code>TapeBlobCompression | &#39;auto&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapeindex">
+<div class="symbol-head"><span class="symbol-name">TapeIndex</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeIndex { passes; works; resources; eventKinds; passIndexByEvent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly TapePassEntry[]</code></td></tr>
+<tr><td><code>works</code></td><td>yes</td><td><code>readonly TapeWorkEntry[]</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly TapeResourceEntry[]</code></td></tr>
+<tr><td><code>eventKinds</code></td><td>yes</td><td><code>readonly EventKind[]</code></td></tr>
+<tr><td><code>passIndexByEvent</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapepassentry">
+<div class="symbol-head"><span class="symbol-name">TapePassEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapePassEntry { passIndex; kind; beginEventIndex; endEventIndex; workIndices }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;render&#39; | &#39;compute&#39;</code></td></tr>
+<tr><td><code>beginEventIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>endEventIndex</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>workIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taperesourceentry">
+<div class="symbol-head"><span class="symbol-name">TapeResourceEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeResourceEntry { resourceId; kind; origin; createEventIndex; destroyEventIndex }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ResourceKind</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>&#39;bootstrap&#39; | &#39;frame&#39;</code></td></tr>
+<tr><td><code>createEventIndex</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>destroyEventIndex</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapeworkentry">
+<div class="symbol-head"><span class="symbol-name">TapeWorkEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeWorkEntry { workIndex; eventIndex; passIndex; kind }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>workIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>eventIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>(typeof workEventKinds)[number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturesubresource">
+<div class="symbol-head"><span class="symbol-name">TextureSubresource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureSubresource { mipLevel; arrayLayer; aspect? }</div>
+<p>Public readback selector: a buffer byte range or one texture subresource.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mipLevel</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>arrayLayer</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>aspect</code></td><td>no</td><td><code>GPUTextureAspect</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-timestampcoverage">
+<div class="symbol-head"><span class="symbol-name">TimestampCoverage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TimestampCoverage { complete; missingPasses }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>complete</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>missingPasses</code></td><td>yes</td><td><code>readonly MissingPassTimestamps[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-timingstats">
+<div class="symbol-head"><span class="symbol-name">TimingStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TimingStats { count; min; p50; p95; max; mean; stddev }</div>
+<p>Distribution of one measured quantity over the measured replays, in nanoseconds.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>min</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>p50</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>p95</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mean</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>stddev</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-torgba8">
+<div class="symbol-head"><span class="symbol-name">toRgba8</span><span class="badge">function</span></div>
+<div class="symbol-sig">(image: FloatImage, options?: DisplayOptions) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-unseededresource">
+<div class="symbol-head"><span class="symbol-name">UnseededResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UnseededResource { resourceId; kind; format; sampleCount; omitted }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;buffer&#39; | &#39;texture&#39;</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>omitted</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-usesaccelerationstructures">
+<div class="symbol-head"><span class="symbol-name">usesAccelerationStructures</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tape: Tape) =&gt; boolean</div>
+<p>Whether replaying the tape creates or builds acceleration structures.</p>
+</section>
+<section class="symbol-entry" id="s-v7-tape-format-version">
+<div class="symbol-head"><span class="symbol-name">V7_TAPE_FORMAT_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">7</div>
+</section>
+<section class="symbol-entry" id="s-v7rhicallevent">
+<div class="symbol-head"><span class="symbol-name">V7RhiCallEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiCallEvent = LegacyRhiCallEvent</div>
+</section>
+<section class="symbol-entry" id="s-v7rhicapsrecorded">
+<div class="symbol-head"><span class="symbol-name">V7RhiCapsRecorded</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCapsRecorded {  }</div>
+</section>
+<section class="symbol-entry" id="s-v7tape">
+<div class="symbol-head"><span class="symbol-name">V7Tape</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Tape { header; bootstrap; events; blobs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>yes</td><td><code>{ readonly formatVersion: typeof TAPE_FORMAT_VERSION; readonly rhiCaps: RhiCapsRecorded; readonly e…</code></td></tr>
+<tr><td><code>bootstrap</code></td><td>yes</td><td><code>readonly BootstrapResource[]</code></td></tr>
+<tr><td><code>events</code></td><td>yes</td><td><code>readonly RhiCallEvent[]</code></td></tr>
+<tr><td><code>blobs</code></td><td>yes</td><td><code>readonly TapeBlob[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-v7tapeblob">
+<div class="symbol-head"><span class="symbol-name">V7TapeBlob</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeBlob { hash; bytes; compression }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hash</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>compression</code></td><td>yes</td><td><code>TapeBlobCompression</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workaccelerationstructure">
+<div class="symbol-head"><span class="symbol-name">WorkAccelerationStructure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkAccelerationStructure { tlasHandleId; label; status; instanceCount; blasHandleIds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>tlasHandleId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;built&#39; | &#39;unbuilt&#39;</code></td></tr>
+<tr><td><code>instanceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>blasHandleIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workbinding">
+<div class="symbol-head"><span class="symbol-name">WorkBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkBinding { groupIndex; binding; bindGroupId; resourceId; resourceKind; bufferOffset; bufferSize; dynamicOffset, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>groupIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bindGroupId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resourceId</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>resourceKind</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>bufferOffset</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>bufferSize</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>dynamicOffset</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>access</code></td><td>yes</td><td><code>BindingAccess</code></td></tr>
+<tr><td><code>accelerationStructure</code></td><td>no</td><td><code>WorkAccelerationStructure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workentry">
+<div class="symbol-head"><span class="symbol-name">WorkEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkEntry { commandIndex; drawCall; pipeline; bindings; vertexBuffers; indexBuffer; attachments }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>commandIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>drawCall</code></td><td>yes</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>pipeline</code></td><td>yes</td><td><code>WorkPipeline</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly WorkBinding[]</code></td></tr>
+<tr><td><code>vertexBuffers</code></td><td>yes</td><td><code>readonly { readonly slot: number; readonly bufferHandleId: string; readonly offset: number; readonl…</code></td></tr>
+<tr><td><code>indexBuffer</code></td><td>yes</td><td><code>{ readonly bufferHandleId: string; readonly format: string; readonly offset: number; readonly size:…</code></td></tr>
+<tr><td><code>attachments</code></td><td>yes</td><td><code>{ readonly colorViewHandleIds: readonly string[]; readonly colorResolveViewHandleIds: readonly (str…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workeventkinds">
+<div class="symbol-head"><span class="symbol-name">workEventKinds</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;draw&quot;, &quot;drawIndexed&quot;, &quot;drawIndirect&quot;, &quot;drawIndexedIndirect&quot;, &quot;dispatchWorkgroups&quot;, &quot;dispatchWorkgroupsIndirect&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-workinspection">
+<div class="symbol-head"><span class="symbol-name">WorkInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkInspection { workIndex; eventIndex; passIndex; attachment; outputs?; shaders?; resourceIds? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>workIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>eventIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>passIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>attachment</code></td><td>yes</td><td><code>ReplayReadbackResult | undefined</code></td></tr>
+<tr><td><code>outputs</code></td><td>no</td><td><code>readonly WorkOutputRead[]</code></td></tr>
+<tr><td><code>shaders</code></td><td>no</td><td><code>WorkPipeline[&#39;shaders&#39;]</code></td></tr>
+<tr><td><code>resourceIds</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workoutput">
+<div class="symbol-head"><span class="symbol-name">WorkOutput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkOutput { name; role; request }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>&#39;color&#39; | &#39;depth&#39; | &#39;storage-buffer&#39; | &#39;storage-texture&#39;</code></td></tr>
+<tr><td><code>request</code></td><td>yes</td><td><code>BatchReadRequest</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workoutputread">
+<div class="symbol-head"><span class="symbol-name">WorkOutputRead</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkOutputRead { result }</div>
+<p>One `workOutputs` entry read from the post-work state; failures stay per slot.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>result</code></td><td>yes</td><td><code>Result&lt;ReplayReadbackResult, RhiDebugError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workoutputs">
+<div class="symbol-head"><span class="symbol-name">workOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(work: WorkEntry) =&gt; readonly WorkOutput[]</div>
+<p>Every resource the work can write, as reads of its post-work state.</p>
+</section>
+<section class="symbol-entry" id="s-workpipeline">
+<div class="symbol-head"><span class="symbol-name">WorkPipeline</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WorkPipeline = | { readonly status: &#39;available&#39;; readonly pipelineHandleId: string; readonly kind: &#39;render&#39; | &#39;compute&#39;; readonly descriptor: JsonValue; readonly shaders: readonly { readonly sta…</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

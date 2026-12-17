@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/content — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/content.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>content</span></nav>
+      <h1>@forgeax/engine/content</h1>
+      <p class="summary">11 public exports (game tier) — Engine Content asset library: authored meshes, textures and materials mounted by projects through forge.json assetLibraries.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="content.md">Copy Markdown</button>
+  <a class="pill-btn" href="content.md">View .md</a>
+</div>
+      <div class="body">
+<p>Engine Content asset library: authored meshes, textures and materials mounted by projects through forge.json assetLibraries.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/content';</code></pre>
+<h2 id="exports">Exports (11)</h2>
+<section class="symbol-entry" id="s-content-mesh-names">
+<div class="symbol-head"><span class="symbol-name">CONTENT_MESH_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;cube&quot;, &quot;sphere&quot;, &quot;cylinder&quot;, &quot;cone&quot;, &quot;torus&quot;, &quot;capsule&quot;, &quot;plane&quot;, &quot;quad&quot;, &quot;nine-slice-quad&quot;, &quot;triangle&quot;]</div>
+<p>Unit primitives, each fitting the [-0.5, 0.5] cube unless its name says otherwise.</p>
+</section>
+<section class="symbol-entry" id="s-content-package-ids">
+<div class="symbol-head"><span class="symbol-name">CONTENT_PACKAGE_IDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ meshes: PackageId; textures: PackageId; materials: PackageId; water: PackageId; waterVolume: PackageId; waterImpulse: PackageId; waterSurface: PackageId; }&gt;</div>
+<p>Fixed Pack namespaces of the Engine Content library; GUIDs derive from these and source keys.</p>
+</section>
+<section class="symbol-entry" id="s-content-source-keys">
+<div class="symbol-head"><span class="symbol-name">CONTENT_SOURCE_KEYS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ mesh: (name: ContentMeshName) =&gt; string; checkerTexture: &quot;texture/checker&quot;; checkerSampler: &quot;sampler/checker&quot;; defaultMaterial: &quot;material/default&quot;; waterMaterial: (name: WaterMaterialFamil…</div>
+</section>
+<section class="symbol-entry" id="s-content-water-material-names">
+<div class="symbol-head"><span class="symbol-name">CONTENT_WATER_MATERIAL_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;root&quot;, &quot;instance&quot;, &quot;river&quot;, &quot;lake&quot;, &quot;ocean&quot;, &quot;custom&quot;, &quot;river-to-lake&quot;, &quot;river-to-ocean&quot;, &quot;river-lod&quot;, &quot;lake-lod&quot;, &quot;ocean-lod&quot;, &quot;custom-lod&quot;, &quot;far&quot;, &quot;hlod&quot;, &quot;water-info&quot;, &quot;underwater&quot;, &quot;cu…</div>
+</section>
+<section class="symbol-entry" id="s-content-water-texture-names">
+<div class="symbol-head"><span class="symbol-name">CONTENT_WATER_TEXTURE_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;normal&quot;, &quot;river-diffuse&quot;, &quot;river-normal&quot;, &quot;foam&quot;, &quot;foam-normal&quot;, &quot;noise&quot;, &quot;volume-noise&quot;, &quot;impulse-noise&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-contentguid">
+<div class="symbol-head"><span class="symbol-name">contentGuid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packageIdValue: PackageId, sourceKey: string) =&gt; AssetGuidBytes</div>
+</section>
+<section class="symbol-entry" id="s-contentmeshname">
+<div class="symbol-head"><span class="symbol-name">ContentMeshName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ContentMeshName = (typeof CONTENT_MESH_NAMES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-contentwatertextureguid">
+<div class="symbol-head"><span class="symbol-name">contentWaterTextureGuid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: ContentWaterTextureName) =&gt; AssetGuidBytes</div>
+</section>
+<section class="symbol-entry" id="s-contentwatertexturename">
+<div class="symbol-head"><span class="symbol-name">ContentWaterTextureName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ContentWaterTextureName = (typeof CONTENT_WATER_TEXTURE_NAMES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-engine-content-library">
+<div class="symbol-head"><span class="symbol-name">ENGINE_CONTENT_LIBRARY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;@forgeax/engine/content&quot;</div>
+<p>The forge.json `assetLibraries` specifier that mounts this library.</p>
+</section>
+<section class="symbol-entry" id="s-enginecontent">
+<div class="symbol-head"><span class="symbol-name">EngineContent</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ meshes: Readonly&lt;Record&lt;&quot;cube&quot; | &quot;triangle&quot; | &quot;quad&quot; | &quot;sphere&quot; | &quot;cylinder&quot; | &quot;nine-slice-quad&quot; | &quot;cone&quot; | &quot;torus&quot; | &quot;capsule&quot; | &quot;plane&quot;, string&gt;&gt;; textures: Readonly&lt;{ checker: string; }…</div>
+<p>Stable GUID strings of every Engine Content asset.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

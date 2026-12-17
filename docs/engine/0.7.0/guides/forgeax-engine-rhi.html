@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-rhi — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-rhi.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-rhi</span></nav>
+      <h1>forgeax-engine-rhi</h1>
+      <p class="summary">ForgeAX spec-aligned rendering hardware interface. Use when implementing or debugging a backend, capability gate, resource lifetime, descriptor, or backend-selection path.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-rhi.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-rhi.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<h2 id="late-pipeline-inspection">Late pipeline inspection</h2>
+<p><code>device.pipelineLibrary?.inspect({runtimeRequests:true})</code> explicitly materializes the WebGPU owner&#39;s bounded runtime-demand history. Renderer/Worker callers use <code>runtimeRequests:true</code>; normal inspection never expands these records. History mode omits the legacy full <code>pending</code> recipe list to avoid hashing uncached Shader text; compilation counters and cached nullable identities remain available. Use semantic identities for recipes and <code>(libraryId, sequence)</code> for requests. Null recipes, unsupported history and ring eviction are incomplete evidence. <code>returned</code> sync handles are not native completion. Do not move nearest-recipe matching, Shader-source copies or scene/provenance walks into frame handling. See <code>the owner contract</code>.</p>
+<blockquote><p>RHI is the pure interface between engine and GPU. For unexplained rendering failures start with <a href="./forgeax-engine-rhi-debug.html"><code>forgeax-engine-rhi-debug</code></a>; material authoring uses <a href="./forgeax-engine-material.html"><code>forgeax-engine-material</code></a>, passes/post-processing use <a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a>. This skill covers backends, capabilities, descriptors, and resource lifetime. <code>rhi-webgpu</code> adapts browsers; <code>rhi-wgpu</code> + <code>wgpu-wasm</code> provide the compatibility path; explicitly injected <code>rhi-null</code> supports structural tests.</p></blockquote>
+<p>For opaque ray-query foundation work, use the <code>reference verification guide</code> and <code>native owner contract</code>. Keep portable compute replay, native scene re-execution, and RHI-level AS command capture distinct: RHI Debug records BLAS/TLAS builds on ray-query-capable RHI devices: RhiNull, and in Node the native-wgpu device of <code>@forgeax/engine-rhi-wgpu-native</code>, an opt-in napi addon (<code>Node binding</code>).</p>
+<h2 id="native-timestamp-diagnosis">Native timestamp diagnosis</h2>
+<p>When a Windows source checkout lacks its native compiler, use the source-bound <code>Windows artifact producer</code>. Admit the artifact before loading it; never accept host CPU flags, unknown DLL dependencies or a source mismatch. A separate consumer load is not hardware qualification. Return to the real physical DX12 gates below after loading succeeds.</p>
+<p>Non-main branch pushes to that optional producer build both the addon and desktop conformance artifact. Qualify their separate loading and physical GPU paths; preview SM 6.10 remains an explicit maintainer diagnostic outside basic setup. See the native owner&#39;s <code>hit-vertex-return contract</code>.</p>
+<p>For Windows native qualification, both the Rust desktop owner and Node addon select DX12 and link DXC. Verify the adapter&#39;s <code>Dx12</code> identity and actual Ray Query capability before running acceleration/world-traversal and Renderer GI gates. The same Node device with Ray Query withheld supplies the Global SDF control. Preserve platform-specific reports; Metal acceptance is not DX12 acceptance. Local GPU admission uses the existing lease entry on Windows too; see <code>concurrent local sessions</code>.</p>
+<p>For stale or inverted native counters, run the native owner regression <code>packages/rhi-wgpu-native/src/__tests__/timestamps.dawn.test.ts</code> through the existing Dawn setup with <code>FORGEAX_WEBGPU_NODE=wgpu-native</code>. Preserve raw reused-query results for draw, clear-only, zero-draw, dispatch and empty compute, adapter identity and validation errors. Include zero and indirectly dispatched compute, multiple resolves with intervening copies, and one-row texel copies with omitted stride and nonzero offsets. The native-ray-query foundation group publishes its receipt. Fresh counters alone do not establish exclusive pass cost; qualify their boundary scope and observer overhead before accepting a rendering performance budget.</p>
+<h2 id="color-lighting-parity-handoff">Color-lighting parity handoff</h2>
+<p>For backend or native readback failures, start with the color-lighting parity status index, then inspect the <code>parity README</code> and the named <code>CaseReport</code> evidence. Preserve backend identity, native format, frame, size, and raw hash; capability loss is incomplete evidence, not a fallback pass.</p>
+<h2 id="mental-model">Mental model</h2>
+<p>RHI follows four rules (AGENTS.md RHI form rules owns the contract):</p>
+<ul><li><strong>Spec-aligned</strong>: descriptors match <code>@webgpu/types</code> (<code>^0.1.70</code>); <code>&#39;x&#39; in src</code> distinguishes absent fields from explicit undefined. Follow WebGPU descriptors.</li><li><strong>Opaque handles</strong>: brand-only <code>Id&lt;T&gt;</code> resources reject raw GPU field access at compile time. Module paths distinguish RHI <code>Buffer</code> from native <code>GPUBuffer</code>.</li><li><strong>Math-free</strong>: accepts POD and ArrayBuffer/Float32Array without engine-math.</li><li><strong>Implementations ship together</strong>: rhi-webgpu and rhi-wgpu share releases; createRenderer selects the runtime path using navigator.gpu rather than requiring game authors to select it.</li></ul>
+<p>Gate features through <code>device.caps.X</code>. Read <code>RhiCaps</code> for the field contract rather than duplicating it here.</p>
+<p>For Windows native source-pin changes, use the optional <code>artifact producer</code>: addon loading and the standalone conformance executable qualify separate paths. Keep the complete terminal report, including unsupported features, upstream/performance cases and actual array readbacks; process exit 0 alone is not API qualification. For optional upstream diagnostics, use the pinned source/fixture bundle and <code>packages/rhi-wgpu-native/scripts/run-wgpu-upstream-prebuilt.mjs</code> under the local GPU lease. Retain every original test name, screenshot threshold and timeout; reject fixture re-baselining. Separate producer Naga CPU results from physical DX12 GPU results. Native paired-query benchmarks are not Renderer GI performance. A wgpu pin change triggers the <code>build/windows-dx12-desktop</code> producer; wait for its new source-bound artifact rather than reusing the previous pin&#39;s results.</p>
+<p>For WebGL2 device loss, use the backend-owned <code>device.lost</code> signal and existing Renderer recovery. Restore a retained browser context before <code>renderer.recover()</code>; App&#39;s split Render Worker path replaces its realm/canvas. Keep actual GL loss, host-injected loss and operating-system resets distinct. Native canvases without DOM events prove active-queue detection only; see the <code>backend contract</code>.</p>
+<p>When a Rust-owner PR changes WASM, stable/WebKit compatibility consumers use the existing source-qualified preparation action. A missing main-only release asset is not a GPU failure; verify or build the current source instead of reusing stale bytes. Follow <code>CI preparation</code> and retain each carrier&#39;s original assertions and deadlines.</p>
+<h2 id="core-api-quick-reference">Core API quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Package</th><th>Form</th><th>Purpose</th></tr></thead><tbody><tr><td><code>createRenderer(canvas, ...)</code></td><td>runtime</td><td><code>async fn</code></td><td>Engine entry; automatically selects the RHI path through navigator.gpu.</td></tr><tr><td><code>device.caps</code></td><td>rhi</td><td><code>RhiCaps</code></td><td>Capability gates, including backendKind.</td></tr><tr><td><code>RhiCaps.backendKind</code></td><td>rhi</td><td><code>&#39;webgpu&#39; | &#39;wgpu-native&#39; | &#39;wgpu-webgl2&#39; | &#39;null&#39;</code></td><td>Reports the active implementation path.</td></tr><tr><td>Opaque handles</td><td>rhi</td><td>Brand-only <code>Id&lt;T&gt;</code>, such as Buffer/Texture</td><td>Raw GPU field access is a compile error.</td></tr><tr><td>Descriptors</td><td>rhi</td><td><code>Pick&lt;GPUXxxDescriptor, ...&gt;</code> + <code>ExplicitUndefined&lt;&gt;</code></td><td>Creation arguments aligned with WebGPU types.</td></tr><tr><td><code>RhiErrorCode</code></td><td>rhi</td><td>Closed union; read source</td><td>Structured failures; exhaustive switch without default.</td></tr></tbody></table></div>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>Full handles, interfaces, and descriptor signatures live in <code>packages/rhi/README.md</code>; error members live in <code>packages/rhi/src/errors.ts</code>. Do not copy these inventories. Published RHI declarations load their declared <code>@webgpu/types</code> dependency, including for consumers with an explicit <code>compilerOptions.types</code> list.</p></div>
+<h2 id="backend-selection-and-dependencies">Backend selection and dependencies</h2>
+<pre><code class="language-mermaid">flowchart TD
+  CR[&quot;createRenderer(canvas, opts?)&quot;] --&gt;|opts.rhi injection| INJECTED[&quot;Explicit backend: no automatic fallback&quot;]
+  CR --&gt;|navigator.gpu present| WG[&quot;rhi-webgpu: thin browser adapter&quot;]
+  STUB[&quot;installWebGpuStub: no-op navigator.gpu&quot;] -.-&gt;|optional, per realm| WG
+  CR --&gt;|otherwise| WP[&quot;rhi-wgpu: thin TS shell&quot;]
+  WG --&gt;|environment admission failure, once| WP
+  WG --&gt; RHI[&quot;engine-rhi: interface authority&quot;]
+  WP --&gt; WASM[&quot;wgpu-wasm: one WASM artifact, wgpu 30 + naga 30&quot;]
+  WP --&gt; RHI
+  WASM --&gt; NAGA[&quot;engine-naga: TS shell, excluded from runtime engine-shader&quot;]
+  INJECTED --&gt; RHI</code></pre>
+<p>For a startup failure, inspect both structured backend causes and the host capabilities using the <code>Runtime diagnosis contract</code>. Verify native WebGPU and WebGL2 with completed frames and pixel readback in the actual WebView; browser initialization alone does not establish device support.</p>
+<h2 id="usage-skeleton">Usage skeleton</h2>
+<pre><code class="language-ts">import { createRenderer } from &#39;@forgeax/engine-runtime&#39;;
+
+const created = await createRenderer(canvas);
+if (!created.ok) throw created.error;
+const renderer = created.value;
+
+// capability-gated: inspect() is the public POD boundary; raw devices stay
+// inside the RHI/backend construction seam.
+const caps = renderer.inspect().capabilities;
+if (caps.backendKind === &#39;wgpu-native&#39;) {
+  // native-only path; webgpu / wgpu-webgl2 / null take the portable branch
+}
+if (caps.rgba16floatRenderable) {
+  // HDR render-target path available (IBL cubemap, HDR post-processing)
+}</code></pre>
+<blockquote><p>Most game authors stop at createRenderer and use the material/render-pipeline skills. Direct buffer/texture creation is for backend contributions or custom passes.</p></blockquote>
+<h2 id="rhinull-headless-no-op-backend">RhiNull: headless no-op backend</h2>
+<p><code>@forgeax/engine-rhi-null</code> has no GPU/DOM dependency and supports command-structure assertions in unit tests. It is explicitly injected through Channel 1, never selected through navigator.gpu:</p>
+<pre><code class="language-ts">import type { RhiNullDevice } from &#39;@forgeax/engine-rhi-null&#39;;
+import { rhi } from &#39;@forgeax/engine-rhi-null&#39;;
+import { createRenderer } from &#39;@forgeax/engine-runtime&#39;;
+
+// canvas is a required positional param; RhiNull never touches the DOM, so a
+// minimal stub suffices in headless CI (no `undefined` — it won&#39;t typecheck).
+const canvas = { width: 1, height: 1 } as unknown as HTMLCanvasElement;
+const created = await createRenderer(canvas, { rhi });
+if (!created.ok) throw created.error;
+const renderer = created.value;
+const attached = renderer.attach(world);
+if (!attached.ok) throw attached.error;
+if (!world.update().ok) throw new Error(&#39;World update failed&#39;);
+const frame = renderer.draw({
+  leases: [attached.value],
+  camera: { lease: attached.value },
+  environment: { lease: attached.value },
+});
+if (!frame.ok) throw frame.error; // no-op execution, command stream submitted
+
+// Read structural facts through renderer.inspect(). Detailed RhiNull counters
+// belong to owner-local tests using the injected backend pack, not Renderer.
+console.log(renderer.inspect().capabilities.backendKind); // &#39;null&#39;</code></pre>
+<h3 id="key-semantics">Key semantics</h3>
+<ul><li><strong><code>backendKind: &#39;null&#39;</code></strong> means structural bookkeeping without a real GPU. Graph barrier handling groups it with webgpu/wgpu-webgl2, without inserted barriers.</li><li><strong>Capabilities</strong>: boolean caps are true except reserved <code>multiDrawIndirect</code>, <code>pushConstants</code>, and <code>textureBindingArray</code>; <code>maxColorAttachments = 8</code>. This maximizes structural capability coverage.</li><li><strong>Shader compilation is skipped</strong>: returns a legal ShaderModule brand. createRenderer publishes a Renderer only on a successful Result.</li><li><strong>Handle bookkeeping</strong>: each created handle is registered per device. setVertexBuffer/setBindGroup reject cross-device or destroyed handles with existing structured errors, including rhi-not-available and destroy-after-destroy.</li><li><strong>Mixed-frame counters</strong>: totalDispatchCount/totalDrawCount include direct and indirect commands. Combine with framePassNames to assert compute-before-raster order; these do not prove shader or pixel correctness.</li><li><strong>No pixels</strong>: getCurrentTexture returns a brand without GPU texture data. RhiNull cannot replace smoke/Dawn pixel readback.</li><li><strong>Independent instances</strong>: every createRenderer with injected RHI gets its own RhiNullDevice and Bookkeeper.</li></ul>
+<p>See <code>packages/rhi-null/README.md</code> for API, capabilities, bookkeeping, and differences from Vitest mocks.</p>
+<h2 id="webgpu-stub-cpu-diagnostics-without-gpu-work">WebGPU stub: CPU diagnostics without GPU work</h2>
+<p><code>installWebGpuStub(profile)</code> (exported by <code>@forgeax/engine/rhi-webgpu</code>) replaces the calling realm&#39;s <code>navigator.gpu</code> and <code>&#39;webgpu&#39;</code> canvas contexts with a no-op <code>GPU</code>. <code>createApp({ gpuStub })</code> installs it in the main, Engine Worker and Render Worker realms; generated hosts use <code>?forgeax-gpu-stub=1</code> with <code>DEFAULT_WEBGPU_STUB_PROFILE</code> (Chrome 155, Apple M4 Pro). Capture another device with <code>captureWebGpuStubProfile(navigator.gpu, name)</code> on that device.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>RhiNull</th><th>WebGPU stub</th></tr></thead><tbody><tr><td>Purpose</td><td>Structural unit tests in Node</td><td>CPU cost of the real browser path without a GPU</td></tr><tr><td><code>backendKind</code> / caps</td><td><code>&#39;null&#39;</code>, fixed caps and limits</td><td><code>&#39;webgpu&#39;</code>, the profile&#39;s features and limits</td></tr><tr><td>Engine path</td><td><code>backendKind === &#39;null&#39;</code> branches; no <code>rhi-webgpu</code> translation</td><td>Unchanged <code>rhi-webgpu</code> and render branches</td></tr><tr><td>Validation</td><td>Handle ownership and lifetime bookkeeping</td><td>None; every call succeeds</td></tr><tr><td>Selection</td><td>Explicit <code>opts.rhi</code> injection</td><td>Ambient <code>navigator.gpu</code>, per realm</td></tr></tbody></table></div>
+<p>Submissions complete immediately and mapped ranges are zero-filled, so GPU-driven feedback reads empty results. Never use it for pixels, GPU timing, FPS or compatibility; a real GPU or Dawn remains the rendering authority.</p>
+<h2 id="vertex-layout-aliases-multi-uv-clamp-to-last">Vertex layout aliases: multi-UV clamp-to-last</h2>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>WebGPU allows multiple vertex attributes to share a buffer offset with distinct shaderLocation values. ForgeAX uses this for clamp-to-last: when a mesh has n UV sets and a shader declares m&gt;n, attributes in <code>[n,m)</code> point to set n-1&#39;s offset on the actual draw path.</p></div>
+<h3 id="webgpu-behavior">WebGPU behavior</h3>
+<p>ValidateVertexAttribute has no byte-range overlap check; shared offsets are intentional and legal when shaderLocation values differ. setBindGroup overlap restrictions do not apply to vertex attributes. This supports ForgeAX&#39;s D-1 decision.</p>
+<pre><code class="language-ts">// Legal: vertex attributes share a buffer offset.
+{
+  arrayStride: 80,
+  attributes: [
+    { shaderLocation: 6, offset: 72, format: &#39;float32x2&#39; },  // uv1: actual data.
+    { shaderLocation: 7, offset: 72, format: &#39;float32x2&#39; },  // uv2 aliases uv1.
+    { shaderLocation: 8, offset: 72, format: &#39;float32x2&#39; },  // uv3 aliases uv1.
+  ]
+}</code></pre>
+<blockquote><p>Existing paths use one interleaved stream via <code>setVertexBuffer(0, ...)</code>; aliases stay in buffer 0.</p></blockquote>
+<h3 id="clamp-to-last-bindings-from-derivevertexbufferlayout">Clamp-to-last bindings from deriveVertexBufferLayout</h3>
+<div class="table-wrap"><table><thead><tr><th>Mesh UV sets n</th><th>Shader sets m</th><th>Binding behavior</th></tr></thead><tbody><tr><td>n &gt; 0, m &lt;= n</td><td>One-to-one</td><td>Shader sets 0..m-1 use actual offsets.</td></tr><tr><td>n &gt; 0, m &gt; n</td><td>Clamp-to-last</td><td>Sets 0..n-1 use actual offsets; remaining shader locations share set n-1&#39;s offset.</td></tr><tr><td>n = 0</td><td>Zero buffer</td><td>Allocate an 8-byte zero default vec2 buffer; all UV locations use offset 0.</td></tr></tbody></table></div>
+<blockquote><p>All combinations are silent, matching the agreed UE semantics. PSO creation succeeds for mesh n=0..8 and shader m=1..8 without unsupported-vertex-layout errors.</p></blockquote>
+<h3 id="derivevertexbufferlayout-rules">deriveVertexBufferLayout rules</h3>
+<p><code>deriveVertexBufferLayout(map, { shaderUvSetCount? })</code> is the single vertex-layout derivation entry:</p>
+<ol><li>Canonical offset order: position / normal / uv / tangent / skinIndex / skinWeight / uv1 / uv2 / uv3 / uv4 / uv5 / uv6 / uv7.</li><li>Each key derives format and size from ATTRIBUTE_FORMAT_MAP and ATTRIBUTE_BYTE_STRIDE; CANONICAL_KEYS.indexOf(key) gives shaderLocation.</li><li>countMeshUvSets(map) scans UV_KEYS to derive the actual set count from defined UV keys.</li><li>When shaderUvSetCount exceeds meshUvSetCount, emitAliasEntries adds entries for `<code>n,m)</code> with the UV key&#39;s shaderLocation, the last set&#39;s aliasOffset, and the UV format.</li><li>With no UVs (<code>fromIndex=0</code>), append 8 bytes of stride and an empty first UV entry backed by a zero vec2f.</li></ol>
+<blockquote><p>Existing locations 0..5 keep offsets position=0 / normal=12 / uv=24 / tangent=32 / skinIndex=48 / skinWeight=56. uv1..uv7 follow at 72/80/...; glTF and FBX interleaving use the same canonical order.</p></blockquote>
+<h3 id="pso-cache-keys">PSO cache keys</h3>
+<p>cacheKeyOf already hashes sorted vertex-layout keys and byteLength. Added uv1..uv7 keys distinguish UV layouts naturally; do not add another variant axis or explicit uvSetCount cache field (D-5).</p>
+<h3 id="rhinull-interaction">RhiNull interaction</h3>
+<p>RhiNull setVertexBuffer tracks buffer brands without real stride/attribute validation. deriveVertexBufferLayout still emits aliases; its command ledger supports structural layout assertions.</p>
+<h2 id="texture-interop-and-zero-copy-video">Texture interop and zero-copy video</h2>
+<p>Three device methods, gated by capability data (never by <code>backendKind</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Gate</th><th>Failure data</th></tr></thead><tbody><tr><td><code>nativeDevice()</code></td><td>a native WebGPU device exists</td><td><code>feature-not-enabled</code> on rhi-wgpu / rhi-null</td></tr><tr><td><code>importTexture(gpuTexture)</code> (async)</td><td><code>caps.textureImport</code></td><td>foreign device <code>rhi-not-available</code>; shape/usage <code>rhi-descriptor-invalid</code>; <code>device-lost</code></td></tr><tr><td><code>importExternalTexture({ source })</code></td><td><code>caps.externalTexture</code> (importExternalTexture plus a media realm)</td><td>undecoded element / closed frame <code>rhi-descriptor-invalid</code>; absent <code>feature-not-enabled</code></td></tr></tbody></table></div>
+<p>Caps: rhi-webgpu in a browser reports both <code>true</code>; Dawn node reports <code>textureImport: true, externalTexture: false</code>; rhi-wgpu reports both <code>false</code>; rhi-null admits both structurally. An imported <code>ExternalTexture</code> expires with the current task, so import every frame. A <code>{ externalTexture: {} }</code> layout entry also accepts a <code>textureView</code>, which is how the copy fallback and borrowed GPU textures share one layout and one <code>texture_external</code> shader. The borrowed texture&#39;s <code>destroyTexture</code> drops bookkeeping only; the caller keeps ownership.</p>
+<p><code>probeVideoHighPerfUpload</code> (graphics-extras) reads only <code>caps.externalTexture</code>. Game code should use <code>renderer.importTexture</code> (see <code>packages/render/README.md</code> §External textures) rather than these RHI methods directly.</p>
+<h3 id="neither-path-available-video-upload-unsupported">Neither path available: video-upload-unsupported</h3>
+<p>A <code>VideoPlayer</code> entity whose host provides no element fires VideoUploadUnsupportedError through the renderer error channel on the same record path. Consume it through <code>renderer.subscribe</code> and an exhaustive switch on <code>err.code === &#39;video-upload-unsupported&#39;</code> (<code>packages/runtime/src/errors.ts</code>).</p>
+<h3 id="capability-boundaries">Capability boundaries</h3>
+<div class="table-wrap"><table><thead><tr><th>Boundary</th><th>Meaning</th></tr></thead><tbody><tr><td>Dawn cannot decode video</td><td>No HTMLVideoElement/VideoFrame realm; zero-copy and video pixel acceptance require browser e2e. GPUTexture import and the <code>texture_external</code> layout do run on Dawn.</td></tr><tr><td>RHI Debug</td><td>The recorder snapshots each imported frame into a recorded rgba8 texture view, so tapes replay without media objects.</td></tr><tr><td>No audio track handling</td><td>RHI does not own video audio; that work is separate.</td></tr></tbody></table></div>
+<h2 id="pipeline-library-ownership">Pipeline library ownership</h2>
+<p><code>device.pipelineLibrary</code> remains optional. On supporting devices, resource identity survives cumulative registration growth. Actual handles, active requests, command and bundle owners retain dependencies; Renderer rosters retain prewarm results for their generation. The device content index adds no strong reuse cache or source-body quota. Source/state changes remain distinct; labels never authorize equivalence.</p>
+<p><code>export(limits?)</code> and <code>prepare(manifest,{inputLimits})</code> have independent finite action policies, with compatible defaults in <code>PIPELINE_LIBRARY_LIMITS</code>. Limits cover output, escaping, temporary materialization and transport, not process memory. An export failure preserves readiness and recovery and may be retried; unknown dependencies and pending compilation still fail explicitly. Renderer/Worker inspection forwards <code>pipelineLibraryLimits</code> and returns the actual <code>pipelineLibraryPolicy</code>. Consult the [owning contract` before changing these bounds. A retained-live-graph export does not prove whole-route coverage.</p>
+<h2 id="resource-release-destroybuffer-destroytexture">Resource release: destroyBuffer / destroyTexture</h2>
+<p>RhiDevice.destroyBuffer(buf) and destroyTexture(tex) pair with resource creation and behave symmetrically across backends.</p>
+<h3 id="normal-path">Normal path</h3>
+<pre><code class="language-ts">// GPU handles remain owner-local. Public Renderer exposes capability facts only;
+// resource creation belongs to a RenderFeature plan or an owner-local test.
+console.log(renderer.inspect().capabilities.backendKind);</code></pre>
+<p>RhiDevice autocomplete exposes createBuffer/destroyBuffer together, making release discoverable at the same entry (charter F1).</p>
+<h3 id="signatures-and-errors">Signatures and errors</h3>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Signature</th><th>Result</th></tr></thead><tbody><tr><td><code>RhiDevice.destroyBuffer</code></td><td><code>(buf: Buffer) =&gt; Result&lt;void, RhiError&gt;</code></td><td><code>ok(undefined)</code> on success.</td></tr><tr><td><code>RhiDevice.destroyTexture</code></td><td><code>(tex: Texture) =&gt; Result&lt;void, RhiError&gt;</code></td><td>Same.</td></tr></tbody></table></div>
+<p>Destroying the same resource twice fails immediately:</p>
+<pre><code class="language-ts">const r1 = device.destroyBuffer(buf); // ok
+const r2 = device.destroyBuffer(buf);
+// r2.ok === false
+switch (r2.error.code) {
+  case &#39;destroy-after-destroy&#39;:
+    // AI user self-detects &quot;I already released this&quot;
+    // hint: &quot;object already destroyed; track lifecycle in caller or check isDestroyed before re-destroy&quot;
+    break;
+}</code></pre>
+<p><code>destroy-after-destroy</code> is an add-only minor RhiErrorCode member. Both backends use RHI-shim bookkeeping independent of the WASM boundary.</p>
+<p><code>rhi-descriptor-invalid</code> is another add-only minor RhiErrorCode member. Classify failures as follows:</p>
+<ul><li><code>rhi-descriptor-invalid</code>: malformed caller descriptor data. Rust wasm_bindgen(catch) returns an error with stable prefix <code>[wgpu-wasm] failed to parse</code>; TS wrap() classifies it.</li><li><code>webgpu-runtime-error</code>: a valid descriptor is rejected by runtime conditions, such as binding limits.</li></ul>
+<p><code>.hint</code> identifies fields such as fragment.targets[0]; <code>.code</code> supports exhaustive handling. Authority: <code>packages/rhi/src/errors.ts</code>.</p>
+<h3 id="runtime-gpuresource">Runtime GpuResource</h3>
+<p>Runtime exposes GpuBuffer/GpuTexture and <code>type GpuResource = GpuBuffer | GpuTexture</code>. Wrappers expose boolean isDestroyed and <code>destroy(): Result&lt;void, RhiError&gt;</code>, forwarding to RHI resource destruction with the same repeat-destroy failure.</p>
+<p>Renderer.dispose() releases wrappers through gpuStore.destroyAll, graph.drain, instance-buffer clearing, IBL cache clearing, context.unconfigure, and listener cleanup; repeated dispose is idempotent. App.stop() only stops frame scheduling; App.dispose() also disposes the renderer.</p>
+<h3 id="chromium-adapter-pool-caveat">Chromium adapter pool caveat</h3>
+<div class="callout callout-caution"><div class="callout-title">CAUTION</div><p>Do not call device.destroy() on public paths: Chromium may fail to reacquire an adapter after GPUDevice.destroy(). Public APIs expose resource destruction only. Low-level diagnostics can use <code>_internal_getRawDevice(device)</code> to reach raw device destruction.</p></div>
+<p>GpuResource uses one destruction owner without refcounts or shared ownership.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul><li><strong>Raw GPU access through handles</strong>: opaque brands reject internal GPU field access at compile time. Use RHI methods.</li><li><strong>Assuming native features</strong>: capabilities differ by backend; gate through device.caps before use.</li><li><strong>Missing WebGPU types</strong>: verify the emitted RHI type reference and its resolved <code>@webgpu/types</code> dependency; keep native descriptor declarations source-owned.</li><li><strong>Importing naga into runtime shader</strong>: physical-isolation grep gates reject it; naga belongs only to the build-time shader-compiler chain.</li><li><strong>Repeated resource destruction</strong>: destroy-after-destroy is intentional. Handle it exhaustively or check the runtime wrapper&#39;s isDestroyed before calling when idempotence is needed.</li><li><strong>Destroying the whole device</strong>: public paths avoid Chromium adapter-pool poisoning. Use resource destruction; raw device diagnostics require the internal escape hatch.</li><li><strong>Silent black output/GPU loss after wgpu-wasm Channel 3 submit</strong>: historically submit returned void without wasm_bindgen(catch), and error-sink validation failures never reached JS. The R5 M4 repair installs device.on_uncaptured_error, stores a per-queue last error, and makes submit return Result. It reads/clears the slot after submission and forwards <code>[rhi-code:&lt;code&gt;]</code>; TS queue.ts maps this to existing queueSubmitFailed/webgpuRuntimeError. Submission validation now reports through onError while the instance remains usable for the next frame.</li></ul>
+<h2 id="hardware-ray-query">Hardware Ray Query</h2>
+<p>Gate on <code>device.caps.rayQuery.supported</code> (closed union with a <code>reason</code> when false); never probe by try/catch. Browser WebGPU and wgpu WebGL2 report <code>backend-has-no-ray-query</code>; RhiNull simulates support only with <code>new RhiNullAdapter({ rayQuery: limits })</code>; native wgpu derives it from <code>EXPERIMENTAL_RAY_QUERY</code> and reports <code>adapter-lacks-feature</code> without it.</p>
+<pre><code class="language-ts">if (device.caps.rayQuery.supported) {
+  // vertexBuffer/indexBuffer need BLAS_INPUT_BUFFER_USAGE (refused as data without ray query)
+  const blas = device.createBlas({ geometries: [{ vertexFormat: &#39;float32x3&#39;, vertexCount, index: { format: &#39;uint32&#39;, count } }] });
+  const tlas = device.createTlas({ maxInstances: 1024, updateMode: &#39;refit&#39; });
+  encoder.buildAccelerationStructures(
+    [{ blas, geometries: [{ vertexBuffer, vertexStride: 12, index: { buffer: indexBuffer } }] }],
+    [{ tlas, instances: [{ blas, transform: rowMajor3x4, customIndex, mask: 0xff }] }],
+  ); // rebuild the TLAS each frame to move instances
+}</code></pre>
+<p>Shaders starting with <code>enable wgpu_ray_query;</code> are a capability-gated variant and are refused (<code>feature-not-enabled</code>) on devices without Ray Query. Keep a compute/SDF traversal for every other device. Contract: <code>packages/rhi/README.md</code> §Hardware Ray Query. GI world traces select that pair through one WGSL seam, <code>worldTraversalWgsl(&#39;global-sdf&#39; | &#39;ray-query&#39;)</code> (<code>packages/render/README.md</code> §World traversal seam). The renderer selects the lane itself (<code>ray-query</code> iff supported and within limits, else <code>global-sdf</code> plus a closed <code>traversalFallback</code> in <code>inspect().diffuseGi</code>); there is no user knob. Browser/Dawn always report <code>backend-has-no-ray-query</code>. In Node, the opt-in <code>@forgeax/engine-rhi-wgpu-native</code> addon is a W3C-shaped <code>GPU</code> over native wgpu 30 with the Ray Query extension, consumed through the rhi-webgpu shim. To run any <code>*.dawn.test.ts</code> or the hello-gi scripts on it:</p>
+<ul><li>set <code>FORGEAX_WEBGPU_NODE=wgpu-native</code>;</li><li><code>caps.rayQuery</code> is then derived from the real adapter (Lavapipe 25.2 and Metal included);</li><li><code>FORGEAX_WGPU_NATIVE_RAY_QUERY=off</code> gives the Global SDF lane on the same device.</li></ul>
+<p>For probe-direction or scheduling changes, run the production direction-integral audit plus in-place add and two-CameraView fairness on both native wgpu and Dawn; keep ray budgets, physical targets, convergence windows and thresholds unchanged. The Native CI foundation/mutation roster in <code>native-ray-query.yml</code> includes these owners; use <code>scripts/ci/README.md</code> for its maintained commands and evidence boundary. The other evidence is RhiNull (structure) and the <code>rhi-wgpu-native</code> cargo tests (GPU, with <code>FORGEAX_REQUIRE_NATIVE_RAY_QUERY=1</code> under <code>pnpm ci:graphics</code>). A missing addon is <code>adapter-unavailable</code>.</p>
+<h2 id="deferred-membership-timing">Deferred membership timing</h2>
+<p>Render is the sole timing owner. The opaque pass-descriptor <code>timestampWrites</code> -&gt; <code>resolveQuerySet</code> -&gt; <code>mapAsync</code> seam is used only around real render/compute work. A backend publishes <code>caps.timestampQuery</code> plus its positive <code>timestampPeriodNanoseconds</code> when trustworthy; RhiNull and the current wgpu WebGL2 backend publish <code>false</code> and <code>null</code>. The obsolete command-encoder <code>writeTimestamp</code> entry is not part of the RHI surface because current Dawn rejects it even when the feature is advertised. Do not synthesize ticks, add a profiler, or move the Render reason union into RHI. <code>feature-not-enabled</code> remains an RHI detail and is translated to Render&#39;s <code>timestamp-query-unsupported</code> refusal at that boundary.</p>
+<p>The same boundary applies to generic GPU pass timing: RHI supplies only the capability primitive and opaque handles. Render owns admission, pass identity, receipt binding, parsing, retention, status, and recovery; benchmark validation is a separate offline Render concern. <code>RhiNull</code> refusal or exact-zero command evidence cannot be promoted to a real GPU tick or duration, and membership timing is not generic accepted evidence.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Handles, interfaces, descriptors, and ExplicitUndefined bridging: <code>packages/rhi/README.md</code>.</li><li>Closed RhiErrorCode authority: <code>packages/rhi/src/errors.ts</code>.</li><li>Capability layers and RhiCaps fields: <code>packages/rhi/README.md</code> and <code>packages/rhi/src/index.ts</code>.</li><li>RHI form rules (spec-aligned / opaque / math-free / dual-impl / single-wasm / naming): AGENTS.md §RHI form rules</li><li>Backend/WASM implementations: <code>packages/rhi-webgpu/src/</code>, <code>packages/rhi-wgpu/src/</code>, <code>packages/wgpu-wasm/</code>; build instructions: CONTRIBUTING.md, Rust toolchain.</li><li>RhiNull API, capabilities, bookkeeping, and mock distinction: <code>packages/rhi-null/README.md</code>; implementations: <code>packages/rhi-null/src/</code>.</li><li>Declarative RHI-pure graph: <a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a>; RenderGraphErrorCode: <code>packages/render-graph/src/errors.ts</code>.</li><li>createBindGroupLayout accepts variable-length entries. Material group-1 layouts derive from each shader&#39;s paramSchema upstream; RHI only creates the assembled descriptor. Sampler-first layout rules: <a href="./forgeax-engine-shader.html"><code>forgeax-engine-shader</code></a>.</li><li>Rendering/RHI diagnosis: <a href="./forgeax-engine-rhi-debug.html"><code>forgeax-engine-rhi-debug</code></a>, then `<code>forgeax-engine-debug</code>` for owner-specific symptoms.</li></ul>
+<h2 id="capture-faces">Capture faces</h2>
+<p>Which Features record into capture faces (planar mirror now; probe and cube are a follow-up) is set per Feature by <code>RenderFeature.capture</code>: <code>&#39;display-only&#39;</code> (default), <code>&#39;all&#39;</code>, or <code>{ faces: [&#39;planar&#39; | &#39;probe&#39; | &#39;cube&#39;] }</code>. GPU particles declare <code>&#39;all&#39;</code>: they draw again in each recorded face, costing one extra particle draw per face at the face resolution. Opt out with <code>createGpuParticleFeature({ capture: &#39;display-only&#39; })</code>. Post effects stay display-only. A capture face compiles one graph that includes the Feature passes after its scene passes; <code>rhi capture</code> shows them as extra passes before the display passes.</p>
+<h2 id="webgpu-compatibility-changes">WebGPU compatibility changes</h2>
+<p>Read <code>the CI compatibility contract</code> when changing native calls, RHI input forms, descriptors/enums, optional behavior, WGSL or record/replay conversions. Run <code>node scripts/ci/check-webgpu-compatibility.mjs</code> and record <code>WebGPU-Compatibility-Review: &lt;decision&gt;</code> in the PR description or commit message when compatibility inputs changed. It is a PR-diff review tripwire, not execution proof. Use owning red/green regressions and actual byte/pixel results. Preserve TypedArray element units, DataView/ArrayBuffer byte units, source subviews and explicit zero; reuse <code>bufferWriteRange</code> instead of repeating range arithmetic. The four Ubuntu lanes cover native Chrome and Linux WebKit fallback. Keep Android/iOS certification separate; never infer it from UA, launch, typecheck, Null or CPU-provider success.</p>
+<p>Use <code>node scripts/ci/run-webgpu-compatibility.mjs</code> on the pinned Ubuntu carrier for compatibility changes. The software Vulkan carrier also selects software ANGLE for swap-chain interoperability. Diagnose SharedImage backing failures at the carrier before shader edits; keep sandboxing and the full scene assertions. Stable additionally executes the native minimum, actual Compatibility Mode and a changing Renderer scene with fresh-device pipeline-archive import. WebKit executes the supported WebGL2 scene. Keep the four-job placement and ten-minute browser-execution budget; report preparation and GPU queue time separately. Do not restore diagnostic limit/driver overrides to make the policy phase pass. <code>featureLevel</code> is a standard adapter request hint; only the actual device feature set establishes which mode executed.</p>
+<p><code>depthTextureLoad</code> is a separate operation capability. Stock Renderer startup and recovery admit it before canvas acquisition and retire a rejected device. RHI-only Compatibility Mode work remains valid; Runtime&#39;s automatic backend may fall back to WebGL2, while explicit backend injection retains the error. Do not count a successful RHI mode probe as stock Renderer support. Honor explicit zero in the native graphics-stage storage limits instead of using only the general limit.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

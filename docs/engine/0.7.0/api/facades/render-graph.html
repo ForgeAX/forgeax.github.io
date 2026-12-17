@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render-graph — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/render-graph.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render-graph</span></nav>
+      <h1>@forgeax/engine/render-graph</h1>
+      <p class="summary">110 public exports (game tier) — RHI-pure typed GPU work graph: resource access declaration, immutable compilation, execution, and retirement.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render-graph.md">Copy Markdown</button>
+  <a class="pill-btn" href="render-graph.md">View .md</a>
+</div>
+      <div class="body">
+<p>RHI-pure typed GPU work graph: resource access declaration, immutable compilation, execution, and retirement.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render-graph';</code></pre>
+<h2 id="exports">Exports (110)</h2>
+<section class="symbol-entry" id="s-allocaterenderpassgeneration">
+<div class="symbol-head"><span class="symbol-name">allocateRenderPassGeneration</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+<p>Unique physical pass-owner identity for capture and timing receipts on this renderer realm.</p>
+</section>
+<section class="symbol-entry" id="s-appendcompiledrendergraphpassnames">
+<div class="symbol-head"><span class="symbol-name">appendCompiledRenderGraphPassNames</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Frame extends RenderGraphFrame&gt;(graph: Pick&lt;CompiledRenderGraph&lt;Frame&gt;, &quot;inspect&quot;&gt;, output: string[] | undefined, frame?: Frame) =&gt; void</div>
+<p>Append the physical graph&#39;s declaration order to the owning frame receipt.</p>
+</section>
+<section class="symbol-entry" id="s-boundrendergraphrecording">
+<div class="symbol-head"><span class="symbol-name">BoundRenderGraphRecording</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BoundRenderGraphRecording { graphGeneration; nativeResources; getColorTargetDescriptor; getColorTargetView }</div>
+<p>The physical recording already owns its target addresses and execution generation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>graphGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nativeResources</code></td><td>yes</td><td><code>BoundRenderGraphResources</code></td></tr>
+<tr><td><code>getColorTargetDescriptor</code></td><td>yes</td><td><code>(name: string) =&gt; ResolvedColorTargetDescriptor | undefined</code></td></tr>
+<tr><td><code>getColorTargetView</code></td><td>yes</td><td><code>(name: string) =&gt; TextureView | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-boundrendergraphresources">
+<div class="symbol-head"><span class="symbol-name">boundRenderGraphResources</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Frame extends RenderGraphFrame&gt;(graph: CompiledRenderGraph&lt;Frame&gt;) =&gt; BoundRenderGraphResources</div>
+<p>The authority used by the physical recorder and its native preparation consumers.</p>
+</section>
+<section class="symbol-entry" id="s-boundrendergraphresources">
+<div class="symbol-head"><span class="symbol-name">BoundRenderGraphResources</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BoundRenderGraphResources { isRetired; preparedResourcesCurrent; prepareResources }</div>
+<p>Fixed physical operands and the original native preparation recipes.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>isRetired</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>preparedResourcesCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>prepareResources</code></td><td>yes</td><td><code>(current: () =&gt; boolean) =&gt; Generator&lt;GraphPreparationStep, Result&lt;void, RenderGraphErr…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferrole">
+<div class="symbol-head"><span class="symbol-name">BufferRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BufferRole = &#39;auto-storage-or-uniform&#39; | &#39;uniform&#39;</div>
+</section>
+<section class="symbol-entry" id="s-color-value-domains">
+<div class="symbol-head"><span class="symbol-name">COLOR_VALUE_DOMAINS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;linear-hdr&quot;, &quot;linear-ldr&quot;, &quot;display-encoded&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-colordomainconnection">
+<div class="symbol-head"><span class="symbol-name">ColorDomainConnection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColorDomainConnection { source; destination; conversion? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>destination</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>conversion</code></td><td>no</td><td><code>ColorDomainConversion | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-colordomainconversion">
+<div class="symbol-head"><span class="symbol-name">ColorDomainConversion</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColorDomainConversion = | { readonly kind: &#39;encode-srgb&#39; } | { readonly kind: &#39;decode-srgb&#39; } | { readonly kind: &#39;tone-map&#39; }</div>
+</section>
+<section class="symbol-entry" id="s-colordomainvalidation">
+<div class="symbol-head"><span class="symbol-name">ColorDomainValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColorDomainValidation = | { readonly ok: true } | { readonly ok: false; readonly error: RenderGraphError }</div>
+</section>
+<section class="symbol-entry" id="s-colortargetdescriptor">
+<div class="symbol-head"><span class="symbol-name">ColorTargetDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColorTargetDescriptor { format; size; lifetime?; sample?; usage?; viewFormats?; domain? }</div>
+<p>Color target descriptor for addColorTarget (D-8).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>yes</td><td><code>TextureFormat</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>ColorTargetSize</code></td></tr>
+<tr><td><code>lifetime</code></td><td>no</td><td><code>ResourceLifetime | undefined</code></td></tr>
+<tr><td><code>sample</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>usage</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>viewFormats</code></td><td>no</td><td><code>readonly TextureFormat[] | undefined</code></td></tr>
+<tr><td><code>domain</code></td><td>no</td><td><code>ColorValueDomain | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-colortargethandle">
+<div class="symbol-head"><span class="symbol-name">ColorTargetHandle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColorTargetHandle = string</div>
+<p>Opaque handle returned by addColorTarget.</p>
+</section>
+<section class="symbol-entry" id="s-colortargetsize">
+<div class="symbol-head"><span class="symbol-name">ColorTargetSize</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColorTargetSize = | &#39;swapchain&#39; | &#39;half-swapchain&#39; | { readonly w: number; readonly h: number }</div>
+<p>Three-state size for addColorTarget (D-8): - &#39;swapchain&#39; — matches the output canvas size - &#39;half-swapchain&#39; — 1/2 the output canvas size (bloom downscale) - { w, h } — fixed pixel dimensions (shadow </p>
+</section>
+<section class="symbol-entry" id="s-colorvaluedomain">
+<div class="symbol-head"><span class="symbol-name">ColorValueDomain</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColorValueDomain = (typeof COLOR_VALUE_DOMAINS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraph">
+<div class="symbol-head"><span class="symbol-name">CompiledRenderGraph</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompiledRenderGraph { prepareResources; preparedResourcesCurrent; execute; commitExecution; discardExecution; getColorTargetTexture; inspect; isRetired, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepareResources</code></td><td>yes</td><td><code>(current: () =&gt; boolean) =&gt; Generator&lt;GraphPreparationStep, Result&lt;void, RenderGraphErr…</code></td></tr>
+<tr><td><code>preparedResourcesCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>execute</code></td><td>yes</td><td><code>(frame: FrameCtx, runPass?: RenderGraphPassRunner, instrumentation?: RenderGraph…) =&gt; Result&lt;void, RenderGraphError&gt;</code></td></tr>
+<tr><td><code>commitExecution</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>discardExecution</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>getColorTargetTexture</code></td><td>yes</td><td><code>(name: string) =&gt; Texture | undefined</code></td></tr>
+<tr><td><code>inspect</code></td><td>yes</td><td><code>() =&gt; CompiledRenderGraphInfo</code></td></tr>
+<tr><td><code>isRetired</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>createdTextureView</code></td><td>yes</td><td><code>(resource: GraphTextureView) =&gt; TextureView | undefined</code></td></tr>
+<tr><td><code>retire</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, RenderGraphError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphallocation">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphAllocation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;CompiledRenderGraph&lt;RenderGraphFrame&gt;, &quot;inspect&quot;&gt;, visit?: AllocationVisitor) =&gt; RenderGraphResourceAllocationInspection | undefined</div>
+<p>Read physical allocations from their owner.</p>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphgeneration">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphGeneration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;CompiledRenderGraph&lt;RenderGraphFrame&gt;, &quot;inspect&quot;&gt;) =&gt; number</div>
+<p>Read the immutable compiled generation without materializing allocation inspection.</p>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphhaspass">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphHasPass</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: { inspect(): { readonly passes: readonly { readonly name: string; }[]; }; }, name: string) =&gt; boolean</div>
+<p>Answer a pass-presence query without constructing the passes&#39; dependency or lifetime inspection.</p>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphinfo">
+<div class="symbol-head"><span class="symbol-name">CompiledRenderGraphInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompiledRenderGraphInfo { passes; resources; generation; resourceAllocation? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly { readonly name: string; readonly kind: GraphPassKind; readonly executionIndex: number; re…</code></td></tr>
+<tr><td><code>resources</code></td><td>yes</td><td><code>readonly { readonly label: string; readonly kind: GraphResourceKind; readonly origin: GraphResource…</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>resourceAllocation</code></td><td>no</td><td><code>RenderGraphResourceAllocationInspection | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphpasscountbyprefix">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphPassCountByPrefix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: { inspect(): { readonly passes: readonly { readonly name: string; }[]; }; }, prefix: string) =&gt; number</div>
+<p>Count declarations without constructing allocation or pass inspection records.</p>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphpassdeclarations">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphPassDeclarations</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;CompiledRenderGraph&lt;RenderGraphFrame&gt;, &quot;inspect&quot;&gt;) =&gt; CompiledRenderGraphInfo[&quot;passes&quot;]</div>
+<p>Read frozen compile-time pass facts without materializing resource allocation inspection.</p>
+</section>
+<section class="symbol-entry" id="s-compiledrendergraphresourcedeclarations">
+<div class="symbol-head"><span class="symbol-name">compiledRenderGraphResourceDeclarations</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;CompiledRenderGraph&lt;RenderGraphFrame&gt;, &quot;inspect&quot;&gt;, labels: string | readonly string[]) =&gt; CompiledRenderGraphInfo[&quot;resources&quot;]</div>
+<p>Read declarations for explicit resource labels or one feature&#39;s label prefix at binding.</p>
+</section>
+<section class="symbol-entry" id="s-compiledresourcebytesizeunknownreason">
+<div class="symbol-head"><span class="symbol-name">CompiledResourceByteSizeUnknownReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CompiledResourceByteSizeUnknownReason = | &#39;imported-owner&#39; | &#39;format-or-layout-unknown&#39; | &#39;not-allocated&#39;</div>
+</section>
+<section class="symbol-entry" id="s-compiledresourcedescriptor">
+<div class="symbol-head"><span class="symbol-name">CompiledResourceDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CompiledResourceDescriptor = | { readonly kind: &#39;texture&#39;; readonly format: TextureFormat; readonly domain?: ColorValueDomain | undefined; readonly size: GraphExtent; readonly width: number; rea…</div>
+<p>Detached physical allocation facts for one compiled graph resource.</p>
+</section>
+<section class="symbol-entry" id="s-compileoptions">
+<div class="symbol-head"><span class="symbol-name">CompileOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompileOptions { caps; device? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>caps</code></td><td>yes</td><td><code>RhiCaps</code></td></tr>
+<tr><td><code>device</code></td><td>no</td><td><code>RhiDevice | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-computegraphpass">
+<div class="symbol-head"><span class="symbol-name">ComputeGraphPass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComputeGraphPass = GraphPassPreparation &amp; { readonly accesses: readonly GraphAccess[]; readonly executeIf?: ((frame: FrameCtx) =&gt; boolean) | undefined; readonly begin?: ((frame: FrameCtx) =&gt; Com…</div>
+</section>
+<section class="symbol-entry" id="s-computepassdescriptor">
+<div class="symbol-head"><span class="symbol-name">ComputePassDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComputePassDescriptor { reads; writes; storageBuffer?; begin?; onBeginError?; after?; encode }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>reads</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>writes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>storageBuffer</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>begin</code></td><td>no</td><td><code>((frame: Ctx) =&gt; RhiComputePassDescriptor) | undefined</code></td></tr>
+<tr><td><code>onBeginError</code></td><td>no</td><td><code>((frame: Ctx, cause: unknown) =&gt; void) | undefined</code></td></tr>
+<tr><td><code>after</code></td><td>no</td><td><code>((frame: Ctx) =&gt; void) | undefined</code></td></tr>
+<tr><td><code>encode</code></td><td>yes</td><td><code>(context: { readonly pass: RhiComputePassEncoder; readonly frame: Ctx; readonly …) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-copygraphpass">
+<div class="symbol-head"><span class="symbol-name">CopyGraphPass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CopyGraphPass = GraphPassPreparation &amp; { readonly accesses: readonly GraphAccess[]; readonly executeIf?: ((frame: FrameCtx) =&gt; boolean) | undefined; } &amp; GraphPassEncoding&lt; { readonly encoder: Rh…</div>
+</section>
+<section class="symbol-entry" id="s-createcurrentframeobservationlease">
+<div class="symbol-head"><span class="symbol-name">createCurrentFrameObservationLease</span><span class="badge">function</span></div>
+<div class="symbol-sig">(descriptor: CurrentFrameObservationDescriptor, currentFrameId: number) =&gt; Result&lt;CurrentFrameObservationLease, RenderGraphError&gt;</div>
+<p>Validate and lease a producer&#39;s current-frame texture without naming any semantic, pipeline, backend policy, or graph resource key.</p>
+</section>
+<section class="symbol-entry" id="s-currentframeobservationdescriptor">
+<div class="symbol-head"><span class="symbol-name">CurrentFrameObservationDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurrentFrameObservationDescriptor { texture; format; size; usage; frameId }</div>
+<p>Generic producer-owned metadata for one current-frame texture.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>Texture</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>TextureFormat</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>ObservationSize</code></td></tr>
+<tr><td><code>usage</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-currentframeobservationlease">
+<div class="symbol-head"><span class="symbol-name">CurrentFrameObservationLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurrentFrameObservationLease { descriptor; lifetime; state; beginReadback; retire }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>descriptor</code></td><td>yes</td><td><code>CurrentFrameObservationDescriptor</code></td></tr>
+<tr><td><code>lifetime</code></td><td>yes</td><td><code>CurrentFrameObservationLifetime</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>&#39;active&#39; | &#39;retired&#39;</code></td></tr>
+<tr><td><code>beginReadback</code></td><td>yes</td><td><code>() =&gt; Result&lt;CurrentFrameObservationSource, RenderGraphError&gt;</code></td></tr>
+<tr><td><code>retire</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-currentframeobservationlifetime">
+<div class="symbol-head"><span class="symbol-name">CurrentFrameObservationLifetime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurrentFrameObservationLifetime { frameId; state }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>&#39;active&#39; | &#39;retired&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-currentframeobservationsource">
+<div class="symbol-head"><span class="symbol-name">CurrentFrameObservationSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurrentFrameObservationSource { texture; descriptor; lifetime }</div>
+<p>The only resource information a downstream copy consumer receives.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>Texture</code></td></tr>
+<tr><td><code>descriptor</code></td><td>yes</td><td><code>CurrentFrameObservationDescriptor</code></td></tr>
+<tr><td><code>lifetime</code></td><td>yes</td><td><code>CurrentFrameObservationLifetime</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodenativerenderpass">
+<div class="symbol-head"><span class="symbol-name">encodeNativeRenderPass</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;F extends RenderGraphFrame&gt;(frame: F, work: RenderGraphNativePass, executionIndex: number, instrumentation?: RenderGraphPassInstrumentation&lt;F&gt;, runPass?: RenderGraphPassRunner, pendingPasses?: Set&lt;s…</div>
+<p>Issue one current physical command on the caller&#39;s encoder.</p>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-graphaccelerationstructure">
+<div class="symbol-head"><span class="symbol-name">GraphAccelerationStructure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphAccelerationStructure { [graphAccelerationStructureBrand] }</div>
+<p>A host-owned top-level acceleration structure; import-only, never graph-allocated.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[graphAccelerationStructureBrand]</code></td><td>yes</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphaccelerationstructureaccess">
+<div class="symbol-head"><span class="symbol-name">GraphAccelerationStructureAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphAccelerationStructureAccess = | &#39;acceleration-structure-build&#39; | &#39;acceleration-structure-read&#39;</div>
+<p>`build` encodes BLAS/TLAS builds on the frame encoder (copy passes only); `read` binds the TLAS to a Ray Query shader.</p>
+</section>
+<section class="symbol-entry" id="s-graphaccess">
+<div class="symbol-head"><span class="symbol-name">GraphAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphAccess = | { readonly resource: GraphBuffer; readonly usage: GraphBufferAccess } | { readonly resource: GraphTextureView; readonly usage: GraphTextureAccess } | { readonly resource: GraphAc…</div>
+</section>
+<section class="symbol-entry" id="s-graphaccessinfo">
+<div class="symbol-head"><span class="symbol-name">GraphAccessInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphAccessInfo { resource; usage }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resource</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>usage</code></td><td>yes</td><td><code>GraphAccessUsage</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphaccessusage">
+<div class="symbol-head"><span class="symbol-name">GraphAccessUsage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphAccessUsage = GraphAccess[&#39;usage&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-graphbuffer">
+<div class="symbol-head"><span class="symbol-name">GraphBuffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphBuffer { [graphBufferBrand] }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[graphBufferBrand]</code></td><td>yes</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphbufferaccess">
+<div class="symbol-head"><span class="symbol-name">GraphBufferAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphBufferAccess = | &#39;uniform-read&#39; | &#39;storage-read&#39; | &#39;storage-write&#39; | &#39;storage-read-write&#39; | &#39;indirect-read&#39; | &#39;vertex-read&#39; | &#39;index-read&#39; | &#39;copy-src&#39; | &#39;copy-dst&#39;</div>
+</section>
+<section class="symbol-entry" id="s-graphbufferdescriptor">
+<div class="symbol-head"><span class="symbol-name">GraphBufferDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphBufferDescriptor { size; mappedAtCreation? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mappedAtCreation</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphextent">
+<div class="symbol-head"><span class="symbol-name">GraphExtent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphExtent = | &#39;surface&#39; | &#39;half-surface&#39; | &#39;quarter-surface&#39; | { readonly width: number; readonly height: number; readonly depthOrArrayLayers?: number | undefined; }</div>
+</section>
+<section class="symbol-entry" id="s-graphpass">
+<div class="symbol-head"><span class="symbol-name">GraphPass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphPass = | { readonly kind: &#39;raster&#39;; readonly descriptor: RasterGraphPass&lt;FrameCtx&gt; } | { readonly kind: &#39;compute&#39;; readonly descriptor: ComputeGraphPass&lt;FrameCtx&gt; } | { readonly kind: &#39;copy…</div>
+</section>
+<section class="symbol-entry" id="s-graphpasskind">
+<div class="symbol-head"><span class="symbol-name">GraphPassKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphPassKind = GraphPass&lt;RenderGraphFrame&gt;[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-graphpasspreparation">
+<div class="symbol-head"><span class="symbol-name">GraphPassPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphPassPreparation { preparedResourcesCurrent?; prepareResources? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>preparedResourcesCurrent</code></td><td>no</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>prepareResources</code></td><td>no</td><td><code>( resources: GraphPreparationResources, current: () =&gt; boolean, ) =&gt; Generator&lt;GraphPreparationStep&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphpreparationresources">
+<div class="symbol-head"><span class="symbol-name">GraphPreparationResources</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphPreparationResources { createdTextureView }</div>
+<p>Fixed graph-created views only; imports retain their producer&#39;s preparation contract.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>createdTextureView</code></td><td>yes</td><td><code>(resource: GraphTextureView) =&gt; TextureView | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphpreparationstep">
+<div class="symbol-head"><span class="symbol-name">GraphPreparationStep</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphPreparationStep = void | Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-graphresourcekind">
+<div class="symbol-head"><span class="symbol-name">GraphResourceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphResourceKind = &#39;texture&#39; | &#39;buffer&#39; | &#39;acceleration-structure&#39;</div>
+</section>
+<section class="symbol-entry" id="s-graphresourceorigin">
+<div class="symbol-head"><span class="symbol-name">GraphResourceOrigin</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphResourceOrigin = &#39;created&#39; | &#39;imported&#39;</div>
+</section>
+<section class="symbol-entry" id="s-graphresourceresolver">
+<div class="symbol-head"><span class="symbol-name">GraphResourceResolver</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphResourceResolver { buffer; bufferSource?; texture; textureView; textureViewSource?; textureViewExtent; accelerationStructure }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffer</code></td><td>yes</td><td><code>(resource: GraphBuffer) =&gt; Result&lt;Buffer, RenderGraphError&gt;</code></td></tr>
+<tr><td><code>bufferSource</code></td><td>no</td><td><code>(resource: GraphBuffer) =&gt; Result&lt; { readonly buffer: Buffer; readonly descriptor: Imp…</code></td></tr>
+<tr><td><code>texture</code></td><td>yes</td><td><code>(resource: GraphTexture) =&gt; Result&lt;Texture, RenderGraphError&gt;</code></td></tr>
+<tr><td><code>textureView</code></td><td>yes</td><td><code>(resource: GraphTextureView) =&gt; Result&lt;TextureView, RenderGraphError&gt;</code></td></tr>
+<tr><td><code>textureViewSource</code></td><td>no</td><td><code>(resource: GraphTextureView) =&gt; Result&lt; { readonly texture: Texture; readonly view: Texture…</code></td></tr>
+<tr><td><code>textureViewExtent</code></td><td>yes</td><td><code>(resource: GraphTextureView) =&gt; Result&lt;{ readonly width: number; readonly height: number },…</code></td></tr>
+<tr><td><code>accelerationStructure</code></td><td>yes</td><td><code>(resource: GraphAccelerationStructure) =&gt; Result&lt;Tlas, RenderGraphError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtexture">
+<div class="symbol-head"><span class="symbol-name">GraphTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphTexture { [graphTextureBrand] }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[graphTextureBrand]</code></td><td>yes</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtextureaccess">
+<div class="symbol-head"><span class="symbol-name">GraphTextureAccess</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphTextureAccess = | &#39;sampled-read&#39; | &#39;storage-read&#39; | &#39;storage-write&#39; | &#39;storage-read-write&#39; | &#39;sampled-storage-read-write&#39; | &#39;sampled-storage-write&#39; | &#39;color-attachment&#39; | &#39;depth-stencil-rea…</div>
+</section>
+<section class="symbol-entry" id="s-graphtexturedescriptor">
+<div class="symbol-head"><span class="symbol-name">GraphTextureDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphTextureDescriptor { format; size; lifetime?; usage?; mipLevelCount?; sampleCount?; dimension?; viewFormats?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>yes</td><td><code>TextureFormat</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>GraphExtent</code></td></tr>
+<tr><td><code>lifetime</code></td><td>no</td><td><code>&#39;transient&#39; | &#39;persistent&#39; | &#39;pass-local&#39; | undefined</code></td></tr>
+<tr><td><code>usage</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>mipLevelCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>dimension</code></td><td>no</td><td><code>GPUTextureDimension | undefined</code></td></tr>
+<tr><td><code>viewFormats</code></td><td>no</td><td><code>readonly TextureFormat[] | undefined</code></td></tr>
+<tr><td><code>domain</code></td><td>no</td><td><code>ColorValueDomain | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtextureview">
+<div class="symbol-head"><span class="symbol-name">GraphTextureView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphTextureView { [graphTextureViewBrand] }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[graphTextureViewBrand]</code></td><td>yes</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtextureviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">GraphTextureViewDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GraphTextureViewDescriptor { label?; format?; dimension?; aspect?; baseMipLevel?; mipLevelCount?; baseArrayLayer?; arrayLayerCount? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>format</code></td><td>no</td><td><code>TextureFormat | undefined</code></td></tr>
+<tr><td><code>dimension</code></td><td>no</td><td><code>GPUTextureViewDimension | undefined</code></td></tr>
+<tr><td><code>aspect</code></td><td>no</td><td><code>GPUTextureAspect | undefined</code></td></tr>
+<tr><td><code>baseMipLevel</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>mipLevelCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>baseArrayLayer</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>arrayLayerCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importedaccelerationstructuredescriptor">
+<div class="symbol-head"><span class="symbol-name">ImportedAccelerationStructureDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportedAccelerationStructureDescriptor { maxInstances }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxInstances</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importedbufferdescriptor">
+<div class="symbol-head"><span class="symbol-name">ImportedBufferDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportedBufferDescriptor { usage }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>usage</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importedtexturedescriptor">
+<div class="symbol-head"><span class="symbol-name">ImportedTextureDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportedTextureDescriptor { usage }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>usage</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importedtextureviewresolver">
+<div class="symbol-head"><span class="symbol-name">ImportedTextureViewResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ImportedTextureViewResolver = (frame: FrameCtx) =&gt; TextureView</div>
+</section>
+<section class="symbol-entry" id="s-internalizedgraph">
+<div class="symbol-head"><span class="symbol-name">InternalizedGraph</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InternalizedGraph { passes; resolvedBuffers; colorTargets }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly PassInfo[]</code></td></tr>
+<tr><td><code>resolvedBuffers</code></td><td>yes</td><td><code>readonly ResolvedBuffer[]</code></td></tr>
+<tr><td><code>colorTargets</code></td><td>yes</td><td><code>ReadonlyMap&lt; string, { readonly texture: Texture; readonly view: TextureView } &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-invalidformatdetail">
+<div class="symbol-head"><span class="symbol-name">InvalidFormatDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InvalidFormatDetail { resourceKey; format; expected }</div>
+<p>Detail variant for invalid-format errors.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-iscolorvaluedomain">
+<div class="symbol-head"><span class="symbol-name">isColorValueDomain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is ColorValueDomain</div>
+</section>
+<section class="symbol-entry" id="s-nativetextureimport">
+<div class="symbol-head"><span class="symbol-name">NativeTextureImport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeTextureImport { prepare; current; resolvedExtent? }</div>
+<p>Explicit original owner for imports that can prepare without an execution frame.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepare</code></td><td>yes</td><td><code>(current: () =&gt; boolean) =&gt; Generator&lt;GraphPreparationStep, Texture&gt;</code></td></tr>
+<tr><td><code>current</code></td><td>yes</td><td><code>() =&gt; Texture | undefined</code></td></tr>
+<tr><td><code>resolvedExtent</code></td><td>no</td><td><code>(texture: Texture) =&gt; { readonly width: number; readonly height: number; readonly…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-observationsize">
+<div class="symbol-head"><span class="symbol-name">ObservationSize</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ObservationSize { width; height }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-observecompiledrendergraphallocations">
+<div class="symbol-head"><span class="symbol-name">observeCompiledRenderGraphAllocations</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;CompiledRenderGraph&lt;RenderGraphFrame&gt;, &quot;inspect&quot;&gt;, observer: GraphAllocationObserver) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-passdescriptor">
+<div class="symbol-head"><span class="symbol-name">PassDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassDescriptor { reads; writes; execute?; compute?; storageBuffer?; colorConnections? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>reads</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>writes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>execute</code></td><td>no</td><td><code>((ctx: Ctx) =&gt; void) | ((ctx: Ctx, resolve: ResolveContext) =&gt; void)</code></td></tr>
+<tr><td><code>compute</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>storageBuffer</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>colorConnections</code></td><td>no</td><td><code>readonly ColorDomainConnection[] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passinfo">
+<div class="symbol-head"><span class="symbol-name">PassInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PassInfo { name; reads; writes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reads</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>writes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rastercolorattachment">
+<div class="symbol-head"><span class="symbol-name">RasterColorAttachment</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RasterColorAttachment { view; resolveTarget?; clearValue?; loadOp; storeOp; depthSlice? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>yes</td><td><code>GraphTextureView</code></td></tr>
+<tr><td><code>resolveTarget</code></td><td>no</td><td><code>GraphTextureView | undefined</code></td></tr>
+<tr><td><code>clearValue</code></td><td>no</td><td><code>GPUColor | ((frame: FrameCtx) =&gt; GPUColor) | undefined</code></td></tr>
+<tr><td><code>loadOp</code></td><td>yes</td><td><code>GPULoadOp | ((frame: FrameCtx) =&gt; GPULoadOp)</code></td></tr>
+<tr><td><code>storeOp</code></td><td>yes</td><td><code>GPUStoreOp | &#39;auto&#39;</code></td></tr>
+<tr><td><code>depthSlice</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rasterdepthstencilattachment">
+<div class="symbol-head"><span class="symbol-name">RasterDepthStencilAttachment</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RasterDepthStencilAttachment { view; depthClearValue?; depthLoadOp?; depthStoreOp?; depthReadOnly?; stencilClearValue?; stencilLoadOp?; stencilStoreOp?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>yes</td><td><code>GraphTextureView</code></td></tr>
+<tr><td><code>depthClearValue</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>depthLoadOp</code></td><td>no</td><td><code>GPULoadOp | ((frame: FrameCtx) =&gt; GPULoadOp) | undefined</code></td></tr>
+<tr><td><code>depthStoreOp</code></td><td>no</td><td><code>GPUStoreOp | undefined</code></td></tr>
+<tr><td><code>depthReadOnly</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>stencilClearValue</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>stencilLoadOp</code></td><td>no</td><td><code>GPULoadOp | ((frame: FrameCtx) =&gt; GPULoadOp) | undefined</code></td></tr>
+<tr><td><code>stencilStoreOp</code></td><td>no</td><td><code>GPUStoreOp | undefined</code></td></tr>
+<tr><td><code>stencilReadOnly</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rastergraphpass">
+<div class="symbol-head"><span class="symbol-name">RasterGraphPass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RasterGraphPass = GraphPassPreparation &amp; { readonly accesses: readonly GraphAccess[]; readonly colorAttachments: readonly RasterColorAttachment&lt;FrameCtx&gt;[]; readonly depthStencilAttachment?: Ras…</div>
+</section>
+<section class="symbol-entry" id="s-rendergraph">
+<div class="symbol-head"><span class="symbol-name">RenderGraph</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderGraph { setSwapChainSize(), getColorTargetView(), getColorTargetTexture(), getColorTargetDescriptor(), addColorTargetAlias(), addResource(), addColorTarget(), declarePass() }</div>
+</section>
+<section class="symbol-entry" id="s-rendergraphbuilder">
+<div class="symbol-head"><span class="symbol-name">RenderGraphBuilder</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderGraphBuilder { publishConsumerRead(), consumerReads(), appendConsumerReads(), declare(), resourceAt(), viewAt(), procedure(), orderedView() }</div>
+</section>
+<section class="symbol-entry" id="s-rendergraphcompilecount">
+<div class="symbol-head"><span class="symbol-name">renderGraphCompileCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+<p>Realm-lifetime count of compiled or directly bound recordings (monotonic).</p>
+</section>
+<section class="symbol-entry" id="s-rendergraphcompileoptions">
+<div class="symbol-head"><span class="symbol-name">RenderGraphCompileOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphCompileOptions { device; surfaceSize; retainPassLocalTargets?; reuseResourcesFrom? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>device</code></td><td>yes</td><td><code>RhiDevice</code></td></tr>
+<tr><td><code>surfaceSize</code></td><td>yes</td><td><code>{ readonly width: number; readonly height: number }</code></td></tr>
+<tr><td><code>retainPassLocalTargets</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>reuseResourcesFrom</code></td><td>no</td><td><code>CompiledRenderGraph&lt;RenderGraphFrame&gt; | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergrapherror">
+<div class="symbol-head"><span class="symbol-name">RenderGraphError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderGraphError { failure() }</div>
+<p>Structured RenderGraph error.</p>
+</section>
+<section class="symbol-entry" id="s-rendergrapherrorcode">
+<div class="symbol-head"><span class="symbol-name">RenderGraphErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphErrorCode = keyof RenderGraphErrorDetailByCode</div>
+<p>Closed RenderGraphErrorCode union derived from the private detail map.</p>
+</section>
+<section class="symbol-entry" id="s-rendergrapherrordetail">
+<div class="symbol-head"><span class="symbol-name">RenderGraphErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphErrorDetail = RenderGraphErrorDetailByCode[RenderGraphErrorCode]</div>
+<p>Detail union projected from the private code-to-detail map.</p>
+</section>
+<section class="symbol-entry" id="s-rendergraphframe">
+<div class="symbol-head"><span class="symbol-name">RenderGraphFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphFrame { encoder; nativePassNames? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>encoder</code></td><td>yes</td><td><code>RhiCommandEncoder</code></td></tr>
+<tr><td><code>nativePassNames</code></td><td>no</td><td><code>string[] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphgenerationallocationentry">
+<div class="symbol-head"><span class="symbol-name">RenderGraphGenerationAllocationEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphGenerationAllocationEntry { generation; roles; retirement; allocation }</div>
+<p>One graph generation included in the renderer-wide replacement ledger.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>roles</code></td><td>yes</td><td><code>readonly (&#39;active&#39; | &#39;candidate&#39; | &#39;retiring&#39;)[]</code></td></tr>
+<tr><td><code>retirement</code></td><td>yes</td><td><code>&#39;active&#39; | &#39;pending&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>allocation</code></td><td>yes</td><td><code>RenderGraphResourceAllocationInspection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphgenerationallocationinspection">
+<div class="symbol-head"><span class="symbol-name">RenderGraphGenerationAllocationInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphGenerationAllocationInspection { unit; physicalResidency; availability; unavailableGenerationCount; entries; liveBytes; pendingRetirementBytes; peakBytes, … (+2) }</div>
+<p>Renderer-wide logical allocation facts across graph generations.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unit</code></td><td>yes</td><td><code>&#39;engine-allocation-bytes&#39;</code></td></tr>
+<tr><td><code>physicalResidency</code></td><td>yes</td><td><code>&#39;unknown&#39;</code></td></tr>
+<tr><td><code>availability</code></td><td>yes</td><td><code>&#39;complete&#39; | &#39;partial&#39; | &#39;unavailable&#39;</code></td></tr>
+<tr><td><code>unavailableGenerationCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>entries</code></td><td>yes</td><td><code>readonly RenderGraphGenerationAllocationEntry[]</code></td></tr>
+<tr><td><code>liveBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingRetirementBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>peakBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failedRetirementCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failedRetirementBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphnativecommands">
+<div class="symbol-head"><span class="symbol-name">RenderGraphNativeCommands</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphNativeCommands = ( frame: FrameCtx, resources: GraphResourceResolver, issue: RenderGraphNativeIssue, recording: number, ) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-rendergraphnativeissue">
+<div class="symbol-head"><span class="symbol-name">RenderGraphNativeIssue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphNativeIssue = (recording: number, pass: RenderGraphNativePass) =&gt; void</div>
+<p>A native command is issued on the synchronous recording that supplied its number.</p>
+</section>
+<section class="symbol-entry" id="s-rendergraphnativepass">
+<div class="symbol-head"><span class="symbol-name">RenderGraphNativePass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphNativePass = { readonly profileName?: string; } &amp; ( | { readonly kind: &#39;raster&#39;; readonly name: string; readonly descriptor: RenderPassDescriptor; readonly encode: (pass: RhiRenderPas…</div>
+<p>Ordered import-only child work on the parent&#39;s device and encoder.</p>
+</section>
+<section class="symbol-entry" id="s-rendergraphpassexecution">
+<div class="symbol-head"><span class="symbol-name">RenderGraphPassExecution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphPassExecution { name; profileName?; kind; executionIndex; logicalPassNames?; resolvedDepthStencilAttachmentView? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>profileName</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>GraphPassKind</code></td></tr>
+<tr><td><code>executionIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>logicalPassNames</code></td><td>no</td><td><code>readonly string[] | undefined</code></td></tr>
+<tr><td><code>resolvedDepthStencilAttachmentView</code></td><td>no</td><td><code>TextureView | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphpassinstrumentation">
+<div class="symbol-head"><span class="symbol-name">RenderGraphPassInstrumentation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphPassInstrumentation { begin }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>begin</code></td><td>yes</td><td><code>(pass: RenderGraphPassExecution, frame: FrameCtx) =&gt; RenderGraphPassInstrumentationScope | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphpassinstrumentationscope">
+<div class="symbol-head"><span class="symbol-name">RenderGraphPassInstrumentationScope</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphPassInstrumentationScope { endPass?; renderPassDescriptor?; computePassDescriptor?; beforeCopy?; afterCopy? }</div>
+<p>The graph-neutral boundary for observing and decorating an actual pass.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>endPass</code></td><td>no</td><td><code>(() =&gt; void) | undefined</code></td></tr>
+<tr><td><code>renderPassDescriptor</code></td><td>no</td><td><code>(descriptor: RenderPassDescriptor) =&gt; RenderPassDescriptor</code></td></tr>
+<tr><td><code>computePassDescriptor</code></td><td>no</td><td><code>(descriptor: ComputePassDescriptor) =&gt; ComputePassDescriptor</code></td></tr>
+<tr><td><code>beforeCopy</code></td><td>no</td><td><code>(encoder: RhiCommandEncoder) =&gt; void</code></td></tr>
+<tr><td><code>afterCopy</code></td><td>no</td><td><code>(encoder: RhiCommandEncoder) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphpassrunner">
+<div class="symbol-head"><span class="symbol-name">RenderGraphPassRunner</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderGraphPassRunner = (( pass: RenderGraphPassExecution, encode: () =&gt; void, ) =&gt; void) &amp; { readonly requiresPassBoundary?: ((passName: string) =&gt; boolean) | undefined; }</div>
+</section>
+<section class="symbol-entry" id="s-rendergraphresourceallocationinspection">
+<div class="symbol-head"><span class="symbol-name">RenderGraphResourceAllocationInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderGraphResourceAllocationInspection { unit; physicalResidency; liveBytes; pendingRetirementBytes; peakBytes; successfulAllocationCount; successfulAllocationBytes; pendingRetirementCount, … (+5) }</div>
+<p>RenderGraph-owned logical allocation facts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unit</code></td><td>yes</td><td><code>&#39;engine-allocation-bytes&#39;</code></td></tr>
+<tr><td><code>physicalResidency</code></td><td>yes</td><td><code>&#39;unknown&#39;</code></td></tr>
+<tr><td><code>liveBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingRetirementBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>peakBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>successfulAllocationCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>successfulAllocationBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingRetirementCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>retiredBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failedAllocationRollbacks</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failedAllocationRollbackBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unknownByteSizeCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>importedResourceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderorderedviewbindcount">
+<div class="symbol-head"><span class="symbol-name">renderOrderedViewBindCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-rendersurfacefailuredetail">
+<div class="symbol-head"><span class="symbol-name">RenderSurfaceFailureDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderSurfaceFailureDetail { lane; stage; target; format; domain; endpoint; capability }</div>
+<p>Shared detail for graph and render-surface recovery.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lane</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>stage</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>domain</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>endpoint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>capability</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvecontext">
+<div class="symbol-head"><span class="symbol-name">ResolveContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolveContext { resolve }</div>
+<p>Per-pass resolve context: maps color target names to compiled TextureViews.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resolve</code></td><td>yes</td><td><code>(name: string) =&gt; unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvedbuffer">
+<div class="symbol-head"><span class="symbol-name">ResolvedBuffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedBuffer { key; resolvedBufferType }</div>
+<p>Resolved buffer binding for a registered `kind:&#39;buffer&#39;` resource.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resolvedBufferType</code></td><td>yes</td><td><code>ResolvedBufferType</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvedbuffertype">
+<div class="symbol-head"><span class="symbol-name">ResolvedBufferType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResolvedBufferType = &#39;read-only-storage&#39; | &#39;uniform&#39;</div>
+<p>RHI buffer binding type a buffer resource resolves to after compile.</p>
+</section>
+<section class="symbol-entry" id="s-resolvedcolortargetdescriptor">
+<div class="symbol-head"><span class="symbol-name">ResolvedColorTargetDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedColorTargetDescriptor { texture; format; size; usage; sample }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>Texture</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>TextureFormat</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>{ readonly width: number; readonly height: number; readonly depthOrArrayLayers?: number; }</code></td></tr>
+<tr><td><code>usage</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sample</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourceallocfaileddetail">
+<div class="symbol-head"><span class="symbol-name">ResourceAllocFailedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceAllocFailedDetail { resourceKey; passName?; rhiCode? }</div>
+<p>Detail variant for resource-alloc-failed errors.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resourceKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>passName</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>rhiCode</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcedescriptor">
+<div class="symbol-head"><span class="symbol-name">ResourceDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceDescriptor { kind; lifetime; bufferRole? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ResourceKind</code></td></tr>
+<tr><td><code>lifetime</code></td><td>yes</td><td><code>ResourceLifetime</code></td></tr>
+<tr><td><code>bufferRole</code></td><td>no</td><td><code>BufferRole</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourceinfo">
+<div class="symbol-head"><span class="symbol-name">ResourceInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourceInfo { key; kind; lifetime }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ResourceKind</code></td></tr>
+<tr><td><code>lifetime</code></td><td>yes</td><td><code>ResourceLifetime</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcekind">
+<div class="symbol-head"><span class="symbol-name">ResourceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourceKind = &#39;texture&#39; | &#39;buffer&#39;</div>
+</section>
+<section class="symbol-entry" id="s-resourcelifetime">
+<div class="symbol-head"><span class="symbol-name">ResourceLifetime</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourceLifetime = &#39;transient&#39; | &#39;persistent&#39;</div>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-samegraphtexture">
+<div class="symbol-head"><span class="symbol-name">sameGraphTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: GraphTextureView, resource: GraphAccess[&quot;resource&quot;]) =&gt; boolean</div>
+<p>Resource identity across typed views, including reinterpreted formats and subresources.</p>
+</section>
+<section class="symbol-entry" id="s-subgraphpass">
+<div class="symbol-head"><span class="symbol-name">SubgraphPass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SubgraphPass = GraphPassPreparation &amp; { readonly accesses: readonly GraphAccess[]; readonly executeIf?: ((frame: FrameCtx) =&gt; boolean) | undefined; readonly profilePasses?: (() =&gt; readonly Nativ…</div>
+<p>An ordered, synchronous command domain.</p>
+</section>
+<section class="symbol-entry" id="s-surfacefailurecode">
+<div class="symbol-head"><span class="symbol-name">SurfaceFailureCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceFailureCode = `surface-${SurfaceFailureKind}-failed`</div>
+<p>Closed error codes derived from the surface failure kinds.</p>
+</section>
+<section class="symbol-entry" id="s-surfacefailurekind">
+<div class="symbol-head"><span class="symbol-name">SurfaceFailureKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceFailureKind = | &#39;allocation&#39; | &#39;attachment&#39; | &#39;sampled-read&#39; | &#39;view-domain&#39; | &#39;raw-endpoint&#39;</div>
+<p>Failure stages for the shared float/output surface contract.</p>
+</section>
+<section class="symbol-entry" id="s-validatecolordomainconnection">
+<div class="symbol-head"><span class="symbol-name">validateColorDomainConnection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: unknown, destination: unknown, conversion?: ColorDomainConversion) =&gt; ColorDomainValidation</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

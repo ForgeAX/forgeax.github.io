@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/input — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/input.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>input</span></nav>
+      <h1>@forgeax/engine/input</h1>
+      <p class="summary">63 public exports (game tier) — Frame-start scanned, frozen InputSnapshot Resource (logical keyboard key and physical code held/press/release edges + mouse.position/movementDelta + mouse.button(0|1|2)) + browser PointerLock backend for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="input.md">Copy Markdown</button>
+  <a class="pill-btn" href="input.md">View .md</a>
+</div>
+      <div class="body">
+<p>Frame-start scanned, frozen InputSnapshot Resource (logical keyboard key and physical code held/press/release edges + mouse.position/movementDelta + mouse.button(0|1|2)) + browser PointerLock backend for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/input';</code></pre>
+<h2 id="exports">Exports (63)</h2>
+<section class="symbol-entry" id="s-actionbinding">
+<div class="symbol-head"><span class="symbol-name">ActionBinding</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ActionBinding = | { readonly type: &#39;key&#39;; readonly key: string } | { readonly type: &#39;mouseButton&#39;; readonly button: 0 | 1 | 2 } | { readonly type: &#39;gamepadButton&#39;; readonly button: GamepadButton…</div>
+<p>Closed 4-member discriminant union for mapping raw input sources to actions.</p>
+</section>
+<section class="symbol-entry" id="s-actionconfig">
+<div class="symbol-head"><span class="symbol-name">ActionConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ActionConfig { action; bindings; deadzone? }</div>
+<p>An action definition in the InputMap: a semantic name + one or more bindings to raw input sources, plus an optional per-action deadzone override.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly ActionBinding[]</code></td></tr>
+<tr><td><code>deadzone</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-actionstate">
+<div class="symbol-head"><span class="symbol-name">ActionState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ActionState { action; deadzone; pressed; justPressed; justReleased; strength; raw }</div>
+<p>Per-frame derived action state.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>deadzone</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pressed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>justPressed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>justReleased</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>strength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>raw</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-attachbrowserinputbackend">
+<div class="symbol-head"><span class="symbol-name">attachBrowserInputBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: HTMLCanvasElement, options?: BrowserInputBackendOptions) =&gt; (() =&gt; void) &amp; { backend: InputBackend; }</div>
+<p>Attach DOM listeners (keydown / keyup / mousedown / mouseup / pointerlockchange / mousemove inside lock / blur) to `canvas` and the surrounding window.</p>
+</section>
+<section class="symbol-entry" id="s-browserinputbackendoptions">
+<div class="symbol-head"><span class="symbol-name">BrowserInputBackendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserInputBackendOptions { uiRoot?; document?; window?; pointerLockAllowed?; navigator?; virtualJoysticks?; loadControllerDb?; now?, … (+2) }</div>
+<p>Options accepted by `attachBrowserInputBackend`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>uiRoot</code></td><td>no</td><td><code>Node</code></td></tr>
+<tr><td><code>document</code></td><td>no</td><td><code>Document</code></td></tr>
+<tr><td><code>window</code></td><td>no</td><td><code>Window</code></td></tr>
+<tr><td><code>pointerLockAllowed</code></td><td>no</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>navigator</code></td><td>no</td><td><code>{ getGamepads?(): (Gamepad | null)[] }</code></td></tr>
+<tr><td><code>virtualJoysticks</code></td><td>no</td><td><code>readonly VirtualJoystickConfig[]</code></td></tr>
+<tr><td><code>loadControllerDb</code></td><td>no</td><td><code>() =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>now</code></td><td>no</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>lockProvider</code></td><td>no</td><td><code>PointerLockProvider</code></td></tr>
+<tr><td><code>onLockError</code></td><td>no</td><td><code>(detail: { path: &#39;w3c&#39; | &#39;provider&#39;; cause: unknown }) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-canvasinputboundary">
+<div class="symbol-head"><span class="symbol-name">CanvasInputBoundary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CanvasInputBoundary { preview; game; owner; grantGame; revokeGame; handleUiEvent; detach }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>preview</code></td><td>yes</td><td><code>InputBackend</code></td></tr>
+<tr><td><code>game</code></td><td>yes</td><td><code>InputBackend</code></td></tr>
+<tr><td><code>owner</code></td><td>yes</td><td><code>() =&gt; &#39;preview&#39; | &#39;game&#39;</code></td></tr>
+<tr><td><code>grantGame</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>revokeGame</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>handleUiEvent</code></td><td>yes</td><td><code>(event: Event, host: Node) =&gt; boolean</code></td></tr>
+<tr><td><code>detach</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-capabilities">
+<div class="symbol-head"><span class="symbol-name">Capabilities</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Capabilities { gamepad; pointer }</div>
+<p>Capability snapshot (frozen at backend attach time).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>gamepad</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>pointer</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compositebackendoptions">
+<div class="symbol-head"><span class="symbol-name">CompositeBackendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompositeBackendOptions { yieldToHuman? }</div>
+<p>Options controlling the composite merge policy.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>yieldToHuman</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compositeinputbackend">
+<div class="symbol-head"><span class="symbol-name">CompositeInputBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompositeInputBackend { press; release; setButton; addMovement; addWheel; clearInjected; beginInjectedLease; revokeInjectedLease, … (+2) }</div>
+<p>A composite backend: an `InputBackend` (drop-in for `INPUT_BACKEND_KEY`) plus a programmatic injection surface.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>press</code></td><td>yes</td><td><code>(key: string) =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(key: string) =&gt; void</code></td></tr>
+<tr><td><code>setButton</code></td><td>yes</td><td><code>(slot: 0 | 1 | 2, down: boolean) =&gt; void</code></td></tr>
+<tr><td><code>addMovement</code></td><td>yes</td><td><code>(dx: number, dy: number) =&gt; void</code></td></tr>
+<tr><td><code>addWheel</code></td><td>yes</td><td><code>(notches: number) =&gt; void</code></td></tr>
+<tr><td><code>clearInjected</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>beginInjectedLease</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>revokeInjectedLease</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>createInjectedLease</code></td><td>yes</td><td><code>() =&gt; CompositeInputLease</code></td></tr>
+<tr><td><code>setYieldToHuman</code></td><td>yes</td><td><code>(yield_: boolean) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compositeinputlease">
+<div class="symbol-head"><span class="symbol-name">CompositeInputLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompositeInputLease { press; release; setButton; addMovement; addWheel; clearInjected; revokeInjectedLease }</div>
+<p>Synthetic input exposed to one eval/execution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>press</code></td><td>yes</td><td><code>(key: string) =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(key: string) =&gt; void</code></td></tr>
+<tr><td><code>setButton</code></td><td>yes</td><td><code>(slot: 0 | 1 | 2, down: boolean) =&gt; void</code></td></tr>
+<tr><td><code>addMovement</code></td><td>yes</td><td><code>(dx: number, dy: number) =&gt; void</code></td></tr>
+<tr><td><code>addWheel</code></td><td>yes</td><td><code>(notches: number) =&gt; void</code></td></tr>
+<tr><td><code>clearInjected</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>revokeInjectedLease</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createcanvasinputboundary">
+<div class="symbol-head"><span class="symbol-name">createCanvasInputBoundary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: InputBackend) =&gt; CanvasInputBoundary</div>
+</section>
+<section class="symbol-entry" id="s-creategamepadfeedback">
+<div class="symbol-head"><span class="symbol-name">createGamepadFeedback</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; GamepadFeedback</div>
+</section>
+<section class="symbol-entry" id="s-createinputsnapshot">
+<div class="symbol-head"><span class="symbol-name">createInputSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; InputSnapshot</div>
+<p>Construct an empty snapshot for the pre-start window (`engine.run()` has not yet attached a backend).</p>
+</section>
+<section class="symbol-entry" id="s-deriveactionstates">
+<div class="symbol-head"><span class="symbol-name">deriveActionStates</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sample: InputBackendSample, inputMap: readonly ActionConfig[], previouslyPressed?: (action: string) =&gt; boolean) =&gt; ActionState[]</div>
+<p>Derive per-frame action states from a backend sample and an InputMap.</p>
+</section>
+<section class="symbol-entry" id="s-diffgamepadframe">
+<div class="symbol-head"><span class="symbol-name">diffGamepadFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(prev: ReadonlyMap&lt;number, GamepadSlotSample&gt;, curGamepads: readonly RawGamepadStub[], remapLookup?: (gamepadId: string) =&gt; MappingTokens | null) =&gt; GamepadSlotSample[]</div>
+<p>Diff prev vs cur frames for all gamepad slots.</p>
+</section>
+<section class="symbol-entry" id="s-double-tap-distance">
+<div class="symbol-head"><span class="symbol-name">DOUBLE_TAP_DISTANCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">10</div>
+</section>
+<section class="symbol-entry" id="s-double-tap-interval-ms">
+<div class="symbol-head"><span class="symbol-name">DOUBLE_TAP_INTERVAL_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">350</div>
+</section>
+<section class="symbol-entry" id="s-gamepad-feedback-capacity">
+<div class="symbol-head"><span class="symbol-name">GAMEPAD_FEEDBACK_CAPACITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-gamepad-feedback-key">
+<div class="symbol-head"><span class="symbol-name">GAMEPAD_FEEDBACK_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;GamepadFeedback&gt;</div>
+</section>
+<section class="symbol-entry" id="s-gamepad-feedback-max-duration-ms">
+<div class="symbol-head"><span class="symbol-name">GAMEPAD_FEEDBACK_MAX_DURATION_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">10000</div>
+</section>
+<section class="symbol-entry" id="s-gamepadaxisindex">
+<div class="symbol-head"><span class="symbol-name">GamepadAxisIndex</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GamepadAxisIndex = 0 | 1 | 2 | 3</div>
+</section>
+<section class="symbol-entry" id="s-gamepadbuttonindex">
+<div class="symbol-head"><span class="symbol-name">GamepadButtonIndex</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GamepadButtonIndex = | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16</div>
+<p>Standard-layout gamepad button index (0-16 per W3C Gamepad spec).</p>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedback">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedback</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GamepadFeedback { play; stop; readResults; drainIntents; acceptResults; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>play</code></td><td>yes</td><td><code>(target: GamepadFeedbackTarget, effect: GamepadRumble) =&gt; GamepadFeedbackAdmission</code></td></tr>
+<tr><td><code>stop</code></td><td>yes</td><td><code>(target: GamepadFeedbackTarget) =&gt; GamepadFeedbackAdmission</code></td></tr>
+<tr><td><code>readResults</code></td><td>yes</td><td><code>() =&gt; readonly GamepadFeedbackResult[]</code></td></tr>
+<tr><td><code>drainIntents</code></td><td>yes</td><td><code>() =&gt; readonly GamepadFeedbackIntent[]</code></td></tr>
+<tr><td><code>acceptResults</code></td><td>yes</td><td><code>(results: readonly GamepadFeedbackResult[], lost?: number) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedbackadmission">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedbackAdmission</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GamepadFeedbackAdmission = | { readonly ok: true; readonly id: number } | { readonly ok: false; readonly reason: &#39;invalid&#39; | &#39;capacity&#39; | &#39;disposed&#39; }</div>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedbackintent">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedbackIntent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GamepadFeedbackIntent = { readonly id: number; readonly target: GamepadFeedbackTarget; } &amp; ({ readonly kind: &#39;play&#39;; readonly effect: GamepadRumble } | { readonly kind: &#39;stop&#39; })</div>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedbackresult">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedbackResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GamepadFeedbackResult { id; status; detail? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>GamepadFeedbackStatus</code></td></tr>
+<tr><td><code>detail</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedbackstatus">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedbackStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GamepadFeedbackStatus = | &#39;complete&#39; | &#39;preempted&#39; | &#39;invalid&#39; | &#39;unsupported&#39; | &#39;disconnected&#39; | &#39;stale&#39; | &#39;hidden&#39; | &#39;busy&#39; | &#39;rejected&#39; | &#39;timeout&#39; | &#39;disposed&#39; | &#39;result-overflow&#39;</div>
+</section>
+<section class="symbol-entry" id="s-gamepadfeedbacktarget">
+<div class="symbol-head"><span class="symbol-name">GamepadFeedbackTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GamepadFeedbackTarget { attachment; index; generation }</div>
+<p>Realm-neutral, bounded output.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>attachment</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>index</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gamepadrumble">
+<div class="symbol-head"><span class="symbol-name">GamepadRumble</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GamepadRumble { durationMs; strongMagnitude; weakMagnitude }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>durationMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>strongMagnitude</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>weakMagnitude</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gamepadslotsample">
+<div class="symbol-head"><span class="symbol-name">GamepadSlotSample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GamepadSlotSample { feedbackTarget?; dualRumble?; index; standardMapping; pressed; justPressed; justReleased; buttonValues, … (+1) }</div>
+<p>Per-slot gamepad frame data produced by `sample()`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>feedbackTarget</code></td><td>no</td><td><code>GamepadFeedbackTarget</code></td></tr>
+<tr><td><code>dualRumble</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>index</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>standardMapping</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>pressed</code></td><td>yes</td><td><code>ReadonlySet&lt;number&gt;</code></td></tr>
+<tr><td><code>justPressed</code></td><td>yes</td><td><code>ReadonlySet&lt;number&gt;</code></td></tr>
+<tr><td><code>justReleased</code></td><td>yes</td><td><code>ReadonlySet&lt;number&gt;</code></td></tr>
+<tr><td><code>buttonValues</code></td><td>yes</td><td><code>ReadonlyMap&lt;number, number&gt;</code></td></tr>
+<tr><td><code>axes</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gestureevent">
+<div class="symbol-head"><span class="symbol-name">GestureEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GestureEvent = { readonly pointerType: PointerType; readonly timestamp: number; } &amp; ( | { readonly kind: `${&#39;pinch&#39; | &#39;rotate&#39;}-${&#39;begin&#39; | &#39;end&#39; | &#39;cancel&#39;}`; readonly pointerIds: readonly [num…</div>
+<p>Closed discriminant union of gesture lifecycle + instantaneous events (AC-13).</p>
+</section>
+<section class="symbol-entry" id="s-gesturestate">
+<div class="symbol-head"><span class="symbol-name">GestureState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GestureState { pinchScale; rotationAngle }</div>
+<p>Continuous gesture values read each frame via `snap.gesture` (D-4).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pinchScale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rotationAngle</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-getaxis">
+<div class="symbol-head"><span class="symbol-name">getAxis</span><span class="badge">function</span></div>
+<div class="symbol-sig">(actionStates: readonly ActionState[], neg: string, pos: string) =&gt; number</div>
+<p>Compose a 1D axis value from two opposing actions.</p>
+</section>
+<section class="symbol-entry" id="s-getvector">
+<div class="symbol-head"><span class="symbol-name">getVector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(actionStates: readonly ActionState[], negX: string, posX: string, negY: string, posY: string, opts?: GetVectorOptions) =&gt; { readonly x: number; readonly y: number; }</div>
+</section>
+<section class="symbol-entry" id="s-getvectoroptions">
+<div class="symbol-head"><span class="symbol-name">GetVectorOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GetVectorOptions { deadzone? }</div>
+<p>Options for getVector deadzone override.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>deadzone</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-identity-gesture">
+<div class="symbol-head"><span class="symbol-name">IDENTITY_GESTURE</span><span class="badge">const</span></div>
+<div class="symbol-sig">GestureState</div>
+<p>Identity continuous value (AC-12): no scale, no rotation.</p>
+</section>
+<section class="symbol-entry" id="s-input-backend-key">
+<div class="symbol-head"><span class="symbol-name">INPUT_BACKEND_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;InputBackend&gt;</div>
+</section>
+<section class="symbol-entry" id="s-input-map-key">
+<div class="symbol-head"><span class="symbol-name">INPUT_MAP_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;readonly ActionConfig[]&gt;</div>
+</section>
+<section class="symbol-entry" id="s-input-snapshot-resource-key">
+<div class="symbol-head"><span class="symbol-name">INPUT_SNAPSHOT_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;InputSnapshot&gt;</div>
+</section>
+<section class="symbol-entry" id="s-inputbackend">
+<div class="symbol-head"><span class="symbol-name">InputBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InputBackend { feedback?; dispatchFeedback?; sample; setPointerLockAllowed?; setInputAllowed?; clear?; detach }</div>
+<p>Backend protocol consumed by the frame-start scan system.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>feedback</code></td><td>no</td><td><code>GamepadFeedback</code></td></tr>
+<tr><td><code>dispatchFeedback</code></td><td>no</td><td><code>(intents: readonly GamepadFeedbackIntent[]) =&gt; void</code></td></tr>
+<tr><td><code>sample</code></td><td>yes</td><td><code>() =&gt; InputBackendSample</code></td></tr>
+<tr><td><code>setPointerLockAllowed</code></td><td>no</td><td><code>(allowed: boolean) =&gt; void</code></td></tr>
+<tr><td><code>setInputAllowed</code></td><td>no</td><td><code>(allowed: boolean) =&gt; void</code></td></tr>
+<tr><td><code>clear</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>detach</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inputbackendplugin">
+<div class="symbol-head"><span class="symbol-name">inputBackendPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: InputBackend) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-inputbackendsample">
+<div class="symbol-head"><span class="symbol-name">InputBackendSample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InputBackendSample { feedbackResults?; feedbackLostResults?; downKeys; upKeys; downCodes?; upCodes?; pressedKeys?; pressedCodes?, … (+18) }</div>
+<p>Snapshot value returned by `InputBackend.sample()` (POD).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>feedbackResults</code></td><td>no</td><td><code>readonly GamepadFeedbackResult[]</code></td></tr>
+<tr><td><code>feedbackLostResults</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>downKeys</code></td><td>yes</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>upKeys</code></td><td>yes</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>downCodes</code></td><td>no</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>upCodes</code></td><td>no</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>pressedKeys</code></td><td>no</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>pressedCodes</code></td><td>no</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>buttons</code></td><td>yes</td><td><code>readonly [boolean, boolean, boolean]</code></td></tr>
+<tr><td><code>pressedButtons</code></td><td>no</td><td><code>readonly [boolean, boolean, boolean]</code></td></tr>
+<tr><td><code>releasedButtons</code></td><td>no</td><td><code>readonly [boolean, boolean, boolean]</code></td></tr>
+<tr><td><code>movementX</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>movementY</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mouseX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>mouseY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>wheelDelta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>focusReset</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>focused</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>gamepads</code></td><td>no</td><td><code>readonly GamepadSlotSample[]</code></td></tr>
+<tr><td><code>capabilities</code></td><td>no</td><td><code>Capabilities</code></td></tr>
+<tr><td><code>pointers</code></td><td>no</td><td><code>readonly PointerSample[]</code></td></tr>
+<tr><td><code>pointerEvents</code></td><td>no</td><td><code>readonly PointerPhaseEvent[]</code></td></tr>
+<tr><td><code>virtualAxes</code></td><td>no</td><td><code>readonly VirtualAxisSample[]</code></td></tr>
+<tr><td><code>gestures</code></td><td>no</td><td><code>GestureState</code></td></tr>
+<tr><td><code>gestureEvents</code></td><td>no</td><td><code>readonly GestureEvent[]</code></td></tr>
+<tr><td><code>pointerLocked</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inputframestartscan">
+<div class="symbol-head"><span class="symbol-name">InputFrameStartScan</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+<p>The frame-start scan system token (M2 — full resource-ification, D-4).</p>
+</section>
+<section class="symbol-entry" id="s-inputset">
+<div class="symbol-head"><span class="symbol-name">InputSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-inputsnapshot">
+<div class="symbol-head"><span class="symbol-name">InputSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InputSnapshot { focused; focusReset; keyboard; mouse; gamepad; capabilities; pointer; virtualAxis, … (+6) }</div>
+<p>Frozen value-shape view exposed to user systems via the `InputSnapshot` Resource.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>focused</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>focusReset</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>keyboard</code></td><td>yes</td><td><code>{ down(key: string): boolean; justPressed(key: string): boolean; up(key: string): boolean; downCode…</code></td></tr>
+<tr><td><code>mouse</code></td><td>yes</td><td><code>{ readonly position: { readonly x: number; readonly y: number } | undefined; readonly movementDelta…</code></td></tr>
+<tr><td><code>gamepad</code></td><td>yes</td><td><code>(i: number) =&gt; { readonly feedbackTarget: GamepadFeedbackTarget | undefine…</code></td></tr>
+<tr><td><code>capabilities</code></td><td>yes</td><td><code>Capabilities</code></td></tr>
+<tr><td><code>pointer</code></td><td>yes</td><td><code>(id: number) =&gt; PointerSample &amp; { readonly delta: { readonly x: number; rea…</code></td></tr>
+<tr><td><code>virtualAxis</code></td><td>yes</td><td><code>(name: string) =&gt; { readonly x: number; readonly y: number }</code></td></tr>
+<tr><td><code>pointerEvents</code></td><td>yes</td><td><code>readonly PointerPhaseEvent[]</code></td></tr>
+<tr><td><code>gesture</code></td><td>yes</td><td><code>GestureState</code></td></tr>
+<tr><td><code>gestureEvents</code></td><td>yes</td><td><code>readonly GestureEvent[]</code></td></tr>
+<tr><td><code>action</code></td><td>yes</td><td><code>(name: string) =&gt; { readonly isPressed: () =&gt; boolean; readonly justPressed: …</code></td></tr>
+<tr><td><code>getAxis</code></td><td>yes</td><td><code>(neg: string, pos: string) =&gt; number</code></td></tr>
+<tr><td><code>getVector</code></td><td>yes</td><td><code>(negX: string, posX: string, negY: string, posY: string, opts?: GetVectorOptions) =&gt; { readonly x: number; readonly y: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isuiownedevent">
+<div class="symbol-head"><span class="symbol-name">isUiOwnedEvent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(event: Event, host: Node) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-long-press-duration-ms">
+<div class="symbol-head"><span class="symbol-name">LONG_PRESS_DURATION_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">500</div>
+</section>
+<section class="symbol-entry" id="s-long-press-slop">
+<div class="symbol-head"><span class="symbol-name">LONG_PRESS_SLOP</span><span class="badge">const</span></div>
+<div class="symbol-sig">10</div>
+</section>
+<section class="symbol-entry" id="s-makecompositebackend">
+<div class="symbol-head"><span class="symbol-name">makeCompositeBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(inner: InputBackend, options?: CompositeBackendOptions) =&gt; CompositeInputBackend</div>
+</section>
+<section class="symbol-entry" id="s-mousebuttonindex">
+<div class="symbol-head"><span class="symbol-name">MouseButtonIndex</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MouseButtonIndex = 0 | 1 | 2</div>
+<p>W3C MouseEvent.button index (0=primary, 1=auxiliary, 2=secondary).</p>
+</section>
+<section class="symbol-entry" id="s-ownedinputbackendplugin">
+<div class="symbol-head"><span class="symbol-name">ownedInputBackendPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: InputBackend, dispose?: () =&gt; void) =&gt; Plugin</div>
+<p>Provide an App-acquired input backend and release its Host listeners with the Fiber.</p>
+</section>
+<section class="symbol-entry" id="s-pointerlockprovider">
+<div class="symbol-head"><span class="symbol-name">PointerLockProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PointerLockProvider { requestLock; exitLock }</div>
+<p>Lock provider interface (D-2).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requestLock</code></td><td>yes</td><td><code>() =&gt; void | Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>exitLock</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pointerphaseevent">
+<div class="symbol-head"><span class="symbol-name">PointerPhaseEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PointerPhaseEvent { pointerId; phase; x; y; pressure; pointerType }</div>
+<p>Per-frame phase event (down/move/up/cancel queue, one-frame lifecycle).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pointerId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phase</code></td><td>yes</td><td><code>&#39;down&#39; | &#39;move&#39; | &#39;up&#39; | &#39;cancel&#39;</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pressure</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pointerType</code></td><td>yes</td><td><code>PointerType</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pointersample">
+<div class="symbol-head"><span class="symbol-name">PointerSample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PointerSample { pointerId; x; y; pressure; pointerType; active; delta }</div>
+<p>Per-pointer live state (active contacts tracked by pointerId).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pointerId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pressure</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pointerType</code></td><td>yes</td><td><code>PointerType</code></td></tr>
+<tr><td><code>active</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>delta</code></td><td>yes</td><td><code>{ readonly x: number; readonly y: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pointertype">
+<div class="symbol-head"><span class="symbol-name">PointerType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PointerType = &#39;mouse&#39; | &#39;pen&#39; | &#39;touch&#39;</div>
+</section>
+<section class="symbol-entry" id="s-resolveuiownership">
+<div class="symbol-head"><span class="symbol-name">resolveUiOwnership</span><span class="badge">function</span></div>
+<div class="symbol-sig">(event: Event, host: Node) =&gt; UiOwnershipResult</div>
+</section>
+<section class="symbol-entry" id="s-snapshotfromsample">
+<div class="symbol-head"><span class="symbol-name">snapshotFromSample</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sample: InputBackendSample, actionStates?: readonly ActionState[], previousSnapshot?: InputSnapshot) =&gt; InputSnapshot</div>
+</section>
+<section class="symbol-entry" id="s-swipe-velocity-threshold">
+<div class="symbol-head"><span class="symbol-name">SWIPE_VELOCITY_THRESHOLD</span><span class="badge">const</span></div>
+<div class="symbol-sig">0.5</div>
+</section>
+<section class="symbol-entry" id="s-swipe-window-ms">
+<div class="symbol-head"><span class="symbol-name">SWIPE_WINDOW_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">100</div>
+</section>
+<section class="symbol-entry" id="s-swipedirection">
+<div class="symbol-head"><span class="symbol-name">SwipeDirection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SwipeDirection = (typeof SWIPE_DIRECTIONS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-uiownershipresult">
+<div class="symbol-head"><span class="symbol-name">UiOwnershipResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiOwnershipResult { owned; source }</div>
+<p>Event-path ownership primitives for browser hosts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>owned</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>&#39;composed-path&#39; | &#39;target-fallback&#39; | &#39;unknown&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-virtualaxissample">
+<div class="symbol-head"><span class="symbol-name">VirtualAxisSample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VirtualAxisSample { name; x; y }</div>
+<p>Per-frame virtual axis output (named joystick derived from pointer input).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-virtualjoystickconfig">
+<div class="symbol-head"><span class="symbol-name">VirtualJoystickConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VirtualJoystickConfig { name; mode; region; anchor?; radius; deadzone }</div>
+<p>Configuration for an on-screen virtual joystick (M3).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;fixed&#39; | &#39;floating&#39;</code></td></tr>
+<tr><td><code>region</code></td><td>yes</td><td><code>{ readonly x: number; readonly y: number; readonly width: number; readonly height: number; }</code></td></tr>
+<tr><td><code>anchor</code></td><td>no</td><td><code>{ readonly x: number; readonly y: number } | undefined</code></td></tr>
+<tr><td><code>radius</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deadzone</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

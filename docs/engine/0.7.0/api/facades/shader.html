@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/shader — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/shader.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>shader</span></nav>
+      <h1>@forgeax/engine/shader</h1>
+      <p class="summary">272 public exports (game tier) — Runtime shader registry — content-addressable manifest lookup → rhi.createShaderModule. Physically isolated from the build-time triple @forgeax/engine-shader-compiler / @forgeax/engine-naga / @forgeax/engine-wgpu-wasm (AC-06 三重闸门 grep 守护).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="shader.md">Copy Markdown</button>
+  <a class="pill-btn" href="shader.md">View .md</a>
+</div>
+      <div class="body">
+<p>Runtime shader registry — content-addressable manifest lookup → rhi.createShaderModule. Physically isolated from the build-time triple @forgeax/engine-shader-compiler / @forgeax/engine-naga / @forgeax/engine-wgpu-wasm (AC-06 三重闸门 grep 守护).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/shader';</code></pre>
+<h2 id="exports">Exports (272)</h2>
+<section class="symbol-entry" id="s-admitraymaterial">
+<div class="symbol-head"><span class="symbol-name">admitRayMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: MaterialAsset, material: string, context?: RaySurfaceProgram[&quot;context&quot;]) =&gt; Result&lt;void, RayMaterialError&gt;</div>
+<p>Shared build/runtime admission: value edits cannot silently enable unsupported coverage/layers.</p>
+</section>
+<section class="symbol-entry" id="s-admitraymaterialvalues">
+<div class="symbol-head"><span class="symbol-name">admitRayMaterialValues</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: Readonly&lt;Record&lt;string, unknown&gt;&gt;, material: string, source: string) =&gt; Result&lt;void, RayMaterialError&gt;</div>
+<p>Value edits are checked again against the accepted program&#39;s supported profile.</p>
+</section>
+<section class="symbol-entry" id="s-admitshaderprogramtemplate">
+<div class="symbol-head"><span class="symbol-name">admitShaderProgramTemplate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: unknown) =&gt; Result&lt;AdmittedShaderProgramTemplate, ShaderError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-admitshadertemplatemanifest">
+<div class="symbol-head"><span class="symbol-name">admitShaderTemplateManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: unknown) =&gt; Result&lt;AdmittedShaderTemplateManifest, ShaderError&gt;</div>
+<p>Source and all references are admitted before any compiler or device work.</p>
+</section>
+<section class="symbol-entry" id="s-admittedshaderprogramtemplate">
+<div class="symbol-head"><span class="symbol-name">AdmittedShaderProgramTemplate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AdmittedShaderProgramTemplate { identity; template }</div>
+<p>Native immutable template admission.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>template</code></td><td>yes</td><td><code>ShaderProgramTemplate</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-auto-exposure-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">AUTO_EXPOSURE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-auto-exposure-meter-wgsl">
+<div class="symbol-head"><span class="symbol-name">AUTO_EXPOSURE_METER_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-bloom-prefilter-wgsl">
+<div class="symbol-head"><span class="symbol-name">BLOOM_PREFILTER_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Sources embedded by the Shader build and consumed directly by runtime pipelines.</p>
+</section>
+<section class="symbol-entry" id="s-builtin-material-modules">
+<div class="symbol-head"><span class="symbol-name">BUILTIN_MATERIAL_MODULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly standard: &quot;forgeax_material::standard&quot;; readonly unlit: &quot;forgeax_material::unlit&quot;; readonly sprite: &quot;forgeax_material::sprite&quot;; }</div>
+</section>
+<section class="symbol-entry" id="s-builtinmaterialkind">
+<div class="symbol-head"><span class="symbol-name">BuiltinMaterialKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BuiltinMaterialKind = keyof typeof BUILTIN_MATERIAL_MODULES</div>
+</section>
+<section class="symbol-entry" id="s-canonical-receiver-reason">
+<div class="symbol-head"><span class="symbol-name">CANONICAL_RECEIVER_REASON</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly none: 0; readonly input: 1; readonly arithmetic: 2; readonly determinant: 3; readonly interior: 4; readonly clip: 5; }</div>
+</section>
+<section class="symbol-entry" id="s-canonical-receiver-reconstruction-body-wgsl">
+<div class="symbol-head"><span class="symbol-name">CANONICAL_RECEIVER_RECONSTRUCTION_BODY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nstruct CanonicalReceiverInput {\n vertices:array&lt;vec3u,3&gt;, forward:array&lt;vec4u,4&gt;, viewProjection:array&lt;vec4u,4&gt;,\n pixel:vec2u, extent:vec2u, sampleOffset:vec2u\n}\nstruct CanonicalReceiverResult…</div>
+<p>Binding-free reconstruction only.</p>
+</section>
+<section class="symbol-entry" id="s-canonical-receiver-reconstruction-wgsl">
+<div class="symbol-head"><span class="symbol-name">CANONICAL_RECEIVER_RECONSTRUCTION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Standalone control composition.</p>
+</section>
+<section class="symbol-entry" id="s-canonical-receiver-state">
+<div class="symbol-head"><span class="symbol-name">CANONICAL_RECEIVER_STATE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly unavailable: 0; readonly canonicalEnclosure: 1; }</div>
+<p>Canonical geometry enclosure and raster/contact qualification are distinct.</p>
+</section>
+<section class="symbol-entry" id="s-createbuiltinmaterialasset">
+<div class="symbol-head"><span class="symbol-name">createBuiltinMaterialAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: BuiltinMaterialKind) =&gt; MaterialAsset</div>
+</section>
+<section class="symbol-entry" id="s-creatematerialprogramartifactreceipt">
+<div class="symbol-head"><span class="symbol-name">createMaterialProgramArtifactReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialProgramArtifactReceiptInput) =&gt; MaterialProgramAbi</div>
+<p>Build a receipt for a cooked Standard or custom material.</p>
+</section>
+<section class="symbol-entry" id="s-creatematerialshaderprogram">
+<div class="symbol-head"><span class="symbol-name">createMaterialShaderProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: string | ShaderSource, entryPoints?: readonly ShaderEntryPointReads[]) =&gt; MaterialShaderProgram</div>
+</section>
+<section class="symbol-entry" id="s-createstandardpbrartifactreceipt">
+<div class="symbol-head"><span class="symbol-name">createStandardPbrArtifactReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(skinned?: boolean, vertexColorAvailable?: boolean) =&gt; MaterialProgramAbi &amp; { readonly sceneIndexEntry: string; }</div>
+<p>Builds the fixed-layout Engine Standard PBR shader receipt.</p>
+</section>
+<section class="symbol-entry" id="s-declaredmaterialvertexinputs">
+<div class="symbol-head"><span class="symbol-name">declaredMaterialVertexInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, entry: string) =&gt; DeclaredVertexInput[]</div>
+<p>Vertex inputs read by `entry`: inline `@location` parameters plus the `@location` fields of struct-typed parameters.</p>
+</section>
+<section class="symbol-entry" id="s-default-msdf-text-param-schema">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_MSDF_TEXT_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-default-sprite-param-schema">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_SPRITE_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-default-standard-pbr-param-schema">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_STANDARD_PBR_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+<p>Shared material contract for the standard PBR and skinned PBR shaders.</p>
+</section>
+<section class="symbol-entry" id="s-default-standard-surface-module">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_STANDARD_SURFACE_MODULE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_material::default_standard_surface&quot;</div>
+<p>The engine-owned Standard Surface selected by a built-in Standard material.</p>
+</section>
+<section class="symbol-entry" id="s-default-unlit-param-schema">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_UNLIT_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-depth-of-field-tiles-wgsl">
+<div class="symbol-head"><span class="symbol-name">DEPTH_OF_FIELD_TILES_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-depth-pyramid-shader-modules">
+<div class="symbol-head"><span class="symbol-name">DEPTH_PYRAMID_SHADER_MODULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly seed: &quot;forgeax_depth_pyramid::seed&quot;; readonly reduce: &quot;forgeax_depth_pyramid::reduce&quot;; }&gt;</div>
+<p>Stable build-time module ids for the shared depth pyramid producer.</p>
+</section>
+<section class="symbol-entry" id="s-direct-dfg-lut-size">
+<div class="symbol-head"><span class="symbol-name">DIRECT_DFG_LUT_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-directdfglutbytes">
+<div class="symbol-head"><span class="symbol-name">directDfgLutBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytesPerRow?: number, xAxis?: &quot;roughness&quot; | &quot;NdotV&quot;) =&gt; Uint8Array</div>
+<p>Serialize the RG16F table little-endian, optionally into a padded GPU row or NdotV-first view.</p>
+</section>
+<section class="symbol-entry" id="s-engine-material-modules">
+<div class="symbol-head"><span class="symbol-name">ENGINE_MATERIAL_MODULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;forgeax::default-standard-pbr&quot;, &quot;forgeax::standard-terrain&quot;, &quot;forgeax::standard-terrain-ids&quot;, &quot;forgeax::standard-terrain-detail&quot;, &quot;forgeax::standard-terrain-detail-shadow&quot;, &quot;forgeax::stand…</div>
+<p>Material modules whose shader source and parameter contract are owned by the Engine.</p>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-expandedshadermanifest">
+<div class="symbol-head"><span class="symbol-name">ExpandedShaderManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExpandedShaderManifest { entries; materialShaders }</div>
+<p>Runtime rows materialized from the compact shader publication tables.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entries</code></td><td>yes</td><td><code>readonly ManifestEntry[]</code></td></tr>
+<tr><td><code>materialShaders</code></td><td>yes</td><td><code>readonly MaterialShaderManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-expandshadermanifestpublication">
+<div class="symbol-head"><span class="symbol-name">expandShaderManifestPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, options?: { readonly deferReflections?: boolean; readonly ownedReflections?: boolean; }) =&gt; { readonly manifest: unknown; readonly sourceFragments: ReadonlyMap&lt;string, readonly strin…</div>
+<p>Pure expansion shared by browser admission and synchronous packaged-input loading.</p>
+</section>
+<section class="symbol-entry" id="s-field-visibility-bounds-wgsl">
+<div class="symbol-head"><span class="symbol-name">FIELD_VISIBILITY_BOUNDS_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Build-time live Field sampler closure.</p>
+</section>
+<section class="symbol-entry" id="s-findmaterialshaderentry">
+<div class="symbol-head"><span class="symbol-name">findMaterialShaderEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: Entries | undefined, name: string | null | undefined, stage?: ShaderEntryPointReads[&quot;stage&quot;]) =&gt; ShaderEntryPointReads | undefined</div>
+<p>Read the first matching declaration.</p>
+</section>
+<section class="symbol-entry" id="s-findvariantbydefines">
+<div class="symbol-head"><span class="symbol-name">findVariantByDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry, constraints: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; MaterialShaderManifestVariant | undefined</div>
+<p>First legal selection matching partial axes, with omitted axes counting as false.</p>
+</section>
+<section class="symbol-entry" id="s-findvariantbykey">
+<div class="symbol-head"><span class="symbol-name">findVariantByKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry, definesKey: string) =&gt; MaterialShaderManifestVariant | undefined</div>
+<p>Look up a variant by canonical defines key.</p>
+</section>
+<section class="symbol-entry" id="s-forgeax-reserved-path-prefix">
+<div class="symbol-head"><span class="symbol-name">FORGEAX_RESERVED_PATH_PREFIX</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::&quot;</div>
+<p>The `forgeax::` prefix reserves engine-shipped material shader identifiers (plan-strategy D-DefaultStandardPbr-Identifier + §8 charter F1 grep gate).</p>
+</section>
+<section class="symbol-entry" id="s-generateltctables">
+<div class="symbol-head"><span class="symbol-name">generateLtcTables</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; { lambert: Uint16Array; ggx: Uint16Array; }</div>
+</section>
+<section class="symbol-entry" id="s-gpu-driven-material-row-bytes">
+<div class="symbol-head"><span class="symbol-name">GPU_DRIVEN_MATERIAL_ROW_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Canonical Standard row size and the supported scene-index row capacity.</p>
+</section>
+<section class="symbol-entry" id="s-hashltctable">
+<div class="symbol-head"><span class="symbol-name">hashLtcTable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(table: Uint16Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-isenginematerial">
+<div class="symbol-head"><span class="symbol-name">isEngineMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: Pick&lt;MaterialAsset, &quot;passes&quot;&gt; &amp; Partial&lt;Pick&lt;MaterialAsset, &quot;surface&quot; | &quot;parameters&quot; | &quot;staticSwitches&quot;&gt;&gt;) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-isenginematerialmodule">
+<div class="symbol-head"><span class="symbol-name">isEngineMaterialModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">(module: string) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-isruntimematerialvariantfamily">
+<div class="symbol-head"><span class="symbol-name">isRuntimeMaterialVariantFamily</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry) =&gt; boolean</div>
+<p>Reflection for a dormant runtime variant is part of its deferred compilation.</p>
+</section>
+<section class="symbol-entry" id="s-isshadertemplatemanifestrow">
+<div class="symbol-head"><span class="symbol-name">isShaderTemplateManifestRow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: object) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-issupportedvariantdefines">
+<div class="symbol-head"><span class="symbol-name">isSupportedVariantDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-issupportedvariantkey">
+<div class="symbol-head"><span class="symbol-name">isSupportedVariantKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(key: string | undefined) =&gt; boolean</div>
+<p>`isSupportedVariantDefines` for a `A=true+B=false` definesKey, cached per key.</p>
+</section>
+<section class="symbol-entry" id="s-light-texture-resample-compute-identifier">
+<div class="symbol-head"><span class="symbol-name">LIGHT_TEXTURE_RESAMPLE_COMPUTE_IDENTIFIER</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::engine-light-texture-resample-compute&quot;</div>
+<p>Stable manifest identifiers for the independently published resampling programs.</p>
+</section>
+<section class="symbol-entry" id="s-light-texture-resample-fragment-identifier">
+<div class="symbol-head"><span class="symbol-name">LIGHT_TEXTURE_RESAMPLE_FRAGMENT_IDENTIFIER</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::engine-light-texture-resample-fragment&quot;</div>
+</section>
+<section class="symbol-entry" id="s-ltc-source-provenance">
+<div class="symbol-head"><span class="symbol-name">LTC_SOURCE_PROVENANCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly source: &quot;Three.js&quot;; readonly revision: &quot;r184&quot;; readonly sourceUrl: &quot;https:</div>
+</section>
+<section class="symbol-entry" id="s-ltc-table-hashes">
+<div class="symbol-head"><span class="symbol-name">LTC_TABLE_HASHES</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly lambert: &quot;a391de32f868fd4aa8774917b793174b7be804c08e2fb8924c30f31d7aa8dcd7&quot;; readonly ggx: &quot;fa1ecbc6deb3c85ddf603cdf1e98e30279444f905eb1cebb849d761b570dd696&quot;; }</div>
+</section>
+<section class="symbol-entry" id="s-ltc-table-height">
+<div class="symbol-head"><span class="symbol-name">LTC_TABLE_HEIGHT</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-ltc-table-width">
+<div class="symbol-head"><span class="symbol-name">LTC_TABLE_WIDTH</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-ltc-tables">
+<div class="symbol-head"><span class="symbol-name">LTC_TABLES</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly lambert: Uint16Array&lt;ArrayBuffer&gt;; readonly ggx: Uint16Array&lt;ArrayBuffer&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-manifestentry">
+<div class="symbol-head"><span class="symbol-name">ManifestEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ManifestEntry { role?; identifier?; defines?; entryPoints?; reflection?; sourceDigest?; compilerProfile?; programContract?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>role</code></td><td>no</td><td><code>ShaderBuiltinRole</code></td></tr>
+<tr><td><code>identifier</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>entryPoints</code></td><td>no</td><td><code>readonly ShaderEntryPointReads[]</code></td></tr>
+<tr><td><code>reflection</code></td><td>no</td><td><code>ShaderReflection</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>compilerProfile</code></td><td>no</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>programContract</code></td><td>no</td><td><code>ShaderProgramContract</code></td></tr>
+<tr><td><code>hash</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>glsl</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-manifestmalformed">
+<div class="symbol-head"><span class="symbol-name">manifestMalformed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly reason?: string | undefined; }) =&gt; ShaderError</div>
+<p>`manifest-malformed`: manifest.json schema validation failed (4 fields missing or JSON unparseable).</p>
+</section>
+<section class="symbol-entry" id="s-manifestshadersource">
+<div class="symbol-head"><span class="symbol-name">manifestShaderSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: { readonly wgsl: string; }) =&gt; ShaderSource</div>
+<p>Utility rows use the same admitted source owner as material variants.</p>
+</section>
+<section class="symbol-entry" id="s-material-param-types">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_PARAM_TYPES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;f32&quot;, &quot;i32&quot;, &quot;u32&quot;, &quot;vec2&quot;, &quot;vec3&quot;, &quot;vec4&quot;, &quot;color&quot;, &quot;texture2d&quot;, &quot;texture2d_array&quot;, &quot;texture3d&quot;, &quot;texture_cube&quot;, &quot;texture_depth_2d&quot;, &quot;texture_cube_array&quot;, &quot;texture_external&quot;, &quot;sampler&quot;, &quot;…</div>
+<p>v2 material parameter type whitelist — 17 ordered literal tuple (D-7).</p>
+</section>
+<section class="symbol-entry" id="s-materialartifactconflict">
+<div class="symbol-head"><span class="symbol-name">materialArtifactConflict</span><span class="badge">function</span></div>
+<div class="symbol-sig">(previous: MaterialRuntimeArtifact, incoming: MaterialRuntimeArtifact) =&gt; MaterialArtifactConflictError | undefined</div>
+<p>The conflict between an artifact already held for a key and an incoming artifact for the same key, or undefined when the incoming one is the same immutable artifact.</p>
+</section>
+<section class="symbol-entry" id="s-materialartifactconflicterror">
+<div class="symbol-head"><span class="symbol-name">MaterialArtifactConflictError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialArtifactConflictError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;material-artifact-conflict&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly key: string; readonly dimension: &#39;bytes&#39; | &#39;param-schema&#39; | &#39;receipt&#39;; readonly existing…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialartifactinspection">
+<div class="symbol-head"><span class="symbol-name">MaterialArtifactInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialArtifactInspection { key; digest?; byteLength; metadata? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>metadata</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialartifactregistry">
+<div class="symbol-head"><span class="symbol-name">MaterialArtifactRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MaterialArtifactRegistry { register(), get(), inspect(), storageStats() }</div>
+</section>
+<section class="symbol-entry" id="s-materialdepthcoversentry">
+<div class="symbol-head"><span class="symbol-name">materialDepthCoversEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(program: DepthProgram, name: string) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-materialdepthfragmententry">
+<div class="symbol-head"><span class="symbol-name">materialDepthFragmentEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(program: DepthProgram) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-materialruntimeartifact">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeArtifact { key; bytes; digest?; metadata? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>digest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>metadata</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderartifact">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderArtifact { material; pass; program; layoutIdentity; uvSetCount?; bindings; deps; vertexInputs, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>MaterialShaderProgram</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>bindings</code></td><td>yes</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>deps</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>vertexInputs</code></td><td>yes</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>vertexEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>fragmentEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>variantSet</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>reflectionFallbackOutputAvailable</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>particleInputs</code></td><td>no</td><td><code>readonly MaterialParticleInput[]</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>receipt</code></td><td>no</td><td><code>MaterialProgramAbi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderaxes">
+<div class="symbol-head"><span class="symbol-name">materialShaderAxes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry) =&gt; readonly string[]</div>
+<p>Axes are source declarations; inspecting them never composes a program or expands permutations.</p>
+</section>
+<section class="symbol-entry" id="s-materialshaderbyteentry">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderByteEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderByteEntry { bytes; digest }</div>
+<p>Cooked byte views remain read-only for their retained lifetime; first use rechecks integrity.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderentry">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderEntry { forwardFog?; variantReferences?; entryPoints?; source; sourceReference?; paramSchema; receipt? }</div>
+<p>Material shader admission input accepted by `installMaterialArtifact(identifier, entry)`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forwardFog</code></td><td>no</td><td><code>&#39;height-vertex/1&#39; | undefined</code></td></tr>
+<tr><td><code>variantReferences</code></td><td>no</td><td><code>readonly MaterialShaderVariantReference[]</code></td></tr>
+<tr><td><code>entryPoints</code></td><td>no</td><td><code>readonly ShaderEntryPointReads[]</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceReference</code></td><td>no</td><td><code>ShaderSource</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>yes</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+<tr><td><code>receipt</code></td><td>no</td><td><code>MaterialProgramAbi | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderhasvariants">
+<div class="symbol-head"><span class="symbol-name">materialShaderHasVariants</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry) =&gt; boolean</div>
+<p>A template declares its axes directly.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadermanifestentry">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderManifestEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderManifestEntry { hash?; sourceDigest?; compilerProfile?; reflection?; identifier; sourcePath; composedWgsl; paramSchema, … (+3) }</div>
+<p>A material-shader entry in manifest.json carrying zero or more variants.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hash</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>compilerProfile</code></td><td>no</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>reflection</code></td><td>no</td><td><code>ShaderReflection</code></td></tr>
+<tr><td><code>identifier</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>composedWgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>variants</code></td><td>yes</td><td><code>readonly MaterialShaderManifestVariant[]</code></td></tr>
+<tr><td><code>receipt</code></td><td>no</td><td><code>MaterialProgramAbi</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadermanifestvariant">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderManifestVariant</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderManifestVariant { forwardFog?; uvSetCount?; entryPoints?; hash?; sourceDigest?; compilerProfile?; reflection?; definesKey, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forwardFog</code></td><td>no</td><td><code>&#39;height-vertex/1&#39;</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>entryPoints</code></td><td>no</td><td><code>readonly ShaderEntryPointReads[]</code></td></tr>
+<tr><td><code>hash</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>compilerProfile</code></td><td>no</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>reflection</code></td><td>no</td><td><code>ShaderReflection</code></td></tr>
+<tr><td><code>definesKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>defines</code></td><td>yes</td><td><code>Record&lt;string, boolean&gt;</code></td></tr>
+<tr><td><code>composedWgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>receipt</code></td><td>no</td><td><code>MaterialProgramAbi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadernotfound">
+<div class="symbol-head"><span class="symbol-name">materialShaderNotFound</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly identifier: string; readonly hint: string; readonly expected: string[]; }) =&gt; ShaderError</div>
+<p>`material-shader-not-found`: `ShaderRegistry.findMaterialArtifact(identifier)` miss.</p>
+</section>
+<section class="symbol-entry" id="s-materialshaderpreparedsourcerows">
+<div class="symbol-head"><span class="symbol-name">materialShaderPreparedSourceRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry) =&gt; readonly (MaterialShaderManifestEntry | MaterialShaderManifestVariant)[]</div>
+<p>Prepared native rows only: inspection and aliasing cannot cause permutation compilation.</p>
+</section>
+<section class="symbol-entry" id="s-materialshaderprogram">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderProgram { forwardFog?; entryPoints?; source; sourceReference; vertexInputs; hasFragmentStage; hasTemporalEntries; usesStorageBuffer, … (+9) }</div>
+<p>Immutable facts about one composed source, shared across material passes and GPU devices.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forwardFog</code></td><td>no</td><td><code>&#39;height-vertex/1&#39;</code></td></tr>
+<tr><td><code>entryPoints</code></td><td>no</td><td><code>readonly ShaderEntryPointReads[]</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceReference</code></td><td>yes</td><td><code>ShaderSource</code></td></tr>
+<tr><td><code>vertexInputs</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, readonly DeclaredVertexInput[]&gt;&gt;</code></td></tr>
+<tr><td><code>hasFragmentStage</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>hasTemporalEntries</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>usesStorageBuffer</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>sampledUserTextureFields</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>group2</code></td><td>yes</td><td><code>PipelineGroup2Contract</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>vertexInputRequired</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>probeBlendRecordRequired</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>materialUniformRequired</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>materialBindings</code></td><td>yes</td><td><code>readonly number[] | undefined</code></td></tr>
+<tr><td><code>overrideIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderselection">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderSelection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderSelection { pass; context; vertexColorAvailable }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>context</code></td><td>yes</td><td><code>MaterialCookProgramContext</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderselectionresult">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderSelectionResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderSelectionResult { direct; sceneIndex?; rasterCoverage?; inlineReflection? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>direct</code></td><td>yes</td><td><code>MaterialShaderTemplateProgram</code></td></tr>
+<tr><td><code>sceneIndex</code></td><td>no</td><td><code>MaterialShaderTemplateProgram</code></td></tr>
+<tr><td><code>rasterCoverage</code></td><td>no</td><td><code>&#39;clipping&#39; | &#39;clipping-and-lod&#39;</code></td></tr>
+<tr><td><code>inlineReflection</code></td><td>no</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadersource">
+<div class="symbol-head"><span class="symbol-name">materialShaderSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: { readonly composedWgsl: string; }) =&gt; ShaderSource</div>
+<p>Read the verified fragment owner without retaining its expanded body.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadersourceentry">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderSourceEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderSourceEntry { prepare; recipe? }</div>
+<p>A verified content address and declared ABI precede first-use shader compilation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepare</code></td><td>yes</td><td><code>() =&gt; Promise&lt;ShaderResult&lt;Uint8Array, ShaderError&gt;&gt;</code></td></tr>
+<tr><td><code>recipe</code></td><td>no</td><td><code>MaterialRasterSourceRecipe</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadersourceequals">
+<div class="symbol-head"><span class="symbol-name">materialShaderSourceEquals</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: { readonly composedWgsl: string; }, source: string) =&gt; boolean</div>
+<p>Exact source matching for boot-module aliases and selected material variants.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadersourcematches">
+<div class="symbol-head"><span class="symbol-name">materialShaderSourceMatches</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: { readonly composedWgsl: string; }, pattern: RegExp) =&gt; boolean</div>
+<p>Inspect complete source without retaining an unselected composed string.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadertemplate">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderTemplate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderTemplate { guid; material; sources }</div>
+<p>An admitted Pack material supplies compiler inputs without selecting a target program.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>material</code></td><td>yes</td><td><code>MaterialRootAsset</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>MaterialTemplateSources</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadertemplateofferspointshadows">
+<div class="symbol-head"><span class="symbol-name">materialShaderTemplateOffersPointShadows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry) =&gt; boolean</div>
+<p>Read the admitted Engine source recipe&#39;s point-shadow capability before compilation.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadertemplateprogram">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderTemplateProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderTemplateProgram { wgsl; entry?; abi? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>entry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>abi</code></td><td>no</td><td><code>MaterialProgramAbi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshaderuvsetcount">
+<div class="symbol-head"><span class="symbol-name">materialShaderUvSetCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; number | undefined</div>
+</section>
+<section class="symbol-entry" id="s-materialshadervariantreference">
+<div class="symbol-head"><span class="symbol-name">MaterialShaderVariantReference</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialShaderVariantReference { identifier; defines }</div>
+<p>References to already cooked programs, never another source or compiler recipe.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identifier</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>defines</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadervariantswithaxis">
+<div class="symbol-head"><span class="symbol-name">materialShaderVariantsWithAxis</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry, axis: string, value: boolean) =&gt; Generator&lt;MaterialShaderManifestVariant, undefined&gt;</div>
+<p>Visit variants which explicitly declare this axis value, in publication order.</p>
+</section>
+<section class="symbol-entry" id="s-materialshadervertexinputrequired">
+<div class="symbol-head"><span class="symbol-name">materialShaderVertexInputRequired</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-motion-blur-scene-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">MOTION_BLUR_SCENE_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-paramschemaentry">
+<div class="symbol-head"><span class="symbol-name">ParamSchemaEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParamSchemaEntry = | NumericParamSchemaEntry | TextureBindingParamSchemaEntry | StorageBindingParamSchemaEntry</div>
+<p>Single material parameter schema entry — discriminated union over the three families (Numeric / TextureBinding / StorageBinding).</p>
+</section>
+<section class="symbol-entry" id="s-particle-mesh-surface-param-schema">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_MESH_SURFACE_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-pipelinegroup2contract">
+<div class="symbol-head"><span class="symbol-name">PipelineGroup2Contract</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PipelineGroup2Contract = &#39;mesh&#39; | &#39;skin&#39; | &#39;cluster&#39; | &#39;skin-cluster&#39;</div>
+</section>
+<section class="symbol-entry" id="s-post-scene-color-half-wgsl">
+<div class="symbol-head"><span class="symbol-name">POST_SCENE_COLOR_HALF_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-predepth-fragment-entry">
+<div class="symbol-head"><span class="symbol-name">PREDEPTH_FRAGMENT_ENTRY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;fs_depth_masked&quot;</div>
+</section>
+<section class="symbol-entry" id="s-preferredmaterialshadertemplatevariant">
+<div class="symbol-head"><span class="symbol-name">preferredMaterialShaderTemplateVariant</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: MaterialShaderManifestEntry, constraints: Readonly&lt;Record&lt;string, boolean&gt;&gt;, preferences: readonly VariantPreference[]) =&gt; MaterialShaderManifestVariant | undefined</div>
+<p>Rank legal template rows by nonnegative weights on distinct axes.</p>
+</section>
+<section class="symbol-entry" id="s-preparedmaterialshadertemplate">
+<div class="symbol-head"><span class="symbol-name">PreparedMaterialShaderTemplate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedMaterialShaderTemplate { selectAddress?; select }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>selectAddress</code></td><td>no</td><td><code>(request: MaterialShaderSelection, address: MaterialProgramAddress) =&gt; Result&lt; | { readonly program: MaterialShaderTemplateProgram…</code></td></tr>
+<tr><td><code>select</code></td><td>yes</td><td><code>(request: MaterialShaderSelection) =&gt; Result&lt;MaterialShaderSelectionResult | undefined, ShaderErr…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparedtemplateprogram">
+<div class="symbol-head"><span class="symbol-name">PreparedTemplateProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedTemplateProgram { program; programIdentity; selection; selectionKey; sourceDigest; artifact }</div>
+<p>Optional compiler output for one exact recipe and complete variant selection.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>program</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>programIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>selection</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>selectionKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ShaderProgramCompilation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparematerialshadertemplatevariant">
+<div class="symbol-head"><span class="symbol-name">prepareMaterialShaderTemplateVariant</span><span class="badge">function</span></div>
+<div class="symbol-sig">(variant: MaterialShaderManifestVariant) =&gt; Result&lt;boolean, ShaderError&gt;</div>
+<p>Request CPU preparation for this selected row.</p>
+</section>
+<section class="symbol-entry" id="s-projectstandardcoveragedefines">
+<div class="symbol-head"><span class="symbol-name">projectStandardCoverageDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Record&lt;string, boolean&gt;) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-publishshaderprogramtemplates">
+<div class="symbol-head"><span class="symbol-name">publishShaderProgramTemplates</span><span class="badge">function</span></div>
+<div class="symbol-sig">(templates: ReadonlyMap&lt;string, ShaderProgramTemplate&gt;) =&gt; Result&lt;ShaderTemplateLibrary, ShaderError&gt;</div>
+<p>Modules are published once; recipes contain references and feature rules, never final variants.</p>
+</section>
+<section class="symbol-entry" id="s-raymaterialcontract">
+<div class="symbol-head"><span class="symbol-name">rayMaterialContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: MaterialAsset, context?: RaySurfaceProgram[&quot;context&quot;]) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-raymaterialerror">
+<div class="symbol-head"><span class="symbol-name">RayMaterialError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayMaterialError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;ray-material-unsupported&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly material: string; readonly source: string; readonly requirement: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-raymaterialfailure">
+<div class="symbol-head"><span class="symbol-name">rayMaterialFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: string, source: string, requirement: string) =&gt; Result&lt;never, RayMaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-raymaterialneedscoverage">
+<div class="symbol-head"><span class="symbol-name">rayMaterialNeedsCoverage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: { readonly passes?: readonly MaterialPass[] | undefined; readonly surface?: MaterialAsset[&quot;surface&quot;]; readonly parameters?: MaterialAsset[&quot;parameters&quot;]; readonly values?: MaterialAsset[&quot;value…</div>
+<p>Custom Surface coverage remains conservative even when alphaCutoff is zero.</p>
+</section>
+<section class="symbol-entry" id="s-raysurfaceprogram">
+<div class="symbol-head"><span class="symbol-name">RaySurfaceProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RaySurfaceProgram { context; wgsl; paramSchema; contract; sourceClosureDigest }</div>
+<p>Build-produced opaque or masked Surface program; there is no runtime compiler or registry.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>context</code></td><td>yes</td><td><code>&#39;ray-hit&#39; | &#39;raster-probe&#39; | &#39;card-capture&#39;</code></td></tr>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>yes</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+<tr><td><code>contract</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readshadermanifestpublication">
+<div class="symbol-head"><span class="symbol-name">readShaderManifestPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Promise&lt;unknown&gt;</div>
+<p>Verify source bytes before ShaderRegistry&#39;s atomic validation.</p>
+</section>
+<section class="symbol-entry" id="s-readshaderprogramtemplates">
+<div class="symbol-head"><span class="symbol-name">readShaderProgramTemplates</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: unknown) =&gt; Result&lt;ReadonlyMap&lt;string, AdmittedShaderProgramTemplate&gt;, ShaderError&gt;</div>
+<p>Verify the complete wire library before publishing a single program declaration.</p>
+</section>
+<section class="symbol-entry" id="s-registeredmaterialshaderentry">
+<div class="symbol-head"><span class="symbol-name">RegisteredMaterialShaderEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RegisteredMaterialShaderEntry { paramSchemaProjection; program }</div>
+<p>Registry-owned runtime shape published after immutable schema admission.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>paramSchemaProjection</code></td><td>yes</td><td><code>ImmutableParamSchemaProjection</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>MaterialShaderProgram</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-retainmaterialruntimeartifact">
+<div class="symbol-head"><span class="symbol-name">retainMaterialRuntimeArtifact</span><span class="badge">function</span></div>
+<div class="symbol-sig">(artifact: MaterialRuntimeArtifact) =&gt; MaterialRuntimeArtifact</div>
+<p>An explicitly owned artifact may restore its already-validated transport bytes on cold access.</p>
+</section>
+<section class="symbol-entry" id="s-scene-velocity-reconstruction-wgsl">
+<div class="symbol-head"><span class="symbol-name">SCENE_VELOCITY_RECONSTRUCTION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-scene-velocity-with-depth-override">
+<div class="symbol-head"><span class="symbol-name">SCENE_VELOCITY_WITH_DEPTH_OVERRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;64009&quot;</div>
+</section>
+<section class="symbol-entry" id="s-screen-probe-candidate-wgsl">
+<div class="symbol-head"><span class="symbol-name">SCREEN_PROBE_CANDIDATE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-screen-probe-current-support-mask">
+<div class="symbol-head"><span class="symbol-name">SCREEN_PROBE_CURRENT_SUPPORT_MASK</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+<p>Private reconstruction policy: bit3 is current support; its next bit marks the actual hardware World source, never an inferred zero software token.</p>
+</section>
+<section class="symbol-entry" id="s-screen-probe-reconstruction-wgsl">
+<div class="symbol-head"><span class="symbol-name">SCREEN_PROBE_RECONSTRUCTION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\n#define_import_path forgeax_ray::screen_reconstruction\nconst SP_CURRENT_SUPPORT_MASK:u32=8u;\nconst SP_CONFIDENCE_BASE:f32=2.0;\nconst SP_CONFIDENCE_MAX:f32=3.0;\nfn spCurrentSupport(flags:u32)-&gt;…</div>
+<p>Shared finite signal tag.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-instance-word-guards-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_INSTANCE_WORD_GUARDS_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nfn sdfInstanceMask(row:u32) -&gt; u32 { return sdfInstanceWord(row,19u); }\nfn sdfInstanceFloatUsable(word:u32) -&gt; bool {\n let magnitude=word&amp;0x7fffffffu;\n return magnitude==0u || (magnitude&gt;=0x008…</div>
+<p>Binding-free raw Instance admission.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-mesh-df-approx-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_MESH_DF_APPROX_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nstruct SdfMeshDfPolicy { receiverBiasVoxels:f32, expansionVoxels:f32, maxErrorVoxels:f32 }\n</div>
+<p>Prototype visibility policy, not a canonical primitive-intersection contract.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-mesh-march-state">
+<div class="symbol-head"><span class="symbol-name">SDF_MESH_MARCH_STATE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly clear: 0; readonly nearBand: 1; readonly unknown: 2; readonly budget: 3; }</div>
+<p>Per-row surface-interval outcomes, never Scene visibility or Card readiness.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-mesh-march-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_MESH_MARCH_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-sdf-scene-texture-layout">
+<div class="symbol-head"><span class="symbol-name">SDF_SCENE_TEXTURE_LAYOUT</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly magic: 1180193620; readonly version: 1; readonly headerWords: 16; readonly instanceWords: 36; }</div>
+<p>Transport of the existing canonical pools, independent of geometry eligibility.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-scene-texture-read-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SCENE_TEXTURE_READ_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Binding-free adapter for SDF_SURFACE_POOL_WGSL.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-bounds-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_BOUNDS_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Clear-only enclosure query: 0 every Mesh leaf box excluded, 1 a possible leaf enclosure, 2 unavailable, 3 exhausted.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-candidate-state">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_CANDIDATE_STATE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly indexed: 0; readonly fullRoster: 1; readonly unknown: 2; }</div>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-candidates-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_CANDIDATES_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Fragment composed with the existing complete surface TRACE and raw word guards, once each.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-intersection-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_INTERSECTION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Complete conservative primitive query module.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-local-ray-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_LOCAL_RAY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Complete raw-affine exact module; consumers must not append the primitive again.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-march-foundation-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_MARCH_FOUNDATION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Binding-free foundation for a future bounded SDF marcher.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-pool-layout">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_POOL_LAYOUT</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly magic: 1397966416; readonly version: 4; readonly indexedVersion: 2147483652; readonly candidateMagic: 1396916822; readonly candidateFooterWords: 8; readonly sceneWords: 4; readonly rowWord…</div>
+<p>Private GPU packet layout, independent of the asset codec and cook generation.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-pool-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_POOL_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Binding-free integer decoder.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-root-preparation-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_ROOT_PREPARATION_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Complete triangle-free preparation module; append only transport/dispatch.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-root-prepare-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_ROOT_PREPARE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-root-request-bytes">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_ROOT_REQUEST_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">96</div>
+<p>Six vec4u words per Screen ray.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-root-request-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_ROOT_REQUEST_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;struct SdfSurfaceRootRequest {\n expected:vec4u, control:vec4u, payload:array&lt;vec4u,4&gt;\n}\nfn sdfSurfaceRootRequestEmpty(world:SdfSurfaceRay,mask:u32,budget:u32,expected:vec4u,context:vec2u) -&gt; SdfS…</div>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-trace-hinted-receiver-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_TRACE_HINTED_RECEIVER_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Screen-only certified endpoint hint.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-trace-receiver-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_TRACE_RECEIVER_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Strict World traversal consumes a caller-qualified primitive contact (1) or an outward Card box contact (2) after charging its root.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-trace-root-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_TRACE_ROOT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Private Screen continuation variant.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-trace-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_TRACE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Full nearest-hit module over the original charged ray and result policy.</p>
+</section>
+<section class="symbol-entry" id="s-sdf-surface-trace-with-bounds-wgsl">
+<div class="symbol-head"><span class="symbol-name">SDF_SURFACE_TRACE_WITH_BOUNDS_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Both policies over one word-fetch transport, with common code defined once.</p>
+</section>
+<section class="symbol-entry" id="s-sdfsurfacecandidateswgsl">
+<div class="symbol-head"><span class="symbol-name">sdfSurfaceCandidatesWgsl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(metered?: boolean) =&gt; string</div>
+<p>The rendering estimator pays every visited row/node before testing it.</p>
+</section>
+<section class="symbol-entry" id="s-selectshaderprogramdefines">
+<div class="symbol-head"><span class="symbol-name">selectShaderProgramDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(admitted: AdmittedShaderProgramTemplate, selection: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Result&lt;{ readonly key: string; readonly defines: Readonly&lt;Record&lt;string, boolean&gt;&gt;; }, ShaderError&gt;</div>
+<p>Exact feature admission never enumerates a Cartesian product or chooses a fallback.</p>
+</section>
+<section class="symbol-entry" id="s-shader-manifest-publication-version">
+<div class="symbol-head"><span class="symbol-name">SHADER_MANIFEST_PUBLICATION_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;6.0.0&quot;</div>
+</section>
+<section class="symbol-entry" id="s-shader-project-manifest-version">
+<div class="symbol-head"><span class="symbol-name">SHADER_PROJECT_MANIFEST_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;8.0.0&quot;</div>
+</section>
+<section class="symbol-entry" id="s-shader-template-manifest-version">
+<div class="symbol-head"><span class="symbol-name">SHADER_TEMPLATE_MANIFEST_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;7.0.0&quot;</div>
+</section>
+<section class="symbol-entry" id="s-shadercatalog">
+<div class="symbol-head"><span class="symbol-name">ShaderCatalog</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ShaderRegistry { forkForDevice(), shaderTemplateSources(), #fetchManifestText(), #initializeProgramCompiler(), initializeMaterialTemplateCompiler(), prepareMaterialTemplate(), prepareMaterialTemplateFromInitializedCompiler(), #admitTemplateManifest() }</div>
+</section>
+<section class="symbol-entry" id="s-shadercatalogdevice">
+<div class="symbol-head"><span class="symbol-name">ShaderCatalogDevice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderRegistryDevice { createShaderModule }</div>
+<p>Device dependency-injection interface — ShaderRegistry does not directly depend on `@forgeax/engine-rhi-webgpu` (physical isolation); the caller (engine or tests) supplies a device-like object that im</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>createShaderModule</code></td><td>yes</td><td><code>(desc: { readonly code: string; readonly label?: string | undefined; }) =&gt; Result&lt;ShaderModule, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadercatalogoptions">
+<div class="symbol-head"><span class="symbol-name">ShaderCatalogOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderRegistryOptions { device?; programCompiler?; prepareProgramCompiler?; manifestUrl; readText? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>device</code></td><td>no</td><td><code>ShaderRegistryDevice</code></td></tr>
+<tr><td><code>programCompiler</code></td><td>no</td><td><code>ShaderProgramCompiler</code></td></tr>
+<tr><td><code>prepareProgramCompiler</code></td><td>no</td><td><code>() =&gt; Promise&lt;ShaderResult&lt;ShaderProgramCompiler, ShaderError&gt;&gt;</code></td></tr>
+<tr><td><code>manifestUrl</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>readText</code></td><td>no</td><td><code>(url: string) =&gt; Promise&lt;string&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadercompilerprofilesequal">
+<div class="symbol-head"><span class="symbol-name">shaderCompilerProfilesEqual</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: ShaderCompilerProfile, right: ShaderCompilerProfile) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-shadererror">
+<div class="symbol-head"><span class="symbol-name">ShaderError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ShaderError</div>
+<p>Structured shader error, shared by runtime lookup and build-time compilation.</p>
+</section>
+<section class="symbol-entry" id="s-shadererrorcode">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorCode = | &#39;shader-compile-failed&#39; | &#39;compiler-init-failed&#39; | &#39;manifest-malformed&#39; | &#39;shader-not-found&#39; | &#39;shader-import-not-found&#39; | &#39;shader-circular-import&#39; | &#39;shader-define-conflict&#39;…</div>
+<p>Shader compile-time error-code closed union — 7 members (feat-20260512-naga-oil-composition-hmr M3 T-09 extension; D-R7 / S-7 / OQ-2 legacy 4 + D-08 new 3 for naga_oil composition).</p>
+</section>
+<section class="symbol-entry" id="s-shadererrordetail">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorDetail = | ShaderImportNotFoundDetail | ShaderCircularImportDetail | ShaderDefineConflictDetail | ShaderCompileFailedDetail | ShaderInitFailedDetail | ShaderManifestMalformedDetail | …</div>
+<p>Discriminated union of the 6 typed `.detail` variants keyed on `code` (D-08 legacy 3 variants + feat-small-20260513-dx-docs-types-cleanup D-9 minor-add 3 variants; parallel to `RhiErrorDetail` lines 1</p>
+</section>
+<section class="symbol-entry" id="s-shadernotfound">
+<div class="symbol-head"><span class="symbol-name">shaderNotFound</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly hash: string; readonly hint: string; }) =&gt; ShaderError</div>
+<p>`shader-not-found`: ShaderRegistry.get(hash) hash miss.</p>
+</section>
+<section class="symbol-entry" id="s-shaderprogramcompilation">
+<div class="symbol-head"><span class="symbol-name">ShaderProgramCompilation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderProgramCompilation { forwardFog?; manifestEntry; uvSetCount; receipt? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forwardFog</code></td><td>no</td><td><code>&#39;height-vertex/1&#39;</code></td></tr>
+<tr><td><code>manifestEntry</code></td><td>yes</td><td><code>ManifestEntry</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>receipt</code></td><td>no</td><td><code>MaterialProgramAbi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderprogramcompiler">
+<div class="symbol-head"><span class="symbol-name">ShaderProgramCompiler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderProgramCompiler { profile; compile; compileAsync?; prepareMaterial? }</div>
+<p>Initialized portable compiler.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>yes</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>compile</code></td><td>yes</td><td><code>(template: ShaderProgramTemplate, defines: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Result&lt;ShaderProgramCompilation, ShaderError&gt;</code></td></tr>
+<tr><td><code>compileAsync</code></td><td>no</td><td><code>(template: ShaderProgramTemplate, defines: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Promise&lt;Result&lt;ShaderProgramCompilation, ShaderError&gt;&gt;</code></td></tr>
+<tr><td><code>prepareMaterial</code></td><td>no</td><td><code>(template: MaterialShaderTemplate) =&gt; Result&lt;PreparedMaterialShaderTemplate, ShaderError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderprogramoptions">
+<div class="symbol-head"><span class="symbol-name">ShaderProgramOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderProgramOptions { computeEntry?; renderEntries?; defines?; generatedParameters?; surfaceModel?; surfaceModule?; dynamicOffsets? }</div>
+<p>Serializable compiler inputs.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>computeEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>renderEntries</code></td><td>no</td><td><code>{ readonly vertex: string; readonly fragment?: string; readonly colorFormats?: readonly GPUTextureF…</code></td></tr>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>generatedParameters</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>no</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>dynamicOffsets</code></td><td>no</td><td><code>readonly { readonly group: number; readonly binding: number }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderprogramtemplate">
+<div class="symbol-head"><span class="symbol-name">ShaderProgramTemplate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderProgramTemplate { schemaVersion; compilerProfile; source; imports; options?; axes; engine? }</div>
+<p>The wire input is source, never a pre-expanded variant or a GPU object.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;shader-program-template/1&#39;</code></td></tr>
+<tr><td><code>compilerProfile</code></td><td>yes</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>options</code></td><td>no</td><td><code>ShaderProgramOptions</code></td></tr>
+<tr><td><code>axes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>engine</code></td><td>no</td><td><code>{ readonly identifier?: string; readonly paramSchema: readonly ParamSchemaEntry[]; readonly pointSh…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderregistry">
+<div class="symbol-head"><span class="symbol-name">ShaderRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ShaderRegistry { forkForDevice(), shaderTemplateSources(), #fetchManifestText(), #initializeProgramCompiler(), initializeMaterialTemplateCompiler(), prepareMaterialTemplate(), prepareMaterialTemplateFromInitializedCompiler(), #admitTemplateManifest() }</div>
+</section>
+<section class="symbol-entry" id="s-shaderregistrydevice">
+<div class="symbol-head"><span class="symbol-name">ShaderRegistryDevice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderRegistryDevice { createShaderModule }</div>
+<p>Device dependency-injection interface — ShaderRegistry does not directly depend on `@forgeax/engine-rhi-webgpu` (physical isolation); the caller (engine or tests) supplies a device-like object that im</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>createShaderModule</code></td><td>yes</td><td><code>(desc: { readonly code: string; readonly label?: string | undefined; }) =&gt; Result&lt;ShaderModule, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderregistryoptions">
+<div class="symbol-head"><span class="symbol-name">ShaderRegistryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderRegistryOptions { device?; programCompiler?; prepareProgramCompiler?; manifestUrl; readText? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>device</code></td><td>no</td><td><code>ShaderRegistryDevice</code></td></tr>
+<tr><td><code>programCompiler</code></td><td>no</td><td><code>ShaderProgramCompiler</code></td></tr>
+<tr><td><code>prepareProgramCompiler</code></td><td>no</td><td><code>() =&gt; Promise&lt;ShaderResult&lt;ShaderProgramCompiler, ShaderError&gt;&gt;</code></td></tr>
+<tr><td><code>manifestUrl</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>readText</code></td><td>no</td><td><code>(url: string) =&gt; Promise&lt;string&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadersourcedigestinput">
+<div class="symbol-head"><span class="symbol-name">shaderSourceDigestInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fragmentDigests: readonly Uint8Array[]) =&gt; Uint8Array&lt;ArrayBuffer&gt;</div>
+<p>A source identity commits to ordered, individually verified UTF-8 fragments.</p>
+</section>
+<section class="symbol-entry" id="s-shadertemplatelibrary">
+<div class="symbol-head"><span class="symbol-name">ShaderTemplateLibrary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderTemplateLibrary { schemaVersion; compilerProfile; sources; programs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;shader-template-library/1&#39;</code></td></tr>
+<tr><td><code>compilerProfile</code></td><td>yes</td><td><code>ShaderCompilerProfile</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>Readonly&lt; Record&lt; string, { readonly source: string; readonly imports: Readonly&lt;Record&lt;string, stri…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadertemplatemanifest">
+<div class="symbol-head"><span class="symbol-name">ShaderTemplateManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderTemplateManifest { schemaVersion; library; preparedPrograms?; entries; materialShaders }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>typeof SHADER_TEMPLATE_MANIFEST_VERSION</code></td></tr>
+<tr><td><code>library</code></td><td>yes</td><td><code>ShaderTemplateLibrary</code></td></tr>
+<tr><td><code>preparedPrograms</code></td><td>no</td><td><code>readonly PreparedTemplateProgram[]</code></td></tr>
+<tr><td><code>entries</code></td><td>yes</td><td><code>readonly { readonly hash: string; readonly role?: ShaderBuiltinRole; readonly identifier: string; r…</code></td></tr>
+<tr><td><code>materialShaders</code></td><td>yes</td><td><code>readonly { readonly identifier: string; readonly sourcePath: string; readonly paramSchema?: string;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadertemplatevariantentry">
+<div class="symbol-head"><span class="symbol-name">shaderTemplateVariantEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: ManifestEntry, variant: MaterialShaderManifestVariant) =&gt; ManifestEntry | undefined</div>
+<p>Preserve the selected source/reflection owner without reading the primary program.</p>
+</section>
+<section class="symbol-entry" id="s-single-layer-medium-msaa-paired-color-wgsl">
+<div class="symbol-head"><span class="symbol-name">SINGLE_LAYER_MEDIUM_MSAA_PAIRED_COLOR_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\n\nstruct FullscreenOutput {\n @builtin(position) position : vec4&lt;f32&gt;,\n}\n\n@group(1) @binding(0) var sourceColor : texture_multisampled_2d&lt;f32&gt;;\n@group(1) @binding(1) var sourceSampler : sample…</div>
+<p>Resolve the color of the nearest hardware-depth sample.</p>
+</section>
+<section class="symbol-entry" id="s-single-layer-medium-msaa-paired-wgsl">
+<div class="symbol-head"><span class="symbol-name">SINGLE_LAYER_MEDIUM_MSAA_PAIRED_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\n\nstruct FullscreenOutput {\n @builtin(position) position : vec4&lt;f32&gt;,\n}\n\n@group(1) @binding(0) var sourceColor : texture_multisampled_2d&lt;f32&gt;;\n@group(1) @binding(1) var sourceSampler : sample…</div>
+<p>One depth scan publishes both outputs from the same MSAA sample.</p>
+</section>
+<section class="symbol-entry" id="s-single-layer-medium-msaa-raw-depth-wgsl">
+<div class="symbol-head"><span class="symbol-name">SINGLE_LAYER_MEDIUM_MSAA_RAW_DEPTH_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\n\nstruct FullscreenOutput {\n @builtin(position) position : vec4&lt;f32&gt;,\n}\n\n@group(1) @binding(0) var sourceColor : texture_multisampled_2d&lt;f32&gt;;\n@group(1) @binding(1) var sourceSampler : sample…</div>
+<p>Resolve the nearest hardware depth.</p>
+</section>
+<section class="symbol-entry" id="s-single-layer-medium-raw-depth-wgsl">
+<div class="symbol-head"><span class="symbol-name">SINGLE_LAYER_MEDIUM_RAW_DEPTH_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nstruct FullscreenOutput {\n @builtin(position) position : vec4&lt;f32&gt;,\n}\n\n@group(1) @binding(0) var sourceColor : texture_2d&lt;f32&gt;;\n@group(1) @binding(1) var sourceSampler : sampler;\n@group(1) @…</div>
+<p>Renderer-owned raw-depth copy used by the single-layer medium producer.</p>
+</section>
+<section class="symbol-entry" id="s-sky-sh-wgsl">
+<div class="symbol-head"><span class="symbol-name">SKY_SH_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-smaa-blend-wgsl">
+<div class="symbol-head"><span class="symbol-name">SMAA_BLEND_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-ssr-shader-modules">
+<div class="symbol-head"><span class="symbol-name">SSR_SHADER_MODULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly trace: &quot;forgeax_ssr::trace&quot;; }&gt;</div>
+<p>Stable build-time module ids for the M1 spatial SSR artifact set.</p>
+</section>
+<section class="symbol-entry" id="s-standard-derived-layout-projections">
+<div class="symbol-head"><span class="symbol-name">STANDARD_DERIVED_LAYOUT_PROJECTIONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [{ readonly mode: &quot;shared-transmission&quot;; readonly resource: &quot;transmissionTexture&quot;; readonly sampler: &quot;transmissionSampler&quot;; readonly host: &quot;metallicTexture&quot;; }, { readonly mode: &quot;shared-tran…</div>
+<p>Standard derived layout projections.</p>
+</section>
+<section class="symbol-entry" id="s-standard-direct-dfg-lut-binding">
+<div class="symbol-head"><span class="symbol-name">STANDARD_DIRECT_DFG_LUT_BINDING</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>The optional engine-owned DFG texture follows every reserved physical map pair.</p>
+</section>
+<section class="symbol-entry" id="s-standard-object-space-normal-bit">
+<div class="symbol-head"><span class="symbol-name">STANDARD_OBJECT_SPACE_NORMAL_BIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-standard-orm-reuse-bit">
+<div class="symbol-head"><span class="symbol-name">STANDARD_ORM_REUSE_BIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-standard-orm-reuse-override">
+<div class="symbol-head"><span class="symbol-name">STANDARD_ORM_REUSE_OVERRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;64004&quot;</div>
+<p>Fragment-only selector for shared ORM.</p>
+</section>
+<section class="symbol-entry" id="s-standard-output-v2-params-layout">
+<div class="symbol-head"><span class="symbol-name">STANDARD_OUTPUT_V2_PARAMS_LAYOUT</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly byteSize: 160; readonly exposureToneOffset: 0; readonly whiteBalanceOffset: 16; readonly fringeLutOffset: 64; readonly bloomOffset: 80; readonly vignetteOffset: 96; readonly vignetteColorO…</div>
+<p>Native Grade/Final uniforms; independent of the published 32-byte V1 tone ABI.</p>
+</section>
+<section class="symbol-entry" id="s-standard-parallax-displacement-bit">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PARALLAX_DISPLACEMENT_BIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>`displacementMode` parallax: the height map offsets fragment UVs instead of vertices.</p>
+</section>
+<section class="symbol-entry" id="s-standard-parallax-height-define">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PARALLAX_HEIGHT_DEFINE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;PARALLAX_HEIGHT_FRAGMENT_AVAILABLE&quot;</div>
+<p>Compile define of an available fragment height binding; shared transmission withdraws it.</p>
+</section>
+<section class="symbol-entry" id="s-standard-parallax-height-pair">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PARALLAX_HEIGHT_PAIR</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly mode: &quot;parallax&quot;; readonly resource: &quot;displacementTexture&quot;; readonly host: &quot;metallicTexture&quot;; }</div>
+<p>The derived fragment height binding of `displacementMode: &#39;parallax&#39;`.</p>
+</section>
+<section class="symbol-entry" id="s-standard-pbr-alpha-cutoff-default">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PBR_ALPHA_CUTOFF_DEFAULT</span><span class="badge">const</span></div>
+<div class="symbol-sig">0</div>
+</section>
+<section class="symbol-entry" id="s-standard-pbr-artifact-receipt">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PBR_ARTIFACT_RECEIPT</span><span class="badge">const</span></div>
+<div class="symbol-sig">MaterialProgramAbi</div>
+<p>The single producer receipt shared by direct and scene-index Standard PBR.</p>
+</section>
+<section class="symbol-entry" id="s-standard-pbr-skin-artifact-receipt">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PBR_SKIN_ARTIFACT_RECEIPT</span><span class="badge">const</span></div>
+<div class="symbol-sig">MaterialProgramAbi</div>
+<p>Skinned Standard PBR keeps the material receipt identity and adds palette ABI.</p>
+</section>
+<section class="symbol-entry" id="s-standard-physical-binding-start">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PHYSICAL_BINDING_START</span><span class="badge">const</span></div>
+<div class="symbol-sig">48</div>
+<p>Physical maps follow the fixed scene-material (46) and global-prefilter (47) slots.</p>
+</section>
+<section class="symbol-entry" id="s-standard-physical-texture-fields">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PHYSICAL_TEXTURE_FIELDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;clearcoatTexture&quot;, &quot;clearcoatRoughnessTexture&quot;, &quot;clearcoatNormalTexture&quot;, &quot;anisotropyTexture&quot;, &quot;sheenColorTexture&quot;, &quot;sheenRoughnessTexture&quot;, &quot;iridescenceTexture&quot;, &quot;iridescenceThicknessText…</div>
+<p>Physical texture slots are part of the Standard root vocabulary, not a renderer or compiler inventory.</p>
+</section>
+<section class="symbol-entry" id="s-standard-pipeline-param-schema">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PIPELINE_PARAM_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ParamSchemaEntry[]</div>
+<p>Canonical boot-time user region for the shared Standard material BGL.</p>
+</section>
+<section class="symbol-entry" id="s-standard-planar-reflection-texture-binding">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PLANAR_REFLECTION_TEXTURE_BINDING</span><span class="badge">const</span></div>
+<div class="symbol-sig">36</div>
+<p>The optional PlanarReflection target and its projection uniform follow the DFG texture.</p>
+</section>
+<section class="symbol-entry" id="s-standard-planar-reflection-uniform-binding">
+<div class="symbol-head"><span class="symbol-name">STANDARD_PLANAR_REFLECTION_UNIFORM_BINDING</span><span class="badge">const</span></div>
+<div class="symbol-sig">37</div>
+</section>
+<section class="symbol-entry" id="s-standard-sample-reuse">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SAMPLE_REUSE</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [...({ shift: number; width: number; target: &quot;metallicTexture&quot;; sources: readonly [&quot;metallicRoughnessTexture&quot;]; } | { shift: number; width: number; target: &quot;roughnessTexture&quot;; sources: reado…</div>
+<p>The CPU value carries one extra bit, split into an independent fragment override.</p>
+</section>
+<section class="symbol-entry" id="s-standard-shadow-reception-override">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SHADOW_RECEPTION_OVERRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;64002&quot;</div>
+<p>View-level shadow reception.</p>
+</section>
+<section class="symbol-entry" id="s-standard-shared-transmission-define">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SHARED_TRANSMISSION_DEFINE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;TRANSMISSION_SHARED_SLOTS&quot;</div>
+</section>
+<section class="symbol-entry" id="s-standard-shared-transmission-slots">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SHARED_TRANSMISSION_SLOTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">({ readonly mode: &quot;shared-transmission&quot;; readonly resource: &quot;transmissionTexture&quot;; readonly sampler: &quot;transmissionSampler&quot;; readonly host: &quot;metallicTexture&quot;; } | { readonly mode: &quot;shared-transmission…</div>
+</section>
+<section class="symbol-entry" id="s-standard-surface-discard-clipping-axis">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SURFACE_DISCARD_CLIPPING_AXIS</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;CLIPPING_PLANES&quot;</div>
+<p>Compile-time axis for camera view clipping planes.</p>
+</section>
+<section class="symbol-entry" id="s-standard-surface-discard-lod-axis">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SURFACE_DISCARD_LOD_AXIS</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;LOD_DITHER&quot;</div>
+<p>The compile-time source macro axis that keeps LOD-fade and view-clipping discards.</p>
+</section>
+<section class="symbol-entry" id="s-standard-surface-discard-lod-coverage">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SURFACE_DISCARD_LOD_COVERAGE</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+<p>The visible item may carry a nonzero dithered LOD crossfade.</p>
+</section>
+<section class="symbol-entry" id="s-standard-surface-discard-view-clipping">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SURFACE_DISCARD_VIEW_CLIPPING</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+<p>The view may carry world-space camera clipping planes.</p>
+</section>
+<section class="symbol-entry" id="s-standard-surface-discards-override">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SURFACE_DISCARDS_OVERRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;64001&quot;</div>
+<p>Pipeline-request key that carries the surface discard facts (bit set below) from the raster class to the shader spec.</p>
+</section>
+<section class="symbol-entry" id="s-standard-texture-mask-override">
+<div class="symbol-head"><span class="symbol-name">STANDARD_TEXTURE_MASK_OVERRIDE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;64000&quot;</div>
+<p>Numeric WGSL override ID, stable across Naga symbol mangling.</p>
+</section>
+<section class="symbol-entry" id="s-standard-triplanar-projection-bit">
+<div class="symbol-head"><span class="symbol-name">STANDARD_TRIPLANAR_PROJECTION_BIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Projection selectors above the sample-reuse selectors.</p>
+</section>
+<section class="symbol-entry" id="s-standardcoveragetexturemask">
+<div class="symbol-head"><span class="symbol-name">standardCoverageTextureMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mask: number, projected?: boolean) =&gt; number</div>
+<p>Coverage can reuse Base Color, and its only vertex map is displacement.</p>
+</section>
+<section class="symbol-entry" id="s-standardleaninputdefines">
+<div class="symbol-head"><span class="symbol-name">standardLeanInputDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined, program?: &quot;surface&quot; | &quot;shadow-caster&quot;) =&gt; Readonly&lt;Record&lt;string, boolean&gt;&gt;</div>
+<p>Define overrides for the lean-input row: the material reads UV0 only and no object basis or object-space position, so the vertex stage neither fetches nor interpolates UV1-7, the flat basis or positio</p>
+</section>
+<section class="symbol-entry" id="s-standardleaninputmaskcompatible">
+<div class="symbol-head"><span class="symbol-name">standardLeanInputMaskCompatible</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mask: number) =&gt; boolean</div>
+<p>Whether a Standard override mask (presence + projection selectors) can use the lean-input row: no triplanar / object-space normal projection (they read positionOS and the object basis) and no parallax</p>
+</section>
+<section class="symbol-entry" id="s-standardmaskhasbit">
+<div class="symbol-head"><span class="symbol-name">standardMaskHasBit</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mask: number, bit: number) =&gt; boolean</div>
+<p>Read one mask bit as unsigned.</p>
+</section>
+<section class="symbol-entry" id="s-standardparallaxselectable">
+<div class="symbol-head"><span class="symbol-name">standardParallaxSelectable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declares: (name: string) =&gt; boolean) =&gt; boolean</div>
+<p>A root can march parallax only when it declares the height, its closed mode, the normal map it fades to and the metallic host pair of the derived projection.</p>
+</section>
+<section class="symbol-entry" id="s-standardphysicaltexturefield">
+<div class="symbol-head"><span class="symbol-name">StandardPhysicalTextureField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardPhysicalTextureField = (typeof STANDARD_PHYSICAL_TEXTURE_FIELDS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-standardphysicaltexturefields">
+<div class="symbol-head"><span class="symbol-name">standardPhysicalTextureFields</span><span class="badge">function</span></div>
+<div class="symbol-sig">(schema: readonly { readonly name: string; }[]) =&gt; readonly StandardPhysicalTextureField[]</div>
+</section>
+<section class="symbol-entry" id="s-standardprojectionmask">
+<div class="symbol-head"><span class="symbol-name">standardProjectionMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: (name: string) =&gt; unknown) =&gt; number</div>
+<p>Derive projection selectors from effective `triplanarSpace` / `normalMapSpace` / `displacementMode` values.</p>
+</section>
+<section class="symbol-entry" id="s-standardsamplereusemask">
+<div class="symbol-head"><span class="symbol-name">standardSampleReuseMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(presenceMask: number, sameSample: (source: string, target: string) =&gt; boolean) =&gt; number</div>
+<p>Pack sample reuse into unused high bits of the existing pipeline override.</p>
+</section>
+<section class="symbol-entry" id="s-standardsharedtransmissionconflicts">
+<div class="symbol-head"><span class="symbol-name">standardSharedTransmissionConflicts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(presenceMask: number) =&gt; readonly StandardSharedTransmissionHost[]</div>
+<p>Authored scalar maps that occupy a shared transmission slot for this presence mask.</p>
+</section>
+<section class="symbol-entry" id="s-standardsharedtransmissiondefines">
+<div class="symbol-head"><span class="symbol-name">standardSharedTransmissionDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined) =&gt; Readonly&lt;Record&lt;string, boolean&gt;&gt;</div>
+<p>Define overrides for the one variant that selects shared transmission slots: transmission without the projector and extended-lighting lanes, which the renderer only selects below the dedicated sampled</p>
+</section>
+<section class="symbol-entry" id="s-standardsharedtransmissionhost">
+<div class="symbol-head"><span class="symbol-name">StandardSharedTransmissionHost</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSharedTransmissionHost = (typeof STANDARD_SHARED_TRANSMISSION_SLOTS)[number][&#39;host&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-standardtexturedefaultmask">
+<div class="symbol-head"><span class="symbol-name">standardTextureDefaultMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameters: readonly { readonly name: string; readonly default?: unknown; }[]) =&gt; number</div>
+<p>An authored default contributes the same bit as an explicitly supplied texture value.</p>
+</section>
+<section class="symbol-entry" id="s-standardtexturemask">
+<div class="symbol-head"><span class="symbol-name">standardTextureMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(schema: readonly ParamSchemaEntry[]) =&gt; number</div>
+<p>Presence follows the authored contract, never asynchronous GPU residency.</p>
+</section>
+<section class="symbol-entry" id="s-standardtexturevaluemask">
+<div class="symbol-head"><span class="symbol-name">standardTextureValueMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(values: Readonly&lt;Record&lt;string, unknown&gt;&gt;, defaults: number) =&gt; number</div>
+<p>Standard texture presence follows defined author values and declaration defaults.</p>
+</section>
+<section class="symbol-entry" id="s-standardvertextexturemask">
+<div class="symbol-head"><span class="symbol-name">standardVertexTextureMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mask: number) =&gt; number</div>
+<p>Standard raster vertices only sample the authored displacement map.</p>
+</section>
+<section class="symbol-entry" id="s-supportedvariantdefines">
+<div class="symbol-head"><span class="symbol-name">supportedVariantDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(axes: readonly string[], constraints?: Defines) =&gt; Generator&lt;Record&lt;string, boolean&gt;, void, void&gt;</div>
+<p>Visit legal selections in true-first publication order without visiting rejected subtrees.</p>
+</section>
+<section class="symbol-entry" id="s-taa-scene-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TAA_SCENE_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-texture-generator-vertex-entry">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_GENERATOR_VERTEX_ENTRY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;vs_generator&quot;</div>
+<p>Vertex ABI shared by build-time generator cooking and native raster consumption.</p>
+</section>
+<section class="symbol-entry" id="s-texture-generator-vertex-source">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_GENERATOR_VERTEX_SOURCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nstruct ForgeaxGeneratorVertex { @builtin(position) position: vec4&lt;f32&gt;, @location(0) uv: vec2&lt;f32&gt; };\n@vertex fn vs_generator(@builtin(vertex_index) i: u32) -&gt; ForgeaxGeneratorVertex {\n let p = …</div>
+</section>
+<section class="symbol-entry" id="s-texture-generator-volume-group">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_GENERATOR_VOLUME_GROUP</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+<p>Four R8 texels per invocation, packed for a portable buffer-to-volume copy.</p>
+</section>
+<section class="symbol-entry" id="s-texture-generator-volume-source">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_GENERATOR_VOLUME_SOURCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\n@group(0) @binding(0) var&lt;storage, read_write&gt; generatorVolume: array&lt;u32&gt;;\n@group(0) @binding(1) var&lt;uniform&gt; generatorExtent: vec4&lt;u32&gt;;\n\n@compute @workgroup_size(4, 4, 4)\nfn cs_generator_vo…</div>
+</section>
+<section class="symbol-entry" id="s-tonemap-luminance-epsilon">
+<div class="symbol-head"><span class="symbol-name">TONEMAP_LUMINANCE_EPSILON</span><span class="badge">const</span></div>
+<div class="symbol-sig">0.00001</div>
+<p>Shared luminance epsilon floor for the extended Reinhard tone-map (feat-20260519-tonemap-reinhard-mvp / D-O3).</p>
+</section>
+<section class="symbol-entry" id="s-tonemap-params-layout">
+<div class="symbol-head"><span class="symbol-name">TONEMAP_PARAMS_LAYOUT</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly byteSize: 32; readonly exposureOffset: 0; readonly whitePointOffset: 4; readonly modeOffset: 8; readonly ditherOffset: 12; readonly outputGamutOffset: 16; readonly outputWidthOffset: 24; r…</div>
+<p>Byte layout of the built-in `TonemapParams` uniform (tonemap.wgsl).</p>
+</section>
+<section class="symbol-entry" id="s-tonemap-shader-mode">
+<div class="symbol-head"><span class="symbol-name">TONEMAP_SHADER_MODE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly none: 0; readonly reinhardExtended: 1; readonly linear: 2; readonly cineon: 3; readonly acesFilmic: 4; readonly agx: 5; readonly neutral: 6; readonly reinhard: 7; readonly ueFilmic: 8; }</div>
+<p>Numeric mode IDs consumed by the built-in tonemap WGSL module.</p>
+</section>
+<section class="symbol-entry" id="s-tsr-analyze-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_ANALYZE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-analyze-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_ANALYZE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-clamp-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_CLAMP_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-clamp-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_CLAMP_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-dilate-fragment-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_DILATE_FRAGMENT_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-dilate-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_DILATE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-dilate-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_DILATE_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-dilate-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_DILATE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-flicker-luma-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_FLICKER_LUMA_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-flicker-luma-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_FLICKER_LUMA_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-measure-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MEASURE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-measure-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MEASURE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-clamp-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_CLAMP_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-clamp-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_CLAMP_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-history-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_HISTORY_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-history-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_HISTORY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-measure-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_MEASURE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-measure-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_MEASURE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-update-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_UPDATE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-update-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_UPDATE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-moire-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_MOIRE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-opaque-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_OPAQUE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-opaque-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_OPAQUE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-fragment-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_FRAGMENT_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-half-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_HALF_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-half-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_HALF_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-lean-half-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_LEAN_HALF_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-lean-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_LEAN_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-velocity-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_VELOCITY_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reconstruct-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RECONSTRUCT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reject-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_REJECT_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reject-fused-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_REJECT_FUSED_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-reject-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_REJECT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resolve-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESOLVE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resolve-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESOLVE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-clamp-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_CLAMP_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-clamp-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_CLAMP_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-guide-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_GUIDE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-guide-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_GUIDE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-measure-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_MEASURE_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-resurrect-measure-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_RESURRECT_MEASURE_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-spatial-fragment-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_SPATIAL_FRAGMENT_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-tsr-spatial-wgsl">
+<div class="symbol-head"><span class="symbol-name">TSR_SPATIAL_WGSL</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+</section>
+<section class="symbol-entry" id="s-variant-permutation-rules">
+<div class="symbol-head"><span class="symbol-name">VARIANT_PERMUTATION_RULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly VariantPermutationRule[]</div>
+</section>
+<section class="symbol-entry" id="s-variantpermutationrule">
+<div class="symbol-head"><span class="symbol-name">VariantPermutationRule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VariantPermutationRule { axis; value; when; reason }</div>
+<p>Variant permutation filter (UE `ShouldCompilePermutation` style).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>axis</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>when</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-violatedvariantpermutationrules">
+<div class="symbol-head"><span class="symbol-name">violatedVariantPermutationRules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined, rules?: readonly VariantPermutationRule[]) =&gt; VariantPermutationRule[]</div>
+<p>The rules a define set violates; empty means the row is published.</p>
+</section>
+<section class="symbol-entry" id="s-withsupportedleaninputs">
+<div class="symbol-head"><span class="symbol-name">withSupportedLeanInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (key: string): string; (key: string | undefined): string | undefined; }</div>
+<p>A pass-level flip (coverage, LOD cross-fade) can move a lean-input key off the published rows; it then selects the general inputs of the same row.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

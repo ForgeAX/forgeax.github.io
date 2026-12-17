@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/platform — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/platform.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>platform</span></nav>
+      <h1>@forgeax/engine/platform</h1>
+      <p class="summary">47 public exports (game tier) — Realm-neutral host clock, native frame, display and lifecycle contracts.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="platform.md">Copy Markdown</button>
+  <a class="pill-btn" href="platform.md">View .md</a>
+</div>
+      <div class="body">
+<p>Realm-neutral host clock, native frame, display and lifecycle contracts.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/platform';</code></pre>
+<h2 id="exports">Exports (47)</h2>
+<section class="symbol-entry" id="s-createfilestore">
+<div class="symbol-head"><span class="symbol-name">createFileStore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: FileStorageBackend) =&gt; FileStore</div>
+</section>
+<section class="symbol-entry" id="s-createplatformclock">
+<div class="symbol-head"><span class="symbol-name">createPlatformClock</span><span class="badge">function</span></div>
+<div class="symbol-sig">(read: () =&gt; number, unit: &quot;milliseconds&quot; | &quot;microseconds&quot;) =&gt; PlatformClock</div>
+</section>
+<section class="symbol-entry" id="s-createplatformlifecycle">
+<div class="symbol-head"><span class="symbol-name">createPlatformLifecycle</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; { bind(subscribe: (releases: PlatformRelease[]) =&gt; void): Result&lt;void, PlatformError&gt;; readonly disposed: boolean; emit(event: PlatformEvent): void; subscribe(listener: (event: PlatformEvent) =…</div>
+<p>Own the lifetime shared by native Platform bindings.</p>
+</section>
+<section class="symbol-entry" id="s-createrecordstore">
+<div class="symbol-head"><span class="symbol-name">createRecordStore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: RecordStorageBackend) =&gt; RecordStore</div>
+</section>
+<section class="symbol-entry" id="s-createtaskclient">
+<div class="symbol-head"><span class="symbol-name">createTaskClient</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: TaskPortLike) =&gt; TaskClient</div>
+<p>An executor whose tasks run in the dispatcher at the other end of `port`.</p>
+</section>
+<section class="symbol-entry" id="s-createtaskpool">
+<div class="symbol-head"><span class="symbol-name">createTaskPool</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: TaskPoolOptions) =&gt; TaskPool</div>
+<p>Asynchronous task pool.</p>
+</section>
+<section class="symbol-entry" id="s-defaulttaskworkercount">
+<div class="symbol-head"><span class="symbol-name">defaultTaskWorkerCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">(hardwareConcurrency?: number) =&gt; number</div>
+<p>Three realms are already busy (page, engine, render); at most four helpers.</p>
+</section>
+<section class="symbol-entry" id="s-displayfacts">
+<div class="symbol-head"><span class="symbol-name">DisplayFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DisplayFacts { width; height; pixelRatio; safeArea; drawingWidth; drawingHeight }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>safeArea</code></td><td>yes</td><td><code>DisplayRect</code></td></tr>
+<tr><td><code>drawingWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>drawingHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-displayrect">
+<div class="symbol-head"><span class="symbol-name">DisplayRect</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DisplayRect { x; y; width; height }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fileread">
+<div class="symbol-head"><span class="symbol-name">FileRead</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FileRead { readAt; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>readAt</code></td><td>yes</td><td><code>(offset: number, target: Bytes, signal: AbortSignal) =&gt; StorageResult&lt;number&gt;</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; StorageResult&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fileref">
+<div class="symbol-head"><span class="symbol-name">FileRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FileRef { id; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filestoragebackend">
+<div class="symbol-head"><span class="symbol-name">FileStorageBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FileStorageBackend { open; create; remove }</div>
+<p>Native reads retain one handle until close.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>open</code></td><td>yes</td><td><code>(ref: FileRef, signal: AbortSignal) =&gt; Promise&lt;{ read(offset: number, target: Bytes, signal: Abort…</code></td></tr>
+<tr><td><code>create</code></td><td>yes</td><td><code>(byteLength: number, signal: AbortSignal) =&gt; Promise&lt;{ readonly id: string; append(offset: number, bytes…</code></td></tr>
+<tr><td><code>remove</code></td><td>yes</td><td><code>(ref: FileRef, signal: AbortSignal) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filestore">
+<div class="symbol-head"><span class="symbol-name">FileStore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FileStore { openRead; beginWrite; remove }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>openRead</code></td><td>yes</td><td><code>(ref: FileRef, signal: AbortSignal) =&gt; StorageResult&lt;FileRead&gt;</code></td></tr>
+<tr><td><code>beginWrite</code></td><td>yes</td><td><code>(byteLength: number, signal: AbortSignal) =&gt; StorageResult&lt;FileWrite&gt;</code></td></tr>
+<tr><td><code>remove</code></td><td>yes</td><td><code>(ref: FileRef, signal: AbortSignal) =&gt; StorageResult&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filewrite">
+<div class="symbol-head"><span class="symbol-name">FileWrite</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FileWrite { append; commit; abort }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>append</code></td><td>yes</td><td><code>(bytes: Bytes, signal: AbortSignal) =&gt; StorageResult&lt;void&gt;</code></td></tr>
+<tr><td><code>commit</code></td><td>yes</td><td><code>(signal: AbortSignal) =&gt; StorageResult&lt;FileRef&gt;</code></td></tr>
+<tr><td><code>abort</code></td><td>yes</td><td><code>() =&gt; StorageResult&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nowms">
+<div class="symbol-head"><span class="symbol-name">nowMs</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-platform">
+<div class="symbol-head"><span class="symbol-name">Platform</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Platform { requestFrame; display; visible; subscribe; dispose }</div>
+<p>Host facts and native callbacks; App owns frame policy and World owns game time.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requestFrame</code></td><td>yes</td><td><code>(callback: () =&gt; void) =&gt; Result&lt;PlatformRelease, PlatformError&gt;</code></td></tr>
+<tr><td><code>display</code></td><td>yes</td><td><code>() =&gt; Result&lt;DisplayFacts, PlatformError&gt;</code></td></tr>
+<tr><td><code>visible</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>subscribe</code></td><td>yes</td><td><code>(listener: (event: PlatformEvent) =&gt; void) =&gt; Result&lt;PlatformRelease, PlatformError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-platformclock">
+<div class="symbol-head"><span class="symbol-name">PlatformClock</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlatformClock { now }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>now</code></td><td>yes</td><td><code>() =&gt; Result&lt;number, PlatformError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-platformerror">
+<div class="symbol-head"><span class="symbol-name">platformError</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends PlatformErrorCode&gt;(code: C, detail: Details[C]) =&gt; ResultErr&lt;PlatformError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-platformerror">
+<div class="symbol-head"><span class="symbol-name">PlatformError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlatformError = { [C in PlatformErrorCode]: { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: Details[C]; }; }[PlatformErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-platformerrorcode">
+<div class="symbol-head"><span class="symbol-name">PlatformErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlatformErrorCode = keyof Details</div>
+</section>
+<section class="symbol-entry" id="s-platformevent">
+<div class="symbol-head"><span class="symbol-name">PlatformEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlatformEvent = | { readonly kind: &#39;visibility&#39;; readonly visible: boolean } | { readonly kind: &#39;display&#39;; readonly display: DisplayFacts } | { readonly kind: &#39;memory-pressure&#39;; readonly level: …</div>
+</section>
+<section class="symbol-entry" id="s-platformrelease">
+<div class="symbol-head"><span class="symbol-name">PlatformRelease</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PlatformRelease = () =&gt; void</div>
+<p>Idempotent release; native failures throw PlatformError with all cleanup causes.</p>
+</section>
+<section class="symbol-entry" id="s-recordstoragebackend">
+<div class="symbol-head"><span class="symbol-name">RecordStorageBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecordStorageBackend { read; replace; remove }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>yes</td><td><code>(key: string, signal: AbortSignal) =&gt; Promise&lt;Bytes | undefined&gt;</code></td></tr>
+<tr><td><code>replace</code></td><td>yes</td><td><code>(key: string, bytes: Bytes, signal: AbortSignal) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>remove</code></td><td>yes</td><td><code>(key: string, signal: AbortSignal) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-recordstore">
+<div class="symbol-head"><span class="symbol-name">RecordStore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecordStore { read; replace; remove }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>yes</td><td><code>(key: string, signal: AbortSignal) =&gt; StorageResult&lt;Bytes | undefined&gt;</code></td></tr>
+<tr><td><code>replace</code></td><td>yes</td><td><code>(key: string, bytes: Bytes, signal: AbortSignal) =&gt; StorageResult&lt;void&gt;</code></td></tr>
+<tr><td><code>remove</code></td><td>yes</td><td><code>(key: string, signal: AbortSignal) =&gt; StorageResult&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-releaseplatformresources">
+<div class="symbol-head"><span class="symbol-name">releasePlatformResources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(releases: Iterable&lt;() =&gt; void&gt;) =&gt; void</div>
+<p>Attempt every native release, preserving all failures in one structured error.</p>
+</section>
+<section class="symbol-entry" id="s-requirestorage">
+<div class="symbol-head"><span class="symbol-name">requireStorage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(condition: boolean, code?: StorageErrorCode) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-servetaskclient">
+<div class="symbol-head"><span class="symbol-name">serveTaskClient</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: TaskPortLike, executor: TaskExecutor) =&gt; () =&gt; void</div>
+<p>Forward a client&#39;s tasks into `executor`; returns the release.</p>
+</section>
+<section class="symbol-entry" id="s-servetaskworker">
+<div class="symbol-head"><span class="symbol-name">serveTaskWorker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: Pick&lt;MessagePort, &quot;postMessage&quot;&gt; &amp; { onmessage: ((event: MessageEvent&lt;TaskPoolToWorkerMessage&gt;) =&gt; void) | null; }, registry: TaskRegistry, options?: ServeTaskWorkerOptions) =&gt; void</div>
+<p>Serve tasks inside a pool Worker; one run at a time, modules initialized once.</p>
+</section>
+<section class="symbol-entry" id="s-servetaskworkeroptions">
+<div class="symbol-head"><span class="symbol-name">ServeTaskWorkerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ServeTaskWorkerOptions { slices? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>slices</code></td><td>no</td><td><code>SliceRegistry</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-slicejob">
+<div class="symbol-head"><span class="symbol-name">SliceJob</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SliceJob { kind; input; count; run; timeoutMs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>input</code></td><td>yes</td><td><code>I</code></td></tr>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>(index: number) =&gt; void</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-slicemodule">
+<div class="symbol-head"><span class="symbol-name">SliceModule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SliceModule { prepare?; ready?; run }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepare</code></td><td>no</td><td><code>(value: P) =&gt; Promise&lt;void&gt; | void</code></td></tr>
+<tr><td><code>ready</code></td><td>no</td><td><code>(input: I) =&gt; boolean</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>(input: I, index: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sliceoutcome">
+<div class="symbol-head"><span class="symbol-name">SliceOutcome</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SliceOutcome { count; completed; failed; helpers; timedOut; failure }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>completed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>failed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>helpers</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>timedOut</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>failure</code></td><td>yes</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sliceregistry">
+<div class="symbol-head"><span class="symbol-name">SliceRegistry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SliceRegistry = Readonly&lt;Record&lt;string, SliceModule&lt;any, any&gt;&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-storageerror">
+<div class="symbol-head"><span class="symbol-name">StorageError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StorageError</div>
+</section>
+<section class="symbol-entry" id="s-storageerrorcode">
+<div class="symbol-head"><span class="symbol-name">StorageErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StorageErrorCode = | &#39;invalid-input&#39; | &#39;missing&#39; | &#39;unavailable&#39; | &#39;quota&#39; | &#39;cancelled&#39; | &#39;closed&#39; | &#39;io&#39; | &#39;commit-unknown&#39;</div>
+</section>
+<section class="symbol-entry" id="s-storageresult">
+<div class="symbol-head"><span class="symbol-name">StorageResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StorageResult = Promise&lt;Result&lt;T, StorageError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-taskclient">
+<div class="symbol-head"><span class="symbol-name">TaskClient</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TaskClient { dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taskclientmessage">
+<div class="symbol-head"><span class="symbol-name">TaskClientMessage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TaskClientMessage = | { readonly t: &#39;submit&#39;; readonly id: number; readonly kind: string; readonly input: unknown; readonly transfer: readonly Transferable[]; readonly reply: MessagePort; readon…</div>
+<p>Requester to dispatcher messages for an executor in another realm.</p>
+</section>
+<section class="symbol-entry" id="s-taskpool">
+<div class="symbol-head"><span class="symbol-name">TaskPool</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TaskPool { mode; sliceHelpers; prepareSlices; parallelFor; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;worker&#39; | &#39;inline&#39;</code></td></tr>
+<tr><td><code>sliceHelpers</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>prepareSlices</code></td><td>yes</td><td><code>(kind: string, value: unknown) =&gt; void</code></td></tr>
+<tr><td><code>parallelFor</code></td><td>yes</td><td><code>(job: SliceJob&lt;I&gt;) =&gt; SliceOutcome</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taskpooloptions">
+<div class="symbol-head"><span class="symbol-name">TaskPoolOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TaskPoolOptions { kinds; workerFactory?; workers?; crashLimit?; startupTimeoutMs?; sliceMs?; now?; yieldTask? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kinds</code></td><td>yes</td><td><code>TaskRegistry</code></td></tr>
+<tr><td><code>workerFactory</code></td><td>no</td><td><code>TaskWorkerFactory</code></td></tr>
+<tr><td><code>workers</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>crashLimit</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>startupTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>sliceMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>now</code></td><td>no</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>yieldTask</code></td><td>no</td><td><code>(resume: () =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taskpooltoworkermessage">
+<div class="symbol-head"><span class="symbol-name">TaskPoolToWorkerMessage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TaskPoolToWorkerMessage = | { readonly t: &#39;run&#39;; readonly id: number; readonly kind: string; readonly input: unknown; readonly shared?: { readonly value: unknown }; readonly reply?: MessagePort;…</div>
+<p>Pool to Worker messages.</p>
+</section>
+<section class="symbol-entry" id="s-taskservermessage">
+<div class="symbol-head"><span class="symbol-name">TaskServerMessage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TaskServerMessage = { readonly t: &#39;fail&#39;; readonly id: number; readonly error: unknown; }</div>
+</section>
+<section class="symbol-entry" id="s-taskworkerfactory">
+<div class="symbol-head"><span class="symbol-name">TaskWorkerFactory</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TaskWorkerFactory = (listener: TaskWorkerListener) =&gt; TaskWorkerLink</div>
+</section>
+<section class="symbol-entry" id="s-taskworkerlink">
+<div class="symbol-head"><span class="symbol-name">TaskWorkerLink</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TaskWorkerLink { postMessage; terminate }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>postMessage</code></td><td>yes</td><td><code>(message: TaskPoolToWorkerMessage, transfer?: Transferable[]) =&gt; void</code></td></tr>
+<tr><td><code>terminate</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taskworkerlistener">
+<div class="symbol-head"><span class="symbol-name">TaskWorkerListener</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TaskWorkerListener { message; error }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>message</code></td><td>yes</td><td><code>(data: TaskWorkerToPoolMessage) =&gt; void</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>(cause: unknown) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taskworkertopoolmessage">
+<div class="symbol-head"><span class="symbol-name">TaskWorkerToPoolMessage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TaskWorkerToPoolMessage = | { readonly t: &#39;ready&#39; } | { readonly t: &#39;done&#39;; readonly id: number; readonly value?: unknown; readonly delivered?: true } | { readonly t: &#39;fail&#39;; readonly id: number…</div>
+<p>Worker to pool messages; `delivered` means the value went to the reply port.</p>
+</section>
+<section class="symbol-entry" id="s-withcombinedsignal">
+<div class="symbol-head"><span class="symbol-name">withCombinedSignal</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(signals: readonly AbortSignal[], operation: (signal: AbortSignal) =&gt; T | PromiseLike&lt;T&gt;) =&gt; Promise&lt;T&gt;</div>
+<p>Scope a combined cancellation signal to an operation without AbortSignal.any.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

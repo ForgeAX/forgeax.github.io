@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/preview/texture — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/preview--texture.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>preview/texture</span></nav>
+      <h1>@forgeax/engine/preview/texture</h1>
+      <p class="summary">8 public exports (game tier) — Focused Engine preview host capability and typed binding primitives.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="preview--texture.md">Copy Markdown</button>
+  <a class="pill-btn" href="preview--texture.md">View .md</a>
+</div>
+      <div class="body">
+<p>Focused Engine preview host capability and typed binding primitives.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/preview/texture';</code></pre>
+<h2 id="exports">Exports (8)</h2>
+<section class="symbol-entry" id="s-createtexturepreviewcontribution">
+<div class="symbol-head"><span class="symbol-name">createTexturePreviewContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runner?: PreviewDomainRunner&lt;TexturePreviewRequest, TexturePreviewReport&gt;) =&gt; ToolContribution&lt;TexturePreviewRequest, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-texturebinding">
+<div class="symbol-head"><span class="symbol-name">TextureBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureBinding { guid; width; height; format; colorSpace; alpha; mipLevels; channels }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>TextureColorSpace</code></td></tr>
+<tr><td><code>alpha</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mipLevels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturecolorspace">
+<div class="symbol-head"><span class="symbol-name">TextureColorSpace</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureColorSpace = &#39;linear&#39; | &#39;srgb&#39; | &#39;hdr&#39;</div>
+</section>
+<section class="symbol-entry" id="s-texturepreview">
+<div class="symbol-head"><span class="symbol-name">texturePreview</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolContribution&lt;ResourcePreviewArgs, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">texturePreviewDescriptor</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ id: string; title: string; summary: string; realm: &quot;engine&quot;; argsSchema: ToolSchema&lt;TexturePreviewRequest&gt;; resultSchema: ToolSchema&lt;unknown&gt;; evidence: readonly (&quot;rhi-tape&quot; | &quot;profile-capture&quot; | &quot;…</div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewplugin">
+<div class="symbol-head"><span class="symbol-name">texturePreviewPlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">NativePreviewPlugin</div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewreport">
+<div class="symbol-head"><span class="symbol-name">TexturePreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePreviewReport { kind; bindingGuid; width; height; format; colorSpace; alpha; mipLevels, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39;</code></td></tr>
+<tr><td><code>bindingGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>TextureColorSpace</code></td></tr>
+<tr><td><code>alpha</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>mipLevels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>aspectRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>checkerPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>subjectNonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturepreviewrequest">
+<div class="symbol-head"><span class="symbol-name">TexturePreviewRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePreviewRequest { subject; snapshot; binding }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subject</code></td><td>yes</td><td><code>ToolSubjectRef</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>TextureBinding</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

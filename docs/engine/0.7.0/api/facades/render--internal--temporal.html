@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/internal/temporal — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/render--internal--temporal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render/internal/temporal</span></nav>
+      <h1>@forgeax/engine/render/internal/temporal</h1>
+      <p class="summary">72 public exports (game tier) — Canonical ECS render schemas and renderer boundary.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--internal--temporal.md">Copy Markdown</button>
+  <a class="pill-btn" href="render--internal--temporal.md">View .md</a>
+</div>
+      <div class="body">
+<p>Canonical ECS render schemas and renderer boundary.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/internal/temporal';</code></pre>
+<h2 id="exports">Exports (72)</h2>
+<section class="symbol-entry" id="s-addstandardscenedatapass">
+<div class="symbol-head"><span class="symbol-name">addStandardSceneDataPass</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: RenderGraphBuilder&lt;RenderPipelineFrame&gt;, target: RenderPipelineTarget, depth: RenderPipelineTarget, gpuDriven?: RenderPipelineGpuDrivenProjection, surfaces?: &quot;opaque&quot; | &quot;forward-only-opaque&quot;,…</div>
+</section>
+<section class="symbol-entry" id="s-addstandardscenesurfacedatapass">
+<div class="symbol-head"><span class="symbol-name">addStandardSceneSurfaceDataPass</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: RenderGraphBuilder&lt;RenderPipelineFrame&gt;, depth: RenderPipelineTarget, gpuDriven?: RenderPipelineGpuDrivenProjection, name?: string) =&gt; Result&lt;void, RenderGraphError&gt;</div>
+<p>Produce depth for Forward scene consumers.</p>
+</section>
+<section class="symbol-entry" id="s-aggregatetemporaldemand">
+<div class="symbol-head"><span class="symbol-name">aggregateTemporalDemand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: StandardTemporalDemandInput) =&gt; StandardTemporalDemand</div>
+<p>Aggregate all temporal consumers before any graph resource is allocated.</p>
+</section>
+<section class="symbol-entry" id="s-bindstandardscenedatatarget">
+<div class="symbol-head"><span class="symbol-name">bindStandardSceneDataTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: RenderPipelineTarget, topology: RenderPipelineTopology, schema: typeof SCENE_DATA_TEMPORAL_V1_SCHEMA | typeof SCENE_DATA_STANDARD_GBUFFER_NORMAL_V2_SCHEMA | typeof SCENE_DATA_STANDARD_SURFAC…</div>
+</section>
+<section class="symbol-entry" id="s-classifyscenedatacoverage">
+<div class="symbol-head"><span class="symbol-name">classifySceneDataCoverage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly contributors: readonly SceneDataContributor[]; readonly requiredContributorIds: readonly string[]; }) =&gt; { readonly exactContributorIds: readonly string[]; readonly reactiveContrib…</div>
+</section>
+<section class="symbol-entry" id="s-createscenedatacatalog">
+<div class="symbol-head"><span class="symbol-name">createSceneDataCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SceneDataCatalogOptions) =&gt; SceneDataCatalog</div>
+</section>
+<section class="symbol-entry" id="s-createstandardscenedatatarget">
+<div class="symbol-head"><span class="symbol-name">createStandardSceneDataTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: RenderGraphBuilder&lt;RenderPipelineFrame&gt;, extent?: RenderExtent) =&gt; Result&lt;StandardSceneDataTargets, RenderGraphError&gt;</div>
+<p>The single Standard TAA current-frame producer target.</p>
+</section>
+<section class="symbol-entry" id="s-createstandardscenesurfacedepthtarget">
+<div class="symbol-head"><span class="symbol-name">createStandardSceneSurfaceDepthTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: RenderGraphBuilder&lt;RenderPipelineFrame&gt;, size: GraphTextureDescriptor[&quot;size&quot;]) =&gt; Result&lt;RenderPipelineTarget, RenderGraphError&gt;</div>
+<p>The current-view surface depth alone, for a depth-only Forward prepass.</p>
+</section>
+<section class="symbol-entry" id="s-createtemporalcoverage">
+<div class="symbol-head"><span class="symbol-name">createTemporalCoverage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, flicker?: boolean) =&gt; TemporalCoverage</div>
+</section>
+<section class="symbol-entry" id="s-describetemporaldemand">
+<div class="symbol-head"><span class="symbol-name">describeTemporalDemand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(demand: StandardTemporalDemand) =&gt; StandardTemporalDemandDescription</div>
+</section>
+<section class="symbol-entry" id="s-isscenedatatarget">
+<div class="symbol-head"><span class="symbol-name">isSceneDataTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is SceneDataTarget</div>
+</section>
+<section class="symbol-entry" id="s-projecttemporalview">
+<div class="symbol-head"><span class="symbol-name">projectTemporalView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: TemporalViewInput) =&gt; TemporalView</div>
+</section>
+<section class="symbol-entry" id="s-registerscenedatatarget">
+<div class="symbol-head"><span class="symbol-name">registerSceneDataTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: SceneDataTarget, owner: SceneDataCatalogIdentity) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-requirestandardtemporallane">
+<div class="symbol-head"><span class="symbol-name">requireStandardTemporalLane</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly demand: StandardTemporalDemand; readonly compute: boolean; readonly storageBuffer: boolean; readonly rgba16floatRenderable: boolean; }) =&gt; Result&lt;void, SceneDataUnavailableError&gt;</div>
+<p>Standard lanes fail the build when a temporal consumer demands scene data the lane cannot produce.</p>
+</section>
+<section class="symbol-entry" id="s-scanscenedatacoverage">
+<div class="symbol-head"><span class="symbol-name">scanSceneDataCoverage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly schema: SceneDataSchemaId; readonly lane: SceneDataLane; readonly producerId: string; readonly contributorIds: readonly string[]; readonly requiredContributorIds: readonly string[]…</div>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-gbuffer-normal-v2-descriptor">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_GBUFFER_NORMAL_V2_DESCRIPTOR</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly schema: &quot;forgeax::scene-data::standard-gbuffer-normal-v2&quot;; readonly format: &quot;rg32uint&quot;; readonly sampleCount: 1; readonly extent: &quot;render-resolution&quot;; readonly space: &quot;world&quot;; rea…</div>
+<p>Complete Deferred normal/roughness/AO with explicit GBuffer coverage.</p>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-gbuffer-normal-v2-schema">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_GBUFFER_NORMAL_V2_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::scene-data::standard-gbuffer-normal-v2&quot;</div>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-surface-depth-v1-descriptor">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_SURFACE_DEPTH_V1_DESCRIPTOR</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly schema: &quot;forgeax::scene-data::standard-surface-depth-v1&quot;; readonly format: &quot;depth32float-stencil8&quot;; readonly sampleCount: 1; readonly extent: &quot;render-resolution&quot;; readonly space: …</div>
+<p>Current-view Standard device depth paired with the surface-normal schema.</p>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-surface-depth-v1-schema">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_SURFACE_DEPTH_V1_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::scene-data::standard-surface-depth-v1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-surface-normal-v1-descriptor">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_SURFACE_NORMAL_V1_DESCRIPTOR</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly schema: &quot;forgeax::scene-data::standard-surface-normal-v1&quot;; readonly format: &quot;r32uint&quot;; readonly sampleCount: 1; readonly extent: &quot;render-resolution&quot;; readonly space: &quot;world&quot;; read…</div>
+<p>Current-view Standard surface normal retained for AO and material consumers.</p>
+</section>
+<section class="symbol-entry" id="s-scene-data-standard-surface-normal-v1-schema">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_STANDARD_SURFACE_NORMAL_V1_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::scene-data::standard-surface-normal-v1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-scene-data-temporal-v1-descriptor">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_TEMPORAL_V1_DESCRIPTOR</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly schema: &quot;forgeax::scene-data::temporal-v1&quot;; readonly format: &quot;rgba16float&quot;; readonly sampleCount: 1; readonly extent: &quot;render-resolution&quot;; readonly clearValue: readonly [0, 0, -1,…</div>
+</section>
+<section class="symbol-entry" id="s-scene-data-temporal-v1-schema">
+<div class="symbol-head"><span class="symbol-name">SCENE_DATA_TEMPORAL_V1_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax::scene-data::temporal-v1&quot;</div>
+<p>The closed semantic schema namespace published by the render owner.</p>
+</section>
+<section class="symbol-entry" id="s-scenedataavailability">
+<div class="symbol-head"><span class="symbol-name">SceneDataAvailability</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataAvailability = | { readonly status: &#39;available&#39;; readonly completeness: &#39;exact&#39; | &#39;exact-with-reactive-fallback&#39;; } | { readonly status: &#39;unavailable&#39;; readonly reason: | &#39;capability-mi…</div>
+</section>
+<section class="symbol-entry" id="s-scenedatacatalog">
+<div class="symbol-head"><span class="symbol-name">SceneDataCatalog</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataCatalog { schema; generation; viewIdentity; deviceGeneration; surfaceAdmissionIdentity; planIdentity; availability; require, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>yes</td><td><code>typeof SCENE_DATA_TEMPORAL_V1_SCHEMA</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceAdmissionIdentity</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>planIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>availability</code></td><td>yes</td><td><code>SceneDataAvailability</code></td></tr>
+<tr><td><code>require</code></td><td>yes</td><td><code>(schema: Schema) =&gt; SceneDataTarget&lt;Schema&gt;</code></td></tr>
+<tr><td><code>validate</code></td><td>yes</td><td><code>(target: SceneDataTarget, generation?: number) =&gt; Result&lt;SceneDataTarget, RenderError&gt;</code></td></tr>
+<tr><td><code>availabilityFor</code></td><td>yes</td><td><code>(schema: SceneDataSchemaId) =&gt; SceneDataAvailability</code></td></tr>
+<tr><td><code>inspect</code></td><td>yes</td><td><code>(schema?: SceneDataSchemaId) =&gt; SceneDataInspection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatacatalogidentity">
+<div class="symbol-head"><span class="symbol-name">SceneDataCatalogIdentity</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataCatalogIdentity = SceneDataTargetOwnerIdentity</div>
+</section>
+<section class="symbol-entry" id="s-scenedatacatalogoptions">
+<div class="symbol-head"><span class="symbol-name">SceneDataCatalogOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataCatalogOptions { featureIdentity; viewIdentity?; deviceGeneration?; generation; planIdentity; lane?; rgba16floatRenderable; producerPresent?, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>featureIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>planIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>lane</code></td><td>no</td><td><code>SceneDataLane</code></td></tr>
+<tr><td><code>rgba16floatRenderable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>producerPresent</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>coverageComplete</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>recovering</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>reactiveFallback</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>missingContributorIds</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>surfaceAdmission</code></td><td>no</td><td><code>StandardSceneSurfaceAdmission</code></td></tr>
+<tr><td><code>surfaceAdmissionRevision</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatacontributor">
+<div class="symbol-head"><span class="symbol-name">SceneDataContributor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataContributor { id; kind }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>SceneDataContributorKind</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatacontributorkind">
+<div class="symbol-head"><span class="symbol-name">SceneDataContributorKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataContributorKind = &#39;exact&#39; | &#39;reactive&#39;</div>
+</section>
+<section class="symbol-entry" id="s-scenedatacoverage">
+<div class="symbol-head"><span class="symbol-name">SceneDataCoverage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataCoverage { schema; lane; producerId; complete; contributorIds; exactContributorIds; reactiveContributorIds; missingContributorIds, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>yes</td><td><code>SceneDataSchemaId</code></td></tr>
+<tr><td><code>lane</code></td><td>yes</td><td><code>SceneDataLane</code></td></tr>
+<tr><td><code>producerId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>complete</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>contributorIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>exactContributorIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>reactiveContributorIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>missingContributorIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>omittedMissingContributorCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatainspection">
+<div class="symbol-head"><span class="symbol-name">SceneDataInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataInspection { schema; status; generation; planIdentity; viewIdentity; lane; completeness?; reason?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>yes</td><td><code>SceneDataSchemaId</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>SceneDataAvailability[&#39;status&#39;]</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>planIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>lane</code></td><td>yes</td><td><code>SceneDataLane</code></td></tr>
+<tr><td><code>completeness</code></td><td>no</td><td><code>&#39;exact&#39; | &#39;exact-with-reactive-fallback&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>no</td><td><code>Exclude&lt;SceneDataAvailability, { status: &#39;available&#39; }&gt;[&#39;reason&#39;]</code></td></tr>
+<tr><td><code>missingContributorIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>omittedMissingContributorCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatalane">
+<div class="symbol-head"><span class="symbol-name">SceneDataLane</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataLane = &#39;direct&#39; | &#39;clustered&#39; | &#39;cpu-webgl2&#39;</div>
+</section>
+<section class="symbol-entry" id="s-scenedataschemaid">
+<div class="symbol-head"><span class="symbol-name">SceneDataSchemaId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataSchemaId = | typeof SCENE_DATA_TEMPORAL_V1_SCHEMA | typeof SCENE_DATA_STANDARD_GBUFFER_NORMAL_V2_SCHEMA | typeof SCENE_DATA_STANDARD_SURFACE_NORMAL_V1_SCHEMA | typeof SCENE_DATA_STANDAR…</div>
+</section>
+<section class="symbol-entry" id="s-scenedatastandardgbuffernormalv2descriptor">
+<div class="symbol-head"><span class="symbol-name">SceneDataStandardGBufferNormalV2Descriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataStandardGBufferNormalV2Descriptor = typeof SCENE_DATA_STANDARD_GBUFFER_NORMAL_V2_DESCRIPTOR</div>
+</section>
+<section class="symbol-entry" id="s-scenedatastandardsurfacedepthv1descriptor">
+<div class="symbol-head"><span class="symbol-name">SceneDataStandardSurfaceDepthV1Descriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataStandardSurfaceDepthV1Descriptor = typeof SCENE_DATA_STANDARD_SURFACE_DEPTH_V1_DESCRIPTOR</div>
+</section>
+<section class="symbol-entry" id="s-scenedatastandardsurfacenormalv1descriptor">
+<div class="symbol-head"><span class="symbol-name">SceneDataStandardSurfaceNormalV1Descriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataStandardSurfaceNormalV1Descriptor = typeof SCENE_DATA_STANDARD_SURFACE_NORMAL_V1_DESCRIPTOR</div>
+</section>
+<section class="symbol-entry" id="s-scenedatasurfacebinding">
+<div class="symbol-head"><span class="symbol-name">SceneDataSurfaceBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataSurfaceBinding { schema; owners }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>yes</td><td><code>SceneDataSchemaId</code></td></tr>
+<tr><td><code>owners</code></td><td>yes</td><td><code>readonly SceneDataTargetOwnerIdentity[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatatarget">
+<div class="symbol-head"><span class="symbol-name">SceneDataTarget</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataTarget = Schema extends SceneDataSchemaId ? SceneDataTargetBase&lt;Schema&gt; &amp; DescriptorTargetFields&lt;SceneDataDescriptorMap[Schema]&gt; : never</div>
+<p>Opaque, sampled-read-only semantic data token.</p>
+</section>
+<section class="symbol-entry" id="s-scenedatatargetowner">
+<div class="symbol-head"><span class="symbol-name">sceneDataTargetOwner</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: SceneDataTarget) =&gt; SceneDataCatalogIdentity | undefined</div>
+</section>
+<section class="symbol-entry" id="s-scenedatatargetowneridentity">
+<div class="symbol-head"><span class="symbol-name">SceneDataTargetOwnerIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneDataTargetOwnerIdentity { featureIdentity; viewIdentity; planIdentity; generation; deviceGeneration; surfaceAdmissionIdentity?; surfaceAdmissionRevision? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>featureIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>planIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceAdmissionIdentity</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceAdmissionRevision</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenedatatemporalv1descriptor">
+<div class="symbol-head"><span class="symbol-name">SceneDataTemporalV1Descriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneDataTemporalV1Descriptor = typeof SCENE_DATA_TEMPORAL_V1_DESCRIPTOR</div>
+</section>
+<section class="symbol-entry" id="s-scenedatatokenmismatch">
+<div class="symbol-head"><span class="symbol-name">sceneDataTokenMismatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(operation: string, reason: &quot;foreign-feature&quot; | &quot;foreign-view&quot; | &quot;foreign-kind&quot; | &quot;generation-mismatch&quot; | &quot;device-generation-mismatch&quot; | &quot;layout-mismatch&quot;, owner: SceneDataCatalogIdentity, target: Pa…</div>
+</section>
+<section class="symbol-entry" id="s-snapshotsubmittedtemporalview">
+<div class="symbol-head"><span class="symbol-name">snapshotSubmittedTemporalView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: TemporalView) =&gt; SubmittedTemporalView</div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatacontributorprogramfact">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataContributorProgramFact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardSceneDataContributorProgramFact { pass; authoredModule; authoredShaderId; selectedProgramKey; registryLookupKey; fragmentEntryPoints; publicationIdentity; program }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>authoredModule</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>authoredShaderId</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>selectedProgramKey</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>registryLookupKey</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>fragmentEntryPoints</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>publicationIdentity</code></td><td>yes</td><td><code>| { readonly materialGuid: string; readonly publicationGeneration: number; readonly specializationK…</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>| { readonly context: MaterialCookProgramContext; readonly address: MaterialProgramAddress; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatacontributorrejectedfield">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataContributorRejectedField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSceneDataContributorRejectedField = | &#39;material-snapshot&#39; | &#39;selected-pass&#39; | &#39;authored-shader-id&#39; | &#39;geometry&#39; | &#39;deformation&#39; | &#39;fragment-entry-point&#39;</div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatacontributorrejectionreason">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataContributorRejectionReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSceneDataContributorRejectionReason = | &#39;material-snapshot-missing&#39; | &#39;selected-pass-missing&#39; | &#39;authored-program-not-standard-pbr&#39; | &#39;unsupported-geometry&#39; | &#39;unsupported-deformation&#39; |…</div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatacontributortuple">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataContributorTuple</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSceneDataContributorTuple = readonly [ entityKey: number, materialHandle: number, passIndex: number, ]</div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatamissingcontributor">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataMissingContributor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardSceneDataMissingContributor { id; sourceTuple; reason; rejectedField; dispatchProgramKey; authoredModule; authoredShaderId; canonicalStandardPbr, … (+12) }</div>
+<p>Bounded facts explaining why one required view contribution was rejected.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceTuple</code></td><td>yes</td><td><code>StandardSceneDataContributorTuple | undefined</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>StandardSceneDataContributorRejectionReason</code></td></tr>
+<tr><td><code>rejectedField</code></td><td>yes</td><td><code>StandardSceneDataContributorRejectedField</code></td></tr>
+<tr><td><code>dispatchProgramKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>authoredModule</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>authoredShaderId</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>canonicalStandardPbr</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>materialContextGeometry</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>deformation</code></td><td>yes</td><td><code>&#39;rigid&#39; | &#39;skin&#39; | &#39;morph&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>morphWeightsPresent</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>skinBindingPresent</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>selectedPass</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>expectedFragmentEntry</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>publishedFragmentEntries</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>registryLookupKey</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>publicationIdentity</code></td><td>yes</td><td><code>StandardSceneDataContributorProgramFact[&#39;publicationIdentity&#39;]</code></td></tr>
+<tr><td><code>selectedProgram</code></td><td>yes</td><td><code>StandardSceneDataContributorProgramFact[&#39;program&#39;]</code></td></tr>
+<tr><td><code>programCandidates</code></td><td>yes</td><td><code>readonly StandardSceneDataContributorProgramFact[]</code></td></tr>
+<tr><td><code>omittedProgramCandidateCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardscenedatatargets">
+<div class="symbol-head"><span class="symbol-name">StandardSceneDataTargets</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardSceneDataTargets { temporal }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>temporal</code></td><td>yes</td><td><code>RenderPipelineTarget</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardscenesurfaceadmission">
+<div class="symbol-head"><span class="symbol-name">StandardSceneSurfaceAdmission</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSceneSurfaceAdmission = StandardSceneSurfaceAdmissionBase &amp; ( | { readonly renderPath: &#39;forward&#39; | &#39;deferred&#39;; readonly status: &#39;available&#39;; readonly producer: StandardSceneSurfaceProduc…</div>
+</section>
+<section class="symbol-entry" id="s-standardscenesurfaceproducer">
+<div class="symbol-head"><span class="symbol-name">StandardSceneSurfaceProducer</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardSceneSurfaceProducer = | &#39;clear-background&#39; | &#39;standard-forward-surface-pass&#39; | &#39;standard-deferred-gbuffer&#39;</div>
+</section>
+<section class="symbol-entry" id="s-standardscenetemporaldemand">
+<div class="symbol-head"><span class="symbol-name">standardSceneTemporalDemand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(camera: Pick&lt;CameraSnapshot, &quot;antialias&quot; | &quot;motionBlur&quot;&gt; | undefined, sceneConsumer?: boolean) =&gt; boolean</div>
+<p>Scene history and the motion producer must agree on every temporal consumer.</p>
+</section>
+<section class="symbol-entry" id="s-standardtemporaldemand">
+<div class="symbol-head"><span class="symbol-name">StandardTemporalDemand</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardTemporalDemand { consumerIds; targetCount; producerPassCount; historyCount }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>consumerIds</code></td><td>yes</td><td><code>readonly ( | &#39;taa&#39; | &#39;motion-blur&#39; | &#39;ssr&#39; | &#39;gtao&#39; | &#39;visible-surface&#39; | &#39;diffuse-gi&#39; )[]</code></td></tr>
+<tr><td><code>targetCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>producerPassCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>historyCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardtemporaldemanddescription">
+<div class="symbol-head"><span class="symbol-name">StandardTemporalDemandDescription</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardTemporalDemandDescription { consumerCount; targetCount; producerPassCount; historyCount; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>consumerCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>targetCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>producerPassCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>historyCount</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>0 | 1</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardtemporaldemandinput">
+<div class="symbol-head"><span class="symbol-name">StandardTemporalDemandInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StandardTemporalDemandInput { taa; motionBlur; ssr?; gtao?; visibleSurface?; diffuseGi? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>taa</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>motionBlur</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>ssr</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>gtao</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>visibleSurface</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>diffuseGi</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-standardtemporallane">
+<div class="symbol-head"><span class="symbol-name">StandardTemporalLane</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardTemporalLane = &#39;direct&#39; | &#39;clustered&#39; | &#39;cpu-webgl2&#39; | &#39;rhi-null&#39;</div>
+</section>
+<section class="symbol-entry" id="s-standardtemporallaneadmission">
+<div class="symbol-head"><span class="symbol-name">standardTemporalLaneAdmission</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly lane: StandardTemporalLane; readonly demand: StandardTemporalDemand; readonly capabilities: { readonly compute: boolean; readonly storageBuffer: boolean; readonly rgba16floatRender…</div>
+</section>
+<section class="symbol-entry" id="s-standardtemporallaneadmission">
+<div class="symbol-head"><span class="symbol-name">StandardTemporalLaneAdmission</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardTemporalLaneAdmission = | { readonly status: &#39;available&#39;; readonly schema: typeof SCENE_DATA_TEMPORAL_V1_SCHEMA; readonly producerId: &#39;forgeax::standard::scene-data&#39;; readonly structural…</div>
+</section>
+<section class="symbol-entry" id="s-standardtemporalpostorder">
+<div class="symbol-head"><span class="symbol-name">standardTemporalPostOrder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly taa: boolean; readonly motionBlur: boolean; readonly bloom: boolean; }) =&gt; readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-submittedtemporalview">
+<div class="symbol-head"><span class="symbol-name">SubmittedTemporalView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SubmittedTemporalView { viewId; historyVersion; jitterUv; unjitteredViewProjection }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>historyVersion</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>jitterUv</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>unjitteredViewProjection</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-taa-flicker-history-bytes-per-pixel">
+<div class="symbol-head"><span class="symbol-name">TAA_FLICKER_HISTORY_BYTES_PER_PIXEL</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+</section>
+<section class="symbol-entry" id="s-temporal-history-bytes-per-pixel">
+<div class="symbol-head"><span class="symbol-name">TEMPORAL_HISTORY_BYTES_PER_PIXEL</span><span class="badge">const</span></div>
+<div class="symbol-sig">34</div>
+<p>Two ping-pong sets of rgba16float color (8) + rgba16float temporal (8) + r8unorm stability (1) = 2 * 17 bytes per pixel; TAA adds the rgba8unorm flickering history (2 * 4).</p>
+</section>
+<section class="symbol-entry" id="s-temporal-taau-dependency-status">
+<div class="symbol-head"><span class="symbol-name">TEMPORAL_TAAU_DEPENDENCY_STATUS</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;available&quot;</div>
+<p>TAAU shares the temporal view owner; its internal dimensions are optional.</p>
+</section>
+<section class="symbol-entry" id="s-temporalcoverage">
+<div class="symbol-head"><span class="symbol-name">TemporalCoverage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TemporalCoverage { width; height; bytes; fullScreen }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fullScreen</code></td><td>yes</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-temporalframecoordinator">
+<div class="symbol-head"><span class="symbol-name">TemporalFrameCoordinator</span><span class="badge">class</span></div>
+<div class="symbol-sig">class TemporalFrameCoordinator { begin(), commit(), abort(), run(), inspect(), prepareTemporalView(), reset() }</div>
+<p>Renderer-owned temporal transaction.</p>
+</section>
+<section class="symbol-entry" id="s-temporaljittersample">
+<div class="symbol-head"><span class="symbol-name">temporalJitterSample</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sampleIndex: number) =&gt; Jitter</div>
+<p>Subpixel offset of one temporal sample, `Halton(i + 1, 2|3) - 0.5` in input pixels.</p>
+</section>
+<section class="symbol-entry" id="s-temporaljittersamplecount">
+<div class="symbol-head"><span class="symbol-name">temporalJitterSampleCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mode: &quot;taa&quot; | &quot;tsr&quot;, resolutionFraction: number) =&gt; number</div>
+<p>Temporal sequence length, following UE 5.8.1 SceneVisibility.cpp:5252-5296 with r.TemporalAASamples=8 and r.TemporalAAScaleSamples=1: scale by the inverse squared resolution fraction so every output p</p>
+</section>
+<section class="symbol-entry" id="s-temporalmaterialtexturemipbias">
+<div class="symbol-head"><span class="symbol-name">temporalMaterialTextureMipBias</span><span class="badge">function</span></div>
+<div class="symbol-sig">(resolutionFraction: number) =&gt; number</div>
+<p>Automatic view material texture mip bias, following UE 5.8.1 SceneVisibility.cpp:5336-5351 with r.ViewTextureMipBias.Offset=-0.3, .Min=-2 and .Quantization=1024.</p>
+</section>
+<section class="symbol-entry" id="s-temporalview">
+<div class="symbol-head"><span class="symbol-name">TemporalView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TemporalView { viewId; historyVersion; temporalFrameIndex; historyValid; resetReason; currentJitterUv; internalWidth; internalHeight, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>historyVersion</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>temporalFrameIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>historyValid</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>resetReason</code></td><td>yes</td><td><code>TemporalViewResetReason | undefined</code></td></tr>
+<tr><td><code>currentJitterUv</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>internalWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>internalHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>previousJitterUv</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>currentJitteredViewProjection</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>currentUnjitteredViewProjection</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>previousUnjitteredViewProjection</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-temporalviewid">
+<div class="symbol-head"><span class="symbol-name">temporalViewId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entityKey: number) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-temporalviewinput">
+<div class="symbol-head"><span class="symbol-name">TemporalViewInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TemporalViewInput { camera; temporalFrameIndex; surfaceWidth; surfaceHeight; internalWidth?; internalHeight?; lastSubmitted? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>camera</code></td><td>yes</td><td><code>CameraSnapshot</code></td></tr>
+<tr><td><code>temporalFrameIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>internalWidth</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>internalHeight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lastSubmitted</code></td><td>no</td><td><code>SubmittedTemporalView</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-temporalviewresetreason">
+<div class="symbol-head"><span class="symbol-name">TemporalViewResetReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TemporalViewResetReason = | &#39;first-frame&#39; | &#39;camera-switch&#39; | &#39;history-version-changed&#39; | &#39;projection-kind-changed&#39; | &#39;projection-range-changed&#39;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

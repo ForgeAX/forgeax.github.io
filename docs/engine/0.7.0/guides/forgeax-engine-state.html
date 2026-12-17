@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-state — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-state.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-state</span></nav>
+      <h1>forgeax-engine-state</h1>
+      <p class="summary">ForgeAX typed state transitions and state-scoped ECS lifetimes. Use when defining game modes, switching levels, gating systems, or spawning and removing state-owned entities.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-state.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-state.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<blockquote><p>Single-world typed-state machine: <code>defineState</code> + <code>setNextState</code> + state-scoped entity lifecycle (<code>despawnOnExit</code>/<code>despawnOnEnter</code>) + <code>OnEnter</code>/<code>OnExit</code> user schedule labels. It consumes existing component, resource, Query, and despawn primitives. Aggregates <code>@forgeax/engine-state</code>.</p></blockquote>
+<h2 id="mental-model">Mental model</h2>
+<p>A state machine is a module-level <code>StateToken</code> (branded type created by <code>defineState</code>) plus per-token Resources in the ECS <code>World</code>. You define states at module level with an <code>as const</code> variant tuple, request transitions via <code>setNextState(world, token, variant)</code>, and read current/previous state via <code>getState</code>/<code>getPreviousState</code>. Entities can be scoped to state variants with <code>despawnOnExit</code>/<code>despawnOnEnter</code> -- they are auto-despawned when the state leaves or enters a variant. <code>OnEnter</code>/<code>OnExit</code> return dispatch labels for registering transition callbacks.</p>
+<p>The <code>transitionStatesSystem</code> runs every frame (registered by <code>registerStatesPlugin</code>, which <code>createApp</code> calls automatically). It reads <code>NextState</code> Resource, flips <code>State</code>, despawns scoped entities, dispatches callbacks, then clears <code>NextState</code>.</p>
+<h2 id="core-api-quick-reference">Core API quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Shape</th><th>Purpose</th></tr></thead><tbody><tr><td><code>defineState(name, variants as const)</code></td><td><code>=&gt; StateToken&lt;N, V&gt;</code></td><td>Define a typed state machine at module level; <code>as const</code> enables compile-time variant narrowing</td></tr><tr><td><code>StateToken</code></td><td>branded interface</td><td>Holds <code>name</code>, <code>variants</code>, <code>nameToIdx</code> (Map), <code>defaultValue</code> (<code>variants[0]</code>)</td></tr><tr><td><code>setNextState(world, token, variant)</code></td><td><code>=&gt; Result&lt;void, StateError&gt;</code></td><td>Request a state transition for next frame</td></tr><tr><td><code>setNextStateForce(world, token, variant)</code></td><td><code>=&gt; Result&lt;void, StateError&gt;</code></td><td>Like <code>setNextState</code> but with <code>force=true</code> (re-fires even same-state)</td></tr><tr><td><code>getState(world, token)</code></td><td><code>=&gt; Result&lt;string, StateError&gt;</code></td><td>Read the current state variant string</td></tr><tr><td><code>getPreviousState(world, token)</code></td><td><code>=&gt; Result&lt;string, StateError&gt;</code></td><td>Read the previous-frame state variant string</td></tr><tr><td><code>inState(token, variant)</code></td><td><code>=&gt; (world: World) =&gt; boolean</code></td><td>Factory returning a run-condition predicate; true when the state machine is in the given variant</td></tr><tr><td><code>registerStatesPlugin(world)</code></td><td><code>=&gt; () =&gt; void</code></td><td>Idempotent: inserts per-token Resources + registers <code>transitionStates</code> system; called automatically by <code>createApp</code></td></tr><tr><td><code>despawnOnExit(world, entity, token, variant)</code></td><td><code>=&gt; void</code> (throws on duplicate)</td><td>Mark entity to be despawned when <code>token</code> leaves <code>variant</code></td></tr><tr><td><code>despawnOnEnter(world, entity, token, variant)</code></td><td><code>=&gt; void</code> (throws on duplicate)</td><td>Mark entity to be despawned when <code>token</code> enters <code>variant</code></td></tr><tr><td><code>OnEnter(token, variant)</code></td><td><code>=&gt; string</code></td><td>Returns a dispatch label string for registering enter callbacks</td></tr><tr><td><code>OnExit(token, variant)</code></td><td><code>=&gt; string</code></td><td>Returns a dispatch label string for registering exit callbacks</td></tr><tr><td><code>addOnEnter(token, variant, fn)</code></td><td><code>=&gt; UnsubscribeHandle</code></td><td>Register a callback to fire when entering <code>variant</code></td></tr><tr><td><code>addOnExit(token, variant, fn)</code></td><td><code>=&gt; UnsubscribeHandle</code></td><td>Register a callback to fire when leaving <code>variant</code></td></tr><tr><td><code>StateError</code></td><td>structured error</td><td><code>.code</code> (4-member closed union) / <code>.expected</code> / <code>.hint</code> / <code>.detail</code></td></tr><tr><td><code>forgeax dev eval</code></td><td>Unified live command</td><td>query state tokens in the current World</td></tr></tbody></table></div>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>StateErrorCode</code> is a 4-member closed union: <code>&#39;state-already-defined&#39;</code> | <code>&#39;state-not-registered&#39;</code> | <code>&#39;invalid-variant&#39;</code> | <code>&#39;state-default-required&#39;</code>. SSOT at <code>packages/state/src/errors.ts</code> -- read it there.</p></div>
+<h2 id="transition-pipeline-per-token-per-frame">Transition pipeline (per-token, per-frame)</h2>
+<pre><code class="language-mermaid">flowchart TD
+    NS[&quot;Read NextState Resource&quot;] --&gt;|undefined| SKIP[&quot;continue (zero-cost skip)&quot;]
+    NS --&gt;|defined| SAME{&quot;prev === next &amp;&amp; !force?&quot;}
+    SAME --&gt;|yes| CLEAR[&quot;clear NextState, continue&quot;]
+    SAME --&gt;|no| FLIP[&quot;Write PreviousState = prev&lt;br/&gt;Write State = next&quot;]
+    FLIP --&gt; EXIT[&quot;Despawn exit-scoped entities&lt;br/&gt;(mode=0, value=prev)&quot;]
+    EXIT --&gt; ONEXIT[&quot;Dispatch OnExit callbacks&lt;br/&gt;(errors bubble to schedule)&quot;]
+    ONEXIT --&gt; ENTER[&quot;Despawn enter-scoped entities&lt;br/&gt;(mode=1, value=next)&quot;]
+    ENTER --&gt; ONENTER[&quot;Dispatch OnEnter callbacks&lt;br/&gt;(errors bubble to schedule)&quot;]
+    ONENTER --&gt; CLEAR2[&quot;Clear NextState = undefined&quot;]</code></pre>
+<h2 id="idiom-code-skeleton">Idiom code skeleton</h2>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine-app/browser&#39;;
+import { Update } from &#39;@forgeax/engine-ecs&#39;;
+import { defineState, setNextState, getState, despawnOnExit, OnEnter, addOnEnter, inState } from &#39;@forgeax/engine-state&#39;;
+import { createPrimitiveMesh } from &#39;@forgeax/engine-geometry&#39;;
+import { defineSystem, Transform, MeshFilter, MeshRenderer, Camera, DirectionalLight } from &#39;@forgeax/engine-runtime&#39;;
+
+// 1) Define state machines at module level
+export const LevelId = defineState(&#39;LevelId&#39;, [&#39;main-menu&#39;, &#39;tutorial&#39;, &#39;street-a&#39;] as const);
+export const GamePhase = defineState(&#39;GamePhase&#39;, [&#39;loading&#39;, &#39;playing&#39;, &#39;paused&#39;] as const);
+// LevelId.variants           -&gt; readonly [&#39;main-menu&#39;, &#39;tutorial&#39;, &#39;street-a&#39;]
+// LevelId.defaultValue       -&gt; &#39;main-menu&#39;
+// LevelId.nameToIdx.get(&#39;tutorial&#39;) -&gt; 1
+
+const res = await createApp(canvas);
+// registerStatesPlugin is called automatically by createApp
+const { world, assets } = res.unwrap();
+const cube = assets.create(createPrimitiveMesh(&#39;cube&#39;).unwrap()).unwrap();
+
+// 2) Spawn level-scoped entities
+function spawnTutorial(world: World): void {
+  const e = world.spawn(
+    { component: Transform, data: { pos: [0, 0, 0] } },
+    { component: MeshFilter, data: { assetHandle: cube } },
+  ).unwrap();
+  despawnOnExit(world, e, LevelId, &#39;tutorial&#39;);
+}
+
+// 3) Request transitions
+setNextState(world, LevelId, &#39;tutorial&#39;);
+// Next frame: transitionStatesSystem flips LevelId -&gt; &#39;tutorial&#39;
+
+// 4) Read current state
+const current = getState(world, LevelId);
+if (current.ok) console.log(&#39;Current level:&#39;, current.value);
+
+// 5) Register transition callbacks
+addOnEnter(LevelId, &#39;tutorial&#39;, (w) =&gt; {
+  spawnTutorial(w);
+  console.log(&#39;Entered tutorial level&#39;);
+});
+
+// 6) Force re-trigger (e.g. restart level)
+setNextStateForce(world, LevelId, &#39;tutorial&#39;);
+// Even though already &#39;tutorial&#39;, force=true re-fires OnExit/OnEnter + scoped despawn
+
+// 7) Gate a system to run only in &#39;Playing&#39; state
+const GameplaySystem = defineSystem({
+  name: &#39;gameplay&#39;,
+  queries: [{ with: [Transform] }],
+  runIf: inState(GamePhase, &#39;Playing&#39;),
+  fn: (world, queryResults, commands) =&gt; {
+    // Only runs when GamePhase === &#39;Playing&#39;
+  },
+});
+world.addSystem(Update, GameplaySystem);</code></pre>
+<h2 id="instate-condition-factory-system-gating-by-game-state">inState condition factory (system gating by game state)</h2>
+<p><code>inState(token, variant)</code> returns a <code>(world: World) =&gt; boolean</code> predicate suitable for <code>SystemDescriptor.runIf</code>. The predicate reads the state token&#39;s current value from the World resource store each frame and returns <code>true</code> when the state matches the given variant.</p>
+<pre><code class="language-ts">import { defineSystem } from &#39;@forgeax/engine-ecs&#39;;
+import { inState, defineState } from &#39;@forgeax/engine-state&#39;;
+
+const GameState = defineState(&#39;GameState&#39;, [&#39;Menu&#39;, &#39;Playing&#39;, &#39;Paused&#39;] as const);
+
+// System runs only when GameState === &#39;Playing&#39;
+const Gameplay = defineSystem({
+  name: &#39;gameplay&#39;,
+  queries: [{ with: [Transform] }],
+  runIf: inState(GameState, &#39;Playing&#39;),
+  fn: (world, queryResults, commands) =&gt; {
+    // frame logic -- runs only in Playing state
+  },
+});</code></pre>
+<p><strong>Behavior</strong>:</p>
+<ul><li>State matches variant: predicate returns <code>true</code>, system runs normally.</li><li>State does not match: predicate returns <code>false</code>, system is silently skipped (no query execution, no fn call).</li><li>State not activated (resource not yet inserted): predicate returns <code>false</code> -- safe to use before <code>registerStatesPlugin</code>.</li></ul>
+<p><strong>Implementation</strong>: <code>inState</code> reuses <code>stateResourceKey(token)</code> (from <code>packages/state/src/resources.ts</code>) to derive the per-token Resource key, then reads the current state index via <code>world.getResource(key)</code> and compares against <code>token.nameToIdx.get(variant)</code>. Zero new primitives -- consumes ECS Resource CRUD only.</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>inState</code> is the condition factory. Compose additional predicates in the calling system; the state package does not provide boolean combinators.</p></div>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul><li><strong>Plugin disposal with scoped entities</strong> -- the disposer removes scheduling and resources, then releases component leases. A live entity or system can reject release with <code>component-in-use</code>. Remove the reported users and retry the same disposer before reinstalling; the rejected lease remains owned.</li></ul>
+<ul><li><strong><code>setNextState</code> before <code>registerStatesPlugin</code></strong> -- returns <code>StateError { code: &#39;state-not-registered&#39; }</code>. <code>createApp</code> auto-registers; manual <code>createRenderer</code> users must call <code>registerStatesPlugin(world)</code> before any state operation.</li><li><strong>Duplicate <code>despawnOnExit</code> on same entity + token</strong> -- throws <code>ComponentAlreadyPresentError</code> (ECS default exclusive=false fail-fast). One entity can only carry one <code>__scopedTo__&lt;tokenName&gt;</code> component.</li><li><strong><code>force</code> flag</strong> -- <code>setNextStateForce</code> skips the &quot;same-state no-op&quot; guard. Use for restart semantics (re-fire <code>OnExit</code> + <code>OnEnter</code> + scoped despawn for the same variant).</li><li><strong>Transition is next-frame</strong> -- <code>setNextState</code> writes <code>NextState</code> Resource; transition happens when <code>transitionStatesSystem</code> runs (after <code>input-frame-start-scan</code>, before <code>propagateTransforms</code>). <code>getState</code> won&#39;t see the new value until the next frame.</li><li><strong>Callback ordering</strong> -- <code>OnEnter</code>/<code>OnExit</code> callbacks fire inside <code>transitionStatesSystem</code>, after scoped entity despawn for the old state but before despawn for the new state. Callbacks receive the <code>World</code> and can spawn/query freely.</li><li><strong>Callback errors bubble</strong> -- callbacks are <em>not</em> wrapped in try-catch. A throwing callback aborts the transition system and propagates to the ECS schedule; the <code>State</code> flip has already committed (no rollback) and later tokens skip that frame. Validate inside callbacks and return rather than throw.</li><li><strong><code>inState</code> before <code>registerStatesPlugin</code></strong> -- safe: the predicate returns <code>false</code> (state not activated). The system is skipped silently until the state resource is inserted. No throw, no error.</li></ul>
+<h2 id="deeper">Deeper</h2>
+<ul><li><code>StateToken</code> branded type + <code>as const</code> compile-time narrowing: source <code>packages/state/src/define-state.ts</code></li><li><code>StateErrorCode</code> 4-member closed union + discriminated detail: source <code>packages/state/src/errors.ts</code> (SSOT)</li><li><code>transitionStatesSystem</code> 8-step pipeline: source <code>packages/state/src/transition-system.ts</code></li><li><code>inState</code> condition factory (predicate closure, resource key derivation): source <code>packages/state/src/conditions.ts</code></li><li><code>registerStatesPlugin</code> auto-wire in <code>createApp</code>: source <code>packages/app/src/create-app.ts</code></li><li>Live state inspection: <code>forgeax dev eval</code>; the command executes in the current World realm.</li><li>Zero-intrusion design (consumes ECS primitives only): see <a href="./forgeax-engine-ecs.html"><code>forgeax-engine-ecs</code></a></li><li>App bootstrap + <code>createApp</code> auto-register: see <a href="./forgeax-engine-app.html"><code>forgeax-engine-app</code></a></li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

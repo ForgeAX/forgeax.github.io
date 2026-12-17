@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/audio-webaudio — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/audio-webaudio.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>audio-webaudio</span></nav>
+      <h1>@forgeax/engine/audio-webaudio</h1>
+      <p class="summary">12 public exports (game tier) — Host-owned ForgeAX Web Audio consumer: decode cache, pending playback, AudioContext, buses, source nodes, and cleanup.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="audio-webaudio.md">Copy Markdown</button>
+  <a class="pill-btn" href="audio-webaudio.md">View .md</a>
+</div>
+      <div class="body">
+<p>Host-owned ForgeAX Web Audio consumer: decode cache, pending playback, AudioContext, buses, source nodes, and cleanup.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/audio-webaudio';</code></pre>
+<h2 id="exports">Exports (12)</h2>
+<section class="symbol-entry" id="s-audio-engine-resource-key">
+<div class="symbol-head"><span class="symbol-name">AUDIO_ENGINE_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;AudioBackend&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audiobackend">
+<div class="symbol-head"><span class="symbol-name">AudioBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioBackend { prepareClips?; music; setAcousticRoutes; setAcousticEnvironment; reportError; play; stop; setVolume, … (+16) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepareClips</code></td><td>no</td><td><code>(requestId: string, assets: AssetReferenceOwner, clips: readonly AssetHandle&lt;&#39;au…) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>music</code></td><td>yes</td><td><code>(command: MusicCommand) =&gt; void</code></td></tr>
+<tr><td><code>setAcousticRoutes</code></td><td>yes</td><td><code>(entityId: number, routes: AcousticRoutes) =&gt; void</code></td></tr>
+<tr><td><code>setAcousticEnvironment</code></td><td>yes</td><td><code>(environment: readonly AcousticEnvironment[]) =&gt; void</code></td></tr>
+<tr><td><code>reportError</code></td><td>yes</td><td><code>(error: AudioError) =&gt; void</code></td></tr>
+<tr><td><code>play</code></td><td>yes</td><td><code>(entityId: number, assets: AssetReferenceOwner, clip: AssetHandle&lt;&#39;audio&#39;&gt;, opts…) =&gt; void</code></td></tr>
+<tr><td><code>stop</code></td><td>yes</td><td><code>(entityId: number) =&gt; void</code></td></tr>
+<tr><td><code>setVolume</code></td><td>yes</td><td><code>(entityId: number, volume: number) =&gt; void</code></td></tr>
+<tr><td><code>setGlobalPlaybackRate</code></td><td>yes</td><td><code>(scale: number) =&gt; void</code></td></tr>
+<tr><td><code>setPlaybackRate</code></td><td>yes</td><td><code>(entityId: number, playbackRate: number) =&gt; void</code></td></tr>
+<tr><td><code>setPaused</code></td><td>yes</td><td><code>(entityId: number, paused: boolean) =&gt; void</code></td></tr>
+<tr><td><code>seek</code></td><td>yes</td><td><code>(entityId: number, position: number) =&gt; void</code></td></tr>
+<tr><td><code>configureBuses</code></td><td>yes</td><td><code>(buses: readonly AudioBus[]) =&gt; void</code></td></tr>
+<tr><td><code>setBus</code></td><td>yes</td><td><code>(entityId: number, bus: BusName) =&gt; void</code></td></tr>
+<tr><td><code>setBusWet</code></td><td>yes</td><td><code>(bus: BusName, wet: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusLowPass</code></td><td>yes</td><td><code>(bus: BusName, owner: string, filter: { readonly cutoffHz: number; readonly q: n…) =&gt; void</code></td></tr>
+<tr><td><code>setBusSendGain</code></td><td>yes</td><td><code>(bus: BusName, target: BusName, gain: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusVolume</code></td><td>yes</td><td><code>(busName: BusName, volume: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusMute</code></td><td>yes</td><td><code>(busName: BusName, muted: boolean) =&gt; void</code></td></tr>
+<tr><td><code>setSourcePose</code></td><td>yes</td><td><code>(entityId: number, pose: AudioSourcePose) =&gt; void</code></td></tr>
+<tr><td><code>setListenerPose</code></td><td>yes</td><td><code>(pose: AudioListenerPose) =&gt; void</code></td></tr>
+<tr><td><code>getState</code></td><td>yes</td><td><code>() =&gt; AudioState</code></td></tr>
+<tr><td><code>getActiveSourceCount</code></td><td>yes</td><td><code>() =&gt; number | null</code></td></tr>
+<tr><td><code>destroy</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiolistenersyncsystem">
+<div class="symbol-head"><span class="symbol-name">audioListenerSyncSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: AudioContext, worldMatrix: Float32Array) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-audiooutputdevice">
+<div class="symbol-head"><span class="symbol-name">AudioOutputDevice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioOutputDevice { id; label }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiostreamstate">
+<div class="symbol-head"><span class="symbol-name">AudioStreamState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioStreamState { status; position; pendingSeek; underruns; encodedBytes; pcmBytes; pendingBytes; pendingReads, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;buffering&#39; | &#39;playing&#39; | &#39;paused&#39; | &#39;ended&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>position</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingSeek</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>underruns</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>encodedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pcmBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pendingReads</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>AudioError | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createhostaudioconsumer">
+<div class="symbol-head"><span class="symbol-name">createHostAudioConsumer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(engine?: WebAudioEngine, options?: HostAudioConsumerOptions) =&gt; HostAudioConsumer</div>
+</section>
+<section class="symbol-entry" id="s-createwebaudiobackend">
+<div class="symbol-head"><span class="symbol-name">createWebAudioBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(engine?: WebAudioEngine, options?: { readonly host?: Parameters&lt;typeof createHostAudioConsumer&gt;[1]; readonly publication?: Pick&lt;AudioIntentBackendOptions, &quot;maxPublishedBytes&quot; | &quot;maxPublishedSources&quot;…</div>
+</section>
+<section class="symbol-entry" id="s-hostaudioconsumer">
+<div class="symbol-head"><span class="symbol-name">HostAudioConsumer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostAudioConsumer { prepareMusic; consume; state; dispose; engine }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prepareMusic</code></td><td>yes</td><td><code>(requestId: number, score: MusicPreparation) =&gt; void</code></td></tr>
+<tr><td><code>consume</code></td><td>yes</td><td><code>(intent: AudioIntent) =&gt; AudioClipIdentity | undefined</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>() =&gt; AudioState</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>engine</code></td><td>yes</td><td><code>WebAudioEngine</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hostaudioconsumeroptions">
+<div class="symbol-head"><span class="symbol-name">HostAudioConsumerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HostAudioConsumerOptions { maxCachedBytes?; maxCachedSources?; maxPendingPlays? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxCachedBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxCachedSources</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxPendingPlays</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-synclistenerfromworldmatrix">
+<div class="symbol-head"><span class="symbol-name">syncListenerFromWorldMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(listener: AudioListener, worldMatrix: Float32Array) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-webaudioengine">
+<div class="symbol-head"><span class="symbol-name">WebAudioEngine</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WebAudioEngine { reportError(), listOutputDevices(), getOutputDevice(), setOutputDevice(), setListenerPose(), ensureContext(), registerGestureListener(), removeGestureListener() }</div>
+</section>
+<section class="symbol-entry" id="s-webaudioplugin">
+<div class="symbol-head"><span class="symbol-name">webAudioPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(engine?: WebAudioEngine, options?: Parameters&lt;typeof createWebAudioBackend&gt;[1]) =&gt; Plugin</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

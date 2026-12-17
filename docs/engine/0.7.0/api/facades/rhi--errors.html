@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi/errors — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/rhi--errors.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>rhi/errors</span></nav>
+      <h1>@forgeax/engine/rhi/errors</h1>
+      <p class="summary">23 public exports (game tier) — Pure-interface RHI surface for forgeax-engine — shape-aligned with @webgpu/types, op-set is wgpu superset capability-gated, opaque handles, math-free.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi--errors.md">Copy Markdown</button>
+  <a class="pill-btn" href="rhi--errors.md">View .md</a>
+</div>
+      <div class="body">
+<p>Pure-interface RHI surface for forgeax-engine — shape-aligned with @webgpu/types, op-set is wgpu superset capability-gated, opaque handles, math-free.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi/errors';</code></pre>
+<h2 id="exports">Exports (23)</h2>
+<section class="symbol-entry" id="s-commandencoderfinished">
+<div class="symbol-head"><span class="symbol-name">commandEncoderFinished</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind?: &quot;command&quot; | &quot;render bundle&quot;) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-limitexceeded">
+<div class="symbol-head"><span class="symbol-name">limitExceeded</span><span class="badge">function</span></div>
+<div class="symbol-sig">(limitName?: string | undefined) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-limitexceededdetail">
+<div class="symbol-head"><span class="symbol-name">LimitExceededDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LimitExceededDetail { maxStorageBufferBindingSize; requestedBytes }</div>
+<p>Detail structure exclusive to the `limit-exceeded` path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxStorageBufferBindingSize</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>requestedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-queuesubmitfailed">
+<div class="symbol-head"><span class="symbol-name">queueSubmitFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(detailMessage?: string | undefined) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-queuewritebufferoutofbounds">
+<div class="symbol-head"><span class="symbol-name">queueWriteBufferOutOfBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { offset: number; byteLength: number; bufferSize: number; }) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-renderpassnotended">
+<div class="symbol-head"><span class="symbol-name">renderPassNotEnded</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiassetnotregistereddetail">
+<div class="symbol-head"><span class="symbol-name">RhiAssetNotRegisteredDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiAssetNotRegisteredDetail { assetHandle }</div>
+<p>Detail structure exclusive to the `asset-not-registered` path (D-S6).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>assetHandle</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhierror">
+<div class="symbol-head"><span class="symbol-name">RhiError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RhiError { runtimeFailure(), invalidDescriptor(), alreadyDestroyed(), featureNotEnabled(), unavailable() }</div>
+<p>Structured RHI error.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrorcode">
+<div class="symbol-head"><span class="symbol-name">RhiErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorCode = | &#39;adapter-unavailable&#39; | &#39;feature-not-enabled&#39; | &#39;limit-exceeded&#39; | &#39;shader-compile-failed&#39; | &#39;rhi-not-available&#39; | &#39;webgpu-runtime-error&#39; | &#39;command-encoder-finished&#39; | &#39;render-…</div>
+<p>Closed RhiErrorCode union.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrordetail">
+<div class="symbol-head"><span class="symbol-name">RhiErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorDetail = | RhiPipelineLibraryLimitDetail | RhiShaderCompileDetail | RhiAssetNotRegisteredDetail | RhiWebgpuRuntimeDetail | LimitExceededDetail | RhiMultiLightDetail | RhiInstancingExceed…</div>
+</section>
+<section class="symbol-entry" id="s-rhiinstancingexceedsuniformcapdetail">
+<div class="symbol-head"><span class="symbol-name">RhiInstancingExceedsUniformCapDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiInstancingExceedsUniformCapDetail { requested; limit; scope }</div>
+<p>Detail structure exclusive to the `&#39;instancing-exceeds-uniform-cap&#39;` path (feat-20260622-chunk-gpu-instancing-sprite-tilemap M2 / w10 + plan-strategy 2 D-2 + research N-1).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>limit</code></td><td>yes</td><td><code>128</code></td></tr>
+<tr><td><code>scope</code></td><td>yes</td><td><code>&#39;sprite&#39; | &#39;tilemap-chunk&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhimultilightdetail">
+<div class="symbol-head"><span class="symbol-name">RhiMultiLightDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiMultiLightDetail { type; got }</div>
+<p>Detail structure exclusive to the `&#39;render-system-multi-light&#39;` path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>&#39;directional&#39;</code></td></tr>
+<tr><td><code>got</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhipipelinelibrarylimitdetail">
+<div class="symbol-head"><span class="symbol-name">RhiPipelineLibraryLimitDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiPipelineLibraryLimitDetail { kind; operation; limit; requested; maximum }</div>
+<p>Tagged union of `.detail` shapes carried by structured errors.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;pipeline-library-limit&#39;</code></td></tr>
+<tr><td><code>operation</code></td><td>yes</td><td><code>&#39;export&#39; | &#39;input&#39;</code></td></tr>
+<tr><td><code>limit</code></td><td>yes</td><td><code>&#39;outputBytes&#39; | &#39;temporaryBytes&#39; | &#39;entries&#39;</code></td></tr>
+<tr><td><code>requested</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maximum</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhishadercompiledetail">
+<div class="symbol-head"><span class="symbol-name">RhiShaderCompileDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiShaderCompileDetail { compilerMessages }</div>
+<p>Detail structure exclusive to the `shader-compile-failed` path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>compilerMessages</code></td><td>yes</td><td><code>readonly GPUCompilationMessage[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatcapabilityunavailabledetail">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatCapabilityUnavailableDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiTextureFormatCapabilityUnavailableDetail { stage; deviceGeneration; reason }</div>
+<p>Detail for an incomplete device-owned texture-format profile probe.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimecause">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeCause</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeCause { code; message; name?; detail? }</div>
+<p>Structured non-RHI causes carried by a `webgpu-runtime-error` wrapper.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>no</td><td><code>object</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimedetail">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeDetail { error }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>error</code></td><td>yes</td><td><code>RhiError | RhiWebgpuRuntimeCause</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadercompilefailed">
+<div class="symbol-head"><span class="symbol-name">shaderCompileFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(compilerMessages: readonly GPUCompilationMessage[]) =&gt; RhiError</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

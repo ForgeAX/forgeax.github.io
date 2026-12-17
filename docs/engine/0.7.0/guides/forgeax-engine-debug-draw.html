@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-debug-draw — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-debug-draw.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-debug-draw</span></nav>
+      <h1>forgeax-engine-debug-draw</h1>
+      <p class="summary">ForgeAX immediate-mode debug geometry. Use when visualizing positions, colliders, frustums, axes, or radii without creating ECS entities.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-debug-draw.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-debug-draw.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<blockquote><p>debug-draw visualizes gameplay facts: <code>app.debugDraw.line(a, b, RED)</code> draws wire geometry in the final frame without ECS entities/components/systems. GPU recording and frame analysis use <a href="./forgeax-engine-rhi-debug.html"><code>forgeax-engine-rhi-debug</code></a>. Use debug-draw for demos, physics tuning, cameras, and audio radii.</p></blockquote>
+<h2 id="mental-model">Mental model</h2>
+<p><code>@forgeax/engine-debug-draw</code> is an immediate-mode RHI convenience layer:</p>
+<ul><li>Shape calls (<code>line</code> / <code>sphere</code> / <code>aabb</code> / <code>frustum</code> / <code>arrow</code> / <code>axes</code>) accumulate vertices in CPU staging. <code>arrow</code> uses a body and four tip lines, with default <code>tipLength = |end-start|/10</code>; <code>axes(worldMat,length)</code> draws RGB arrows along local XYZ, like Bevy <code>gizmos.axes</code>.</li><li>At frame end, <code>flush(encoder, view, viewProj)</code> uploads staging, issues one draw, and clears staging for the next frame.</li><li>Nothing persists: omitting a shape call removes it from the next frame.</li><li>No ECS/render-graph/shader-registry dependency; the package compiles its own WGSL and creates its PSO.</li></ul>
+<p>Runtime users use automatic <code>app.debugDraw.*</code>; low-level RHI scripts use <code>createDebugDraw(...)</code> and explicit <code>flush(...)</code>.</p>
+<h3 id="dependency-level-alongside-engine-math">Dependency level alongside engine-math</h3>
+<div class="table-wrap"><table><thead><tr><th>Package</th><th>Dependencies</th><th>Purpose</th></tr></thead><tbody><tr><td><code>engine-math</code></td><td>No ForgeAX dependencies</td><td>Vec / Mat / Quat / Color / frustum reconstruction.</td></tr><tr><td><code>engine-debug-draw</code></td><td>rhi + math + types</td><td>Wire overlay collection and GPU flush.</td></tr><tr><td><code>engine-runtime</code></td><td>debug-draw (thin glue)</td><td>Attach <code>app.debugDraw</code> during createApp.</td></tr></tbody></table></div>
+<p>Runtime wiring lives in <code>packages/render/src/debug-draw-glue.ts</code>; debug-draw itself does not depend on runtime, ECS, render-graph, or shader.</p>
+<h2 id="integration-paths">Integration paths</h2>
+<h3 id="runtime-path-automatic-recommended">Runtime path (automatic, recommended)</h3>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine-runtime&#39;;
+
+const app = await createApp({ canvas });
+
+// In any update system or hook:
+app.debugDraw.line([0, 0, 0], [1, 1, 1], [1, 0, 0, 1]);   // red line
+app.debugDraw.sphere([0, 0, 0], 1, [0, 1, 0, 1]);          // green sphere
+app.debugDraw.aabb([-1, -1, -1], [1, 1, 1], [0, 0, 1, 1]); // blue box
+app.debugDraw.frustum(cameraViewProj, [1, 1, 0, 1]);        // yellow frustum
+app.debugDraw.arrow([0, 0, 0], [0, 2, 0], [1, 1, 1, 1]);    // arrow (body + head); tipLength optional
+app.debugDraw.axes(transform.world, 1);                     // local frame: X=red / Y=green / Z=blue arrows
+
+// No manual flush -- runtime appends a DebugOverlay pass to the render graph
+// and draws the staged vertices every frame.</code></pre>
+<ul><li><code>createApp</code> attaches <code>app.debugDraw</code> through the <code>debug-draw-glue.ts</code> hook.</li><li>Call shapes from update systems or other code; vertices accumulate and clear automatically at frame end.</li><li>Runtime owns the GPU overlay: <code>app.debugDraw</code> is a CPU source the Renderer takes once per frame and draws in every view; update-only or non-drawing frames discard its geometry.</li><li>An overlay failure skips the overlay and fires one <code>debug-overlay-failed</code> error per reason (<code>overlay-source-failed</code>, <code>overlay-upload-failed</code>, <code>overlay-pipeline-failed</code>); the scene frame continues. Read <code>renderer.inspect().debugOverlay</code> for the latest outcome.</li></ul>
+<h3 id="low-level-path-custom-rhi-and-graph">Low-level path (custom RHI and graph)</h3>
+<pre><code class="language-ts">import { createDebugDraw } from &#39;@forgeax/engine-debug-draw&#39;;
+import { createShaderModule } from &#39;@forgeax/engine-rhi-webgpu&#39;;
+
+const r = await createDebugDraw({ device, queue, createShaderModule });
+if (!r.ok) {
+  switch (r.error.code) {
+    case &#39;pipeline-create-failed&#39;:  /* ... */
+    case &#39;buffer-allocation-failed&#39;: /* ... */
+  }
+}
+const dd = r.value;
+
+// Per-frame:
+dd.line([0, 0, 0], [1, 1, 1], [1, 0, 0, 1]);
+// ... more shape calls ...
+dd.flush(encoder, swapChainView, cameraViewProj);
+
+// When done:
+dd.destroy();</code></pre>
+<ul><li>Supply <code>device</code>, <code>queue</code>, and the injected WGSL compilation factory <code>createShaderModule</code> from <code>@forgeax/engine-rhi-webgpu</code>.</li><li>Call <code>flush(encoder, view, viewProj)</code> at the end of the custom render graph or capture script.</li><li><code>destroy()</code> releases GPU resources; subsequent shape calls are no-ops with one console warning, and flush returns <code>Result.err</code>.</li></ul>
+<h2 id="core-api-quick-reference">Core API quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>API</th><th>Form</th><th>Vertex count</th></tr></thead><tbody><tr><td><code>dd.line(a, b, color)</code></td><td><code>a: Vec3, b: Vec3, color: ColorLike =&gt; void</code></td><td>2</td></tr><tr><td><code>dd.sphere(center, radius, color, segments?)</code></td><td><code>center: Vec3, radius: number, color: ColorLike, segments?: number =&gt; void</code></td><td>$3 \times 2 \times \text{segments}$ (default <code>segments=16</code>: 96)</td></tr><tr><td><code>dd.aabb(min, max, color)</code></td><td><code>min: Vec3, max: Vec3, color: ColorLike =&gt; void</code></td><td>24 (12 edges)</td></tr><tr><td><code>dd.frustum(viewProj, color)</code></td><td><code>viewProj: Mat4, color: ColorLike =&gt; void</code></td><td>24 (12 edges)</td></tr><tr><td><code>dd.flush(encoder, view, viewProj)</code></td><td><code>encoder: RhiCommandEncoder, view: TextureView, viewProj: Mat4 =&gt; Result&lt;void, DebugDrawError&gt;</code></td><td>--</td></tr><tr><td><code>dd.destroy()</code></td><td><code>() =&gt; void</code></td><td>--</td></tr></tbody></table></div>
+<blockquote><p><code>ColorLike</code> accepts plain <code>[r, g, b, a?]</code> tuples, <code>Float32Array</code>, or branded <code>Color</code> from <code>@forgeax/engine-math</code>; no <code>as Vec4</code> assertion is needed.</p></blockquote>
+<h3 id="depth-mode">Depth mode</h3>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Behavior</th></tr></thead><tbody><tr><td><code>&#39;always&#39;</code> (default)</td><td>Draw overlays above the scene, ignoring depth.</td></tr><tr><td><code>&#39;less-equal&#39;</code></td><td>Foreground geometry occludes the overlay using scene depth.</td></tr></tbody></table></div>
+<p><code>createDebugDraw({ depthMode: &#39;less-equal&#39;, depthFormat: &#39;depth24plus&#39; })</code> requires <code>depthFormat</code>. Each instance compiles one PSO for its fixed depth mode. To use both modes in one frame, create two instances (AC-06 demo).</p>
+<h3 id="capacity-resize-truncation">Capacity resize + truncation</h3>
+<div class="table-wrap"><table><thead><tr><th>Trigger</th><th>Behavior</th></tr></thead><tbody><tr><td>Vertices exceed capacity but remain below <code>MAX_VERTEX_CAPACITY</code> (1M)</td><td>Double capacity and log old/new sizes once.</td></tr><tr><td>Vertices exceed <code>MAX_VERTEX_CAPACITY</code></td><td>Flush within the limit, discard overflow, and warn at most once per frame.</td></tr></tbody></table></div>
+<p>Exported constants: <code>INITIAL_VERTEX_CAPACITY</code> (1024), <code>MAX_VERTEX_CAPACITY</code> (1_000_000), <code>VERTEX_STRIDE_BYTES</code> (16).</p>
+<h2 id="error-model">Error model</h2>
+<p><code>DebugDrawErrorCode</code> is a closed union. Each member carries <code>.code</code> / <code>.expected</code> / <code>.hint</code> / <code>.detail</code>, following AGENTS.md:</p>
+<div class="table-wrap"><table><thead><tr><th><code>err.code</code></th><th>Trigger</th><th>Actionable <code>.hint</code></th></tr></thead><tbody><tr><td><code>&#39;pipeline-create-failed&#39;</code></td><td>PSO or shader compilation failure</td><td><code>Pipeline creation failed: &lt;rhiError&gt;. Check WGSL syntax, vertex layout, and depth-stencil state.</code></td></tr><tr><td><code>&#39;buffer-allocation-failed&#39;</code></td><td>GPU buffer allocation failure</td><td><code>Buffer allocation failed: &lt;rhiError&gt;. Check available device memory and buffer usage flags.</code></td></tr><tr><td><code>&#39;flushed-after-destroy&#39;</code></td><td>Flush after destruction</td><td><code>DebugDraw was destroyed; create a new instance via createDebugDraw().</code></td></tr><tr><td><code>&#39;viewProj-required&#39;</code></td><td>Missing viewProj at flush</td><td><code>Pass a viewProj Mat4 to flush(encoder, view, viewProj).</code></td></tr></tbody></table></div>
+<p>Handle <code>err.code</code> exhaustively without default. <code>packages/debug-draw/src/errors.ts</code> owns the complete error contract.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul><li><strong>Creating ECS mesh entities instead of <code>dd.line()</code></strong>: debug-draw is immediate-mode and needs no component registration. Mesh entities outlive a frame, can leave stale debug geometry, and freeze engine gaps into demos.</li><li><strong>Missing <code>createShaderModule</code> injection</strong>: import the WGSL factory from <code>@forgeax/engine-rhi-webgpu</code>; without it the package cannot create its PSO.</li><li><strong>Missing <code>depthFormat</code> with <code>less-equal</code></strong>: the PSO needs <code>depthStencil.format</code>; supply <code>depthFormat: &#39;depth24plus&#39;</code> to avoid <code>pipeline-create-failed</code>.</li><li><strong>Confusing debug-draw and rhi-debug</strong>: debug-draw draws gameplay wire overlays; rhi-debug records GPU calls for frame analysis. See the package README&#39;s distinction table.</li><li><strong>Expecting shape calls to throw after destroy</strong>: they are no-ops, write no staging, and warn only once. The next flush reports <code>Result.err({ code: &#39;flushed-after-destroy&#39; })</code>.</li><li><strong>Forgetting flush is idempotent</strong>: empty staging returns <code>ok(undefined)</code> without <code>beginRenderPass</code> or GPU effects. A second flush in the same frame does not redraw.</li><li><strong>Excessive sphere segments</strong>: 10,000 segments produce 60,000 vertices and may trigger a capacity warning, but do not crash the frame. Default 16 segments yields 96 vertices.</li></ul>
+<h2 id="further-reading">Further reading</h2>
+<ul><li>Shape signatures, depth modes, capacity behavior, and errors: <code>packages/debug-draw/README.md</code>.</li><li>Closed error union and discriminated details: <code>packages/debug-draw/src/errors.ts</code>.</li><li><code>DebugDraw</code> class + <code>createDebugDraw</code> factory + GPU resource lifecycle: <code>packages/debug-draw/src/debug-draw.ts</code></li><li>Runtime attachment and final graph pass: <code>packages/render/src/debug-draw-glue.ts</code>.</li><li>Hello demo (5 modes: runtime / low / depth / hdrp-tonemap / empty): <code>apps/hello/debug-draw/src/main.ts</code></li><li>Comparison with rhi-debug: <code>packages/debug-draw/README.md</code>.</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · commit <code>147df10b8c32</code> · generated from source on 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

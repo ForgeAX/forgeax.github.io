@@ -1,0 +1,97 @@
+# @forgeax/engine/skinning
+
+> ForgeAX Engine 0.7.0 · Tier: `game` · 16 exports
+
+Optional skin and joint binding domain.
+
+```ts
+import { ... } from '@forgeax/engine/skinning';
+```
+
+## Exports
+
+### fitShadowCapsules
+
+- **Kind**: `function`
+- **Signature**: `(meshes: readonly (Pick<MeshAsset, "attributes"> | Pick<MeshAsset, "vertices" | "attributes" | "attributeStorage">)[], jointCount: number, options?: FitShadowCapsulesOptions) => ShadowCapsuleSet | un…`
+- **Summary**: Fit directional shadow capsules to skinned meshes in bind space.
+
+### FitShadowCapsulesOptions
+
+- **Kind**: `interface`
+- **Signature**: `interface FitShadowCapsulesOptions { maxCapsules? }`
+
+| Member | Required | Type |
+|---|---|---|
+| `maxCapsules` | no | `number` |
+
+### JointCountMismatchError
+
+- **Kind**: `class`
+- **Signature**: `class JointCountMismatchError`
+
+### JointEntityDanglingError
+
+- **Kind**: `class`
+- **Signature**: `class JointEntityDanglingError`
+
+### resolveSkinJoints
+
+- **Kind**: `function`
+- **Signature**: `(jointPaths: readonly string[], names: ReadonlyMap<string, EntityHandle>, skinEntity: EntityHandle) => { ok: true; value: Uint32Array; } | { ok: false; error: SkinError; }`
+
+### skeletonContribution
+
+- **Kind**: `const`
+- **Signature**: `AssetDecoderContribution<SkeletonAsset, "skeleton">`
+
+### SkeletonResolveFailedError
+
+- **Kind**: `class`
+- **Signature**: `class SkeletonResolveFailedError`
+
+### Skin
+
+- **Kind**: `component`
+- **Signature**: `Component<"Skin", { readonly skeleton: "asset<skeleton>"; readonly joints: "array<entity>"; readonly affinePoint: "bool"; }>`
+
+### SkinAssetUnresolvedError
+
+- **Kind**: `class`
+- **Signature**: `class SkinAssetUnresolvedError`
+
+### skinContribution
+
+- **Kind**: `const`
+- **Signature**: `AssetDecoderContribution<SkinAsset, "skin">`
+
+### SkinError
+
+- **Kind**: `type`
+- **Signature**: `type SkinError = | SkinAssetUnresolvedError | SkinJointPathUnresolvedError | SkinInstancesCoexistForbiddenError | SkeletonResolveFailedError | JointCountMismatchError | JointEntityDanglingError`
+
+### SkinErrorCode
+
+- **Kind**: `type`
+- **Signature**: `type SkinErrorCode = SkinError['code']`
+
+### SkinInstancesCoexistForbiddenError
+
+- **Kind**: `class`
+- **Signature**: `class SkinInstancesCoexistForbiddenError`
+
+### SkinJointPathUnresolvedError
+
+- **Kind**: `class`
+- **Signature**: `class SkinJointPathUnresolvedError`
+
+### skinningPlugin
+
+- **Kind**: `function`
+- **Signature**: `() => Plugin`
+- **Summary**: Install skeletal binding components in a World that consumes skinned scenes.
+
+### skinVertexPosition
+
+- **Kind**: `function`
+- **Signature**: `(out: Float64Array, positions: Float32Array, indices: Uint16Array, weights: Float32Array, palette: Float32Array, vertex: number, meshWorld?: ArrayLike<number>) => boolean`
