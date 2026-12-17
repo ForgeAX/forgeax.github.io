@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-rhi-debug — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-rhi-debug.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-rhi-debug.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-rhi-debug</span></nav>
+      <h1>forgeax-engine-rhi-debug</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-rhi-debug.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-rhi-debug.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>，示例命令与代码保留原文。</p></div>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>渲染排查可结合读代码、对照参考实现、截图与截帧；RHI Debug 是引擎内置的轻量、AI 友好 GPU 截帧与读回工具。只要出现视觉异常（反射/折射断裂、噪点白点、黑屏/缺物体、光照或后处理错误、深度/分辨率失配）或需要多 pass 归因，在修改着色器之前先捕获真实失败帧并核对逐 pass 绑定和中间输出，不要因“看代码觉得已经猜出原因”就跳过抓帧。明确 startup/asset/schema 错误可直接交给指名 owner。</p>
+<p>用于已观察到的渲染失败，或优化 GPU-bound 帧，见<a href="#gpu-performance-from-a-capture">从捕获分析 GPU 性能</a>。它不是交付验收步骤：截图和 dev verify 通过时无需录 tape。</p>
+<p>rhi inspect/read 返回 replay-backend-unavailable（例如宿主无原生 replay）时保留 tape 和 rhi summary 结构，转用真实后端的 dev capture 截图、dev eval 状态、debug draw。不要重试 replay 或因此阻塞交付。</p>
+<p>Node GPU 工具使用可选的上游 Dawn 预编译包。需要回放时，在游戏中安装 <code>upstream-webgpu@npm:webgpu@0.6.2</code>，并使用游戏自己的 CLI。<code>rhi summary</code>（含 <code>--passes</code> / <code>--label</code>）及默认 <code>pipeline</code> / <code>bindings</code> 的 <code>rhi inspect</code> 只读取 tape。<code>pixels</code>、<code>outputs</code>、<code>rhi read</code> 和 <code>rhi timing</code> 会回放。</p></div>
+<div class="table-wrap"><table><thead><tr><th>症状</th><th>首先检查</th></tr></thead><tbody><tr><td>某 target 缺对象/效果</td><td><code>rhi summary --passes --json</code> 列每个 pass 的 label、target label/size/format、draw/dispatch 数、pipeline label；找到写该 target 的 pass，确认对象 pipeline label 与 draw 存在。<code>--label &lt;regex&gt;</code> 按名找 texture/buffer，无需 replay device。</td></tr><tr><td>Canvas 白/透明，HUD 正常</td><td>dev capture --json、project play report 或 <code>__forgeaxGameInspection.renderer().rendererError</code> 的 rendererError；GPU validation/submit 错误会拒绝每帧 submit，捕获后检查消息指名资源。</td></tr></tbody></table></div>
+<p>包契约：<code>RHI Debug README</code>。已安装游戏读 node_modules/@forgeax/engine-rhi-debug/README.md 或 SDK source/engine/packages/rhi-debug/README.md。</p>
+<p>pending multi-view receipt 要检查 tape 是否含 sibling scene/compositor draws。组合视图共享该帧 preparation barrier；一个 sibling ready 时不能在另一个 native PSO pending 时写部分画面。此类违规归 Render graph seal/physical frame submit，保留真实 tape 和原 Browser readiness bound。</p>
+<p>资源 byte/count 分布和 captured pipeline/usage graph 使用同 tape 的<code>性能 GPU workbench</code>。明确请求 GPU resource inspection 时，即使画面正确也可捕获。独立 viewer 保留 resource ID/workIndex，导出 image/HTML/AI JSON，结构检查无需 replay device。</p>
+<h2 id="section">诊断并证明修复</h2>
+<ol><li>在真实 browser/backend、相同 scene state 复现，保留截图、错误、复现命令。浏览器独有失败即使 Dawn smoke 通过仍需 browser 路径。跨设备 pipeline miss 保留选定 render path、attachment count/byte budget、sampled-texture/storage limits、完整 recipe；默认设备通过不能证明其他设备路径。renderer archive warmup 省略可证明不兼容的 color-target recipe，skippedRenderTargetRecipes 不计作完成准备；其他 descriptor failure 仍是失败。受限真实设备请求须保留 native compilation 证据，mock limits 不算验收。parity-bench 失败保留 per-target pixel-parity report/失败截图；host/World 启动后的 pixel-readback hook timeout 不等于像素不匹配或 Chromium launch 失败，可能还无 completed frame，先保留启动事实再选 shader owner。Windows 黑 compositor capture 记录 process session：Session 0 service 可离屏渲染但 DXGI swapchain 返回 0x887A0022，应在已登录桌面复现后再归因 Engine shader，page/compositor 截图仍为视觉关卡。</li><li>CI-only 失败把 fixture 有界 evidence directory 放入现有 failure upload，单截图不保留 replay input。通过下文 host 路径捕获有界失败帧，原样保留 tape、digest、复现输入。</li><li>推导 FrameModel，选择 workIndex，检查 pipeline、bindings、resource descriptor/data、支持的 target readback。resource label 在 resources[].descriptor.desc.label，pipeline label 在 works[].pipeline.descriptor.desc.label，据此找 producer draw。ray/compute records 用 producer layout 和 rhi.inspect buffer 输入或 inspectBufferRecords，见<code>有界 buffer 契约</code>。rhi.read records 选择 binding bound window 内行，读 source buffer，不读 mappable staging copy（readback-unsupported）。含硬件 Ray Query（BLAS/TLAS）的 tape（或设置 <code>FORGEAX_RHI_REPLAY_PROVIDER=native</code> 时）由 <code>forgeax rhi</code> 自动路由至 <code>openNativeRhiReplaySession</code>（<code>@forgeax/engine-render-kernel/native</code> / <code>forgeax-rhi-tape-replayer</code>）执行（Dawn 返回 <code>replay-backend-unavailable</code>）。</li></ol>
+<p>GI probe/card atlas、SDF slice、HDR storage buffer 用 <code>forgeax rhi read</code> 或 session.readAtWorks + bindingReadRequest 在一次 replay 读取多个 bindings/works，再以 readbackImage/extractTile/imageStats（含 NaN count）解码，每 tile 写 PNG，见<code>批量读取与图像</code>。</p>
+<p>compute dispatch、depth-only/shadow pass 用 outputs inspect field 或 workOutputs(work)，读取产生的 color&lt;N&gt;、depth、可写 @group(G)@binding(B)。单项示例：<code>{&quot;output&quot;:&quot;depth&quot;,&quot;workIndex&quot;:N,&quot;image&quot;:{&quot;depth&quot;:{&quot;near&quot;:0.1,&quot;far&quot;:100,&quot;reverseZ&quot;:true},&quot;range&quot;:&quot;auto&quot;,&quot;png&quot;:&quot;shadow.png&quot;}}</code>。depthImage 线性化 depth，layer view 读取自身 array layer。每 texel 返回一个 f32。WebGPU/native wgpu 对显式 depth32float + COPY_SRC 直接复制；WebGL2/Null/其他格式保留独立 unfiltered load shader。保留 cached-depth Dawn layer/mip、fresh replay 检查；depth-stencil 明确选择 aspect。验证 positive control/cleared zero，保留 raw 值，对比共用 display range；全零图片或单独 comparison-sampling 搜索不能证明精确 depth 内容。</p>
+<p>慢帧用 forgeax rhi timing 或 session.benchmarkPasses() 按 replay-device GPU time 排序，见<code>逐 pass timing</code>。沿 lineage 查第一个错误 producer/consumer。预期 draw/dispatch 缺失时向上查 extraction、culling、asset readiness；不存在 work 也是证据。</p>
+<ol><li>将失败路径写为最小有用 regression gate，先确认红，再按事实修 owning subsystem。按证据加载 material/shader/render-pipeline/assets/RHI 技能。通用 RHI Debug 不混入 workload 专用 lighting/shadow/post 策略；只有 capture/replay 契约被证明有错才改它。mipmap 后跨 texture 调色板/alpha 损坏，运行 WebGL2 fallback roster 的 mipmap-upload-isolation.browser-no-webgpu.test.ts；保留连续 upload，readback/queue drain 可能掩盖问题。</li><li>跑 regression、再次捕获，验证同 scene/backend 和原始可见症状。before/after artifact 明确区分；replay 只补充必要 browser/Dawn/smoke。直接保存 recorder 已有 compressed container，fixture transport 不可为存证解码重压 raw/gzip 混合 blobs。texture snapshot mapping 在 device buffer limit 内跨 mip/layer 共享 staging，保留所有 subresource copy，用 WebGL2 roster 的 texture-readback-staging.browser-no-webgpu.test.ts 验证全 face/mip bytes。Three oracle 可借 file-owned upstream GPUDevice，但每图保留 fresh Renderer/node state，Engine capture/fresh-device replay 独立。Three 完整进程与其他 GPU group 并行超时，保留 process spans/replay milestones，调整 admission 前先单独验证完整 owner，cases/frames/deadlines 不变。完整 Three case timeout 先查 three-render-phase、three-render-replay receipts，再选 performance owner。无可用 WebGPU adapter 的 recorder fallback 走 <code>Browser without WebGPU</code>，Worker、60 帧、decoded-tape 检查保留在 Browser owner。</li></ol>
+<p>capture/replay/readback 受阻时保留命令、结构化失败、capability result，按下表恢复，继续已有结构证据和定向 browser/live 检查。报告未验证项，不能拿 mock 成功替代 GPU 证据，也不能在游戏/演示隐藏 Engine 缺口。</p>
+<p>&lt;a id=&quot;game-cli-entry&quot;&gt;&lt;/a&gt;</p>
+<h2 id="cli">游戏 CLI 入口</h2>
+<p>游戏根目录发现安装契约：</p>
+<pre><code class="language-bash">pnpm exec forgeax help rhi --tree --json
+pnpm exec forgeax help dev start --json
+pnpm exec forgeax dev start --rhi-capture true --json
+pnpm exec forgeax rhi capture --json</code></pre>
+<p>dev status 报告 rhiCapture；recorder 在创建设备时附加，运行中不能开启。false 时 rhi capture 返回 capture-unavailable 和精确 restart 命令；dev start --rhi-capture true 退役旧 owner、启动新 owner。capture 返回 host 帧 frameId、frameIdSource、capturedAt，间隔捕获应是不同帧。保留失败 backend/execution tier，复现目标状态再捕获。CLI 调 live recorder 并存一份 .rhitape，保留返回路径/digest。需要 ready 且启用 recorder 的 App，不自动启动。embedded host 用 <a href="./forgeax-engine-cli.html#rhicapture-single-frame-capture">CLI live bridge</a>，持久化 capture.value.bytes 及 digest，只有 digest 无法检查。</p>
+<p>使用返回路径及 summary.works[].workIndex：</p>
+<pre><code class="language-bash">pnpm exec forgeax rhi summary --artifact &lt;path&gt; --passes --json
+pnpm exec forgeax rhi summary --artifact &lt;path&gt; --passes --label particle --json
+pnpm exec forgeax rhi summary --artifact &lt;path&gt; --json
+pnpm exec forgeax rhi inspect --artifact &lt;path&gt; --work-index &lt;workIndex&gt; --json
+pnpm exec forgeax rhi read --artifact &lt;path&gt; --reads &#39;[{&quot;binding&quot;:{&quot;group&quot;:0,&quot;binding&quot;:2},&quot;workIndex&quot;:&lt;workIndex&gt;,&quot;image&quot;:{&quot;format&quot;:&quot;rgba16float&quot;,&quot;width&quot;:256,&quot;height&quot;:256,&quot;tile&quot;:{&quot;tileWidth&quot;:8,&quot;tileHeight&quot;:8,&quot;index&quot;:0,&quot;border&quot;:1},&quot;png&quot;:&quot;probe0.png&quot;}}]&#39; --json
+pnpm exec forgeax rhi timing &lt;path&gt;</code></pre>
+<h3 id="gpudeviceobserver-ray-query-webgl2-native">各执行路径录制边界（<code>gpuDeviceObserver</code>、Ray Query、WebGL2、Native）</h3>
+<ul><li><strong>Browser / Worker WebGPU 与 Node Dawn（<code>upstream-webgpu</code>）</strong>：WASM 内核在创建资源前回调 <code>gpuDeviceObserver.deviceCreated(device)</code>，由 <code>attachGpuDeviceRecorder</code> 录制标准 v7 <code>.rhitape</code>。</li><li><strong>Native Rust 与硬件 Ray Query（<code>NativeRenderKernel.captureRhiFrame</code> &amp; <code>openNativeRhiReplaySession</code>）</strong>：原生 Rust <code>kernel-wgpu</code> 执行路径（含硬件 Ray Query <code>BLAS</code> / <code>TLAS</code> 创建、<code>buildAccelerationStructures</code> 与 TLAS BindGroup）通过无死锁两阶段 C-ABI（<code>kernel_arm_rhi_capture</code> / <code>kernel_take_rhi_capture</code>）调用 <code>NativeRenderKernel.captureRhiFrame(options)</code> 直出 v7 <code>.rhitape</code>（支持内存 <code>{ kind: &#39;bytes&#39; }</code> 与零拷贝落盘 <code>{ outputPath }</code> -&gt; <code>{ kind: &#39;rhi-tape&#39; }</code>，超 <code>maxResourceBytes</code> 资源记入 <code>unseededResources</code>；真实入口与测试见 `<code>core.ts</code><code>、</code><code>native-rhi-capture.unit.test.ts</code><code> 与 </code><code>rhi-debug-native-capture.integration.test.ts</code><code>）。Cargo feature </code>kernel-wgpu/rhi-debug<code> 在 </code>default<code> 开发/桌面构建开启、</code>c-abi-only<code> 静态发布构建默认关闭（发布态零开销），且 </code>#![cfg(not(target_arch = &quot;wasm32&quot;))]<code> 保证 WASM </code>+0<code> 字节。</code>forgeax rhi<code>（</code>rhi.summary<code>、</code>rhi.inspect<code>、</code>rhi.read<code>、</code>rhi.timing<code>）对含加速结构的 tape（或 </code>FORGEAX_RHI_REPLAY_PROVIDER=native<code>）自动调用 </code>openNativeRhiReplaySession<code>（</code>@forgeax/engine-render-kernel/native<code> / </code>forgeax-rhi-tape-replayer<code>）回放（Dawn 会返回 </code>replay-backend-unavailable`）。</li><li><strong>WebGL2 双轨兜底</strong>：宿主同时具备 WebGPU 时录制同步镜像的 <strong>WebGPU Twin</strong>（Android 禁用）；宿主无 WebGPU 时由 <code>createKernelJournalRecorder</code> 录制有界 <strong><code>FXKJ</code> Kernel Journal</strong>，经 <code>uploadTape</code> 上传至 <code>@forgeax/engine-rhi-debug/vite</code> 校验落盘，再由 <code>forgeax rhi</code> 在 Node Dawn 上重放转录为最后一帧 <code>.rhitape</code>（用于排查 pass 编排、绑定与着色逻辑，不覆盖底层 GL 驱动差异）。</li></ul>
+<h3 id="vite-dev">引擎仓 Vite dev 演示直抓</h3>
+<p><code>vite.config.ts</code> 已挂载 <code>@forgeax/engine-rhi-debug/vite</code> 中 <code>vitePluginRhiDebug</code> 的仓内演示（如 <code>apps/water/*</code>）在 <code>vite dev</code> 下会自动附着 recorder。用 <code>FORGEAX_RHI_CAPTURE_ROOT=&lt;dir&gt;</code>（位于源码树之外）启动演示，在页面或 Playwright 中调用 <code>await globalThis.__forgeax.captureFrame()</code>，将原始 <code>captured.value.bytes</code> 以 <code>content-type: application/x-forgeax-rhitape</code> <code>POST</code> 到 <code>/__forgeax-debug/tape?runId=&lt;label&gt;</code>，即可直接用上面的 <code>pnpm exec forgeax rhi summary|inspect|read|diff|timing</code> 检查生成的 <code>.rhitape</code>。原生 Rust <code>NativeRenderKernel</code> 已内置纯 Rust <code>.rhitape</code> v7 录制（<code>kernel.captureRhiFrame({ frames: 1, outputPath })</code>，含 Lumen HWRT BLAS/TLAS/Ray Query）；DevKit CLI 与 <code>apps/rhi-debug-viewer</code>（通过 Vite 原生回放代理 <code>/__forgeax-debug/replay/*</code>）对包含加速结构的 tape 会自动通过 <code>openNativeRhiReplaySession</code>（<code>@forgeax/engine-render-kernel/native</code>）原生回放。</p>
+<p>rhi timing 默认 warmup 3 次（丢弃）再 repeat 20 次，连续 replay 并以 GPU copy 恢复状态。表格包含 whole-frame union p50/95% interval、drift、top passes、无 timestamp passes、preflight；--json 单位 ns。tile GPU pass interval 可能重叠，应报告 union。--ci-ms X 延长 repeat 直至 interval &lt;= X ms。--skip &#39;&lt;regex&gt;&#39;、--skip-passes &#39;[i]&#39;、--skip-works &#39;[w]&#39; 增加交错 variant、paired delta、significant verdict；跳过 pass 留下旧 target，后续仍读取，因此只是成本估计，不是正确图像。--isolate 在每 pass 前后 submit/wait，isolated sum &gt;= real frame。INVALID（GPU busy/量化 timestamp）不是有效测量；在 host perf slot 内运行。见 <code>replay GPU benchmark</code>。</p>
+<p>summary/inspect/只读 Viewer 使用同 ArtifactRef，不重新捕获或猜 input pair。可选字段查 CLI help，精确操作契约见 <code>DevKit</code>。compact summary 省略重复 shader source。CLI 从文件计算 SHA-256，可选 --digest sha256:... 在 replay 前拒绝不匹配；recorder/CLI 共用 tapeDigest。</p>
+<p>信任像素前检查 summary.unseededResources/FrameModel.unseededResources；这些 retained buffer/texture 无初始 bytes，replay 从零开始。确认帧在读取前初始化它们，否则重捕 producer。空诊断不能替代 live/replay 图像比较。depth32float seed 含全部 layers/mips，其他 depth/stencil 和 multisampled contents 仍需 producing work。</p>
+<p>资源释放检查用 FrameModel.resourceLifecycle、resources[].destroyEventIndex；bootstrap creation index 为 null。通过 work bindings/attachments 找消费者。descriptor bytes/recorded destroy 不能证明 driver allocation/retirement timing。</p>
+<p>GPU UI 见 <code>GPU UI 工作与保留内容</code>：选 ui-raster-*、screen-ui-composite pipeline labels，查 layer reads/writes，捕获 changed/cached UI 帧。clear-only pass 在 pass events，不在 draw works；cached frame 必须 seed UI texture 才能用 replay pixels qualify。</p>
+<p>&lt;a id=&quot;gpu-performance-from-a-capture&quot;&gt;&lt;/a&gt;</p>
+<h2 id="gpu">从捕获分析 GPU 性能</h2>
+<p>tape 类似 RenderDoc replay profiling，是确定性 GPU benchmark；同一候选用同设备重放同命令。</p>
+<pre><code class="language-bash">pnpm exec forgeax dev start --rhi-capture true --json   # recorder must attach at device creation
+pnpm exec forgeax rhi capture --json                    # steady-state frame, after warm-up
+pnpm exec forgeax rhi summary --artifact &lt;path&gt; --passes --json
+pnpm exec forgeax rhi timing &lt;path&gt;                     # table; --json for the full result
+pnpm exec forgeax rhi timing &lt;path&gt; --skip &#39;shadow&#39;     # paired cost delta + verdict
+pnpm exec forgeax rhi timing &lt;after&gt; --compare &lt;before&gt; # interleaved A/B, after minus before</code></pre>
+<ul><li>首行须 VALID；INVALID 给出前后 GPU busy、timestamp quantized 等原因，丢弃；--require-idle 拒绝 busy GPU。</li><li>看 union p50/95% interval、trend，stable 表示时钟稳定。--ci-ms 0.05 重放至该精度或 max-repeat。</li><li>按表排序 pass；summary --passes 映射 targets/pipelines，无 timestamp pass 不计 union。</li><li>skip 系列提供 paired delta/bootstrap interval；significant 表示区间不含 0。仍只是成本估计，消费者继续读取旧 target，shadow sampling 等 shader 工作保留。</li><li>构建对比须相同 scene state 重新捕获，再 --compare；两 tape 在各自 device 上交替 chunks，verdict 取 candidate-minus-baseline union。</li><li>replay 持续 GPU 时钟，因此 ms 比 live 低，如 r2-searchlight 11.3 ms replay、17.2 ms live；只比较 replay 与 replay。收益声明必须来自 live presented-frame rate/live timing，见<code>从捕获优化 GPU 帧</code>。</li></ul>
+<h2 id="section-2">大型捕获</h2>
+<p>GI 帧 tape 可近 1 GB。用 app.rhiCapture.upload(artifact, { runId }) 或 @forgeax/engine-rhi-debug/browser 的 uploadTape，以 16 MiB digest-checked chunk 流式上传，失败用同 runId 恢复，server 只发布完整验证文件。不要在 page 访问 artifact.bytes，避免连续复制。captureFrame({ seed: { maxResourceBytes } }) 可缩小捕获；超大资源进入 unseededResources[]、omitted: true，replay 从零开始。证据依赖该资源时取消限制重捕。见<code>大捕获流式处理</code>。</p>
+<h2 id="section-3">心智模型</h2>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>用途</th></tr></thead><tbody><tr><td>.rhitape</td><td>唯一规范 v7 artifact，包含 frame events/binary blobs。</td></tr><tr><td>EventSemantics</td><td>method-event 与 handle-lifecycle 映射。</td></tr><tr><td>TapeIndex</td><td>派生 event/resource/work 查找。</td></tr><tr><td>FrameModel</td><td>所有 inspector 共用 works[].workIndex 序列。</td></tr><tr><td>ReplaySession</td><td>fresh backend、类型化资源、readback、dispose。</td></tr></tbody></table></div>
+<p>每项职责只有一个 artifact/owner，不能另造 tape、selection key、resource registry、host replay model。</p>
+<h2 id="section-4">最短流程</h2>
+<ol><li>在 Runtime 到 App 边界，把 recorder 附到真实 RHI backend。</li><li>捕获一帧，保留 artifact 的 kind、byteLength、chunks、惰性 digest/bytes。</li><li>用严格 v7 decoder 解码。</li><li>构建 FrameModel，选 works[].workIndex。</li><li>用创建 fresh backend 的 factory 打开 replay session。</li><li>检查 work，即使失败也 dispose session。</li></ol>
+<pre><code class="language-ts">const captured = await app.rhiCapture?.captureFrame();
+if (!captured?.ok) return captured;
+const tape = decodeTape(captured.value.bytes);
+if (!tape.ok) return tape;
+const model = buildFrameModel(tape.value);
+const replay = await openReplay(tape.value, await createFreshBackend(tape.value));
+if (!replay.ok) return replay;
+try {
+  return await replay.value.inspectWork(model.works[0].workIndex, [&#39;pipeline&#39;, &#39;bindings&#39;, &#39;pixels&#39;]);
+} finally {
+  await replay.value.dispose();
+}</code></pre>
+<p>works[].bindings 包含 static bufferOffset 和该 draw 的 setBindGroup dynamicOffset（static 时 null）。有效偏移为 (bufferOffset ?? 0) + (dynamicOffset ?? 0)，据此证明读取哪个 uniform slot，如 per-composition View copy。bindingReadRequest(work, group, binding) 应用同规则生成请求。</p>
+<p>multisampled pass 读 works[i].attachments.colorResolveViewHandleIds 的 1x target，按 attachment 顺序，single-sample 为 null，不能读 4x color view。weighted blended OIT 表现为 fs_oit/fs_oit_premultiplied accumulate，再一个 fs_oit_composite。在最后 accumulate work 用 readResourceAtWork 读 accum rgba16float、weight r16float，及 composite 前后 scene color，区分 accumulation 与 composite 故障。</p>
+<h2 id="section-5">协议与生命周期规则</h2>
+<ul><li>仅接受 RHITAPE、formatVersion: 7。</li><li>replay 前验证 canonical JSON、digest、typed array、handles、blobs、cardinality、create/dispose history。</li><li>明确拒绝 2 至 6 版。</li><li>EventBrowser/PipelineState/TextureViewer/ResourceInspector/DevKit inspect 共用 workIndex。</li><li>ResourceTable 验证 generation、拥有 disposal。</li><li>BLAS/TLAS 是普通 bootstrap acceleration-structure，按最后 pre-capture build 重建；帧内 build 是 command event。ray-query work 先读 binding.accelerationStructure 的 status、instanceCount、blasHandleIds；unbuilt/错误实例数是 build producer 问题，不是 traversal shader。用 <code>replayDeviceRequest(tape, ...)</code> 或 <code>forgeax rhi</code> 的 <code>openNativeRhiReplaySession</code>（<code>@forgeax/engine-render-kernel/native</code> / <code>forgeax-rhi-tape-replayer</code>）打开回放会话；含加速结构的 tape 需要硬件 Ray Query 支持。</li><li>使用声明的 readback format matrix，不猜转换；返回结构化 unsupported/failed。</li></ul>
+<h2 id="section-6">结构化恢复</h2>
+<p>预期失败为带 RhiDebugError 的 Result。按 error.code 分支，让 TypeScript 缩窄 error.detail，不解析 hint/message 决定控制流。</p>
+<div class="table-wrap"><table><thead><tr><th>失败</th><th>首要动作</th></tr></thead><tbody><tr><td>capture-unavailable</td><td>真实 live host 启用 recorder，调用其 rhiCapture root；无帧则保留启动错误。</td></tr><tr><td>capture-snapshot-failed / capture-timeout</td><td>保留原 cause/detail.progress，区分 queue drain 与具名资源 readback 再选 owner。</td></tr><tr><td>tape-invalid</td><td>保留原始 bytes，源过时时重新捕获。</td></tr><tr><td>tape-version-unsupported</td><td>换 v7 producer，旧格式不是兼容输入。</td></tr><tr><td>replay-capability-mismatch</td><td>fresh backend 满足录制能力或重录；BLAS/TLAS 要 caps.rayQuery.supported 为 true。</td></tr><tr><td>replay-position-invalid</td><td>从当前 FrameModel 选 workIndex。</td></tr><tr><td>readback-unsupported</td><td>保留结构证据，报告缺失 format capability；先试 outputs 再判定无可读内容。</td></tr><tr><td>browser-capture-upload-failed</td><td>看 detail.stage/offset/serverCode，同 runId 重传缺失 chunks。</td></tr><tr><td>readback-failed</td><td>保留 detail stage，dispose replay session。</td></tr></tbody></table></div>
+<h2 id="viewer">Viewer 证据</h2>
+<p>Viewer 拥有 fresh replay device。替换/关闭 tape 时先 drain session，再仅 dispose device 一次；拒绝准入/清理失败也须释放。用 viewer-replay-lifecycle.test.ts 检查所有权，再验证真实 captured-frame replay/pixels。lifecycle unit pass 不能推断 device-loss 原因。</p>
+<p>Viewer 只读，加载一份 .rhitape，经 workIndex 联动四视图；无 WebGPU 仍提供结构模型。像素检查是 capability-gated 增强，不能因此替换 tape 或创建 browser-only model。AI 交接包含 digest、workIndex、event anchor、存在时的结构化 error detail、backend capability result、精确命令或 browser path。</p>
+<h2 id="section-7">平台边界</h2>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>职责</th></tr></thead><tbody><tr><td>Browser</td><td>DOM 选文件、WebGPU backend 构造、raw tape transfer。</td></tr><tr><td>Node / DevKit</td><td>文件访问、operation discovery、host 拥有 fresh backend 创建。</td></tr><tr><td>Dawn</td><td>Native backend、像素证据。</td></tr><tr><td>Core package</td><td>protocol/recorder/index/model/replay/readback 契约。</td></tr></tbody></table></div>
+<p>Core 不得导入 DOM、Node filesystem、PNG encoder、Viewer state。Vite bridge 仅开发期提供一份 raw tape。</p>
+<h2 id="screen-probe-dawn">Screen Probe Dawn 交接证据</h2>
+<p>完整薄墙支持测试在 Dawn 独占的 <code>screen-probe-support</code> owner 中运行。lane 失败时，<code>dawn-screen-probe-failure-*</code> artifact 会在条件满足时保留 handoff JSON 与 GPU 原始 readback，包括尚未生成 motion capture 的失败。</p>
+<div class="table-wrap"><table><thead><tr><th>文件</th><th>证据</th></tr></thead><tbody><tr><td><code>handoff-result.json</code></td><td>测试状态、已完成控制项、GPU errors 与 phase 时间</td></tr><tr><td><code>handoff-raw-&lt;side&gt;-&lt;mode&gt;.bin</code></td><td>已完成 side/mode 控制项的原始 Screen/World ray 和 receiver readback</td></tr><tr><td><code>motion-captures.json</code> 与 <code>*.rhitape</code></td><td>已生成的 Renderer motion 与 inspection capture</td></tr></tbody></table></div>
+<p>读取 <code>handoff-result.json</code> 中的时间和状态字段。<code>jq &#39;.controls | keys&#39; handoff-result.json</code> 列出已完成的控制项。依据 <code>screen-probe-support.dawn.test.ts</code> 的 readback 布局检查对应 raw 文件；JSON 也保留后续 production-support 结果。保留 180 秒 case deadline 和全部原始控制项。见 <code>CI artifact 契约</code>。</p>
+<h2 id="section-8">验证</h2>
+<p>原生 Ray Query 分歧用 <code>native-ray-query.yml</code> 的原生 <code>render-kernel</code> Ray Query 校验套件，设 <code>FORGEAX_REQUIRE_NATIVE_RAY_QUERY=1</code>（原生抓帧与 CLI 回放回归见 <code>packages/devkit/src/__tests__/rhi-debug-native-capture.integration.test.ts</code>，也可显式设 <code>FORGEAX_RHI_REPLAY_PROVIDER=native</code> 强制走原生回放）。foundation 覆盖真实 auto-exposure histogram/readback，gather 覆盖 captured screen-probe depth-pyramid barrier regression。记录真实 adapter，native captures 与完整 Dawn evidence 分开保留。</p>
+<pre><code class="language-bash">FORGEAX_SKIP_HARNESS_SYNC=1 pnpm exec tsc -b packages/rhi-debug/tsconfig.json --pretty false
+FORGEAX_SKIP_HARNESS_SYNC=1 pnpm --filter @forgeax/engine-rhi-debug exec vitest run --config vitest.config.ts src/__tests__
+pnpm test:browser
+pnpm test:dawn</code></pre>
+<p>使用受改动影响的 package/host gates，保留 artifact/命令输出。未运行的 browser/Dawn 不能标绿。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-rhi-debug.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render-kernel/native-cabi — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/render-kernel--native-cabi.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/render-kernel--native-cabi.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render-kernel/native-cabi</span></nav>
+      <h1>@forgeax/engine/render-kernel/native-cabi</h1>
+      <p class="summary">79 public exports (game tier) — Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render-kernel--native-cabi.md">Copy Markdown</button>
+  <a class="pill-btn" href="render-kernel--native-cabi.md">View .md</a>
+</div>
+      <div class="body">
+<p>Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render-kernel/native-cabi';</code></pre>
+<h2 id="exports">Exports (79)</h2>
+<section class="symbol-entry" id="s-androidbackendpolicy">
+<div class="symbol-head"><span class="symbol-name">AndroidBackendPolicy</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AndroidBackendPolicy = &#39;conservative&#39; | &#39;permissive&#39;</div>
+</section>
+<section class="symbol-entry" id="s-createnativerenderkernel">
+<div class="symbol-head"><span class="symbol-name">createNativeRenderKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: CreateNativeRenderKernelOptions) =&gt; Result&lt;NativeRenderKernel, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnativerenderkerneloptions">
+<div class="symbol-head"><span class="symbol-name">CreateNativeRenderKernelOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateNativeRenderKernelOptions { maxInFlight?; window?; addonPath? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxInFlight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>window</code></td><td>no</td><td><code>NativeWindowOptions</code></td></tr>
+<tr><td><code>addonPath</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createnativestandardscenerenderer">
+<div class="symbol-head"><span class="symbol-name">createNativeStandardSceneRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: NativeStandardSceneRendererOptions) =&gt; Result&lt;NativeStandardSceneSession, KernelError&gt;</div>
+<p>Creates a `NativeRenderKernel` (dedicated Rust wgpu 30 OS render thread) paired with the unified `KernelStandardSceneRenderer` configured for desktop native rendering, straight-alpha UI overlay, and l</p>
+</section>
+<section class="symbol-entry" id="s-createnativewindowpointerlock">
+<div class="symbol-head"><span class="symbol-name">createNativeWindowPointerLock</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { setCursorGrab(locked: boolean): boolean; lockChanged(): void; dispatch(event: NativeSurfacePointerEvent): void; }) =&gt; { readonly locked: boolean; request(): Promise&lt;void&gt;; exit: () =&gt; voi…</div>
+<p>Connects a host&#39;s DOM pointer surface to the native window&#39;s cursor capture.</p>
+</section>
+<section class="symbol-entry" id="s-decodenativeimagergba">
+<div class="symbol-head"><span class="symbol-name">decodeNativeImageRgba</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, addonPath?: string) =&gt; Result&lt;{ readonly width: number; readonly height: number; readonly data: Uint8Array; }, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodenativeimagergbaasync">
+<div class="symbol-head"><span class="symbol-name">decodeNativeImageRgbaAsync</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, addonPath?: string) =&gt; Promise&lt;Result&lt;{ readonly width: number; readonly height: number; readonly data: Uint8Array; }, KernelError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-dispatchnativewindowuiinput">
+<div class="symbol-head"><span class="symbol-name">dispatchNativeWindowUiInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: NativeWindowUiInput, event: NativeWindowEvent, pixelRatio: number) =&gt; boolean</div>
+<p>Routes OS window events to a UI input port.</p>
+</section>
+<section class="symbol-entry" id="s-isnativerenderkernelavailable">
+<div class="symbol-head"><span class="symbol-name">isNativeRenderKernelAvailable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; boolean</div>
+<p>Returns `true` when Layer 2 C-ABI bindings (`globalThis.__forgeaxNative`) or a Node `forgeax-native.&lt;platform&gt;-&lt;arch&gt;.node` addon (via workspace build, `addonPath`, or `FORGEAX_NATIVE_ADDON_PATH`) can</p>
+</section>
+<section class="symbol-entry" id="s-kernelerror">
+<div class="symbol-head"><span class="symbol-name">KernelError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KernelError</div>
+</section>
+<section class="symbol-entry" id="s-kernelmat4invert">
+<div class="symbol-head"><span class="symbol-name">kernelMat4Invert</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: ArrayLike&lt;number&gt;, out: Float32Array) =&gt; Float32Array</div>
+<p>Column-major 4x4 matrix inversion; a singular input writes identity to the first 16 elements.</p>
+</section>
+<section class="symbol-entry" id="s-kernelmat4lookat">
+<div class="symbol-head"><span class="symbol-name">kernelMat4LookAt</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (eye: readonly [number, number, number], target: readonly [number, number, number], up: readonly [number, number, number], out: Float32Array): Float32Array; (out: Float32Array, eye: readonly [numbe…</div>
+<p>Column-major right-handed look-at view matrix.</p>
+</section>
+<section class="symbol-entry" id="s-kernelmat4multiply">
+<div class="symbol-head"><span class="symbol-name">kernelMat4Multiply</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (a: ArrayLike&lt;number&gt;, b: ArrayLike&lt;number&gt;, out: Float32Array): Float32Array; (out: Float32Array, a: ArrayLike&lt;number&gt;, b: ArrayLike&lt;number&gt;): Float32Array; }</div>
+</section>
+<section class="symbol-entry" id="s-kernelmat4ortho">
+<div class="symbol-head"><span class="symbol-name">kernelMat4Ortho</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: number, right: number, bottom: number, top: number, near: number, far: number, out: Float32Array) =&gt; Float32Array</div>
+<p>Column-major WebGPU Standard-Z [0, 1] NDC orthographic projection matrix (for shadow maps).</p>
+</section>
+<section class="symbol-entry" id="s-kernelmat4perspective">
+<div class="symbol-head"><span class="symbol-name">kernelMat4Perspective</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (fovYRad: number, aspect: number, near: number, far: number, out: Float32Array): Float32Array; (out: Float32Array, fovYRad: number, aspect: number, near: number, far: number): Float32Array; }</div>
+<p>Column-major WebGPU Reverse-Z [1, 0] NDC perspective projection matrix (near -&gt; 1, far -&gt; 0).</p>
+</section>
+<section class="symbol-entry" id="s-kernelresourcekey">
+<div class="symbol-head"><span class="symbol-name">KernelResourceKey</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelResourceKey = string | number</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardbloominput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardBloomInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardBloomInput { enabled; threshold?; intensity?; radius?; quality?; smoothWidth? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>threshold</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>intensity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>radius</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>quality</code></td><td>no</td><td><code>3 | 4 | 5 | undefined</code></td></tr>
+<tr><td><code>smoothWidth</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardcamerainput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardCameraInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardCameraInput { viewProj; view?; proj?; position; unjitteredViewProj?; jitterNdc?; near?; far?, … (+57) }</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardcustomshaderoptions">
+<div class="symbol-head"><span class="symbol-name">KernelStandardCustomShaderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardCustomShaderOptions { vertexEntryPoint?; fragmentEntryPoint?; skinned?; sampleCount?; blendMode?; blendState?; alphaToCoverage?; cullMode?, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>vertexEntryPoint</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>fragmentEntryPoint</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>skinned</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>no</td><td><code>1 | 4 | undefined</code></td></tr>
+<tr><td><code>blendMode</code></td><td>no</td><td><code>| &#39;alpha&#39; | &#39;premultiplied&#39; | &#39;additive&#39; | &#39;multiply&#39; | &#39;subtractive&#39; | undefined</code></td></tr>
+<tr><td><code>blendState</code></td><td>no</td><td><code>GPUBlendState | undefined</code></td></tr>
+<tr><td><code>alphaToCoverage</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>cullMode</code></td><td>no</td><td><code>&#39;back&#39; | &#39;front&#39; | &#39;none&#39; | undefined</code></td></tr>
+<tr><td><code>colorFormats</code></td><td>no</td><td><code>readonly GPUTextureFormat[] | undefined</code></td></tr>
+<tr><td><code>colorWrite</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>depthStencil</code></td><td>no</td><td><code>KernelDepthStencilDesc | undefined</code></td></tr>
+<tr><td><code>primitiveTopology</code></td><td>no</td><td><code>KernelPrimitiveTopology | undefined</code></td></tr>
+<tr><td><code>layoutFamilyId</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>vertexBufferLayouts</code></td><td>no</td><td><code>readonly GPUVertexBufferLayout[] | undefined</code></td></tr>
+<tr><td><code>prewarmDepthOnly</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>lazy</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>temporalVariant</code></td><td>no</td><td><code>| { readonly key: KernelResourceKey; readonly build: () =&gt; { readonly code: string; readonly option…</code></td></tr>
+<tr><td><code>customMaterialLayout</code></td><td>no</td><td><code>readonly KernelCustomMaterialLayoutEntry[] | undefined</code></td></tr>
+<tr><td><code>uniformFallbackSurface</code></td><td>no</td><td><code>KernelUniformFallbackSurfaceSpec | undefined</code></td></tr>
+<tr><td><code>label</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardfoginput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardFogInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardFogInput { mode; color; density?; heightFalloff?; near?; far?; maxOpacity?; skyOpacity? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;none&#39; | &#39;exp&#39; | &#39;exp2&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>color</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>density</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>heightFalloff</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>near</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>far</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>maxOpacity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>skyOpacity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardframeinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardFrameInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardFrameInput { width; height; camera; elapsedSeconds?; deltaSeconds?; ambientColor?; skylight?; fog?, … (+78) }</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardincrementalframeinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardIncrementalFrameInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardIncrementalFrameInput { upserts?; removedEntityIds?; dirtyTransformEntityIds?; dirtyTransformMatrices?; dirtyTransformCount? }</div>
+<p>Incremental frame delta input when the caller (e.g.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>upserts</code></td><td>no</td><td><code>readonly KernelStandardRenderObjectInput[] | undefined</code></td></tr>
+<tr><td><code>removedEntityIds</code></td><td>no</td><td><code>readonly number[] | undefined</code></td></tr>
+<tr><td><code>dirtyTransformEntityIds</code></td><td>no</td><td><code>ArrayLike&lt;number&gt; | undefined</code></td></tr>
+<tr><td><code>dirtyTransformMatrices</code></td><td>no</td><td><code>Float32Array | undefined</code></td></tr>
+<tr><td><code>dirtyTransformCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardlightinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardLightInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardLightInput { id; kind; position?; direction?; rectHalfHeight?; color; intensity; range?, … (+30) }</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardmaterialinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardMaterialInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardMaterialInput { preserveFragmentDiscard?; additive?; blendMode?; unlit?; fog?; toneMapped?; vertexColors?; interleavedVertexColors?, … (+33) }</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardmeshinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardMeshInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardMeshInput { key; vertices; skinned?; vertexStrideFloats?; splitVertexData?; vertexStreams?; indices?; topology?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>KernelResourceKey</code></td></tr>
+<tr><td><code>vertices</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>skinned</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>vertexStrideFloats</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>splitVertexData</code></td><td>no</td><td><code>Float32Array | undefined</code></td></tr>
+<tr><td><code>vertexStreams</code></td><td>no</td><td><code>readonly KernelMeshVertexStreamDesc[] | undefined</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>Uint16Array | Uint32Array | undefined</code></td></tr>
+<tr><td><code>topology</code></td><td>no</td><td><code>KernelPrimitiveTopology | undefined</code></td></tr>
+<tr><td><code>submeshes</code></td><td>no</td><td><code>readonly KernelStandardSubmeshInput[] | undefined</code></td></tr>
+<tr><td><code>boundsMin</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>boundsMax</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>label</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardpipelineframe">
+<div class="symbol-head"><span class="symbol-name">KernelStandardPipelineFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardPipelineFrame { width; height; camera; skybox; fog?; clearColor; viewUniformOffset; viewUniformLength, … (+194) }</div>
+<p>Per-frame context passed to every built-in pass and installed `KernelRenderFeature`.</p>
+</section>
+<section class="symbol-entry" id="s-kernelstandardrendereroptions">
+<div class="symbol-head"><span class="symbol-name">KernelStandardRendererOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardRendererOptions { shadowMapSize?; outputFormat?; hdrFormat?; headless?; defaultClearColor?; defaultAmbientColor?; uiOverlayAlphaMode?; retainForRecovery?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>shadowMapSize</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>outputFormat</code></td><td>no</td><td><code>GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>hdrFormat</code></td><td>no</td><td><code>GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>headless</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>defaultClearColor</code></td><td>no</td><td><code>readonly [number, number, number, number] | undefined</code></td></tr>
+<tr><td><code>defaultAmbientColor</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>uiOverlayAlphaMode</code></td><td>no</td><td><code>&#39;premultiplied&#39; | &#39;straight&#39; | undefined</code></td></tr>
+<tr><td><code>retainForRecovery</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>specularAaWgsl</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>environmentMultiScatteringWgsl</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>forwardPositionOnlyDepth</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>staticShadowBudgetBytes</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardrenderobjectinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardRenderObjectInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardRenderObjectInput { worldMatrix; tint?; skinSlot?; skinKey?; skinInLocalSpace?; skinAffinePoint?; queue?; drawParams?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>worldMatrix</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tint</code></td><td>no</td><td><code>readonly [number, number, number, number] | undefined</code></td></tr>
+<tr><td><code>skinSlot</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>skinKey</code></td><td>no</td><td><code>KernelResourceKey | undefined</code></td></tr>
+<tr><td><code>skinInLocalSpace</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>skinAffinePoint</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>queue</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>drawParams</code></td><td>no</td><td><code>| readonly [number, number, number, number, number, number, number, number] | undefined</code></td></tr>
+<tr><td><code>lightingChannels</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>lodFade</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardscenerenderer">
+<div class="symbol-head"><span class="symbol-name">KernelStandardSceneRenderer</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KernelStandardSceneRenderer { create(), setPlanarReflectionBinding(), allocateRenderObjectId(), flushStagedSceneDelta(), createSceneSource(), getSceneSource(), listSceneSources(), allocateSkinRange() }</div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardscenestats">
+<div class="symbol-head"><span class="symbol-name">KernelStandardSceneStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardSceneStats { supportsScene4Bgl; graphCompilations; graphCacheHits; installedFeatureCount; objectCount; meshCount; materialCount; textureCount, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>supportsScene4Bgl</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>graphCompilations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>graphCacheHits</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>installedFeatureCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>objectCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>meshCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>textureCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samplerCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>customShaderCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>framesSubmitted</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sceneRevision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>shadowCacheHits</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>shadowCacheMisses</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>shadowStaticLayerHits</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>shadowStaticLayerRebuilds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>shadowSkippedSlots</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lastDirtyTransformCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastUpsertCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lastRemoveCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardskyboxinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardSkyboxInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardSkyboxInput { zenithColor; horizonColor; groundColor?; intensity? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>zenithColor</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>horizonColor</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>groundColor</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>intensity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardskylightinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardSkylightInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardSkylightInput { skyColor; groundColor?; intensity?; direction?; irradianceOnly? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>skyColor</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>groundColor</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>intensity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+<tr><td><code>irradianceOnly</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardsubmeshinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardSubmeshInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardSubmeshInput { firstIndex?; indexCount?; baseVertex?; firstVertex?; vertexCount? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>firstIndex</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>indexCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>baseVertex</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>firstVertex</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardtextureinput">
+<div class="symbol-head"><span class="symbol-name">KernelStandardTextureInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardTextureInput { key; width; height; rgbaBytes?; data?; format?; srgb?; mipLevelCount?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>KernelResourceKey</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rgbaBytes</code></td><td>no</td><td><code>Uint8Array | undefined</code></td></tr>
+<tr><td><code>data</code></td><td>no</td><td><code>ArrayBufferView | undefined</code></td></tr>
+<tr><td><code>format</code></td><td>no</td><td><code>TextureFormatCode | GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>srgb</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>mipLevelCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>arrayLayerCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>dimension</code></td><td>no</td><td><code>&#39;2d&#39; | &#39;3d&#39; | undefined</code></td></tr>
+<tr><td><code>textureBindingViewDimension</code></td><td>no</td><td><code>&#39;cube&#39; | undefined</code></td></tr>
+<tr><td><code>generateMips</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>prefilterEnvCubemap</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>prefilterBlurSigma</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>label</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelstandardwitnessframeresult">
+<div class="symbol-head"><span class="symbol-name">KernelStandardWitnessFrameResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelStandardWitnessFrameResult { receipt; image }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>receipt</code></td><td>yes</td><td><code>FrameSubmitReceipt</code></td></tr>
+<tr><td><code>image</code></td><td>yes</td><td><code>KernelReadbackResult</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loadnativeaddon">
+<div class="symbol-head"><span class="symbol-name">loadNativeAddon</span><span class="badge">function</span></div>
+<div class="symbol-sig">(overridePath?: string) =&gt; Result&lt;NativeAddonModule, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-loadnativecanvas2dbinding">
+<div class="symbol-head"><span class="symbol-name">loadNativeCanvas2DBinding</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; Result&lt;NonNullable&lt;NativeAddonModule[&quot;NativeCanvas2D&quot;]&gt;, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-loadnativecodechost">
+<div class="symbol-head"><span class="symbol-name">loadNativeCodecHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; Result&lt;NativeCodecHostBridge, KernelError&gt;</div>
+<p>Loads the unified Zero-WASM native codec host (Basis KTX2, pre-compressed Zstd KTX2, Zstd, Meshopt, Draco) from either Layer 2 C-ABI (`__forgeaxNative`) or Phase 1 N-API.</p>
+</section>
+<section class="symbol-entry" id="s-loadnativecodectranscoder">
+<div class="symbol-head"><span class="symbol-name">loadNativeCodecTranscoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; Result&lt;NativeCodecTranscoderBridge, KernelError&gt;</div>
+<p>Loads the Zero-WASM multi-threaded native Basis Universal KTX2 transcoder co-located in the native addon.</p>
+</section>
+<section class="symbol-entry" id="s-loadnativeextensionregistry">
+<div class="symbol-head"><span class="symbol-name">loadNativeExtensionRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; Result&lt;NativeExtensionRegistry, KernelError&gt;</div>
+<p>Loads the Game Native Extension Registry SPI from Layer 2 C-ABI or Phase 1 N-API.</p>
+</section>
+<section class="symbol-entry" id="s-loadnativeuidocumentbinding">
+<div class="symbol-head"><span class="symbol-name">loadNativeUiDocumentBinding</span><span class="badge">function</span></div>
+<div class="symbol-sig">(addonPath?: string) =&gt; Result&lt;NonNullable&lt;NativeAddonModule[&quot;NativeUiDocument&quot;]&gt;, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-nativeaddonfallbackloader">
+<div class="symbol-head"><span class="symbol-name">NativeAddonFallbackLoader</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeAddonFallbackLoader = ( overridePath?: string, ) =&gt; Result&lt;NativeAddonModule, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-nativeaddonhandle">
+<div class="symbol-head"><span class="symbol-name">NativeAddonHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeAddonHandle { createOffscreen; importOffscreenTexture; pollWindowEvents; resizeWindow; windowSize; windowFacts; setWindowFullscreen?; requestRedraw, … (+48) }</div>
+</section>
+<section class="symbol-entry" id="s-nativeaddonmodule">
+<div class="symbol-head"><span class="symbol-name">NativeAddonModule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeAddonModule { nativeKernelVersion; rhiReplayOpen?; rhiReplayInfoJson?; rhiReplayReadResources?; rhiReplayTimeFrame?; rhiReplayClose?; NativeRenderKernelHandle; NativeUiDocument?, … (+16) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nativeKernelVersion</code></td><td>yes</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>rhiReplayOpen</code></td><td>no</td><td><code>(tapeBytes: Uint8Array) =&gt; number</code></td></tr>
+<tr><td><code>rhiReplayInfoJson</code></td><td>no</td><td><code>(session: number) =&gt; string</code></td></tr>
+<tr><td><code>rhiReplayReadResources</code></td><td>no</td><td><code>(session: number, requestJson: string) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>rhiReplayTimeFrame</code></td><td>no</td><td><code>(session: number, optionsJson?: string) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>rhiReplayClose</code></td><td>no</td><td><code>(session: number) =&gt; void</code></td></tr>
+<tr><td><code>NativeRenderKernelHandle</code></td><td>yes</td><td><code>new ( maxInFlight?: number, windowOptionsJson?: string | null, ) =&gt; NativeAddonHandle</code></td></tr>
+<tr><td><code>NativeUiDocument</code></td><td>no</td><td><code>{ with_resources( html: string, width: number, height: number, scale: number, font: Uint8Array, fon…</code></td></tr>
+<tr><td><code>NativeVideoDecoder</code></td><td>no</td><td><code>new (file: string, loop: boolean) =&gt; NativeVideoDecoder</code></td></tr>
+<tr><td><code>NativeCanvas2D</code></td><td>no</td><td><code>new (width: number, height: number) =&gt; unknown</code></td></tr>
+<tr><td><code>decodeImageRgba</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; { readonly width: number; readonly height: number; readonly data: Uint8Array…</code></td></tr>
+<tr><td><code>decodeImageRgbaAsync</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;{ readonly width: number; readonly height: number; readonly data: Ui…</code></td></tr>
+<tr><td><code>transcodeKtx2NativeAsync</code></td><td>no</td><td><code>( bytes: Uint8Array, targetFormat: string, ) =&gt; Promise&lt;{ readonly format: string; readonly width: …</code></td></tr>
+<tr><td><code>unpackNativeKtx2Async</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;{ readonly format: string; readonly width: number; readonly height: …</code></td></tr>
+<tr><td><code>decompressZstdNativeSync</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>decompressZstdNativeAsync</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>decodeMeshoptNativeSync</code></td><td>no</td><td><code>( count: number, stride: number, source: Uint8Array, mode: string, filter?: string, ) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>decodeMeshoptNativeAsync</code></td><td>no</td><td><code>( count: number, stride: number, source: Uint8Array, mode: string, filter?: string, ) =&gt; Promise&lt;Ui…</code></td></tr>
+<tr><td><code>decodeDracoNativeAsync</code></td><td>no</td><td><code>( bytes: Uint8Array, configJson?: string, ) =&gt; Promise&lt;{ readonly numPoints: number; readonly index…</code></td></tr>
+<tr><td><code>extLoadLibraryNative</code></td><td>no</td><td><code>(path: string) =&gt; string</code></td></tr>
+<tr><td><code>extListJsonNative</code></td><td>no</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>extHasNative</code></td><td>no</td><td><code>(name: string) =&gt; boolean</code></td></tr>
+<tr><td><code>extInvokeNative</code></td><td>no</td><td><code>(name: string, method: string, payload: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>extUnregisterNative</code></td><td>no</td><td><code>(name: string) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecodechostbridge">
+<div class="symbol-head"><span class="symbol-name">NativeCodecHostBridge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCodecHostBridge { unpackNativeKtx2Async?; decompressZstdSync?; decompressZstdAsync?; decodeMeshoptBufferSync?; decodeMeshoptBufferAsync?; decodeDracoAsync? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unpackNativeKtx2Async</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;{ readonly format: GPUTextureFormat; readonly width: number; readonl…</code></td></tr>
+<tr><td><code>decompressZstdSync</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>decompressZstdAsync</code></td><td>no</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>decodeMeshoptBufferSync</code></td><td>no</td><td><code>( count: number, stride: number, source: Uint8Array, mode: &#39;ATTRIBUTES&#39; | &#39;TRIANGLES&#39; | &#39;INDICES&#39;, …</code></td></tr>
+<tr><td><code>decodeMeshoptBufferAsync</code></td><td>no</td><td><code>( count: number, stride: number, source: Uint8Array, mode: &#39;ATTRIBUTES&#39; | &#39;TRIANGLES&#39; | &#39;INDICES&#39;, …</code></td></tr>
+<tr><td><code>decodeDracoAsync</code></td><td>no</td><td><code>( bytes: Uint8Array, configJson?: string, ) =&gt; Promise&lt;{ readonly numPoints: number; readonly index…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecodectranscoderbridge">
+<div class="symbol-head"><span class="symbol-name">NativeCodecTranscoderBridge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCodecTranscoderBridge { transcodeKtx2Async }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>transcodeKtx2Async</code></td><td>yes</td><td><code>(bytes: Uint8Array, targetFormat: GPUTextureFormat) =&gt; Promise&lt;{ readonly format: GPUTextureFormat; readonly width…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedrawablesize">
+<div class="symbol-head"><span class="symbol-name">NativeDrawableSize</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDrawableSize { width; height; scaleFactor }</div>
+<p>Physical drawable dimensions and the platform&#39;s logical scaling factor.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>scaleFactor</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeframereceipt">
+<div class="symbol-head"><span class="symbol-name">NativeFrameReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeFrameReceipt { executedPasses; planUs; encodeSubmitUs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>executedPasses</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>planUs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>encodeSubmitUs</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativekernelassetapi">
+<div class="symbol-head"><span class="symbol-name">NativeKernelAssetApi</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeKernelAssetApi {  }</div>
+</section>
+<section class="symbol-entry" id="s-nativeoffscreencanvastarget">
+<div class="symbol-head"><span class="symbol-name">NativeOffscreenCanvasTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeOffscreenCanvasTarget { kernel; presentCanvas; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>NativeRenderKernel</code></td></tr>
+<tr><td><code>presentCanvas</code></td><td>yes</td><td><code>(frame: NativeCanvasFrame | null) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativereadbacktexture">
+<div class="symbol-head"><span class="symbol-name">NativeReadbackTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeReadbackTexture { width; height; pixels }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixels</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativerenderkernel">
+<div class="symbol-head"><span class="symbol-name">NativeRenderKernel</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeRenderKernel { wrap(), beginSceneDelta(), commitSceneDelta(), beginFrame(), cull(), submitFrame(), preparePipelinedRecorder(), submitPipelinedFrameAsync() }</div>
+<p>Native Rust wgpu 30 RenderKernel running on a dedicated OS render thread via napi-rs.</p>
+</section>
+<section class="symbol-entry" id="s-nativerhicaptureoptions">
+<div class="symbol-head"><span class="symbol-name">NativeRhiCaptureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeRhiCaptureOptions { frames?; outputPath?; maxResourceBytes?; byteBudget?; compression? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frames</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>outputPath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>maxResourceBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteBudget</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>compression</code></td><td>no</td><td><code>&#39;auto&#39; | &#39;gzip&#39; | &#39;none&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativerhicaptureresult">
+<div class="symbol-head"><span class="symbol-name">NativeRhiCaptureResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeRhiCaptureResult = | { readonly kind: &#39;bytes&#39;; readonly digest: string; readonly bytes: Uint8Array; } | { readonly kind: &#39;rhi-tape&#39;; readonly digest: string; readonly path: string; readonl…</div>
+</section>
+<section class="symbol-entry" id="s-nativerhireplaysessioninfo">
+<div class="symbol-head"><span class="symbol-name">NativeRhiReplaySessionInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeRhiReplaySessionInfo { generation; adapterName; adapterVendor; adapterDevice; adapterBackend; adapterDriver; adapterType; rayQuerySupported, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>adapterName</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterVendor</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterDevice</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterBackend</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterDriver</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>rayQuerySupported</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>timestampQuerySupported</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>usesAccelerationStructures</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>workCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>closedPassCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativestandardscenerendereroptions">
+<div class="symbol-head"><span class="symbol-name">NativeStandardSceneRendererOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeStandardSceneRendererOptions { headless?; uiOverlayAlphaMode?; retainForRecovery? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>headless</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>uiOverlayAlphaMode</code></td><td>no</td><td><code>&#39;premultiplied&#39; | &#39;straight&#39; | undefined</code></td></tr>
+<tr><td><code>retainForRecovery</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativestandardscenesession">
+<div class="symbol-head"><span class="symbol-name">NativeStandardSceneSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeStandardSceneSession { kernel; renderer; headless; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>NativeRenderKernel</code></td></tr>
+<tr><td><code>renderer</code></td><td>yes</td><td><code>KernelStandardSceneRenderer</code></td></tr>
+<tr><td><code>headless</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativethreadstats">
+<div class="symbol-head"><span class="symbol-name">NativeThreadStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeThreadStats { submittedFrames; completedFrames; lastCompletedFrameId; inFlightFrames; totalPlanUs; totalEncodeSubmitUs; lastPlanUs; lastEncodeSubmitUs, … (+29) }</div>
+</section>
+<section class="symbol-entry" id="s-nativevideodecoder">
+<div class="symbol-head"><span class="symbol-name">NativeVideoDecoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeVideoDecoder { poll; pollIntoTexture?; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>poll</code></td><td>yes</td><td><code>(timeMs: number) =&gt; { readonly timeMs: number; readonly width: number; readonly…</code></td></tr>
+<tr><td><code>pollIntoTexture</code></td><td>no</td><td><code>(timeMs: number, kernel: unknown, texId: number, revision: number) =&gt; { readonly timeMs: number; readonly width: number; readonly…</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativevideolayer">
+<div class="symbol-head"><span class="symbol-name">NativeVideoLayer</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeVideoLayer { start(), stop(), pause(), resume(), update() }</div>
+<p>A decoded, opaque video layer.</p>
+</section>
+<section class="symbol-entry" id="s-nativeviewport">
+<div class="symbol-head"><span class="symbol-name">NativeViewport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeViewport { pixelWidth; pixelHeight; logicalWidth; logicalHeight; pixelRatio }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pixelWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>logicalWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>logicalHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowevent">
+<div class="symbol-head"><span class="symbol-name">NativeWindowEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowEvent { kind; width?; height?; scaleFactor?; focused?; visible?; code?; key?, … (+14) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>| &#39;close-requested&#39; | &#39;resized&#39; | &#39;scale-changed&#39; | &#39;redraw&#39; | &#39;focus&#39; | &#39;visibility&#39; | &#39;key-down&#39; …</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>scaleFactor</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>focused</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>visible</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>code</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>text</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>repeat</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>x</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>dx</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>dy</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>wheelLines</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>magnification</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>button</code></td><td>no</td><td><code>&#39;left&#39; | &#39;right&#39; | &#39;middle&#39; | string</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowfacts">
+<div class="symbol-head"><span class="symbol-name">NativeWindowFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowFacts { visible; fullscreen?; safeAreaTop?; safeAreaRight?; safeAreaBottom?; safeAreaLeft? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>visible</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>fullscreen</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>safeAreaTop</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>safeAreaRight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>safeAreaBottom</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>safeAreaLeft</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowoptions">
+<div class="symbol-head"><span class="symbol-name">NativeWindowOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowOptions { title; width; height; fullscreen?; androidBackendPolicy?; probeCacheDir? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fullscreen</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>androidBackendPolicy</code></td><td>no</td><td><code>AndroidBackendPolicy</code></td></tr>
+<tr><td><code>probeCacheDir</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowuiinput">
+<div class="symbol-head"><span class="symbol-name">NativeWindowUiInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowUiInput { pointer; wheel; key; cancel; composition }</div>
+<p>Structural input port implemented by Blitz.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pointer</code></td><td>yes</td><td><code>(event: { phase: &#39;down&#39; | &#39;up&#39; | &#39;move&#39;; pointerId: number; pointerType: &#39;mouse&#39;…) =&gt; boolean</code></td></tr>
+<tr><td><code>wheel</code></td><td>yes</td><td><code>(event: { x: number; y: number; deltaX: number; deltaY: number; shiftKey?: boole…) =&gt; boolean</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>(event: { type: &#39;keydown&#39; | &#39;keyup&#39;; key: string; code?: string; repeat?: boolea…) =&gt; boolean</code></td></tr>
+<tr><td><code>cancel</code></td><td>yes</td><td><code>(options?: { preserveFocus?: boolean }) =&gt; void</code></td></tr>
+<tr><td><code>composition</code></td><td>yes</td><td><code>(event: { kind: &#39;preedit&#39; | &#39;commit&#39; | &#39;cancel&#39;; text?: string }) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-openednativerhireplay">
+<div class="symbol-head"><span class="symbol-name">OpenedNativeRhiReplay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OpenedNativeRhiReplay { session; tape; info }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>yes</td><td><code>ReplaySession</code></td></tr>
+<tr><td><code>tape</code></td><td>yes</td><td><code>V7Tape</code></td></tr>
+<tr><td><code>info</code></td><td>yes</td><td><code>NativeRhiReplaySessionInfo</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-opennativerhireplayoptions">
+<div class="symbol-head"><span class="symbol-name">OpenNativeRhiReplayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OpenNativeRhiReplayOptions { addonPath?; decodedTape? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>addonPath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>decodedTape</code></td><td>no</td><td><code>V7Tape</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-opennativerhireplaysession">
+<div class="symbol-head"><span class="symbol-name">openNativeRhiReplaySession</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tapeBytes: Uint8Array, options?: OpenNativeRhiReplayOptions) =&gt; Result&lt;OpenedNativeRhiReplay, RhiDebugError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-opennativevideo">
+<div class="symbol-head"><span class="symbol-name">openNativeVideo</span><span class="badge">function</span></div>
+<div class="symbol-sig">(path: string, options?: { readonly loop?: boolean; readonly addonPath?: string; }) =&gt; Result&lt;NativeVideoDecoder, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packkernelmeshchannels">
+<div class="symbol-head"><span class="symbol-name">packKernelMeshChannels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: DesktopVertexInput, normals?: DesktopVertexInput | undefined, uvs?: DesktopVertexInput | undefined, tangents?: DesktopVertexInput | undefined) =&gt; { readonly vertices: Float32Array; readon…</div>
+</section>
+<section class="symbol-entry" id="s-packkernelskinnedmeshchannels">
+<div class="symbol-head"><span class="symbol-name">packKernelSkinnedMeshChannels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: DesktopVertexInput, normals?: DesktopVertexInput | undefined, uvs?: DesktopVertexInput | undefined, tangents?: DesktopVertexInput | undefined, skinIndices?: DesktopVertexInput | undefined…</div>
+</section>
+<section class="symbol-entry" id="s-packpipelinedcullsbinary">
+<div class="symbol-head"><span class="symbol-name">packPipelinedCullsBinary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(culls: readonly KernelCullParams[] | undefined, scratch?: PipelinedCullBinaryScratch) =&gt; Uint8Array</div>
+<p>Packs `KernelCullParams[]` into fixed 88-byte little-endian binary records (`viewProj[16]`, `cameraPos[3]`, `layerMask: u32`, `flags: u32`, `lodBias: f32`), eliminating per-frame JSON formatting and R</p>
+</section>
+<section class="symbol-entry" id="s-pipelined-cull-record-bytes">
+<div class="symbol-head"><span class="symbol-name">PIPELINED_CULL_RECORD_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-pipelined-cull-record-floats">
+<div class="symbol-head"><span class="symbol-name">PIPELINED_CULL_RECORD_FLOATS</span><span class="badge">const</span></div>
+<div class="symbol-sig">22</div>
+</section>
+<section class="symbol-entry" id="s-pipelinedcullbinaryscratch">
+<div class="symbol-head"><span class="symbol-name">PipelinedCullBinaryScratch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelinedCullBinaryScratch { f32; u32; u8 }</div>
+<p>Reusable scratch buffer for zero-allocation binary cull packing.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>f32</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>u32</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>u8</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-registernativeaddonfallbackloader">
+<div class="symbol-head"><span class="symbol-name">registerNativeAddonFallbackLoader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(loader: NativeAddonFallbackLoader | null) =&gt; void</div>
+<p>Registers a host-specific fallback loader (e.g., Node `.node` dlopen during Phase 1 migration).</p>
+</section>
+<section class="symbol-entry" id="s-reinterleavestandardmeshstreams">
+<div class="symbol-head"><span class="symbol-name">reinterleaveStandardMeshStreams</span><span class="badge">function</span></div>
+<div class="symbol-sig">(desc: KernelMeshDesc, vertexBytes: Uint8Array) =&gt; { readonly cleanDesc: KernelMeshDesc; readonly interleavedBytes: Uint8Array; }</div>
+</section>
+<section class="symbol-entry" id="s-resolvenativeviewport">
+<div class="symbol-head"><span class="symbol-name">resolveNativeViewport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(drawable: NativeDrawableSize | undefined, fallback: NativeDrawableSize, pixelRatioOverride?: number) =&gt; NativeViewport</div>
+<p>Use the live drawable when available and the configured size for headless or detached surfaces.</p>
+</section>
+<section class="symbol-entry" id="s-serializepipelinedcullsjson">
+<div class="symbol-head"><span class="symbol-name">serializePipelinedCullsJson</span><span class="badge">function</span></div>
+<div class="symbol-sig">(culls: readonly KernelCullParams[] | undefined) =&gt; string</div>
+<p>Serializes `KernelCullParams[]` directly to JSON without allocating intermediate `Array.from(viewProj)` copies or wrapper objects per frame.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/render-kernel--native-cabi.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

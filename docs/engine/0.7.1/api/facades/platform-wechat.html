@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/platform-wechat — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/platform-wechat.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/platform-wechat.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>platform-wechat</span></nav>
+      <h1>@forgeax/engine/platform-wechat</h1>
+      <p class="summary">35 public exports (game tier) — WeChat Mini Game host facts and native domain adapters.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="platform-wechat.md">Copy Markdown</button>
+  <a class="pill-btn" href="platform-wechat.md">View .md</a>
+</div>
+      <div class="body">
+<p>WeChat Mini Game host facts and native domain adapters.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/platform-wechat';</code></pre>
+<h2 id="exports">Exports (35)</h2>
+<section class="symbol-entry" id="s-createwechataudiobackend">
+<div class="symbol-head"><span class="symbol-name">createWechatAudioBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatAudioSource, platform: Platform, options: WechatAudioOptions) =&gt; AudioBackend</div>
+<p>Lazy native Context and scoped lifecycle; all decoding, nodes and buses retain WebAudio ownership.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatfilestore">
+<div class="symbol-head"><span class="symbol-name">createWechatFileStore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatStorageSource, projectId: string, purpose: string) =&gt; FileStore</div>
+<p>Open native descriptors for offset reads and bounded incremental writes.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatinputbackend">
+<div class="symbol-head"><span class="symbol-name">createWechatInputBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatTouchSource, platform: Platform, options?: WechatInputOptions) =&gt; Result&lt;InputBackend, PlatformError&gt;</div>
+<p>Borrow the platform; the returned InputBackend owns only its native input listeners.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatpackagefetcher">
+<div class="symbol-head"><span class="symbol-name">createWechatPackageFetcher</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatPackageSource, options: { readonly root: string; readonly baseUrl: string; readonly encoding?: &quot;br&quot;; }) =&gt; PackageFetcher</div>
+<p>Read the producer&#39;s package namespace.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatplatform">
+<div class="symbol-head"><span class="symbol-name">createWechatPlatform</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: WechatHost, canvas?: WechatCanvas) =&gt; Result&lt;WechatPlatform, PlatformError&gt;</div>
+<p>Call from the generated entry before creating any auxiliary canvas.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatrecordstore">
+<div class="symbol-head"><span class="symbol-name">createWechatRecordStore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatStorageSource, projectId: string, purpose: string) =&gt; RecordStore</div>
+<p>Alternate self-validating slots so an interrupted write leaves a complete previous record.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatremotepackagefetcher">
+<div class="symbol-head"><span class="symbol-name">createWechatRemotePackageFetcher</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatDownloadSource, options: WechatRemotePackageOptions) =&gt; { readonly fetch: PackageFetcher; dispose(): Promise&lt;void&gt;; }</div>
+<p>Read one remote publication namespace through the existing Catalog/Pack contract.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatsocketconnector">
+<div class="symbol-head"><span class="symbol-name">createWechatSocketConnector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(wx: WechatSocketSource, url: string, options?: WechatSocketOptions) =&gt; NetEndpointConnector</div>
+<p>Each connect creates one attachment.</p>
+</section>
+<section class="symbol-entry" id="s-createwechattextreader">
+<div class="symbol-head"><span class="symbol-name">createWechatTextReader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatTextSource) =&gt; (path: string) =&gt; Promise&lt;string&gt;</div>
+<p>Native UTF-8 file reader for ShaderRegistry and other owner-defined text inputs.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatwasmhost">
+<div class="symbol-head"><span class="symbol-name">createWechatWasmHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatWasmSource, path: string) =&gt; ResultErr&lt;PlatformError&gt; | ResultOk&lt;{ now: () =&gt; number; readWasm: () =&gt; Promise&lt;Uint8Array&lt;ArrayBufferLike&gt;&gt;; instantiate: (imports: NativeWgpuImports) =&gt;…</div>
+<p>Bind one published WASM path; each domain retains its own imports and finalizer.</p>
+</section>
+<section class="symbol-entry" id="s-createwechatwgpuhost">
+<div class="symbol-head"><span class="symbol-name">createWechatWgpuHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WechatWasmSource, path: string, surfaces: readonly NativeWgpuCanvas[]) =&gt; Result&lt;NativeWgpuHost, PlatformError&gt;</div>
+<p>Bind the immutable packaged path to both integrity reads and native instantiation.</p>
+</section>
+<section class="symbol-entry" id="s-wechataudiooptions">
+<div class="symbol-head"><span class="symbol-name">WechatAudioOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatAudioOptions { onError }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onError</code></td><td>yes</td><td><code>(error: PlatformError) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechataudiosource">
+<div class="symbol-head"><span class="symbol-name">WechatAudioSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatAudioSource { createWebAudioContext?; onTouchStart?; offTouchStart?; onAudioInterruptionBegin?; offAudioInterruptionBegin?; onAudioInterruptionEnd?; offAudioInterruptionEnd? }</div>
+<p>The context is admitted against the Web Audio owner&#39;s consumed native surface.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>createWebAudioContext</code></td><td>no</td><td><code>() =&gt; unknown</code></td></tr>
+<tr><td><code>onTouchStart</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offTouchStart</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onAudioInterruptionBegin</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offAudioInterruptionBegin</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onAudioInterruptionEnd</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offAudioInterruptionEnd</code></td><td>no</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatcachefiles">
+<div class="symbol-head"><span class="symbol-name">WechatCacheFiles</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatCacheFiles { stat; writeFile; rename }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stat</code></td><td>yes</td><td><code>(options: { readonly path: string } &amp; Completion&lt;{ readonly stats: { readonly si…) =&gt; void</code></td></tr>
+<tr><td><code>writeFile</code></td><td>yes</td><td><code>(options: { readonly filePath: string; readonly data: ArrayBuffer } &amp; Completion) =&gt; void</code></td></tr>
+<tr><td><code>rename</code></td><td>yes</td><td><code>(options: { readonly oldPath: string; readonly newPath: string } &amp; Completion) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatcanvas">
+<div class="symbol-head"><span class="symbol-name">WechatCanvas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatCanvas { width; height }</div>
+<p>Only the native Mini Game operations consumed by the platform owner.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatdownloadcacheoptions">
+<div class="symbol-head"><span class="symbol-name">WechatDownloadCacheOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatDownloadCacheOptions { publicationDigest; maxBytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>publicationDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>maxBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatdownloadfiles">
+<div class="symbol-head"><span class="symbol-name">WechatDownloadFiles</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatDownloadFiles { mkdir; readdir; readFile; unlink }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mkdir</code></td><td>yes</td><td><code>(options: { readonly dirPath: string; readonly recursive: true } &amp; Completion) =&gt; void</code></td></tr>
+<tr><td><code>readdir</code></td><td>yes</td><td><code>(options: { readonly dirPath: string } &amp; Completion&lt;{ readonly files: string[] }&gt;) =&gt; void</code></td></tr>
+<tr><td><code>readFile</code></td><td>yes</td><td><code>(options: { readonly filePath: string } &amp; Completion&lt;{ readonly data: ArrayBuffe…) =&gt; void</code></td></tr>
+<tr><td><code>unlink</code></td><td>yes</td><td><code>(options: { readonly filePath: string } &amp; Completion) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatdownloadsource">
+<div class="symbol-head"><span class="symbol-name">WechatDownloadSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatDownloadSource { env; getFileSystemManager; downloadFile }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>env</code></td><td>yes</td><td><code>{ readonly USER_DATA_PATH: string }</code></td></tr>
+<tr><td><code>getFileSystemManager</code></td><td>yes</td><td><code>() =&gt; WechatRemoteFiles</code></td></tr>
+<tr><td><code>downloadFile</code></td><td>yes</td><td><code>(options: { readonly url: string; readonly filePath: string; readonly timeout: n…) =&gt; { abort(): void }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechathost">
+<div class="symbol-head"><span class="symbol-name">WechatHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatHost { wx; requestAnimationFrame; cancelAnimationFrame }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wx</code></td><td>yes</td><td><code>{ createCanvas(): WechatCanvas; getPerformance(): { now(): number }; getDeviceInfo(): { readonly pl…</code></td></tr>
+<tr><td><code>requestAnimationFrame</code></td><td>yes</td><td><code>(callback: () =&gt; void) =&gt; unknown</code></td></tr>
+<tr><td><code>cancelAnimationFrame</code></td><td>yes</td><td><code>(id: unknown) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatinputoptions">
+<div class="symbol-head"><span class="symbol-name">WechatInputOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatInputOptions { ui?; keyboard?; onError? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ui</code></td><td>no</td><td><code>BlitzUiInput</code></td></tr>
+<tr><td><code>keyboard</code></td><td>no</td><td><code>WechatKeyboardSource</code></td></tr>
+<tr><td><code>onError</code></td><td>no</td><td><code>(error: PlatformError) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatkeyboardevent">
+<div class="symbol-head"><span class="symbol-name">WechatKeyboardEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatKeyboardEvent { value }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatkeyboardsource">
+<div class="symbol-head"><span class="symbol-name">WechatKeyboardSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatKeyboardSource { showKeyboard; hideKeyboard; onKeyboardInput; offKeyboardInput; onKeyboardConfirm; offKeyboardConfirm; onKeyboardComplete; offKeyboardComplete }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>showKeyboard</code></td><td>yes</td><td><code>(options: { readonly defaultValue: string; readonly maxLength: number; readonly …) =&gt; void</code></td></tr>
+<tr><td><code>hideKeyboard</code></td><td>yes</td><td><code>(options: { readonly fail: (cause: unknown) =&gt; void }) =&gt; void</code></td></tr>
+<tr><td><code>onKeyboardInput</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offKeyboardInput</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onKeyboardConfirm</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offKeyboardConfirm</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onKeyboardComplete</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offKeyboardComplete</code></td><td>yes</td><td><code>(listener: (event: WechatKeyboardEvent) =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatpackagesource">
+<div class="symbol-head"><span class="symbol-name">WechatPackageSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatPackageSource { getFileSystemManager }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>getFileSystemManager</code></td><td>yes</td><td><code>() =&gt; { readFile(options: { readonly filePath: string; readonly s…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatplatform">
+<div class="symbol-head"><span class="symbol-name">WechatPlatform</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatPlatform { canvas }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>canvas</code></td><td>yes</td><td><code>WechatCanvas</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatremotepackageoptions">
+<div class="symbol-head"><span class="symbol-name">WechatRemotePackageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatRemotePackageOptions { baseUrl; directory; timeoutMs?; cache?; brotli?; onError }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>baseUrl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>directory</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>cache</code></td><td>no</td><td><code>WechatDownloadCacheOptions</code></td></tr>
+<tr><td><code>brotli</code></td><td>no</td><td><code>(relativePath: string) =&gt; BrotliDownload | undefined</code></td></tr>
+<tr><td><code>onError</code></td><td>yes</td><td><code>(cause: unknown) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatsocketoptions">
+<div class="symbol-head"><span class="symbol-name">WechatSocketOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatSocketOptions { header?; protocols?; maxQueuedEvents?; maxQueuedBytes?; maxBufferedBytes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>protocols</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>maxQueuedEvents</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxQueuedBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxBufferedBytes</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatsocketsource">
+<div class="symbol-head"><span class="symbol-name">WechatSocketSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatSocketSource { connectSocket }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>connectSocket</code></td><td>yes</td><td><code>(options: { readonly url: string; readonly header?: Readonly&lt;Record&lt;string, stri…) =&gt; WechatSocketTask</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatsockettask">
+<div class="symbol-head"><span class="symbol-name">WechatSocketTask</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatSocketTask { onOpen; onMessage; onError; onClose; send; close }</div>
+<p>Task-local API: global wx.onSocket* callbacks cannot isolate attachments.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onOpen</code></td><td>yes</td><td><code>(listener: () =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onMessage</code></td><td>yes</td><td><code>(listener: (event: { readonly data: string | ArrayBuffer }) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onError</code></td><td>yes</td><td><code>(listener: (cause: unknown) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onClose</code></td><td>yes</td><td><code>(listener: (event: { readonly code: number; readonly reason: string }) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>send</code></td><td>yes</td><td><code>(options: { readonly data: ArrayBuffer; readonly success: () =&gt; void; readonly f…) =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>(options: { readonly code: number; readonly fail: (cause: unknown) =&gt; void }) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatstoragesource">
+<div class="symbol-head"><span class="symbol-name">WechatStorageSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatStorageSource { env?; getFileSystemManager? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>env</code></td><td>no</td><td><code>{ readonly USER_DATA_PATH?: string }</code></td></tr>
+<tr><td><code>getFileSystemManager</code></td><td>no</td><td><code>() =&gt; object</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechattextsource">
+<div class="symbol-head"><span class="symbol-name">WechatTextSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatTextSource { getFileSystemManager }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>getFileSystemManager</code></td><td>yes</td><td><code>() =&gt; { readFile(options: { readonly filePath: string; readonly e…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechattouch">
+<div class="symbol-head"><span class="symbol-name">WechatTouch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatTouch { identifier; clientX; clientY; force? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identifier</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clientX</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clientY</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>force</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechattouchevent">
+<div class="symbol-head"><span class="symbol-name">WechatTouchEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatTouchEvent { changedTouches }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>changedTouches</code></td><td>yes</td><td><code>readonly WechatTouch[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechattouchsource">
+<div class="symbol-head"><span class="symbol-name">WechatTouchSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatTouchSource { onTouchStart; offTouchStart; onTouchMove; offTouchMove; onTouchEnd; offTouchEnd; onTouchCancel; offTouchCancel }</div>
+<p>Native touch acquisition only.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onTouchStart</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offTouchStart</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onTouchMove</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offTouchMove</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onTouchEnd</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offTouchEnd</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>onTouchCancel</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>offTouchCancel</code></td><td>yes</td><td><code>(listener: (event: WechatTouchEvent) =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatwasmsource">
+<div class="symbol-head"><span class="symbol-name">WechatWasmSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatWasmSource { wx; WXWebAssembly }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wx</code></td><td>yes</td><td><code>WechatPackageSource &amp; WechatClockSource</code></td></tr>
+<tr><td><code>WXWebAssembly</code></td><td>yes</td><td><code>{ instantiate(path: string, imports: NativeWgpuImports): Promise&lt;NativeWgpuInstance&gt;; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wechatwindowinfo">
+<div class="symbol-head"><span class="symbol-name">WechatWindowInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WechatWindowInfo { windowWidth; windowHeight; pixelRatio; safeArea? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>windowWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>windowHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>safeArea</code></td><td>no</td><td><code>{ readonly left: number; readonly top: number; readonly width: number; readonly height: number; }</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/platform-wechat.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/terrain — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/terrain.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/terrain.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>terrain</span></nav>
+      <h1>@forgeax/engine/terrain</h1>
+      <p class="summary">共 29 个公开导出（game 层级） — Landscape heightfield authoring, queries and deterministic section kernels.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="terrain.md">复制 Markdown</button>
+  <a class="pill-btn" href="terrain.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Landscape heightfield authoring, queries and deterministic section kernels.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/terrain';</code></pre>
+<h2 id="exports">导出符号 (29)</h2>
+<section class="symbol-entry" id="s-createterrainlayerplan">
+<div class="symbol-head"><span class="symbol-name">createTerrainLayerPlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TerrainSource, assets: Readonly&lt;Record&lt;string, Asset&gt;&gt;, active: ReadonlySet&lt;number&gt;) =&gt; ResultErr&lt;TerrainError&gt; | ResultOk&lt;{ layers: TerrainMaterialChannels[]; textures: Map&lt;string, TextureA…</div>
+<p>Validate ordinary sources once; the Renderer samples shared original images.</p>
+</section>
+<section class="symbol-entry" id="s-decodeterrainheight">
+<div class="symbol-head"><span class="symbol-name">decodeTerrainHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, offset: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-encodeterrainheight">
+<div class="symbol-head"><span class="symbol-name">encodeTerrainHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(height: number) =&gt; readonly number[]</div>
+<p>RGBA carries little-endian f32 bytes, sampled only through textureLoad.</p>
+</section>
+<section class="symbol-entry" id="s-terrain">
+<div class="symbol-head"><span class="symbol-name">Terrain</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Terrain&quot;, { readonly asset: &quot;asset&lt;terrain&gt;&quot;; readonly lod0Diameter: &quot;f32&quot;; readonly forcedLod: &quot;f32&quot;; }&gt;</div>
+<p>Terrain pose is supplied by the ordinary Scene Transform.</p>
+</section>
+<section class="symbol-entry" id="s-terrainasset">
+<div class="symbol-head"><span class="symbol-name">TerrainAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainAsset { kind; materialEncoding; heightRange; sections; grids }</div>
+<p>Controlled-size Landscape closure; per-view state never enters this asset.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;terrain&#39;</code></td></tr>
+<tr><td><code>materialEncoding</code></td><td>是</td><td><code>TerrainMaterialEncoding</code></td></tr>
+<tr><td><code>heightRange</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>sections</code></td><td>是</td><td><code>readonly TerrainSection[]</code></td></tr>
+<tr><td><code>grids</code></td><td>是</td><td><code>readonly TerrainReference&lt;&#39;mesh&#39;&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainaxisendpoint">
+<div class="symbol-head"><span class="symbol-name">terrainAxisEndpoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(offset: number, width: number) =&gt; number</div>
+<p>Actual two-stage f32 section endpoint, shared by bounds and pose admission.</p>
+</section>
+<section class="symbol-entry" id="s-terrainderivedclosurefailure">
+<div class="symbol-head"><span class="symbol-name">terrainDerivedClosureFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: TerrainAsset, closure: ReadonlyMap&lt;string, Asset&gt;) =&gt; string | undefined</div>
+<p>Names the first admission stage a derived closure fails, or undefined when it is valid.</p>
+</section>
+<section class="symbol-entry" id="s-terrainderivedclosurevalid">
+<div class="symbol-head"><span class="symbol-name">terrainDerivedClosureValid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: TerrainAsset, closure: ReadonlyMap&lt;string, Asset&gt;) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-terrainderivedlayoutvalid">
+<div class="symbol-head"><span class="symbol-name">terrainDerivedLayoutValid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(terrain: TerrainAsset) =&gt; boolean</div>
+<p>Derived grid count and X-fast section roster are shared by every admission route.</p>
+</section>
+<section class="symbol-entry" id="s-terrainerror">
+<div class="symbol-head"><span class="symbol-name">TerrainError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>TerrainErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly field: string; readonly actual?: unknown }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainerrorcode">
+<div class="symbol-head"><span class="symbol-name">TerrainErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TerrainErrorCode = | &#39;terrain-input-invalid&#39; | &#39;terrain-layer-invalid&#39; | &#39;terrain-layer-budget-exceeded&#39; | &#39;terrain-pose-unsupported&#39; | &#39;terrain-query-unavailable&#39;</div>
+</section>
+<section class="symbol-entry" id="s-terrainheight">
+<div class="symbol-head"><span class="symbol-name">terrainHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TerrainSource, x: number, z: number) =&gt; number | undefined</div>
+<p>The 10-&gt;01 diagonal is shared by mesh, gameplay queries and heightfield conversion.</p>
+</section>
+<section class="symbol-entry" id="s-terrainheightatlas">
+<div class="symbol-head"><span class="symbol-name">terrainHeightAtlas</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Pick&lt;TerrainSource, &quot;columns&quot; | &quot;rows&quot; | &quot;subsectionVertices&quot;&gt;) =&gt; { columns: number; rows: number; tileColumns: number; tileRows: number; width: number; height: number; }</div>
+<p>Power-of-two tile width keeps every hardware mip aligned to the same section roster.</p>
+</section>
+<section class="symbol-entry" id="s-terrainheightbounds">
+<div class="symbol-head"><span class="symbol-name">terrainHeightBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(min: number, max: number) =&gt; readonly [number, number]</div>
+<p>Raw f32 storage is exact; morph, world addition and AABB storage still round.</p>
+</section>
+<section class="symbol-entry" id="s-terrainheightfield">
+<div class="symbol-head"><span class="symbol-name">terrainHeightfield</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TerrainSource) =&gt; { readonly rows: number; readonly columns: number; readonly heights: Float32Array; readonly scale: readonly [number, number, number]; readonly origin: readonly [number, num…</div>
+<p>Rapier&#39;s height matrix is Z-fast column-major, unlike author X-fast input.</p>
+</section>
+<section class="symbol-entry" id="s-terrainheightmipoffset">
+<div class="symbol-head"><span class="symbol-name">terrainHeightMipOffset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, mip: number) =&gt; number</div>
+<p>Ordinary packed texture mip offset; each level retains the same tile count.</p>
+</section>
+<section class="symbol-entry" id="s-terrainlayer">
+<div class="symbol-head"><span class="symbol-name">TerrainLayer</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TerrainLayer = | (TerrainLayerSurface &amp; { readonly blend: &#39;weight&#39; | &#39;alpha&#39; }) | (TerrainLayerSurface &amp; { readonly blend: &#39;height&#39;; readonly height: TerrainReference&lt;&#39;texture&#39;&gt;; readonly height…</div>
+<p>Ordered Landscape layer semantics; alpha layers composite after the weight group.</p>
+</section>
+<section class="symbol-entry" id="s-terrainlod">
+<div class="symbol-head"><span class="symbol-name">terrainLod</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectedDiameter: number, lod0Diameter: number, maxLod: number) =&gt; number</div>
+<p>Continuous screen-size selection, bounded by the actually resident mip range.</p>
+</section>
+<section class="symbol-entry" id="s-terrainmaterialchannels">
+<div class="symbol-head"><span class="symbol-name">TerrainMaterialChannels</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainMaterialChannels { values; textures }</div>
+<p>Shared scalar facts.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>values</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>textures</code></td><td>是</td><td><code>readonly (string | undefined)[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainmaterialencoding">
+<div class="symbol-head"><span class="symbol-name">TerrainMaterialEncoding</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TerrainMaterialEncoding = | { readonly kind: &#39;weights&#39; } | { readonly kind: &#39;ids&#39;; readonly maxWeightError: number }</div>
+<p>Cook policy; compact controls are derived data, never the author painting format.</p>
+</section>
+<section class="symbol-entry" id="s-terrainsampleheight">
+<div class="symbol-head"><span class="symbol-name">terrainSampleHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TerrainSource, u: number, v: number, read?: (index: number) =&gt; number) =&gt; number | undefined</div>
+<p>Cook and closure admission sample author triangles without a metres round trip.</p>
+</section>
+<section class="symbol-entry" id="s-terrainsection">
+<div class="symbol-head"><span class="symbol-name">TerrainSection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainSection { x; z; minHeight; maxHeight; activeLayers; heightTexture; weightTexture; material }</div>
+<p>Cooked subsection.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>z</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>minHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>activeLayers</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>heightTexture</code></td><td>是</td><td><code>TerrainReference&lt;&#39;texture&#39;&gt;</code></td></tr>
+<tr><td><code>weightTexture</code></td><td>是</td><td><code>TerrainReference&lt;&#39;texture&#39;&gt;</code></td></tr>
+<tr><td><code>material</code></td><td>是</td><td><code>TerrainReference&lt;&#39;material&#39;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainsource">
+<div class="symbol-head"><span class="symbol-name">TerrainSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainSource { columns; rows; spacing; subsectionVertices; heights; weights; layers; weightDetail? }</div>
+<p>Author input.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>columns</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>spacing</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>subsectionVertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>heights</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>weights</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>layers</code></td><td>是</td><td><code>readonly TerrainLayer[]</code></td></tr>
+<tr><td><code>weightDetail</code></td><td>否</td><td><code>{ readonly texture: TerrainReference&lt;&#39;texture&#39; | &#39;gpu-texture&#39;&gt;; readonly period: number; readonly …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainsurface">
+<div class="symbol-head"><span class="symbol-name">TerrainSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainSurface { vertices; width; lod; neighbors; textureWidth; textureHeight; sectionIndex; heights }</div>
+<p>Frozen geometry facts of one drawn subsection; packed bytes use the cooked mip order.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lod</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>neighbors</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>textureWidth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>textureHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sectionIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>heights</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainsurfaceheight">
+<div class="symbol-head"><span class="symbol-name">terrainSurfaceHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(surface: TerrainSurface, x: number, z: number, sectionOrigin?: readonly [number, number], translation?: readonly [number, number, number]) =&gt; number | undefined</div>
+<p>Canonical height on the submitted topology/mips/pose, subject to shader f32 arithmetic error.</p>
+</section>
+<section class="symbol-entry" id="s-terrainsurfacevertex">
+<div class="symbol-head"><span class="symbol-name">terrainSurfaceVertex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(surface: TerrainSurface, x: number, z: number, sectionOrigin?: readonly [number, number], translation?: readonly [number, number, number]) =&gt; readonly [number, number, number]</div>
+<p>Reconstruct the same two-mip XZ/height morph as the cooked vertex shader.</p>
+</section>
+<section class="symbol-entry" id="s-terraintranslationvalid">
+<div class="symbol-head"><span class="symbol-name">terrainTranslationValid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: Pick&lt;TerrainAsset, &quot;heightRange&quot; | &quot;columns&quot; | &quot;rows&quot; | &quot;subsectionVertices&quot; | &quot;spacing&quot;&gt;, matrix: ArrayLike&lt;number&gt;) =&gt; boolean</div>
+<p>Both consumers admit only the translation applied by the submitted-surface query.</p>
+</section>
+<section class="symbol-entry" id="s-terrainvertexcoordinates">
+<div class="symbol-head"><span class="symbol-name">terrainVertexCoordinates</span><span class="badge">function</span></div>
+<div class="symbol-sig">(x: number, z: number, vertices: number, drawLod: number, vertexLod: number) =&gt; { readonly x: number; readonly z: number; readonly currentX: number; readonly currentZ: number; readonly nextX: number;…</div>
+<p>UE-style grid remap: both horizontal position and sampled height morph.</p>
+</section>
+<section class="symbol-entry" id="s-validateterrain">
+<div class="symbol-head"><span class="symbol-name">validateTerrain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TerrainSource) =&gt; Result&lt;TerrainSource, TerrainError&gt;</div>
+<p>Validate bounded, finite, hole-free author input before allocating derived data.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/terrain.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

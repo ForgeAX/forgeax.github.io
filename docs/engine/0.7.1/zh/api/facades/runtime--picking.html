@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime/picking — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/runtime--picking.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/runtime--picking.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>runtime/picking</span></nav>
+      <h1>@forgeax/engine/runtime/picking</h1>
+      <p class="summary">共 29 个公开导出（game 层级） — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime--picking.md">复制 Markdown</button>
+  <a class="pill-btn" href="runtime--picking.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime/picking';</code></pre>
+<h2 id="exports">导出符号 (29)</h2>
+<section class="symbol-entry" id="s-computedisplayscreenray">
+<div class="symbol-head"><span class="symbol-name">computeDisplayScreenRay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(displayX: number, displayY: number, mapping: BarrelDistortionMapping | undefined, viewportWidth: number, viewportHeight: number) =&gt; ScreenRay | undefined</div>
+<p>Build a world ray from the physical pixel currently visible on screen.</p>
+</section>
+<section class="symbol-entry" id="s-displaytoscenepixel">
+<div class="symbol-head"><span class="symbol-name">displayToScenePixel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(out: DisplayPoint, mapping: BarrelDistortionMapping | undefined, displayX: number, displayY: number) =&gt; boolean</div>
+<p>Convert a displayed output pixel to the matching unwarped scene pixel.</p>
+</section>
+<section class="symbol-entry" id="s-mouse-pointer-id">
+<div class="symbol-head"><span class="symbol-name">MOUSE_POINTER_ID</span><span class="badge">const</span></div>
+<div class="symbol-sig">-1</div>
+<p>The mouse has no contact id of its own; its record always carries this one.</p>
+</section>
+<section class="symbol-entry" id="s-pick">
+<div class="symbol-head"><span class="symbol-name">pick</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, cameraEntity: EntityHandle, screenX: number, screenY: number, viewportWidth: number, viewportHeight: number) =&gt; PickHit | undefined</div>
+</section>
+<section class="symbol-entry" id="s-pickable">
+<div class="symbol-head"><span class="symbol-name">Pickable</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Pickable&quot;, {}&gt;</div>
+<p>Marks an entity as a pointer target.</p>
+</section>
+<section class="symbol-entry" id="s-pickdisplay">
+<div class="symbol-head"><span class="symbol-name">pickDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, displayX: number, displayY: number, mapping: BarrelDistortionMapping | undefined, viewportWidth: number, viewportHeight: number) =&gt; PickHit | undefined</div>
+<p>Explicit display-space entity pick; legacy `pick` remains unwarped.</p>
+</section>
+<section class="symbol-entry" id="s-pickerror">
+<div class="symbol-head"><span class="symbol-name">PickError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class PickError</div>
+</section>
+<section class="symbol-entry" id="s-pickerrorcode">
+<div class="symbol-head"><span class="symbol-name">PickErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PickErrorCode = PickError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-pickhit">
+<div class="symbol-head"><span class="symbol-name">PickHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PickHit { entity; point; distance }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>Vec3Like</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-picktile">
+<div class="symbol-head"><span class="symbol-name">pickTile</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, tilemapEntity: EntityHandle, worldX: number, worldY: number) =&gt; Result&lt;PickTileHit | null, PickTileError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-picktileerror">
+<div class="symbol-head"><span class="symbol-name">PickTileError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PickTileError = | { readonly code: &#39;tilemap-not-found&#39;; readonly tilemapEntity: EntityHandle } | { readonly code: &#39;tilemap-component-missing&#39;; readonly tilemapEntity: EntityHandle }</div>
+</section>
+<section class="symbol-entry" id="s-picktilehit">
+<div class="symbol-head"><span class="symbol-name">PickTileHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PickTileHit { tilemapEntity; cellX; cellY; tileId }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tilemapEntity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>cellX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>cellY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tileId</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-picktriangle">
+<div class="symbol-head"><span class="symbol-name">pickTriangle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, cameraEntity: EntityHandle, screenX: number, screenY: number, viewportWidth: number, viewportHeight: number) =&gt; TrianglePickResult</div>
+</section>
+<section class="symbol-entry" id="s-picktriangledisplay">
+<div class="symbol-head"><span class="symbol-name">pickTriangleDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, displayX: number, displayY: number, mapping: BarrelDistortionMapping | undefined, viewportWidth: number, viewportHeight: number) =&gt; TrianglePickResult</div>
+<p>Exact triangle pick through the camera and distortion mapping of a submitted frame.</p>
+</section>
+<section class="symbol-entry" id="s-pickvertex">
+<div class="symbol-head"><span class="symbol-name">pickVertex</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (world: World, cameraEntity: EntityHandle, screenX: number, screenY: number, viewportWidth: number, viewportHeight: number): VertexHit | undefined; (world: World, cameraEntity: EntityHandle, screen…</div>
+<p>Query the nearest vertex across all pickable mesh entities in the world.</p>
+</section>
+<section class="symbol-entry" id="s-pickvertexdisplay">
+<div class="symbol-head"><span class="symbol-name">pickVertexDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, displayX: number, displayY: number, mapping: BarrelDistortionMapping | undefined, viewportWidth: number, viewportHeight: number, options?: DisplayVertexPickOptions) =&gt; VertexHit | Vert…</div>
+<p>Pick vertices using displayed-pixel radius and ordering under the same mapping.</p>
+</section>
+<section class="symbol-entry" id="s-pickvertexonentity">
+<div class="symbol-head"><span class="symbol-name">pickVertexOnEntity</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (world: World, cameraEntity: EntityHandle, screenX: number, screenY: number, viewportWidth: number, viewportHeight: number, entity: EntityHandle): VertexHit | undefined; (world: World, cameraEntity…</div>
+<p>Query the nearest vertex on a single entity.</p>
+</section>
+<section class="symbol-entry" id="s-pickvertexonentitydisplay">
+<div class="symbol-head"><span class="symbol-name">pickVertexOnEntityDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, displayX: number, displayY: number, mapping: BarrelDistortionMapping | undefined, viewportWidth: number, viewportHeight: number, entity: EntityHandle, options?: DisplayVertexPickOption…</div>
+<p>Pick vertices on one entity using displayed-pixel radius and ordering.</p>
+</section>
+<section class="symbol-entry" id="s-pointersurfacesize">
+<div class="symbol-head"><span class="symbol-name">PointerSurfaceSize</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PointerSurfaceSize = () =&gt; { readonly width: number; readonly height: number }</div>
+<p>Current input-coordinate extent of the presentation surface, in canvas pixels.</p>
+</section>
+<section class="symbol-entry" id="s-pointertarget">
+<div class="symbol-head"><span class="symbol-name">PointerTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PointerTarget { pointerId; pointerType; x; y; entity; point; distance; held, … (+5) }</div>
+<p>One pointer&#39;s relation to the pickable entities of the World.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pointerId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pointerType</code></td><td>是</td><td><code>PointerType</code></td></tr>
+<tr><td><code>x</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>held</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>entered</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>left</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>pressed</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>released</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>clicked</code></td><td>是</td><td><code>EntityHandle | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pointertargets">
+<div class="symbol-head"><span class="symbol-name">PointerTargets</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;PointerTargetsFrame&gt;</div>
+<p>Written once per `Update` by the pointer-target system, after input is scanned.</p>
+</section>
+<section class="symbol-entry" id="s-pointertargetset">
+<div class="symbol-head"><span class="symbol-name">PointerTargetSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+<p>Order a reader `after` this set to see the current frame&#39;s pointer targets.</p>
+</section>
+<section class="symbol-entry" id="s-pointertargetsframe">
+<div class="symbol-head"><span class="symbol-name">PointerTargetsFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PointerTargetsFrame { pointers }</div>
+<p>Every pointer that currently has a position: the mouse first, then active contacts.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pointers</code></td><td>是</td><td><code>readonly PointerTarget[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pointertargetsplugin">
+<div class="symbol-head"><span class="symbol-name">pointerTargetsPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(readSize: PointerSurfaceSize) =&gt; Plugin</div>
+<p>Publish `PointerTargets` for one World.</p>
+</section>
+<section class="symbol-entry" id="s-trianglehit">
+<div class="symbol-head"><span class="symbol-name">TriangleHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TriangleHit { entity; triangleIndex; submeshIndex; point; distance; barycentric; assetHandle?; instanceIndex?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>triangleIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>submeshIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>Vec3Like</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>barycentric</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>assetHandle</code></td><td>否</td><td><code>AssetHandle&lt;&#39;mesh&#39;&gt;</code></td></tr>
+<tr><td><code>instanceIndex</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>precision</code></td><td>是</td><td><code>&#39;triangle&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-trianglepickresult">
+<div class="symbol-head"><span class="symbol-name">TrianglePickResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TrianglePickResult = | { readonly status: &#39;hit&#39;; readonly hit: TriangleHit } | { readonly status: &#39;miss&#39;; readonly precision: &#39;triangle&#39; } | { readonly status: &#39;unavailable&#39;; readonly precision:…</div>
+</section>
+<section class="symbol-entry" id="s-trianglepickunavailablereason">
+<div class="symbol-head"><span class="symbol-name">TrianglePickUnavailableReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TrianglePickUnavailableReason = | PoseUnavailableReason | &#39;instance-transforms-unavailable&#39;</div>
+</section>
+<section class="symbol-entry" id="s-vertexhit">
+<div class="symbol-head"><span class="symbol-name">VertexHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexHit { entity; vertexIndex; worldPos; screenDist; worldDist; deformed }</div>
+<p>A current-pose vertex on a ray-intersected triangle, sorted in screen space.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>vertexIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>worldPos</code></td><td>是</td><td><code>Vec3Like</code></td></tr>
+<tr><td><code>screenDist</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>worldDist</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>deformed</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-viewporttoworld">
+<div class="symbol-head"><span class="symbol-name">viewportToWorld</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, cameraEntity: EntityHandle, screenX: number, screenY: number, viewportWidth: number, viewportHeight: number) =&gt; ray.Ray | undefined</div>
+<p>Unproject a viewport pixel into a world-space ray.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/runtime--picking.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

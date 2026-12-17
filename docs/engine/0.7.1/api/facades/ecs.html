@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ecs — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/ecs.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/ecs.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>ecs</span></nav>
+      <h1>@forgeax/engine/ecs</h1>
+      <p class="summary">87 public exports (game tier) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ecs.md">Copy Markdown</button>
+  <a class="pill-btn" href="ecs.md">View .md</a>
+</div>
+      <div class="body">
+<p>Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ecs';</code></pre>
+<h2 id="exports">Exports (87)</h2>
+<section class="symbol-entry" id="s-arrayrangeoutofboundserror">
+<div class="symbol-head"><span class="symbol-name">ArrayRangeOutOfBoundsError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ArrayRangeOutOfBoundsError</div>
+<p>Returned by `World.setArrayRange` when the written window does not fit the field&#39;s current length, or the field is not a numeric array.</p>
+</section>
+<section class="symbol-entry" id="s-beginschedulework">
+<div class="symbol-head"><span class="symbol-name">beginScheduleWork</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, work: string) =&gt; ScheduleWorkScope | undefined</div>
+<p>Open an owner-named synchronous operation only while diagnostics observe this World.</p>
+</section>
+<section class="symbol-entry" id="s-bufferhandle">
+<div class="symbol-head"><span class="symbol-name">BufferHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BufferHandle { [BUFFER_HANDLE] }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[BUFFER_HANDLE]</code></td><td>yes</td><td><code>T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferlease">
+<div class="symbol-head"><span class="symbol-name">BufferLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BufferLease { view; release }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; Result&lt;void, MemoryError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-changeepochexhaustederror">
+<div class="symbol-head"><span class="symbol-name">ChangeEpochExhaustedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ChangeEpochExhaustedError</div>
+</section>
+<section class="symbol-entry" id="s-commandbuffer">
+<div class="symbol-head"><span class="symbol-name">CommandBuffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CommandBuffer { status; spawn; despawn; addComponent; removeComponent; isDeferred; commit; abort }</div>
+<p>CommandBuffer queues structural changes (spawn/despawn/addComponent/removeComponent) during system execution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;open&#39; | &#39;committed&#39; | &#39;aborted&#39;</code></td></tr>
+<tr><td><code>spawn</code></td><td>yes</td><td><code>(...componentDatas: ComponentData[]) =&gt; EntityHandle</code></td></tr>
+<tr><td><code>despawn</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; unknown</code></td></tr>
+<tr><td><code>addComponent</code></td><td>yes</td><td><code>(entity: EntityHandle, componentData: ComponentData&lt;S&gt;) =&gt; unknown</code></td></tr>
+<tr><td><code>removeComponent</code></td><td>yes</td><td><code>(entity: EntityHandle, component: Component&lt;string, S&gt;) =&gt; unknown</code></td></tr>
+<tr><td><code>isDeferred</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; boolean</code></td></tr>
+<tr><td><code>commit</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>abort</code></td><td>yes</td><td><code>(error?: unknown) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-component">
+<div class="symbol-head"><span class="symbol-name">Component</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Component { name; fields; storage; [__componentBrand] }</div>
+<p>Opaque token carrying a literal name and phantom schema for precise World/query inference.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>N</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;keyof S &amp; string, FieldReflection&gt;&gt;</code></td></tr>
+<tr><td><code>storage</code></td><td>yes</td><td><code>ComponentStorage</code></td></tr>
+<tr><td><code>[__componentBrand]</code></td><td>yes</td><td><code>ShapeOf&lt;S&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-componentdata">
+<div class="symbol-head"><span class="symbol-name">ComponentData</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComponentData { component; data }</div>
+<p>Component token and partial initial values.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>component</code></td><td>yes</td><td><code>Component&lt;string, S&gt;</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Partial&lt;InputShapeOf&lt;S&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-componentdefinition">
+<div class="symbol-head"><span class="symbol-name">componentDefinition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(component: Component) =&gt; ComponentDefinition</div>
+<p>Read the definition-time schema/policy projection for a component token.</p>
+</section>
+<section class="symbol-entry" id="s-componentschema">
+<div class="symbol-head"><span class="symbol-name">ComponentSchema</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComponentSchema = Record&lt;string, SchemaFieldType&gt;</div>
+<p>A schema is a record of field-name → field-type keyword.</p>
+</section>
+<section class="symbol-entry" id="s-createworldcontext">
+<div class="symbol-head"><span class="symbol-name">createWorldContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, plugins?: readonly Plugin[]) =&gt; Promise&lt;Context&gt;</div>
+<p>Create one Cordis realm whose root service is the ECS World.</p>
+</section>
+<section class="symbol-entry" id="s-createworldscope">
+<div class="symbol-head"><span class="symbol-name">createWorldScope</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; WorldScope</div>
+</section>
+<section class="symbol-entry" id="s-deferfixedstep">
+<div class="symbol-head"><span class="symbol-name">deferFixedStep</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, completion: Promise&lt;void&gt;) =&gt; void</div>
+<p>Suspend the current fixed substep.</p>
+</section>
+<section class="symbol-entry" id="s-definecomponent">
+<div class="symbol-head"><span class="symbol-name">defineComponent</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;const N extends string, const S extends FieldsInput&gt;(name: N, fields: S, options?: DefineComponentOptions) =&gt; Component&lt;N, SchemaOf&lt;S&gt;&gt;</div>
+<p>Define a frozen token from bare keywords or field descriptors.</p>
+</section>
+<section class="symbol-entry" id="s-definerelationship">
+<div class="symbol-head"><span class="symbol-name">defineRelationship</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;const S extends string, const SF extends string, const T extends string, const TF extends string&gt;(options: RelationshipOptions &amp; { readonly sourceName: S; readonly sourceField: SF; readonly targetNa…</div>
+<p>Declare both sides of a relationship in one closed operation.</p>
+</section>
+<section class="symbol-entry" id="s-defineresource">
+<div class="symbol-head"><span class="symbol-name">defineResource</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(name: string) =&gt; Resource&lt;T&gt;</div>
+</section>
+<section class="symbol-entry" id="s-defineschedule">
+<div class="symbol-head"><span class="symbol-name">defineSchedule</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: string) =&gt; ScheduleToken</div>
+</section>
+<section class="symbol-entry" id="s-definesystem">
+<div class="symbol-head"><span class="symbol-name">defineSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;const Qs extends readonly QueryDescriptor[]&gt;(descriptor: SystemDescriptor&lt;Qs&gt; &amp; { readonly name: string; readonly sets?: readonly SystemSet[]; }) =&gt; System&lt;Qs&gt;</div>
+</section>
+<section class="symbol-entry" id="s-definesystemset">
+<div class="symbol-head"><span class="symbol-name">defineSystemSet</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly name: string; readonly runIf?: (world: World) =&gt; boolean; readonly chained?: boolean; }) =&gt; SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-disabled">
+<div class="symbol-head"><span class="symbol-name">Disabled</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Disabled&quot;, {}&gt;</div>
+<p>Marks an entity as disabled.</p>
+</section>
+<section class="symbol-entry" id="s-ecserror">
+<div class="symbol-head"><span class="symbol-name">EcsError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EcsError = | TimeScaleInvalidError | TimeScaleLeaseReleasedError | MemoryError | AssetError | ArrayRangeOutOfBoundsError | CommandFailedError | StaleEntityError | ComponentNotPresentError | Comp…</div>
+<p>Union of all EcsError types that World methods can return via Result.</p>
+</section>
+<section class="symbol-entry" id="s-ecserrorcode">
+<div class="symbol-head"><span class="symbol-name">EcsErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EcsErrorCode = CoreOperationError[&#39;code&#39;]</div>
+<p>Closed code projection from the errors the operation owners actually expose.</p>
+</section>
+<section class="symbol-entry" id="s-entity">
+<div class="symbol-head"><span class="symbol-name">Entity</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Entity&quot;, { readonly self: &quot;entity&quot;; }&gt;</div>
+<p>The id=0 `Entity` component.</p>
+</section>
+<section class="symbol-entry" id="s-entity-max-generation">
+<div class="symbol-head"><span class="symbol-name">ENTITY_MAX_GENERATION</span><span class="badge">const</span></div>
+<div class="symbol-sig">255</div>
+<p>Maximum representable generation (2^8 - 1 = 255).</p>
+</section>
+<section class="symbol-entry" id="s-entity-max-index">
+<div class="symbol-head"><span class="symbol-name">ENTITY_MAX_INDEX</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Maximum representable entity index (2^24 - 1 = 16_777_215).</p>
+</section>
+<section class="symbol-entry" id="s-entity-null-raw">
+<div class="symbol-head"><span class="symbol-name">ENTITY_NULL_RAW</span><span class="badge">const</span></div>
+<div class="symbol-sig">4294967295</div>
+<p>Sentinel u32 value reserved for the &quot;null entity&quot; slot in `entity`-typed component fields.</p>
+</section>
+<section class="symbol-entry" id="s-entityhandle">
+<div class="symbol-head"><span class="symbol-name">EntityHandle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EntityHandle = number &amp; { readonly __entity: unique symbol }</div>
+<p>Branded `number` representing an Entity handle.</p>
+</section>
+<section class="symbol-entry" id="s-fieldreflection">
+<div class="symbol-head"><span class="symbol-name">FieldReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FieldReflection { type; default?; shape?; arrayMeta?; transient?; labels? }</div>
+<p>Frozen field reflection produced at registration.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>SchemaFieldType</code></td></tr>
+<tr><td><code>default</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>shape</code></td><td>no</td><td><code>FieldShapeKind</code></td></tr>
+<tr><td><code>arrayMeta</code></td><td>no</td><td><code>ArrayMeta</code></td></tr>
+<tr><td><code>transient</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>labels</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fixedstepisdeferred">
+<div class="symbol-head"><span class="symbol-name">fixedStepIsDeferred</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-fixedtime">
+<div class="symbol-head"><span class="symbol-name">FixedTime</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;FixedTimeResource&gt;</div>
+<p>World-owned fixed-rate clock, policy, and catch-up metric resource key.</p>
+</section>
+<section class="symbol-entry" id="s-fixedtimeresource">
+<div class="symbol-head"><span class="symbol-name">FixedTimeResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FixedTimeResource { delta; maxStepsPerUpdate; tick; overstep; catchUp; stepDelta; droppedSeconds; droppedUpdates }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>delta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxStepsPerUpdate</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>overstep</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>catchUp</code></td><td>yes</td><td><code>FixedCatchUp</code></td></tr>
+<tr><td><code>stepDelta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>droppedSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>droppedUpdates</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fixedupdate">
+<div class="symbol-head"><span class="symbol-name">FixedUpdate</span><span class="badge">schedule</span></div>
+<div class="symbol-sig">ScheduleToken</div>
+</section>
+<section class="symbol-entry" id="s-framearena">
+<div class="symbol-head"><span class="symbol-name">FrameArena</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameArena { isActive; alloc }</div>
+<p>System-facing allocation capability.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>isActive</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>alloc</code></td><td>yes</td><td><code>(ctor: MemoryArrayConstructor&lt;T&gt;, count: number) =&gt; Result&lt;T, MemoryError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framearenastats">
+<div class="symbol-head"><span class="symbol-name">FrameArenaStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FrameArenaStats { active; usedBytes; peakBytes; committedBytes; chunks; backingAllocations; requests; trimmedBytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>active</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>usedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>peakBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>committedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>chunks</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>backingAllocations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>requests</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>trimmedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hasschedulerunobservers">
+<div class="symbol-head"><span class="symbol-name">hasScheduleRunObservers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-inputshapeof">
+<div class="symbol-head"><span class="symbol-name">InputShapeOf</span><span class="badge">type</span></div>
+<div class="symbol-sig">type InputShapeOf = { [K in keyof S]: FieldInputType&lt;S[K]&gt;; }</div>
+<p>Derive the input-side value-shape from a schema (write side; widens `array&lt;scalar&gt;` to also accept `readonly number[]` plus the strict TypedArray view).</p>
+</section>
+<section class="symbol-entry" id="s-memoryarray">
+<div class="symbol-head"><span class="symbol-name">MemoryArray</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MemoryArray = | Int8Array | Uint8Array | Uint8ClampedArray | Int16Array | Uint16Array | Int32Array | Uint32Array | Float32Array | Float64Array</div>
+</section>
+<section class="symbol-entry" id="s-memoryarrayconstructor">
+<div class="symbol-head"><span class="symbol-name">MemoryArrayConstructor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MemoryArrayConstructor { BYTES_PER_ELEMENT }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>BYTES_PER_ELEMENT</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-memorybudget">
+<div class="symbol-head"><span class="symbol-name">MemoryBudget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MemoryBudget { maxBytes?; retainBytes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>retainBytes</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-memoryerror">
+<div class="symbol-head"><span class="symbol-name">MemoryError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MemoryError</div>
+</section>
+<section class="symbol-entry" id="s-memoryerrorcode">
+<div class="symbol-head"><span class="symbol-name">MemoryErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MemoryErrorCode = | &#39;memory-request-invalid&#39; | &#39;memory-budget-exceeded&#39; | &#39;memory-allocation-failed&#39; | &#39;memory-scope-invalid&#39; | &#39;memory-handle-invalid&#39;</div>
+</section>
+<section class="symbol-entry" id="s-memoryerrordetail">
+<div class="symbol-head"><span class="symbol-name">MemoryErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MemoryErrorDetail = | { readonly kind: &#39;request&#39;; readonly reason: &#39;layout&#39; | &#39;count&#39; | &#39;configuration&#39; } | { readonly kind: &#39;budget&#39;; readonly requestedBytes: number; readonly limitBytes: numbe…</div>
+</section>
+<section class="symbol-entry" id="s-numericfield">
+<div class="symbol-head"><span class="symbol-name">NumericField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NumericField = Extract&lt; { [F in keyof Schema&lt;C&gt;]: Schema&lt;C&gt;[F] extends InlineField ? F : never; }[keyof Schema&lt;C&gt;], string &gt;</div>
+</section>
+<section class="symbol-entry" id="s-ownedbuffers">
+<div class="symbol-head"><span class="symbol-name">OwnedBuffers</span><span class="badge">class</span></div>
+<div class="symbol-sig">class OwnedBuffers { alloc(), view(), viewOf(), resize(), release(), borrow(), stats(), maintain() }</div>
+<p>Opaque ownership, leases and initialization over an independent backing domain.</p>
+</section>
+<section class="symbol-entry" id="s-query">
+<div class="symbol-head"><span class="symbol-name">Query</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Query { forEach; at; forEachAt; spans; markObserved; batches }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>forEach</code></td><td>yes</td><td><code>(visit: (row: QueryRow&lt;R, W, O&gt;) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>at</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; QueryRow&lt;R, W, O&gt; | undefined</code></td></tr>
+<tr><td><code>forEachAt</code></td><td>yes</td><td><code>(entities: Iterable&lt;EntityHandle&gt;, visit: (row: QueryRow&lt;R, W, O&gt;) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>spans</code></td><td>yes</td><td><code>() =&gt; Result&lt;Iterable&lt;QuerySpan&lt;R, W&gt;&gt;, QuerySpanUnavailableError&gt;</code></td></tr>
+<tr><td><code>markObserved</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>batches</code></td><td>yes</td><td><code>() =&gt; Result&lt;Iterable&lt;QueryBatch&lt;R, W, O&gt;&gt;, QueryBatchUnavailable…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-querybatch">
+<div class="symbol-head"><span class="symbol-name">QueryBatch</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QueryBatch = QueryBatchColumns&lt;R, W, O&gt; &amp; ( | { readonly kind: &#39;range&#39;; readonly start: number; readonly end: number } | { readonly kind: &#39;indexed&#39;; readonly rows: ReadonlyColumn&lt;Uint32Array&gt; } )</div>
+</section>
+<section class="symbol-entry" id="s-querybatchcolumns">
+<div class="symbol-head"><span class="symbol-name">QueryBatchColumns</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QueryBatchColumns { count; entities; read; read; stride }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>entities</code></td><td>yes</td><td><code>ReadonlyColumn&lt;Uint32Array&gt;</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>(component: C, field: F) =&gt; ReadonlyColumn&lt;ArrayFor&lt;C, F&gt;&gt;</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>(component: C, field: F) =&gt; ReadonlyColumn&lt;ArrayFor&lt;C, F&gt;&gt; | undefined</code></td></tr>
+<tr><td><code>stride</code></td><td>yes</td><td><code>(component: C, field: F) =&gt; number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-querybatchunavailableerror">
+<div class="symbol-head"><span class="symbol-name">QueryBatchUnavailableError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class QueryBatchUnavailableError</div>
+<p>The read-only physical batch boundary rejects unsupported access explicitly.</p>
+</section>
+<section class="symbol-entry" id="s-querybatchunavailablereason">
+<div class="symbol-head"><span class="symbol-name">QueryBatchUnavailableReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QueryBatchUnavailableReason = | &#39;write-access&#39; | &#39;temporal-filter&#39; | &#39;undeclared-component&#39; | &#39;unknown-field&#39; | &#39;non-numeric-field&#39; | &#39;missing-required-data&#39; | &#39;expired-batch&#39;</div>
+</section>
+<section class="symbol-entry" id="s-querycreationerror">
+<div class="symbol-head"><span class="symbol-name">QueryCreationError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QueryCreationError = QueryDescriptorConflictError | QueryDataRequiresFieldsError</div>
+</section>
+<section class="symbol-entry" id="s-querydescriptor">
+<div class="symbol-head"><span class="symbol-name">QueryDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QueryDescriptor { read?; write?; optional?; with?; without?; changed?; added? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>no</td><td><code>R</code></td></tr>
+<tr><td><code>write</code></td><td>no</td><td><code>W</code></td></tr>
+<tr><td><code>optional</code></td><td>no</td><td><code>O</code></td></tr>
+<tr><td><code>with</code></td><td>no</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>without</code></td><td>no</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>changed</code></td><td>no</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>added</code></td><td>no</td><td><code>readonly Component[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-queryrow">
+<div class="symbol-head"><span class="symbol-name">QueryRow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QueryRow { entity; has; get; get; mut }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>has</code></td><td>yes</td><td><code>(component: R[number] | W[number] | O[number]) =&gt; boolean</code></td></tr>
+<tr><td><code>get</code></td><td>yes</td><td><code>(component: C) =&gt; ReadonlyRowShape&lt;C&gt;</code></td></tr>
+<tr><td><code>get</code></td><td>yes</td><td><code>(component: C) =&gt; ReadonlyRowShape&lt;C&gt; | undefined</code></td></tr>
+<tr><td><code>mut</code></td><td>yes</td><td><code>(component: C) =&gt; MutableRowShape&lt;C&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-queryspan">
+<div class="symbol-head"><span class="symbol-name">QuerySpan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuerySpan { entities; length; tableId; rowStart; get; mut }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entities</code></td><td>yes</td><td><code>Readonly&lt;Uint32Array&gt;</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tableId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rowStart</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>get</code></td><td>yes</td><td><code>(component: C) =&gt; ReadonlyColumnShape&lt;C&gt;</code></td></tr>
+<tr><td><code>mut</code></td><td>yes</td><td><code>(component: C) =&gt; MutableColumnShape&lt;C&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readonlycolumn">
+<div class="symbol-head"><span class="symbol-name">ReadonlyColumn</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReadonlyColumn { length }</div>
+<p>Read capability; mutators and the backing buffer are intentionally absent.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-registerschedulework">
+<div class="symbol-head"><span class="symbol-name">registerScheduleWork</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, work: string) =&gt; () =&gt; void</div>
+<p>Declare an owner-named synchronous work boundary for host diagnostics.</p>
+</section>
+<section class="symbol-entry" id="s-relationshiptargetcomponent">
+<div class="symbol-head"><span class="symbol-name">RelationshipTargetComponent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RelationshipTargetComponent = C &amp; { readonly [relationshipTargetBrand]: true; }</div>
+<p>A relationship target is a read projection, never a structural-write token.</p>
+</section>
+<section class="symbol-entry" id="s-resource">
+<div class="symbol-head"><span class="symbol-name">Resource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Resource { [RESOURCE_VALUE] }</div>
+<p>An invariant read/write resource identity.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[RESOURCE_VALUE]</code></td><td>yes</td><td><code>(value: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runschedulework">
+<div class="symbol-head"><span class="symbol-name">runScheduleWork</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(world: World, work: string, run: () =&gt; T) =&gt; T</div>
+<p>Execute an owner-named synchronous operation when diagnostics are observing this World.</p>
+</section>
+<section class="symbol-entry" id="s-schedulerunobserver">
+<div class="symbol-head"><span class="symbol-name">ScheduleRunObserver</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScheduleRunObserver { onWorkStart?; onWorkEnd?; onSystemStart?; onSystemEnd?; onSystemFunctionStart?; onSystemFunctionEnd?; onCommandDrainStart?; onCommandDrainEnd? }</div>
+<p>Generic synchronous execution boundary for the owning host&#39;s diagnostics.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onWorkStart</code></td><td>no</td><td><code>(work: string) =&gt; void</code></td></tr>
+<tr><td><code>onWorkEnd</code></td><td>no</td><td><code>(work: string) =&gt; void</code></td></tr>
+<tr><td><code>onSystemStart</code></td><td>no</td><td><code>(schedule: string, system: string) =&gt; void</code></td></tr>
+<tr><td><code>onSystemEnd</code></td><td>no</td><td><code>(schedule: string, system: string, outcome: &#39;skipped&#39; | &#39;failed-before-invoke&#39; |…) =&gt; void</code></td></tr>
+<tr><td><code>onSystemFunctionStart</code></td><td>no</td><td><code>(schedule: string, system: string) =&gt; void</code></td></tr>
+<tr><td><code>onSystemFunctionEnd</code></td><td>no</td><td><code>(schedule: string, system: string) =&gt; void</code></td></tr>
+<tr><td><code>onCommandDrainStart</code></td><td>no</td><td><code>(schedule: string) =&gt; void</code></td></tr>
+<tr><td><code>onCommandDrainEnd</code></td><td>no</td><td><code>(schedule: string) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scheduletoken">
+<div class="symbol-head"><span class="symbol-name">ScheduleToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScheduleToken { [SCHEDULE_ID]; name }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[SCHEDULE_ID]</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scheduleworknames">
+<div class="symbol-head"><span class="symbol-name">scheduleWorkNames</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; readonly string[]</div>
+<p>Names declared by installed systems, used by owners to snapshot phase catalogs.</p>
+</section>
+<section class="symbol-entry" id="s-scheduleworkscope">
+<div class="symbol-head"><span class="symbol-name">ScheduleWorkScope</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScheduleWorkScope { end }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>end</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-schemaof">
+<div class="symbol-head"><span class="symbol-name">SchemaOf</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SchemaOf = F extends Component&lt;string, infer S&gt; ? S : F extends FieldsInput ? { [K in keyof F]: F[K] extends FieldDescriptor&lt;infer T&gt; ? T : F[K] extends SchemaFieldType ? F[K] : never; } : never</div>
+<p>Project an input field-spec map down to its flat `ComponentSchema` shape (field-name -&gt; type keyword).</p>
+</section>
+<section class="symbol-entry" id="s-shapeof">
+<div class="symbol-head"><span class="symbol-name">ShapeOf</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShapeOf = { [K in keyof S]: FieldValueType&lt;S[K]&gt;; }</div>
+<p>Derive the JS value-shape from a schema (read side; zero-copy views).</p>
+</section>
+<section class="symbol-entry" id="s-shared-kernel-executor-resource-key">
+<div class="symbol-head"><span class="symbol-name">SHARED_KERNEL_EXECUTOR_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;SharedKernelExecutor&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sharedrefstaleerror">
+<div class="symbol-head"><span class="symbol-name">SharedRefStaleError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SharedRefStaleError</div>
+<p>Generation mismatch in SharedRefStore; the slot may now belong to another payload.</p>
+</section>
+<section class="symbol-entry" id="s-system">
+<div class="symbol-head"><span class="symbol-name">System</span><span class="badge">type</span></div>
+<div class="symbol-sig">type System = SystemDescriptor&lt;Qs&gt; &amp; SystemToken &amp; { readonly sets?: readonly SystemSet[] }</div>
+</section>
+<section class="symbol-entry" id="s-systemdescriptor">
+<div class="symbol-head"><span class="symbol-name">SystemDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SystemDescriptor { queries; commands?; fn; before?; after?; runIf? }</div>
+<p>Executable behavior and ordering, independent of registration identity.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>queries</code></td><td>yes</td><td><code>Qs</code></td></tr>
+<tr><td><code>commands</code></td><td>no</td><td><code>&#39;deferred&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>fn</code></td><td>yes</td><td><code>(world: World, queries: SystemQueryResults&lt;Qs&gt;, commands: CommandBuffer) =&gt; unknown</code></td></tr>
+<tr><td><code>before</code></td><td>no</td><td><code>readonly SystemOrderReference[]</code></td></tr>
+<tr><td><code>after</code></td><td>no</td><td><code>readonly SystemOrderReference[]</code></td></tr>
+<tr><td><code>runIf</code></td><td>no</td><td><code>(world: World) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-systemorderreference">
+<div class="symbol-head"><span class="symbol-name">SystemOrderReference</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SystemOrderReference = SystemToken | SystemSet | ScheduleToken</div>
+</section>
+<section class="symbol-entry" id="s-systemset">
+<div class="symbol-head"><span class="symbol-name">SystemSet</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SystemSet { [SYSTEM_SET_ID]; name; runIf?; chained? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[SYSTEM_SET_ID]</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>runIf</code></td><td>no</td><td><code>(world: World) =&gt; boolean</code></td></tr>
+<tr><td><code>chained</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-systemtoken">
+<div class="symbol-head"><span class="symbol-name">SystemToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SystemToken { [SYSTEM_ID]; name }</div>
+<p>A stable system identity; its name is a diagnostic label.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>[SYSTEM_ID]</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-time">
+<div class="symbol-head"><span class="symbol-name">Time</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;TimeResource&gt;</div>
+<p>World-owned variable-rate clock resource key.</p>
+</section>
+<section class="symbol-entry" id="s-timepolicy">
+<div class="symbol-head"><span class="symbol-name">TimePolicy</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TimePolicy { fixedDeltaSeconds?; maxStepsPerUpdate?; maxDeltaSeconds?; fixedCatchUp? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>fixedDeltaSeconds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxStepsPerUpdate</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxDeltaSeconds</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>fixedCatchUp</code></td><td>no</td><td><code>FixedCatchUp</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-timeresource">
+<div class="symbol-head"><span class="symbol-name">TimeResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TimeResource { delta; elapsed; unscaledDelta; unscaledElapsed; scale; maxDeltaSeconds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>delta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>elapsed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unscaledDelta</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unscaledElapsed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>scale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxDeltaSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-timescaleinvaliderror">
+<div class="symbol-head"><span class="symbol-name">TimeScaleInvalidError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class TimeScaleInvalidError</div>
+</section>
+<section class="symbol-entry" id="s-timescalelease">
+<div class="symbol-head"><span class="symbol-name">TimeScaleLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TimeScaleLease { active; scale; set; release }</div>
+<p>An owned contribution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>active</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>scale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>set</code></td><td>yes</td><td><code>(scale: number) =&gt; Result&lt;void, TimeScaleInvalidError | TimeScaleLeaseReleased…</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-timescaleleasereleasederror">
+<div class="symbol-head"><span class="symbol-name">TimeScaleLeaseReleasedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class TimeScaleLeaseReleasedError</div>
+</section>
+<section class="symbol-entry" id="s-uniquerefstaleerror">
+<div class="symbol-head"><span class="symbol-name">UniqueRefStaleError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UniqueRefStaleError</div>
+<p>Generation mismatch in UniqueRefStore; the slot may now belong to another payload.</p>
+</section>
+<section class="symbol-entry" id="s-update">
+<div class="symbol-head"><span class="symbol-name">Update</span><span class="badge">schedule</span></div>
+<div class="symbol-sig">ScheduleToken</div>
+</section>
+<section class="symbol-entry" id="s-world">
+<div class="symbol-head"><span class="symbol-name">World</span><span class="badge">class</span></div>
+<div class="symbol-sig">class World { bindAssets(), internalpoisonExecution(), query(), componentIsInUse(), liveSlot(), liveArchetype(), poisonedResult(), internalgetEntityArchetype() }</div>
+<p>The World owns the component registry, archetype graph, entity index table, and recyclable free-list.</p>
+</section>
+<section class="symbol-entry" id="s-worldmemoryoptions">
+<div class="symbol-head"><span class="symbol-name">WorldMemoryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldMemoryOptions { arena?; buffers? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>arena</code></td><td>no</td><td><code>MemoryBudget &amp; { readonly maxScopeBytes?: number }</code></td></tr>
+<tr><td><code>buffers</code></td><td>no</td><td><code>MemoryBudget</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldmemorystats">
+<div class="symbol-head"><span class="symbol-name">WorldMemoryStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldMemoryStats { arena; buffers; arrays; readers; tableBytes; entityRecordBytes; archetypeBytes; coverage }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>arena</code></td><td>yes</td><td><code>FrameArenaStats</code></td></tr>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>OwnedBufferStats</code></td></tr>
+<tr><td><code>arrays</code></td><td>yes</td><td><code>ArrayStoreStats</code></td></tr>
+<tr><td><code>readers</code></td><td>yes</td><td><code>BufferReaderStats</code></td></tr>
+<tr><td><code>tableBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>entityRecordBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>archetypeBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>yes</td><td><code>typeof WORLD_MEMORY_COVERAGE</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldoptions">
+<div class="symbol-head"><span class="symbol-name">WorldOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldOptions { memory?; assets?; time?; storage? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>memory</code></td><td>no</td><td><code>WorldMemoryOptions</code></td></tr>
+<tr><td><code>assets</code></td><td>no</td><td><code>AssetReferenceOwner</code></td></tr>
+<tr><td><code>time</code></td><td>no</td><td><code>TimePolicy</code></td></tr>
+<tr><td><code>storage</code></td><td>no</td><td><code>&#39;local&#39; | &#39;shared&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldplugin">
+<div class="symbol-head"><span class="symbol-name">worldPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-worldscope">
+<div class="symbol-head"><span class="symbol-name">WorldScope</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldScope { active; spawn; adopt; addSystem; insertResource; defer; close }</div>
+<p>Owner of what one lifetime adds to a World: a game run, a phase, a level visit.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>active</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>spawn</code></td><td>yes</td><td><code>(...componentDatas: ComponentData[]) =&gt; Result&lt;EntityHandle, EcsError | WorldScopeClosedError&gt;</code></td></tr>
+<tr><td><code>adopt</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; Result&lt;void, EcsError | WorldScopeClosedError&gt;</code></td></tr>
+<tr><td><code>addSystem</code></td><td>yes</td><td><code>(schedule: ScheduleToken, system: System&lt;Qs&gt;) =&gt; Result&lt;void, ScheduleScopeMismatchError | WorldScopeClosedE…</code></td></tr>
+<tr><td><code>insertResource</code></td><td>yes</td><td><code>(key: Resource&lt;T&gt;, value: NoInfer&lt;T&gt;) =&gt; Result&lt;void, WorldScopeClosedError&gt;</code></td></tr>
+<tr><td><code>defer</code></td><td>yes</td><td><code>(release: () =&gt; void) =&gt; Result&lt;void, WorldScopeClosedError&gt;</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; Result&lt;void, WorldScopeCloseError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldscopeclosederror">
+<div class="symbol-head"><span class="symbol-name">WorldScopeClosedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WorldScopeClosedError</div>
+<p>A scope that has been closed owns nothing and accepts nothing.</p>
+</section>
+<section class="symbol-entry" id="s-worldscopecloseerror">
+<div class="symbol-head"><span class="symbol-name">WorldScopeCloseError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WorldScopeCloseError</div>
+<p>One or more releases failed while a scope closed; every other release still ran.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/ecs.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

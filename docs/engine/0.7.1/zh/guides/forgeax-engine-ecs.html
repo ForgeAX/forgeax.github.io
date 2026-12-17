@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-ecs — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-ecs.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-ecs.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-ecs</span></nav>
+      <h1>forgeax-engine-ecs</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-ecs.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-ecs.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。示例代码保留原文。</p></div>
+<blockquote><p>World 模拟调度中，<code>Update</code> 处理可变频率工作，<code>FixedUpdate</code> 处理固定频率工作。注册时先传 schedule token，再用 <code>world.update(deltaSeconds)</code> 推进二者。非模拟领域（renderer）用 <code>defineSchedule(name)</code> 声明阶段，显式 <code>world.run(token)</code> 执行，不推进时间。</p></blockquote>
+<h2 id="section">一屏起步</h2>
+<pre><code class="language-ts">import { defineSystem, FixedUpdate, Time, Update, World, defineComponent } from &#39;@forgeax/engine-ecs&#39;;
+
+const Position = defineComponent(&#39;Position&#39;, { x: &#39;f32&#39; });
+const Velocity = defineComponent(&#39;Velocity&#39;, { x: &#39;f32&#39; });
+const world = new World({ time: { fixedDeltaSeconds: 1 / 60, maxStepsPerUpdate: 4 } });
+
+world.addSystem(Update, defineSystem({
+  name: &#39;integrate-variable&#39;,
+  queries: [{ write: [Position], read: [Velocity] }],
+  fn: (current, [moving]) =&gt; {
+    const delta = current.getResource(Time).delta;
+    for (const row of moving) {
+      row.mut(Position).x += row.get(Velocity).x * delta;
+    }
+  },
+})).unwrap();
+
+world.addSystem(FixedUpdate, defineSystem({
+  name: &#39;simulate-fixed&#39;,
+  queries: [],
+  fn: () =&gt; { /* deterministic fixed-rate work */ },
+})).unwrap();
+
+world.update(1 / 60).unwrap();</code></pre>
+<p>保留的 Query 也支持同步 <code>query.forEach(row =&gt; { ... })</code>，复用借用 cursor，不另分配 iterator。只在回调内读 row，不能挂起或保留。回调失败关闭遍历且不推进 temporal observation，拒绝同 Query 重入。数值 kernel 使用 batch/span；需要挂起遍历或提前退出时使用已有 row iterator。</p>
+<p><code>Time</code>、<code>FixedTime</code> 由 World 拥有，系统只读，host 不能直接写。owner 包向已有 scratch 读取数值时，使用 <code>@forgeax/engine-ecs/world-read</code> 的 <code>world[worldRead].copyArray</code>：解析 live row，返回当前 count；字段缺失或 target 不足则返回 undefined 且不写。inline field 避免临时 row view，variable field 保留 live pool lookup。普通玩法继续使用 World/Query。</p>
+<h2 id="cordis-ecs">Cordis 拥有生命周期，ECS 执行热路径</h2>
+<p><code>createWorldContext(world, plugins?)</code> 创建原生 DeepSeek Cordis realm，<code>worldPlugin(world)</code> 提供唯一 World service。插件用 <code>ctx.effect</code> 安装/移除系统、资源、simulation participants、resource descriptors、transform publishers。Context 不复制 component、query row、frame data。</p>
+<pre><code class="language-ts">import { Update, createWorldContext } from &#39;@forgeax/engine-ecs&#39;;
+import type { Plugin } from &#39;@forgeax/engine-plugin&#39;;
+
+const movementPlugin: Plugin = {
+  name: &#39;movement&#39;,
+  inject: [&#39;world&#39;],
+  apply(ctx) {
+    ctx.effect(() =&gt; {
+      ctx.world.addSystem(Update, Movement).unwrap();
+      return () =&gt; ctx.world.removeSystem(Update, Movement).unwrap();
+    });
+  },
+};
+
+const context = await createWorldContext(world, [movementPlugin]);
+await context.fiber.restart();</code></pre>
+<p>Fiber 决定 ECS 贡献是否存在；<code>world.update(deltaSeconds)</code> 仍直接执行 schedules、queries、SoA access、Commands。不能在系统内查询 Context，也不能把逐实体或逐帧数据注册为 service。</p>
+<h2 id="section-2">保存的路径与按距离跟随</h2>
+<p>在 World realm 安装 <code>@forgeax/engine/navigation/path</code> 的 <code>pathPlugin()</code>。普通 keyed SceneAsset 中创作 <code>Path</code>、<code>PathFollower</code>，通过 Pack/GUID 交付。<code>FixedUpdate</code> 在 Scene propagation 前推进带符号 world-unit distance。物理实体选择 desired motion，增加 <code>DesiredPathPose</code>，由现有 motor 消费。轴、缩放、重新导入、封闭错误恢复见 <code>Path README</code>。使用独立 accuracy/World performance gates；真实 Pack/browser/RHI 证据见 <code>path-follow</code>。</p>
+<h2 id="section-3">曲线驱动关节链</h2>
+<p><code>@forgeax/engine/animation/spline-ik</code> 提供由普通保存 <code>Path</code> 驱动的明确 root-to-tip chain。在 Scene、Animation 旁安装 <code>splineIKPlugin()</code>；保存的 <code>SplineIK</code> 实体引用限定当前实例。base-pose 系统放在 <code>SplineIKRestore</code> 与 <code>SplineIKSolve</code> 之间，Scene/Skin 消费提交的 Transform pose。length/axes/twist/scale/stale-binding 失败见 <code>Animation 契约</code>，真实验收状态见<code>冻结资格记录</code>。rig 组合由所属 owner 负责，未验证的同关节 spring/physical 顺序不是隐含 Engine service。</p>
+<h2 id="shared-kernel">Shared Kernel</h2>
+<p>独立加载模块同时拥有 query 与具名函数：</p>
+<pre><code class="language-ts">import { defineComponent, type QuerySpan } from &#39;@forgeax/engine/ecs&#39;;
+export const Position = defineComponent(&#39;Position&#39;, { x: &#39;f32&#39; });
+function integrate(spans: readonly QuerySpan[]): void {
+  for (const span of spans) span.mut(Position).x.fill(1);
+}
+export default { queries: [{ write: [Position] }], run: integrate } as const;</code></pre>
+<p>生产者导入模块，复用声明：</p>
+<pre><code class="language-ts">import { Update } from &#39;@forgeax/engine/ecs&#39;;
+import { defineSharedKernel } from &#39;@forgeax/engine/ecs/shared&#39;;
+import kernelModule from &#39;./movement-kernel&#39;;
+world.addSystem(Update, defineSharedKernel(kernelModuleUrl, {
+  ...kernelModule,
+  name: &#39;integrate-shared&#39;,
+})).unwrap();</code></pre>
+<p>Worker binding 携带 query/component slot，不是 component name。同名不同 component 无权访问已声明 component 列。</p>
+<p>只有选定的 shared Engine realm 使用 <code>World({ storage: &#39;shared&#39; })</code>。Kernel 必须是独立可加载的具名模块函数，带明确 read/write descriptor 和 numeric table field。optional、change-detection、sparse、object、DOM、GPU、structural access 均不适用。小工作和 dispatch 前 pool 失败走 inline；可能发生 shard write 后任何失败都会 poison World，禁止重试。恢复属于 <code>app.execution.rebuild()</code>，不能在旧 World 身份上修改恢复。</p>
+<h2 id="schedule">按 schedule 注册</h2>
+<p>调度变更的第一个参数是 schedule token。<code>Update</code>、<code>FixedUpdate</code> 是 nominal token，不是字符串。</p>
+<pre><code class="language-ts">import {
+  FixedUpdate,
+  Update,
+  defineSystem,
+  defineSystemSet,
+} from &#39;@forgeax/engine-ecs&#39;;
+
+const Gameplay = defineSystemSet({ name: &#39;gameplay&#39; });
+const Movement = defineSystem({ name: &#39;movement&#39;, queries: [], fn: () =&gt; {} });
+const Cleanup = defineSystem({ name: &#39;cleanup&#39;, queries: [], fn: () =&gt; {} });
+
+world.addSystem(Update, Movement).unwrap();
+world.addSystems(Update, Gameplay, [Movement, Cleanup]).unwrap();
+world.removeSystem(Update, Cleanup).unwrap();
+world.replaceSystem(Update, Movement, {
+  queries: [],
+  fn: () =&gt; {},
+}).unwrap();</code></pre>
+<p>系统归属由注册时选择的 schedule 决定。<code>after: [FixedUpdate]</code>、<code>before: [FixedUpdate]</code> 仅用于 Update 内固有 fixed-anchor edge，不能用它们替代注册时 schedule 选择。</p>
+<h3 id="section-4">一局与阶段的生命周期</h3>
+<p><code>createWorldScope(world)</code> 持有一个生命周期（一局、一个阶段、一次暂停）向 World 添加的内容：<code>scope.spawn(...)</code>、<code>scope.adopt(entity)</code>、<code>scope.addSystem(schedule, system)</code>、<code>scope.insertResource(key, value)</code>，以及用于租约和监听器的 <code>scope.defer(release)</code>。<code>scope.close()</code> 按后进先出全部移除，并跳过玩法已自行移除的项；关闭后所有调用返回 <code>world-scope-closed</code>，迟到的 <code>adopt</code> 会销毁该实体。阶段枚举及其切换规则留在游戏代码中，用 <code>runIf</code> 选择系统（见 `<code>state-machine.ts</code>`）。</p>
+<h3 id="schedule-2">领域 schedule</h3>
+<p>非模拟 owner（renderer 的 Render World）通过 <code>defineSchedule(&#39;Name&#39;)</code> 声明阶段，以 token 注册，<code>world.run(token)</code> 执行。仅空诊断名被拒绝；同名 token 仍不同。run 只排序自己的 schedule、flush 自己的 commands，不推进 Time，也不由 world.update 驱动。游戏代码使用 Update/FixedUpdate。</p>
+<h2 id="section-5">时间策略与资源</h2>
+<pre><code class="language-ts">import { FixedTime, Time, World } from &#39;@forgeax/engine-ecs&#39;;
+
+const world = new World({
+  time: {
+    fixedDeltaSeconds: 1 / 60,
+    maxStepsPerUpdate: 4,
+    maxDeltaSeconds: 0.1,
+  },
+});
+
+world.update(0.2).unwrap();
+const variable = world.getResource(Time);
+const fixed = world.getResource(FixedTime);
+
+console.log(variable.delta, variable.elapsed, variable.maxDeltaSeconds);
+console.log(fixed.delta, fixed.tick, fixed.maxStepsPerUpdate);
+console.log(fixed.droppedSeconds, fixed.droppedUpdates);</code></pre>
+<p><code>world.update(deltaSeconds)</code> 验证 finite 非负 delta，按 maxDeltaSeconds clamp，运行 Update 一次，以固定增量排空 FixedUpdate。达到 cap 无法完整追赶时，<code>FixedTime.droppedSeconds</code>、<code>droppedUpdates</code> 报告丢弃工作，它们是可观察指标，不是错误或 App 级 clamp。</p>
+<p>可变积分读 <code>Time.delta</code>，绝对时间行为读 <code>Time.elapsed</code>，确定性固定模拟读 <code>FixedTime.delta</code>。手动 World 可用 <code>world.update(0)</code> 运行零 delta 帧。</p>
+<p>冷却、延时、生存期和缓动不必手写倒计时：使用 <code>@forgeax/engine/scene</code> 的 <code>Timer</code>（缓动字段写入再加 <code>Tween</code>）。它们跟随暂停与时间缩放，每个 timer 可选 update、fixed 或 unscaled 时钟（见 <code>packages/scene/README.md</code> 的 Timers and tweens）。</p>
+<p>后端 completion fence 仅在 update 驱动、<code>catchUp: &#39;substeps&#39;</code> 的 FixedUpdate 内使用 <code>deferFixedStep(world, completion)</code>，resolve 前采用后端结果。ECS 保留余下 systems、commands、原始 catch-up budget；reject/poison 丢弃保留 commands，不重试部分工作。系统保持同步，不跨边界保留借用 query/arena view。World.run 和 aggregate catch-up 不支持 deferral。见 <code>ECS 调度契约</code>。</p>
+<h2 id="result">范围错误与 Result</h2>
+<p>每次 schedule mutation、world.update、world.run 都返回 Result，按封闭 code 联合处理：</p>
+<pre><code class="language-ts">const result = world.addSystem(Update, fixedOnlySystem);
+if (!result.ok) {
+  switch (result.error.code) {
+    case &#39;schedule-scope-mismatch&#39;:
+      console.error(result.error.hint);
+      break;
+  }
+}</code></pre>
+<p><code>schedule-scope-mismatch</code> 表示引用的 system/set/fixed anchor 属于其他 schedule，依赖系统及 set 应处于同一 scope。有效空 domain 运行成功且无工作。</p>
+<h2 id="section-6">数值工作区生命周期</h2>
+<p>update/run 内同步 scratch 使用 <code>world.frameArena.alloc(TypedArrayConstructor, count)</code>，读取前初始化元素。scratch 跨 fixed tick/command drain 保留，在外层 scope 关闭时过期。<code>withFrameArena</code> 可分组连续同步 domain runs，不能跨 await、yield、transport、snapshot、GPU completion 携带。系统/scope 返回 Promise 或 iterator 会 poison World；挂起工作交给其现有 owner。</p>
+<p>跨帧系统数值 buffer 用 <code>world.buffers.alloc/view/resize/release</code>；release 绑定真实插件 owner。独立完成 reader 借用 lease；owner release 使 storage 退役，最后一个 lease 归还后才可复用。resize 要求无 active lease；raw slot 复用不能复活旧 public grant。组件保留 schema/World 写路径。预算、trim、借用 view 限制、观测覆盖见 <code>ECS 内存契约</code>。</p>
+<h2 id="query">Query 模型</h2>
+<p>唯一构造入口 <code>world.query(descriptor)</code> 返回 <code>Result&lt;Query, QueryCreationError&gt;</code>。</p>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>含义</th><th>Row 访问</th></tr></thead><tbody><tr><td>read</td><td>必需数据、只读意图</td><td><code>row.get(Component)</code></td></tr><tr><td>write</td><td>必需数据、修改意图</td><td><code>row.mut(Component)</code></td></tr><tr><td>optional</td><td>数据可能不存在</td><td>get 返回值或 undefined</td></tr><tr><td>with / without</td><td>仅过滤存在性</td><td>不授权数据访问</td></tr><tr><td>changed / added</td><td>Query 拥有的观测过滤</td><td>不额外授权数据</td></tr></tbody></table></div>
+<p>标准遍历为 <code>for...of query</code>。QueryRow 短暂有效，在循环内消费；后续要身份时保留 <code>row.entity</code>。结构修改以结构化 ECS error 使 active iteration 失效。</p>
+<pre><code class="language-ts">const query = world.query({ read: [Health], with: [Enemy] }).unwrap();
+for (const row of query) console.log(row.entity, row.get(Health).value);</code></pre>
+<p><code>query.spans()</code> 只用于 dense table-only descriptor，optional/sparse 返回 <code>query-span-unavailable</code>；changed/added 支持且只产出匹配的连续区间。span 列为零复制、短暂 TypedArray view，structure epoch 变化后失效。</p>
+<p>含 sparse membership 或 optional numeric data 的只读 query 用 <code>query.batches().unwrap()</code>。<code>read(Component, field)</code>、<code>stride(Component, field)</code> 暴露原始物理列。range batch 按 <code>start &lt;= row &lt; end</code>，indexed batch 按 <code>rows[0..count)</code> 有效前缀；entity/column 均用物理 row 索引。每 batch 解析一次 optional 列，undefined 表示缺失，零是有效值。当前 batch 明确拒绝 write/changed/added descriptor，保留其 row/span/projection 路径。read/index array 均借用，raw loop 禁止结构修改。保留 Query validation 可减少重复 setup allocation，但 traversal/batch allocation 仍存在。</p>
+<p>关系 source 可通过 World.set、row mutation 写，使 ECS owner 原子更新 source、物化 target list、backpointer。关系 target 为只读投影。numeric writable span/internal derived writer 只拒绝 write set 中的关系 source/target；只列在 read 的关系仍适用（Scene 读取 ChildOf、写 GlobalTransform）。关系变化用 row 或 World source 写。liveness/cycle/capacity/version/epoch 失败在提交关系事实前由 owner 报告。</p>
+<pre><code class="language-ts">const query = world.query({ write: [Position], read: [Velocity] }).unwrap();
+for (const span of query.spans().unwrap()) {
+  const position = span.mut(Position).x;
+  const velocity = span.get(Velocity).x;
+  for (let i = 0; i &lt; span.length; i++) position[i] = (position[i] as number) + (velocity[i] as number);
+}</code></pre>
+<p>成对工作通过 <code>Array.from(query, row =&gt; row.entity)</code> 收集 handle，在所属系统中按 <code>i &lt; j</code> 遍历。</p>
+<h2 id="section-7">存储选择</h2>
+<p>defineComponent 默认 table，除非 token 明确声明零字段 sparse tag。</p>
+<pre><code class="language-ts">const Enemy = defineComponent(&#39;Enemy&#39;, {});
+const Selected = defineComponent(&#39;Selected&#39;, {}, { storage: &#39;sparse&#39; });</code></pre>
+<p>数据组件和稳定身份 tag 用 table；频繁切换 membership 才用 sparse。sparse tag 仍参与 archetype identity、hooks、cardinality、scene round-trip、inspection、普通 row query；仅 sparse membership 不同的 archetype 共享物理 Table。</p>
+<p>sparse tag 无字段，只能放 with/without/changed/added，不能放 read/write/optional。sparse predicate 使 spans 返回 <code>query-span-unavailable</code>、reason <code>sparse-component</code>，可用时选只读 numeric batches，语义/写入/时间访问用 row。可写 relationship source/target 使 spans/internal derived writer 返回同码、reason <code>relationship-component</code>；用 World.set、row.mut、structural commands 原子保持 mirror。<code>Disabled</code> 始终为 table tag。</p>
+<h3 id="section-8">数组字段：替换或写区间</h3>
+<p>World.set 将 array&lt;T&gt; 字段整体替换，成本 O(length)。例如只移动 Instances.transforms 的一行，用窗口原位写：</p>
+<pre><code class="language-ts">world.setArrayRange(entity, Instances, &#39;transforms&#39;, row * 16, matrix).unwrap();</code></pre>
+<p>长度不变，resize 用 set。越界或非数组字段返回 <code>array-range-out-of-bounds</code> 且不修改。消费者用 <code>@forgeax/engine-ecs/projection</code> 的 <code>readArrayRangesChangedSince(world, entity, component, field, since)</code>，得到 epoch 后合并元素区间，历史不能证明则返回 <code>&#39;whole&#39;</code>。renderer 用它使移动一行从 O(N) 变为 O(1)。全字段写报告 whole，不保留区间历史。</p>
+<p>多实体 O(changes) 热循环用 setArrayRange 或 scalar set；每帧切换 membership 用 sparse tag，不用 table tag。</p>
+<h2 id="section-9">必需组件</h2>
+<p>组件 schema 只声明一次固有结构依赖：</p>
+<pre><code class="language-ts">const GlobalTransform = defineComponent(&#39;GlobalTransform&#39;, { world: &#39;array&lt;f32, 16&gt;&#39; });
+const Transform = defineComponent(&#39;Transform&#39;, { x: &#39;f32&#39; }, {
+  requires: [GlobalTransform],
+});</code></pre>
+<p>World.spawn、World.addComponent、延迟 Commands materialization 在结构边界传递展开 requires。显式 required component data 优先，缺失身份仅追加一次。这是通用 ECS 行为，scene/import helper 直接依赖，系统不逐帧修补扫描。移除 requirement 不级联；显式这么做的 owner 在下次使用收到所属领域结构化 invariant error。</p>
+<h2 id="section-10">系统与结构修改</h2>
+<p>系统接收 owning World、持久 Query 元组、deferred Commands。结构修改用 commands，schedule 在定义边界 flush。</p>
+<pre><code class="language-ts">import { Update, defineComponent, defineSystem } from &#39;@forgeax/engine-ecs&#39;;
+
+const Health = defineComponent(&#39;Health&#39;, { value: &#39;f32&#39; });
+world.addSystem(Update, defineSystem({
+  name: &#39;remove-dead&#39;,
+  queries: [{ read: [Health] }],
+  fn: (_world, [health], commands) =&gt; {
+    for (const row of health) {
+      if (row.get(Health).value &lt;= 0) commands.despawn(row.entity);
+    }
+  },
+})).unwrap();</code></pre>
+<p>Commands.spawn 与 World.spawn 使用相同 <code>{ component, data }</code> 条目，返回 pending handle。flush 前验证整批，pending row 只 materialize 一次：</p>
+<pre><code class="language-ts">const pending = commands.spawn(
+  { component: Transform, data: { pos: [0, 0, 0] } },
+  { component: ChildOf, data: { parent } },
+);
+void pending;</code></pre>
+<p>通用 exclusive relationship 的便利签名显式传入关系组件及 source-field data：<code>world.reparent(child, newParent, RelationshipSource, sourceData)</code>。sourceData 必须把该 schema source field 设为 newParent，两项均必需。<code>world.set(child, RelationshipSource, data)</code> 或 exclusive addComponent 走同 owner 路径。</p>
+<p>预期 command/preparation 失败不损坏 World，修正输入后可重试。可能已写 row/derived range 后发生未知异常会 poison World，应停用并由 app.execution.rebuild() 创建替代，不能重试旧身份。</p>
+<p>schema/storage/relationship/reflection/errors 见 <code>packages/ecs/README.md</code>、<code>packages/ecs/src/</code>。调度 token-first，query 构造只有一个入口，无兼容 overload。</p>
+<h2 id="section-11">可见性检查起步</h2>
+<pre><code class="language-ts">const render = await _import(&#39;@forgeax/engine/render&#39;);
+const query = world.query({ read: [render.Visibility] }).unwrap();
+for (const row of query) console.log(row.get(render.Visibility).state);
+const effective = render.resolveVisibility(world).effective(entity);</code></pre>
+<div class="table-wrap"><table><thead><tr><th>观测</th><th>读取位置</th><th>不能推断</th></tr></thead><tbody><tr><td>当前值</td><td>QueryRow.get、Visibility.state</td><td>最终是否参与渲染</td></tr><tr><td>生效值</td><td>resolveVisibility(world)</td><td>Camera/picking 状态</td></tr><tr><td>无效写入</td><td>Result.error.code、expected、hint、detail</td><td>不能只看 message</td></tr></tbody></table></div>
+<p>写失败时用反射枚举标签选合法值，再重试 World.set。effective resolution 报层级诊断时先修 scene relation。App host 仅传输 JSON-safe reflection，ECS 仍拥有组件。</p>
+<p>renderer culling、camera、picking、app lifecycle、assets、VFX shadow policy 不在此范围，各自交给 owning package skill。</p>
+<h2 id="mobility">Mobility 声明</h2>
+<p><code>@forgeax/engine/scene</code> 的 <code>Mobility { kind }</code> 声明实体是否移动，缺省为 movable。永不移动的已放置关卡几何写 static，运行时生成保持 movable。</p>
+<pre><code class="language-ts">world.spawn(
+  { component: Transform, data: {} },
+  { component: Mobility, data: { kind: MobilityKindValue.static } },
+);
+const stop = subscribeMobilityDiagnostics((w, d) =&gt; console.log(d.code, d.detail.entity));</code></pre>
+<div class="table-wrap"><table><thead><tr><th>错误码</th><th>原因</th><th>修复</th></tr></thead><tbody><tr><td>mobility-static-moved</td><td>static 实体 Transform 在声明帧后改变</td><td>改为 movable；期间渲染仍正确。</td></tr><tr><td>mobility-invalid-kind</td><td>MeshFilter 实体设置 stationary，它只用于灯</td><td>用 static 或 movable。</td></tr><tr><td>mobility-physics-conflict</td><td>static 搭配 dynamic/kinematic RigidBody</td><td>声明 movable，或把 body 设 static。</td></tr></tbody></table></div>
+<p>每个 <code>(World, code, entity)</code> 只报告一次，含 detail.entity；创作 scene 成员还含 detail.sceneEntityRef。Mobility/RigidBody 不相互推导。详见 Scene README 的 Mobility。</p>
+<h2 id="render-capture">Render capture 创作边界</h2>
+<p>CubeCamera/ReflectionProbe 与 Transform 配对，是 ECS 创作事实，携带 update intent、bounds、stable revision，不携带 GPU resource。render owner 推导六面 camera、target generation、有界 PMREM 工作、material selection、recovery。target/source/readback token 与 FrameReceipt observation 保持在 Renderer 契约，不能加到 World component。</p>
+<h2 id="resource">Resource 身份</h2>
+<p>owner 模块只声明一次 <code>const Score = defineResource&lt;number&gt;(&#39;Score&#39;)</code>。用 world.insertResource(Score, 0)、world.getResource(Score)，token 决定值类型。直接传 resource/system 对象，名称仅用于诊断。对每 World factory 产生的系统排序，用导出 SystemSet 对象。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-ecs.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

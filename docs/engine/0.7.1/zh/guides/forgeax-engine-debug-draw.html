@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-debug-draw — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-debug-draw.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-debug-draw.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-debug-draw</span></nav>
+      <h1>forgeax-engine-debug-draw</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-debug-draw.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-debug-draw.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 即时模式调试几何。适用于不创建 ECS 实体就可视化位置、碰撞体、视锥、坐标轴或半径。</p>
+<blockquote><p>debug-draw 可视化玩法事实：<code>app.debugDraw.line(a, b, RED)</code> 在最终帧绘制线框几何，不需要 ECS 实体、组件或系统。GPU 录制和帧分析使用 <a href="./forgeax-engine-rhi-debug.html"><code>forgeax-engine-rhi-debug</code></a>。</p></blockquote>
+<h2 id="section">理解模型</h2>
+<ul><li>形状调用 <code>line</code> / <code>sphere</code> / <code>aabb</code> / <code>frustum</code> / <code>arrow</code> / <code>axes</code> 在只使用 CPU 的 <code>DebugDrawSource</code> 中暂存顶点。</li><li>渲染器每帧取走一次暂存批次，在色调映射之后绘制到场景之上；下一帧开始时暂存区为空。</li><li>不持久保留任何形状：下一帧不再调用，该形状就不再出现。</li><li>模块已收敛并入 <code>packages/render/src/debug-draw</code>（通过 <code>@forgeax/engine/render/debug-draw</code> 与 <code>@forgeax/engine-render</code> 暴露）：<code>DebugDrawSource</code> 仅依赖 <code>@forgeax/engine/math</code> 在 CPU 侧暂存顶点，所有 GPU 对象归渲染器所有；没有设备级入口，也不需要手动 flush。</li></ul>
+<h2 id="section-2">用法</h2>
+<p><code>createApp</code> 会自动挂载 <code>app.debugDraw</code>。在任意 Update 系统中使用 <code>@forgeax/engine/math</code> 的 <code>vec3.create(...)</code> / <code>Mat4</code> 与 <code>[r, g, b, a]</code> 颜色调用 <code>line</code>、<code>sphere</code>、<code>aabb</code>、<code>frustum</code>、<code>arrow</code> 或 <code>axes</code> 即可，无需手动 flush。<code>app.debugDraw</code> 归 App 所有，<code>app.dispose()</code> 负责销毁。完整可编译示例见 `<code>debug-draw.ts</code>`。</p>
+<h2 id="section-3">速查</h2>
+<div class="table-wrap"><table><thead><tr><th>API</th><th>顶点数</th></tr></thead><tbody><tr><td><code>line(a, b, color)</code></td><td>2</td></tr><tr><td><code>sphere(center, radius, color, segments?)</code></td><td>$3 \times 2 \times \text{segments}$（默认 16：96）</td></tr><tr><td><code>aabb(min, max, color)</code></td><td>24</td></tr><tr><td><code>frustum(viewProj, color)</code></td><td>24</td></tr><tr><td><code>arrow(start, end, color, tipLength?)</code></td><td>10</td></tr><tr><td><code>axes(worldMat, length)</code></td><td>30</td></tr></tbody></table></div>
+<p><code>ColorLike</code> 接受 <code>[r, g, b, a?]</code> 元组、<code>Float32Array</code> 或带品牌的 <code>Color</code>。</p>
+<ul><li><strong>深度</strong>：绘制时场景深度只读，比较方式为 <code>less-equal</code>，前方的不透明几何会遮挡线条。</li><li><strong>容量</strong>：暂存区从 1024 个顶点开始，按倍数增长，上限 1,000,000。超过上限的帧保留能容纳的部分、丢弃其余并警告一次；下一帧不受影响。</li></ul>
+<h2 id="section-4">常见陷阱</h2>
+<ul><li><strong>为调试线创建网格实体</strong>：实体会存活到下一帧并留下过期几何。请暂存形状。</li><li><strong>只暂存一次</strong>：即时模式要求每个可见帧都重新暂存形状。</li><li><strong>以为销毁后会报错</strong>：形状调用不再暂存任何内容，只警告一次。</li><li><strong>混淆 debug-draw 与 rhi-debug</strong>：前者绘制玩法覆盖层，后者记录 GPU 调用。</li><li><strong>过大的 <code>segments</code></strong>：10,000 段即每个球 60,000 个顶点；暂存区会增长，但帧仍会完成。</li></ul>
+<h2 id="section-5">延伸阅读</h2>
+<ul><li>契约与所有权：`<code>packages/render/src/debug-draw/README.md</code>`。</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-debug-draw.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

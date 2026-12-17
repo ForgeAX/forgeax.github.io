@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/runtime.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/runtime.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>runtime</span></nav>
+      <h1>@forgeax/engine/runtime</h1>
+      <p class="summary">39 public exports (game tier) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime.md">Copy Markdown</button>
+  <a class="pill-btn" href="runtime.md">View .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime';</code></pre>
+<h2 id="exports">Exports (39)</h2>
+<section class="symbol-entry" id="s-animationvisibilityplugin">
+<div class="symbol-head"><span class="symbol-name">animationVisibilityPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+<p>Publish AnimationLod visibility feedback each Update, before animation playback.</p>
+</section>
+<section class="symbol-entry" id="s-asseterror">
+<div class="symbol-head"><span class="symbol-name">AssetError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetError</div>
+</section>
+<section class="symbol-entry" id="s-asseterrorcode">
+<div class="symbol-head"><span class="symbol-name">AssetErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AssetErrorCode = keyof typeof assetErrorHints</div>
+</section>
+<section class="symbol-entry" id="s-createdevimporttransport">
+<div class="symbol-head"><span class="symbol-name">createDevImportTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding?: DevImportTransportBinding) =&gt; ImportTransport</div>
+<p>Build a dev-only {@link ImportTransport} that POSTs single-GUID imports to the dev server.</p>
+</section>
+<section class="symbol-entry" id="s-createkernelcompatrenderer">
+<div class="symbol-head"><span class="symbol-name">createKernelCompatRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: RhiCanvasTarget | null | undefined, options?: CreateKernelCompatRendererOptions) =&gt; Promise&lt;Result&lt;KernelCompatRendererHost, Error&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelcompatrendereroptions">
+<div class="symbol-head"><span class="symbol-name">CreateKernelCompatRendererOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateKernelCompatRendererOptions { bundler?; pickViewportHit?; features?; receivedWorldSystems?; standardProfile?; featureTextureReadbackBudgetBytes?; ssrIdentity?; captureReflectionFallbackReadback?, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bundler</code></td><td>no</td><td><code>BundlerOptions | undefined</code></td></tr>
+<tr><td><code>pickViewportHit</code></td><td>no</td><td><code>KernelCompatViewportHitPicker | undefined</code></td></tr>
+<tr><td><code>features</code></td><td>no</td><td><code>readonly RenderFeature&lt;unknown&gt;[] | undefined</code></td></tr>
+<tr><td><code>receivedWorldSystems</code></td><td>no</td><td><code>readonly InstallReceivedWorldSystems[] | undefined</code></td></tr>
+<tr><td><code>standardProfile</code></td><td>no</td><td><code>RenderProfile | undefined</code></td></tr>
+<tr><td><code>featureTextureReadbackBudgetBytes</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>ssrIdentity</code></td><td>no</td><td><code>SsrAdmissionIdentity | undefined</code></td></tr>
+<tr><td><code>captureReflectionFallbackReadback</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>staticShadowBudgetBytes</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>shadowWorkload</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>renderAblation</code></td><td>no</td><td><code>RenderAblation | string | undefined</code></td></tr>
+<tr><td><code>profiler</code></td><td>no</td><td><code>RendererOptions[&#39;profiler&#39;]</code></td></tr>
+<tr><td><code>ui</code></td><td>no</td><td><code>RendererOptions[&#39;ui&#39;]</code></td></tr>
+<tr><td><code>publicationSource</code></td><td>no</td><td><code>RendererOptions[&#39;publicationSource&#39;]</code></td></tr>
+<tr><td><code>captureGpuTimings</code></td><td>no</td><td><code>RendererOptions[&#39;captureGpuTimings&#39;]</code></td></tr>
+<tr><td><code>textureMipSkip</code></td><td>no</td><td><code>RendererOptions[&#39;textureMipSkip&#39;]</code></td></tr>
+<tr><td><code>dynamicGeometryMeshBudgetBytes</code></td><td>no</td><td><code>RendererOptions[&#39;dynamicGeometryMeshBudgetBytes&#39;]</code></td></tr>
+<tr><td><code>assetBudgetBytes</code></td><td>no</td><td><code>RendererOptions[&#39;assetBudgetBytes&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderer">
+<div class="symbol-head"><span class="symbol-name">createKernelRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: RhiCanvasTarget | null | undefined, options?: CreateKernelRendererOptions) =&gt; Promise&lt;Result&lt;KernelRuntimeRenderer, EngineEnvironmentError&gt;&gt;</div>
+<p>Assembles a unified RenderKernel-backed runtime renderer for ECS scenes, supporting live browser/canvas presentation, headless Dawn/Node readback, and Native Metal/DX12/Vulkan.</p>
+</section>
+<section class="symbol-entry" id="s-createkernelrendereroptions">
+<div class="symbol-head"><span class="symbol-name">CreateKernelRendererOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateKernelRendererOptions { gpuPassTiming?; kernel?; renderBackend?; deviceFaults?; gpuDeviceObserver?; kernelJournalBudgetBytes?; androidBackendPolicy?; assets?, … (+15) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>gpuPassTiming</code></td><td>no</td><td><code>RendererOptions[&#39;gpuPassTiming&#39;]</code></td></tr>
+<tr><td><code>kernel</code></td><td>no</td><td><code>Parameters&lt;typeof createKernelRenderHost&gt;[0] | undefined</code></td></tr>
+<tr><td><code>renderBackend</code></td><td>no</td><td><code>RendererOptions[&#39;renderBackend&#39;]</code></td></tr>
+<tr><td><code>deviceFaults</code></td><td>no</td><td><code>| { beforeSubmit?(): { readonly code?: string; readonly hint?: string } | undefined; deviceLost?():…</code></td></tr>
+<tr><td><code>gpuDeviceObserver</code></td><td>no</td><td><code>| { deviceCreated(device: GPUDevice): void | Promise&lt;void&gt;; frameSubmitted?(): void; deviceRetired?…</code></td></tr>
+<tr><td><code>kernelJournalBudgetBytes</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>androidBackendPolicy</code></td><td>no</td><td><code>RendererOptions[&#39;androidBackendPolicy&#39;]</code></td></tr>
+<tr><td><code>assets</code></td><td>no</td><td><code>AssetRegistry | undefined</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>alpha</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>surfaceAlphaMode</code></td><td>no</td><td><code>RendererOptions[&#39;surfaceAlphaMode&#39;]</code></td></tr>
+<tr><td><code>outputColorSpace</code></td><td>no</td><td><code>OutputColorSpace | undefined</code></td></tr>
+<tr><td><code>shadowMapSize</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>outputFormat</code></td><td>no</td><td><code>GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>autoSyncAssets</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>autoSyncEcsFeatures</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>gi</code></td><td>no</td><td><code>StandardGiProfile | undefined</code></td></tr>
+<tr><td><code>lumenHwrt</code></td><td>no</td><td><code>KernelRenderHostOptions[&#39;lumenHwrt&#39;]</code></td></tr>
+<tr><td><code>water</code></td><td>no</td><td><code>KernelRenderHostOptions[&#39;water&#39;]</code></td></tr>
+<tr><td><code>specularAaWgsl</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>environmentMultiScatteringWgsl</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>forwardPositionOnlyDepth</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createrenderer">
+<div class="symbol-head"><span class="symbol-name">createRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: RhiCanvasTarget, options?: RendererOptions, bundler?: BundlerOptions) =&gt; Promise&lt;Result&lt;Renderer, EngineEnvironmentError | RenderError&gt;&gt;</div>
+<p>Assemble the sole public renderer host.</p>
+</section>
+<section class="symbol-entry" id="s-defaultassetdecodercontributions">
+<div class="symbol-head"><span class="symbol-name">defaultAssetDecoderContributions</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly AssetDecoderContributionRef[]</div>
+</section>
+<section class="symbol-entry" id="s-engineenvironmenterror">
+<div class="symbol-head"><span class="symbol-name">EngineEnvironmentError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineEnvironmentError</div>
+</section>
+<section class="symbol-entry" id="s-handle">
+<div class="symbol-head"><span class="symbol-name">Handle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Handle = number &amp; { readonly __handle: { readonly target: T; readonly mode: M }; }</div>
+<p>Phantom-branded Handle: a `number` carrying two type tags.</p>
+</section>
+<section class="symbol-entry" id="s-kernelcompatdebugdrawhost">
+<div class="symbol-head"><span class="symbol-name">KernelCompatDebugDrawHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelCompatDebugDrawHost { initialization; device?; onError; configureStandard; detachScene; health; perFramePassNames; renderFeatureDiagnostics, … (+11) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>initialization</code></td><td>yes</td><td><code>Promise&lt;Result&lt;void, RenderError&gt;&gt;</code></td></tr>
+<tr><td><code>device</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>onError</code></td><td>yes</td><td><code>(listener: (error: RenderError) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>configureStandard</code></td><td>yes</td><td><code>(options?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; void</code></td></tr>
+<tr><td><code>detachScene</code></td><td>yes</td><td><code>(world?: World) =&gt; void</code></td></tr>
+<tr><td><code>health</code></td><td>yes</td><td><code>() =&gt; { readonly state: &#39;alive&#39; | &#39;device-lost&#39; | &#39;recovering&#39; | …</code></td></tr>
+<tr><td><code>perFramePassNames</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>renderFeatureDiagnostics</code></td><td>yes</td><td><code>() =&gt; readonly unknown[]</code></td></tr>
+<tr><td><code>perFrameGraphInfo</code></td><td>yes</td><td><code>| { readonly generation: number; readonly resources: readonly unknown[]; readonly passes: readonly …</code></td></tr>
+<tr><td><code>getCurrentGraphTarget</code></td><td>yes</td><td><code>(name: string) =&gt; | { readonly name: string; readonly recordFrameNumber: numb…</code></td></tr>
+<tr><td><code>requestGraphTargetCapture</code></td><td>yes</td><td><code>(request: unknown) =&gt; void</code></td></tr>
+<tr><td><code>cancelGraphTargetCapture</code></td><td>no</td><td><code>(requestOrName: unknown) =&gt; void</code></td></tr>
+<tr><td><code>setClusterWorkObservationForConformance</code></td><td>no</td><td><code>(enabled: boolean) =&gt; void</code></td></tr>
+<tr><td><code>clusterWorkObservationForConformance</code></td><td>no</td><td><code>(requestedFrameId?: number) =&gt; unknown</code></td></tr>
+<tr><td><code>clusterWorkFrameTraceForConformance</code></td><td>no</td><td><code>(requestedFrameId?: number) =&gt; unknown</code></td></tr>
+<tr><td><code>setGtaoExecutionOverrideForConformance</code></td><td>no</td><td><code>(execution: &#39;compute&#39; | &#39;fragment&#39; | undefined) =&gt; void</code></td></tr>
+<tr><td><code>armGtaoCandidatePreparationFailureForConformance</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>observeCurrentFrame</code></td><td>yes</td><td><code>(options: { readonly semantic: string; readonly readback?: unknown; }) =&gt; Promise&lt;Result&lt;KernelCompatCurrentFrameObservation, RenderE…</code></td></tr>
+<tr><td><code>_internal_setRenderOverlay</code></td><td>yes</td><td><code>(source: DebugDrawSource | undefined) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelcompatfeaturehost">
+<div class="symbol-head"><span class="symbol-name">KernelCompatFeatureHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelCompatFeatureHost { installRenderFeature; uninstallRenderFeature }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>installRenderFeature</code></td><td>yes</td><td><code>(feature: RenderFeature&lt;unknown&gt;) =&gt; Promise&lt;Result&lt;void, RenderError&gt;&gt;</code></td></tr>
+<tr><td><code>uninstallRenderFeature</code></td><td>yes</td><td><code>(feature: RenderFeature&lt;unknown&gt;) =&gt; Promise&lt;Result&lt;void, RenderError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelcompatrendererhost">
+<div class="symbol-head"><span class="symbol-name">KernelCompatRendererHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelCompatRendererHost { renderer; host; kernelRenderer; device?; assets; initialization; debugDrawHost; featureHost }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>renderer</code></td><td>yes</td><td><code>Renderer</code></td></tr>
+<tr><td><code>host</code></td><td>yes</td><td><code>KernelRenderHost</code></td></tr>
+<tr><td><code>kernelRenderer</code></td><td>yes</td><td><code>KernelRuntimeRenderer</code></td></tr>
+<tr><td><code>device</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>assets</code></td><td>yes</td><td><code>AssetRegistry</code></td></tr>
+<tr><td><code>initialization</code></td><td>yes</td><td><code>Promise&lt;Result&lt;void, RenderError&gt;&gt;</code></td></tr>
+<tr><td><code>debugDrawHost</code></td><td>yes</td><td><code>KernelCompatDebugDrawHost</code></td></tr>
+<tr><td><code>featureHost</code></td><td>yes</td><td><code>KernelCompatFeatureHost</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelcompatviewporthitpicker">
+<div class="symbol-head"><span class="symbol-name">KernelCompatViewportHitPicker</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelCompatViewportHitPicker = ( world: World, request: ViewportHitRequest, mapping: BarrelDistortionMapping, ) =&gt; EntityHandle | null</div>
+</section>
+<section class="symbol-entry" id="s-kernelruntimerenderer">
+<div class="symbol-head"><span class="symbol-name">KernelRuntimeRenderer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelRuntimeRenderer { host; assets; backendKind; kernelBackendKind; kernelDeviceCaps?; outputFormat; outputColorSpaceReport?; setOutputColorSpace?, … (+14) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>host</code></td><td>yes</td><td><code>KernelRenderHost</code></td></tr>
+<tr><td><code>assets</code></td><td>yes</td><td><code>AssetRegistry</code></td></tr>
+<tr><td><code>backendKind</code></td><td>yes</td><td><code>RendererBackendKind | &#39;native-kernel&#39;</code></td></tr>
+<tr><td><code>kernelBackendKind</code></td><td>yes</td><td><code>KernelBackendKind</code></td></tr>
+<tr><td><code>kernelDeviceCaps</code></td><td>no</td><td><code>KernelDeviceCaps | undefined</code></td></tr>
+<tr><td><code>outputFormat</code></td><td>yes</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>outputColorSpaceReport</code></td><td>no</td><td><code>OutputColorSpaceReport | undefined</code></td></tr>
+<tr><td><code>setOutputColorSpace</code></td><td>no</td><td><code>| ((colorSpace: OutputColorSpace) =&gt; Result&lt;OutputColorSpaceReport, RhiError&gt;) | undefined</code></td></tr>
+<tr><td><code>headless</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>resize</code></td><td>yes</td><td><code>(width: number, height: number) =&gt; void</code></td></tr>
+<tr><td><code>render</code></td><td>yes</td><td><code>(world: World, options?: Partial&lt;KernelRenderWorldOptions&gt;) =&gt; ReturnType&lt;KernelRenderHost[&#39;renderWorld&#39;]&gt;</code></td></tr>
+<tr><td><code>readback</code></td><td>yes</td><td><code>(world: World, options?: Partial&lt;KernelRenderWorldOptions&gt;) =&gt; ReturnType&lt;KernelRenderHost[&#39;readbackTicket&#39;]&gt;</code></td></tr>
+<tr><td><code>captureKernelJournal</code></td><td>no</td><td><code>| (() =&gt; | { readonly ok: true; readonly bytes: Uint8Array } | { readonly ok: false; readonly reaso…</code></td></tr>
+<tr><td><code>consumeLastFrameTimingHandle</code></td><td>no</td><td><code>(() =&gt; KernelFrameTimingHandle | undefined) | undefined</code></td></tr>
+<tr><td><code>onSubmittedWorkDone</code></td><td>no</td><td><code>(() =&gt; Promise&lt;void&gt;) | undefined</code></td></tr>
+<tr><td><code>deviceLost</code></td><td>no</td><td><code>Promise&lt;unknown&gt; | undefined</code></td></tr>
+<tr><td><code>onDeviceError</code></td><td>no</td><td><code>((listener: (error: RhiError) =&gt; void) =&gt; () =&gt; void) | undefined</code></td></tr>
+<tr><td><code>ownedGpuDevice</code></td><td>no</td><td><code>GPUDevice | undefined</code></td></tr>
+<tr><td><code>getPresentationTexture</code></td><td>no</td><td><code>(() =&gt; GPUTexture | null | undefined) | undefined</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-limitexceededdetail">
+<div class="symbol-head"><span class="symbol-name">LimitExceededDetail</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-material-param-types">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_PARAM_TYPES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;f32&quot;, &quot;i32&quot;, &quot;u32&quot;, &quot;vec2&quot;, &quot;vec3&quot;, &quot;vec4&quot;, &quot;color&quot;, &quot;texture2d&quot;, &quot;texture2d_array&quot;, &quot;texture3d&quot;, &quot;texture_cube&quot;, &quot;texture_depth_2d&quot;, &quot;texture_cube_array&quot;, &quot;texture_external&quot;, &quot;sampler&quot;, &quot;…</div>
+<p>v2 material parameter type whitelist — 17 ordered literal tuple.</p>
+</section>
+<section class="symbol-entry" id="s-materialasset">
+<div class="symbol-head"><span class="symbol-name">MaterialAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialAsset = MaterialRootAsset | MaterialChildAsset</div>
+<p>One authored material subject.</p>
+</section>
+<section class="symbol-entry" id="s-materialpass">
+<div class="symbol-head"><span class="symbol-name">MaterialPass</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPass { name; program; outputs?; renderState? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>MaterialProgram</code></td></tr>
+<tr><td><code>outputs</code></td><td>no</td><td><code>readonly MaterialColorOutput[]</code></td></tr>
+<tr><td><code>renderState</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-paramschemaentry">
+<div class="symbol-head"><span class="symbol-name">ParamSchemaEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParamSchemaEntry = | NumericParamSchemaEntry | TextureBindingParamSchemaEntry | StorageBindingParamSchemaEntry</div>
+</section>
+<section class="symbol-entry" id="s-quat">
+<div class="symbol-head"><span class="symbol-name">quat</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof import(&quot;./quat&quot;)</div>
+</section>
+<section class="symbol-entry" id="s-renderqueue">
+<div class="symbol-head"><span class="symbol-name">RenderQueue</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly Background: 1000; readonly Geometry: 2000; readonly AlphaTest: 2450; readonly Transparent: 3000; readonly Overlay: 4000; }</div>
+<p>Standard render queue constants.</p>
+</section>
+<section class="symbol-entry" id="s-rhiassetnotregistereddetail">
+<div class="symbol-head"><span class="symbol-name">RhiAssetNotRegisteredDetail</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhierror">
+<div class="symbol-head"><span class="symbol-name">RhiError</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhierrorcode">
+<div class="symbol-head"><span class="symbol-name">RhiErrorCode</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhierrordetail">
+<div class="symbol-head"><span class="symbol-name">RhiErrorDetail</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhishadercompiledetail">
+<div class="symbol-head"><span class="symbol-name">RhiShaderCompileDetail</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimecause">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeCause</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimedetail">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeDetail</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rootstosceneasset">
+<div class="symbol-head"><span class="symbol-name">rootsToSceneAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: SceneAssetGuidLookup, world: World, roots: EntityHandle[]) =&gt; Result&lt;SceneAsset, CollectError&gt;</div>
+<p>Collect a forest of entity subtrees into a self-contained SceneAsset.</p>
+</section>
+<section class="symbol-entry" id="s-samplerasset">
+<div class="symbol-head"><span class="symbol-name">SamplerAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SamplerAsset { kind; magFilter?; minFilter?; mipmapFilter?; addressModeU?; addressModeV?; addressModeW?; lodMinClamp?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;sampler&#39;</code></td></tr>
+<tr><td><code>magFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>minFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>mipmapFilter</code></td><td>no</td><td><code>GPUMipmapFilterMode</code></td></tr>
+<tr><td><code>addressModeU</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeV</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeW</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>lodMinClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lodMaxClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>compare</code></td><td>no</td><td><code>GPUCompareFunction</code></td></tr>
+<tr><td><code>maxAnisotropy</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sceneassetguidlookup">
+<div class="symbol-head"><span class="symbol-name">SceneAssetGuidLookup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneAssetGuidLookup { guidOf }</div>
+<p>The collector needs identity lookup, not an authoring registry implementation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guidOf</code></td><td>yes</td><td><code>(handle: number) =&gt; string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-serializesceneassettopack">
+<div class="symbol-head"><span class="symbol-name">serializeSceneAssetToPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sceneAsset: SceneAsset, components: ReadonlyMap&lt;string, EcsComponent&gt;, guid?: string) =&gt; Result&lt;Record&lt;string, unknown&gt;, SceneCollectAssetGuidUnresolvedError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-spriteanimationinvaliderror">
+<div class="symbol-head"><span class="symbol-name">SpriteAnimationInvalidError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SpriteAnimationInvalidError { resolvePolicy() }</div>
+</section>
+<section class="symbol-entry" id="s-spriteanimationticksystem">
+<div class="symbol-head"><span class="symbol-name">spriteAnimationTickSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; Result&lt;void, SpriteAnimationInvalidError&gt;</div>
+<p>Advance every `SpriteAnimation` entity and write its current UV slice to `SpriteRegionOverride`.</p>
+</section>
+<section class="symbol-entry" id="s-textureasset">
+<div class="symbol-head"><span class="symbol-name">TextureAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureAsset { kind; shape; format; data; encoding?; colorSpace; mips; skippableMips? }</div>
+<p>One logical texture identity; shape and mips are the only dimension facts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39;</code></td></tr>
+<tr><td><code>shape</code></td><td>yes</td><td><code>TextureShape</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>encoding</code></td><td>no</td><td><code>&#39;basis&#39; | &#39;ktx2&#39;</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mips</code></td><td>yes</td><td><code>TextureMipPolicy</code></td></tr>
+<tr><td><code>skippableMips</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vertexattributemap">
+<div class="symbol-head"><span class="symbol-name">VertexAttributeMap</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexAttributeMap { position?; normal?; uv?; tangent?; skinIndex?; skinWeight?; uv1?; uv2?, … (+7) }</div>
+<p>VertexAttributeMap — 14-key closed set.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>normal</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>tangent</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>skinIndex</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>skinWeight</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint8Array | Uint16Array</code></td></tr>
+<tr><td><code>uv1</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv2</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv3</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv4</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv5</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv6</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>uv7</code></td><td>no</td><td><code>ArrayBuffer | Float32Array | Uint16Array</code></td></tr>
+<tr><td><code>color</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tangentFrame</code></td><td>no</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/runtime.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

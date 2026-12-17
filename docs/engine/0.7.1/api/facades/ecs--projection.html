@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ecs/projection — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/ecs--projection.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/ecs--projection.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>ecs/projection</span></nav>
+      <h1>@forgeax/engine/ecs/projection</h1>
+      <p class="summary">27 public exports (game tier) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ecs--projection.md">Copy Markdown</button>
+  <a class="pill-btn" href="ecs--projection.md">View .md</a>
+</div>
+      <div class="body">
+<p>Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ecs/projection';</code></pre>
+<h2 id="exports">Exports (27)</h2>
+<section class="symbol-entry" id="s-arrayrange">
+<div class="symbol-head"><span class="symbol-name">ArrayRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ArrayRange { start; end }</div>
+<p>Half-open element range `[start, end)` of one array field.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>start</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>end</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-arrayrangeschange">
+<div class="symbol-head"><span class="symbol-name">ArrayRangesChange</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ArrayRangesChange = readonly ArrayRange[] | &#39;whole&#39;</div>
+<p>Changed element ranges after an epoch, or `&#39;whole&#39;` when unknown.</p>
+</section>
+<section class="symbol-entry" id="s-componentnotdefinederror">
+<div class="symbol-head"><span class="symbol-name">ComponentNotDefinedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ComponentNotDefinedError</div>
+<p>A serialized component name is absent from the supplied component catalog.</p>
+</section>
+<section class="symbol-entry" id="s-createarchetypereader">
+<div class="symbol-head"><span class="symbol-name">createArchetypeReader</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends object&gt;(world: World, describe: (has: (component: Component) =&gt; boolean) =&gt; T) =&gt; (entity: EntityHandle) =&gt; T | undefined</div>
+<p>Compile immutable component-presence facts once per layout.</p>
+</section>
+<section class="symbol-entry" id="s-createcomponentpresencereader">
+<div class="symbol-head"><span class="symbol-name">createComponentPresenceReader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, component: Component) =&gt; () =&gt; boolean</div>
+<p>Read live component occupancy, including disabled entities.</p>
+</section>
+<section class="symbol-entry" id="s-createrenderreadlease">
+<div class="symbol-head"><span class="symbol-name">createRenderReadLease</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; RenderReadLease</div>
+<p>Create the render-owned lease from the ECS projection boundary.</p>
+</section>
+<section class="symbol-entry" id="s-createstateprojection">
+<div class="symbol-head"><span class="symbol-name">createStateProjection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, components: readonly Component[], candidates?: readonly Component[]) =&gt; StateProjection</div>
+<p>Independent synchronous current-state cursors over World-owned write evidence.</p>
+</section>
+<section class="symbol-entry" id="s-fillcomponentdefaults">
+<div class="symbol-head"><span class="symbol-name">fillComponentDefaults</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;S extends ComponentSchema&gt;(token: Component&lt;string, S&gt;, raw: Partial&lt;Record&lt;string, unknown&gt;&gt; | undefined) =&gt; Record&lt;string, unknown&gt;</div>
+<p>Fill omitted fields from definition defaults, then type defaults.</p>
+</section>
+<section class="symbol-entry" id="s-managedbufferoutofboundserror">
+<div class="symbol-head"><span class="symbol-name">ManagedBufferOutOfBoundsError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ManagedBufferOutOfBoundsError</div>
+<p>A buffer access or allocation exceeds its admitted bounds.</p>
+</section>
+<section class="symbol-entry" id="s-markderivedcomponentchanged">
+<div class="symbol-head"><span class="symbol-name">markDerivedComponentChanged</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, component: Component) =&gt; Result&lt;void, EcsError&gt;</div>
+<p>Publish the change to a component whose payload is managed by its producer.</p>
+</section>
+<section class="symbol-entry" id="s-observestatechanges">
+<div class="symbol-head"><span class="symbol-name">observeStateChanges</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, components: readonly Component[], indices: Pick&lt;ReadonlySet&lt;number&gt;, &quot;has&quot;&gt;) =&gt; StateChangeObservation &amp; { resetBaseline(): void; }</div>
+<p>Observe subsequent writes to an explicitly owned set of slot indices.</p>
+</section>
+<section class="symbol-entry" id="s-readarrayrangeschangedsince">
+<div class="symbol-head"><span class="symbol-name">readArrayRangesChangedSince</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, component: Component, fieldName: string, since: number) =&gt; ArrayRangesChange</div>
+<p>Element ranges of one array field written through `World.setArrayRange` after mutation epoch `since`.</p>
+</section>
+<section class="symbol-entry" id="s-readcomponentmutationepoch">
+<div class="symbol-head"><span class="symbol-name">readComponentMutationEpoch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, component: Component) =&gt; number</div>
+<p>Current mutation epoch for one World-owned component token.</p>
+</section>
+<section class="symbol-entry" id="s-readentitycomponentepoch">
+<div class="symbol-head"><span class="symbol-name">readEntityComponentEpoch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, component: Component) =&gt; number</div>
+<p>Latest epoch at which `entity`&#39;s `component` was added or written; -1 when the entity is dead or lacks the component.</p>
+</section>
+<section class="symbol-entry" id="s-readmutationepoch">
+<div class="symbol-head"><span class="symbol-name">readMutationEpoch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; number</div>
+<p>Current World mutation epoch; the `since` baseline for range queries.</p>
+</section>
+<section class="symbol-entry" id="s-readmutationepochexcept">
+<div class="symbol-head"><span class="symbol-name">readMutationEpochExcept</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, except: readonly Component[]) =&gt; number</div>
+<p>Latest mutation epoch of any component token outside `except`.</p>
+</section>
+<section class="symbol-entry" id="s-readrenderarrayview">
+<div class="symbol-head"><span class="symbol-name">readRenderArrayView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, component: Component, fieldName: string) =&gt; ArrayLike&lt;number&gt; | undefined</div>
+<p>Read one array field through the render projection boundary without materialising the component object.</p>
+</section>
+<section class="symbol-entry" id="s-renderchangebatch">
+<div class="symbol-head"><span class="symbol-name">RenderChangeBatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderChangeBatch { version; world }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>RenderReadVersion</code></td></tr>
+<tr><td><code>world</code></td><td>yes</td><td><code>RenderWorldChanges</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderreadlease">
+<div class="symbol-head"><span class="symbol-name">RenderReadLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderReadLease { worldIdentity; generation; readChanges; captureVersion; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>worldIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>readChanges</code></td><td>yes</td><td><code>(version: RenderReadVersion) =&gt; RenderChangeBatch</code></td></tr>
+<tr><td><code>captureVersion</code></td><td>yes</td><td><code>() =&gt; RenderReadVersion</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderreadversion">
+<div class="symbol-head"><span class="symbol-name">RenderReadVersion</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderReadVersion { mutationEpoch; structureEpoch }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mutationEpoch</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>structureEpoch</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderworldchanges">
+<div class="symbol-head"><span class="symbol-name">RenderWorldChanges</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderWorldChanges { changedComponentIds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>changedComponentIds</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-routeworlderror">
+<div class="symbol-head"><span class="symbol-name">routeWorldError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, error: unknown, context?: { readonly systemName: string; }) =&gt; void</div>
+<p>Route an owner-domain error through the World without exposing raw internals.</p>
+</section>
+<section class="symbol-entry" id="s-staleentityerror">
+<div class="symbol-head"><span class="symbol-name">StaleEntityError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StaleEntityError</div>
+<p>Thrown (or returned via the `Result` err branch — `r.ok === false`, `r.error`) when get/set/addComponent/removeComponent is called on an entity that has been despawned (stale handle).</p>
+</section>
+<section class="symbol-entry" id="s-statechangeobservation">
+<div class="symbol-head"><span class="symbol-name">StateChangeObservation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateChangeObservation = Pick&lt;StateProjection, &#39;isCurrent&#39; | &#39;read&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-stateprojection">
+<div class="symbol-head"><span class="symbol-name">StateProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateProjection { isCurrent; read; acceptFullRead; entity; changed; invalidate }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>() =&gt; StateProjectionBatch</code></td></tr>
+<tr><td><code>acceptFullRead</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>entity</code></td><td>yes</td><td><code>(index: number) =&gt; EntityHandle | undefined</code></td></tr>
+<tr><td><code>changed</code></td><td>yes</td><td><code>(entity: EntityHandle, component: Component) =&gt; boolean</code></td></tr>
+<tr><td><code>invalidate</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stateprojectionbatch">
+<div class="symbol-head"><span class="symbol-name">StateProjectionBatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateProjectionBatch { indices; epoch; scannedRows; checkedBlocks; checkedIndexEntries; membershipChanged; hasStructuralChange; changedComponents, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>indices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>epoch</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>scannedRows</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>checkedBlocks</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>checkedIndexEntries</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>membershipChanged</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>hasStructuralChange</code></td><td>yes</td><td><code>(index: number) =&gt; boolean</code></td></tr>
+<tr><td><code>changedComponents</code></td><td>yes</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>validate</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>accept</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stateprojectionexpirederror">
+<div class="symbol-head"><span class="symbol-name">StateProjectionExpiredError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StateProjectionExpiredError</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/ecs--projection.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

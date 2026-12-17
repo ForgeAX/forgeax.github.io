@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/codec — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/codec.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/codec.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>codec</span></nav>
+      <h1>@forgeax/engine/codec</h1>
+      <p class="summary">共 70 个公开导出（game 层级） — Runtime-safe zstd decode + KTX2 container parse + build-time zstd encode for the forgeax asset pipeline.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="codec.md">复制 Markdown</button>
+  <a class="pill-btn" href="codec.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Runtime-safe zstd decode + KTX2 container parse + build-time zstd encode for the forgeax asset pipeline.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/codec';</code></pre>
+<h2 id="exports">导出符号 (70)</h2>
+<section class="symbol-entry" id="s-basissourceinspection">
+<div class="symbol-head"><span class="symbol-name">BasisSourceInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BasisSourceInspection { colorSpace; profile; width; height; levelCount; imageCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>colorSpace</code></td><td>是</td><td><code>BasisSourceMeta[&#39;colorSpace&#39;]</code></td></tr>
+<tr><td><code>profile</code></td><td>是</td><td><code>&#39;etc1s&#39; | &#39;uastc-ldr&#39;</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levelCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>imageCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-basissourcemeta">
+<div class="symbol-head"><span class="symbol-name">BasisSourceMeta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BasisSourceMeta { colorSpace }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>colorSpace</code></td><td>是</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-basiswasmhost">
+<div class="symbol-head"><span class="symbol-name">BasisWasmHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BasisWasmHost { readWasm; instantiate }</div>
+<p>Instantiate the published transcoder with the complete imports its factory supplies.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>readWasm</code></td><td>是</td><td><code>() =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>instantiate</code></td><td>是</td><td><code>(imports: Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;&gt;) =&gt; Promise&lt;{ readonly instance: { readonly exports: Record&lt;str…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-codecerror">
+<div class="symbol-head"><span class="symbol-name">codecError</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends CodecErrorCode&gt;(code: C, detail: CodecErrorDetails[C]) =&gt; CodecErrorFor&lt;C&gt;</div>
+<p>Error factory — produces a full CodecError object for the given code + detail.</p>
+</section>
+<section class="symbol-entry" id="s-codecerror">
+<div class="symbol-head"><span class="symbol-name">CodecError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CodecError = { [C in CodecErrorCode]: { readonly ok: false; readonly error: { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: CodecErrorDetails[C]; }; }; }[C…</div>
+<p>Structured codec error with executable hint + per-code narrowed detail.</p>
+</section>
+<section class="symbol-entry" id="s-codecerrorcode">
+<div class="symbol-head"><span class="symbol-name">CodecErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CodecErrorCode = keyof CodecErrorDetails</div>
+<p>Order-locked closed union of codec error codes.</p>
+</section>
+<section class="symbol-entry" id="s-codecok">
+<div class="symbol-head"><span class="symbol-name">CodecOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CodecOk { ok; value }</div>
+<p>Success branch of a Result&lt;T, CodecError&gt;.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-codecresult">
+<div class="symbol-head"><span class="symbol-name">CodecResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CodecResult = CodecOk&lt;T&gt; | CodecError</div>
+<p>Result type for codec operations — discriminated union on `.ok`.</p>
+</section>
+<section class="symbol-entry" id="s-compilebasistranscoderwasm">
+<div class="symbol-head"><span class="symbol-name">compileBasisTranscoderWasm</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;WebAssembly.Module | undefined&gt;</div>
+<p>The transcoder WASM compiled once per realm, or `undefined` where the Host loads it another way.</p>
+</section>
+<section class="symbol-entry" id="s-compiledbasishost">
+<div class="symbol-head"><span class="symbol-name">compiledBasisHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(module: WebAssembly.Module) =&gt; BasisWasmHost</div>
+<p>A Host that instantiates an already compiled transcoder module.</p>
+</section>
+<section class="symbol-entry" id="s-copyretainedzstdbytes">
+<div class="symbol-head"><span class="symbol-name">copyRetainedZstdBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Uint8Array, copy: Uint8Array, offset?: number) =&gt; void</div>
+<p>Carry provenance to an exact independent copy or member window.</p>
+</section>
+<section class="symbol-entry" id="s-decodebc5torg8">
+<div class="symbol-head"><span class="symbol-name">decodeBc5ToRg8</span><span class="badge">function</span></div>
+<div class="symbol-sig">(blocks: Uint8Array, width: number, height: number) =&gt; Uint8Array</div>
+<p>Decode one BC5 level into tight RG8 texels (two BC4 channel blocks per 4x4 block).</p>
+</section>
+<section class="symbol-entry" id="s-decodedocumenttext">
+<div class="symbol-head"><span class="symbol-name">decodeDocumentText</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Promise&lt;CodecResult&lt;string&gt;&gt;</div>
+<p>Text of a delivered document stored as UTF-8 or as one zstd frame.</p>
+</section>
+<section class="symbol-entry" id="s-decompressretainedzstd">
+<div class="symbol-head"><span class="symbol-name">decompressRetainedZstd</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Promise&lt;CodecResult&lt;Uint8Array&gt;&gt;</div>
+<p>Decode and retain the already-compressed delivery frame.</p>
+</section>
+<section class="symbol-entry" id="s-decompresszstd">
+<div class="symbol-head"><span class="symbol-name">decompressZstd</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Promise&lt;CodecResult&lt;Uint8Array&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-dracotypedarrayname">
+<div class="symbol-head"><span class="symbol-name">DracoTypedArrayName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DracoTypedArrayName = | &#39;Float32Array&#39; | &#39;Int8Array&#39; | &#39;Uint8Array&#39; | &#39;Int16Array&#39; | &#39;Uint16Array&#39; | &#39;Int32Array&#39; | &#39;Uint32Array&#39;</div>
+</section>
+<section class="symbol-entry" id="s-getnativebasistranscoder">
+<div class="symbol-head"><span class="symbol-name">getNativeBasisTranscoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; NativeBasisTranscoderBackend | undefined</div>
+</section>
+<section class="symbol-entry" id="s-getnativecodechost">
+<div class="symbol-head"><span class="symbol-name">getNativeCodecHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; NativeCodecHost | undefined</div>
+<p>Returns the active native codec host, preferring an explicitly registered host and otherwise auto-adapting Layer 2 C-ABI bindings (`globalThis.__forgeaxNative`) when running inside `forgeax-v8-host`.</p>
+</section>
+<section class="symbol-entry" id="s-hasnativebasistranscoder">
+<div class="symbol-head"><span class="symbol-name">hasNativeBasisTranscoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-hasnativecodechost">
+<div class="symbol-head"><span class="symbol-name">hasNativeCodecHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-initbasistranscoder">
+<div class="symbol-head"><span class="symbol-name">initBasisTranscoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host?: BasisWasmHost) =&gt; Promise&lt;BasisTranscoderModule&gt;</div>
+<p>Lazy-init the Basis transcoder WASM module (D-10 main-thread singleton).</p>
+</section>
+<section class="symbol-entry" id="s-inspectbasissource">
+<div class="symbol-head"><span class="symbol-name">inspectBasisSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: BasisFile, meta: Partial&lt;BasisSourceMeta&gt;, profile: BasisSourceInspection[&quot;profile&quot;]) =&gt; CodecResult&lt;BasisSourceInspection&gt;</div>
+<p>Inspect a raw Basis source without inferring color from the binary payload.</p>
+</section>
+<section class="symbol-entry" id="s-inspectktx2native">
+<div class="symbol-head"><span class="symbol-name">inspectKtx2Native</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; CodecResult&lt;Ktx2NativeInspection&gt;</div>
+<p>Validate a non-Basis RG8 / BC5 KTX2 without touching level payloads beyond their declared lengths.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2-identifier">
+<div class="symbol-head"><span class="symbol-name">KTX2_IDENTIFIER</span><span class="badge">const</span></div>
+<div class="symbol-sig">Uint8Array&lt;ArrayBuffer&gt;</div>
+<p>KTX2 2.0 identifier magic (12 bytes per spec section 1).</p>
+</section>
+<section class="symbol-entry" id="s-ktx2bc5sourcemismatch">
+<div class="symbol-head"><span class="symbol-name">ktx2Bc5SourceMismatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, declared: { readonly width: number; readonly height: number; readonly levelCount: number; }) =&gt; string | undefined</div>
+<p>Admit encoded KTX2 bytes declared as a BC5 TextureAsset source: the container must be a valid linear BC5 payload whose shape and complete mip count equal the declared metadata.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2channellanes">
+<div class="symbol-head"><span class="symbol-name">ktx2ChannelLanes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; { readonly channels: TranscodeChannels; readonly lanes: readonly number[]; }</div>
+<p>Project the DFD sample channel ids into the transcode channel arm and the RGBA decode lanes that carry each channel (KTX 2.0 section 3.10.2).</p>
+</section>
+<section class="symbol-entry" id="s-ktx2colorspace">
+<div class="symbol-head"><span class="symbol-name">ktx2ColorSpace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; &quot;srgb&quot; | &quot;linear&quot; | undefined</div>
+<p>Project the KTX2 DFD transfer function into the engine texture color contract.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2isnative">
+<div class="symbol-head"><span class="symbol-name">ktx2IsNative</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; boolean</div>
+<p>True for a payload that is not Basis: Basis is vkFormat 0, or ASTC 4x4 SFLOAT for UASTC HDR.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2levelstorgba">
+<div class="symbol-head"><span class="symbol-name">ktx2LevelsToRGBA</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed, level?: number) =&gt; Promise&lt;CodecResult&lt;Uint8Array&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-ktx2nativeformat">
+<div class="symbol-head"><span class="symbol-name">ktx2NativeFormat</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; Ktx2NativeFormat | undefined</div>
+<p>The non-Basis format of `parsed`, or `undefined` for Basis (vkFormat 0) and others.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2nativeformat">
+<div class="symbol-head"><span class="symbol-name">Ktx2NativeFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Ktx2NativeFormat = &#39;rg8unorm&#39; | &#39;bc5-rg-unorm&#39;</div>
+<p>GPU format of an admitted non-Basis KTX2 payload, keyed by its vkFormat.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2nativeinspection">
+<div class="symbol-head"><span class="symbol-name">Ktx2NativeInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Ktx2NativeInspection { format; width; height; levelCount }</div>
+<p>Shape facts of an admitted non-Basis KTX2 payload.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>Ktx2NativeFormat</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levelCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ktx2nativerejection">
+<div class="symbol-head"><span class="symbol-name">Ktx2NativeRejection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Ktx2NativeRejection = | &#39;format&#39; | &#39;srgb-transfer&#39; | &#39;transfer-function&#39; | &#39;shape&#39; | &#39;scheme&#39; | &#39;level-length&#39;</div>
+<p>Why a non-Basis KTX2 payload is outside the admitted RG8 / BC5 normal-map contract.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2nativetexture">
+<div class="symbol-head"><span class="symbol-name">ktx2NativeTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed, target?: GPUTextureFormat) =&gt; Promise&lt;CodecResult&lt;TranscodedTexture&gt;&gt;</div>
+<p>Unwrap every level of an admitted RG8 / BC5 KTX2 (base level first), Zstd levels included.</p>
+</section>
+<section class="symbol-entry" id="s-ktx2parsed">
+<div class="symbol-head"><span class="symbol-name">Ktx2Parsed</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Ktx2Parsed { header; index; levelIndex; dfd; kvEntries; sgd; rawBytes }</div>
+<p>Fully parsed KTX2 container structure (five parts per AC-03).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>是</td><td><code>Ktx2Header</code></td></tr>
+<tr><td><code>index</code></td><td>是</td><td><code>Ktx2Index</code></td></tr>
+<tr><td><code>levelIndex</code></td><td>是</td><td><code>readonly Ktx2LevelEntry[]</code></td></tr>
+<tr><td><code>dfd</code></td><td>是</td><td><code>Ktx2Dfd | null</code></td></tr>
+<tr><td><code>kvEntries</code></td><td>是</td><td><code>readonly Ktx2KvEntry[]</code></td></tr>
+<tr><td><code>sgd</code></td><td>是</td><td><code>Uint8Array | null</code></td></tr>
+<tr><td><code>rawBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ktx2precompressedformat">
+<div class="symbol-head"><span class="symbol-name">ktx2PrecompressedFormat</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; Ktx2PrecompressedFormat | undefined</div>
+</section>
+<section class="symbol-entry" id="s-ktx2precompressedformat">
+<div class="symbol-head"><span class="symbol-name">Ktx2PrecompressedFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Ktx2PrecompressedFormat = | &#39;rg8unorm&#39; | &#39;rgba8unorm&#39; | &#39;rgba8unorm-srgb&#39; | &#39;bc1-rgba-unorm&#39; | &#39;bc1-rgba-unorm-srgb&#39; | &#39;bc2-rgba-unorm&#39; | &#39;bc2-rgba-unorm-srgb&#39; | &#39;bc3-rgba-unorm&#39; | &#39;bc3-rgba-uno…</div>
+</section>
+<section class="symbol-entry" id="s-meshoptdecodefilter">
+<div class="symbol-head"><span class="symbol-name">MeshoptDecodeFilter</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshoptDecodeFilter = &#39;NONE&#39; | &#39;OCTAHEDRAL&#39; | &#39;QUATERNION&#39; | &#39;EXPONENTIAL&#39;</div>
+</section>
+<section class="symbol-entry" id="s-meshoptdecodemode">
+<div class="symbol-head"><span class="symbol-name">MeshoptDecodeMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshoptDecodeMode = &#39;ATTRIBUTES&#39; | &#39;TRIANGLES&#39; | &#39;INDICES&#39;</div>
+</section>
+<section class="symbol-entry" id="s-nativebasistranscoderbackend">
+<div class="symbol-head"><span class="symbol-name">NativeBasisTranscoderBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeBasisTranscoderBackend { transcodeKtx2Async }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>transcodeKtx2Async</code></td><td>是</td><td><code>(bytes: Uint8Array, targetFormat: GPUTextureFormat) =&gt; Promise&lt;NativeKtx2TranscodeResult&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecodechost">
+<div class="symbol-head"><span class="symbol-name">NativeCodecHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCodecHost { unpackNativeKtx2Async?; decompressZstdSync?; decompressZstdAsync?; decodeMeshoptBufferSync?; decodeMeshoptBufferAsync?; decodeDracoAsync? }</div>
+<p>Unified native codec host bridge (Layer 1/2 C-ABI or Phase 1 N-API).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>unpackNativeKtx2Async</code></td><td>否</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;NativeKtx2TranscodeResult&gt;</code></td></tr>
+<tr><td><code>decompressZstdSync</code></td><td>否</td><td><code>(bytes: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>decompressZstdAsync</code></td><td>否</td><td><code>(bytes: Uint8Array) =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>decodeMeshoptBufferSync</code></td><td>否</td><td><code>( count: number, stride: number, source: Uint8Array, mode: MeshoptDecodeMode, filter?: MeshoptDecod…</code></td></tr>
+<tr><td><code>decodeMeshoptBufferAsync</code></td><td>否</td><td><code>( count: number, stride: number, source: Uint8Array, mode: MeshoptDecodeMode, filter?: MeshoptDecod…</code></td></tr>
+<tr><td><code>decodeDracoAsync</code></td><td>否</td><td><code>( bytes: Uint8Array, configJson?: string, ) =&gt; Promise&lt;NativeDracoDecodeResult&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedracoattribute">
+<div class="symbol-head"><span class="symbol-name">NativeDracoAttribute</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDracoAttribute { name; itemSize; arrayType; normalized; byteOffset; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>itemSize</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>arrayType</code></td><td>是</td><td><code>DracoTypedArrayName | string</code></td></tr>
+<tr><td><code>normalized</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedracodecoderesult">
+<div class="symbol-head"><span class="symbol-name">NativeDracoDecodeResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDracoDecodeResult { numPoints; index; attributes; data }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>numPoints</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>index</code></td><td>是</td><td><code>NativeDracoIndex | null</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>readonly NativeDracoAttribute[]</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedracoindex">
+<div class="symbol-head"><span class="symbol-name">NativeDracoIndex</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDracoIndex { count; arrayType; byteOffset; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>arrayType</code></td><td>是</td><td><code>&#39;Uint16Array&#39; | &#39;Uint32Array&#39; | string</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativektx2transcoderesult">
+<div class="symbol-head"><span class="symbol-name">NativeKtx2TranscodeResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeKtx2TranscodeResult { format; width; height; isSrgb; hasAlpha; levels; data }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>isSrgb</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>hasAlpha</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>readonly PackedTextureLevel[]</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packedtexturelevel">
+<div class="symbol-head"><span class="symbol-name">PackedTextureLevel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackedTextureLevel { width; height; byteLength }</div>
+<p>One level of a packed texture; levels follow each other base first.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packedtranscodedtexture">
+<div class="symbol-head"><span class="symbol-name">PackedTranscodedTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackedTranscodedTexture { format; width; height; levels; data }</div>
+<p>A transcoded texture whose levels share one contiguous buffer.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>readonly PackedTextureLevel[]</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packtranscodedtexture">
+<div class="symbol-head"><span class="symbol-name">packTranscodedTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TranscodedTexture) =&gt; PackedTranscodedTexture</div>
+<p>Concatenate per-level output into one buffer.</p>
+</section>
+<section class="symbol-entry" id="s-parsektx2">
+<div class="symbol-head"><span class="symbol-name">parseKtx2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; CodecResult&lt;Ktx2Parsed&gt;</div>
+</section>
+<section class="symbol-entry" id="s-prepareretainedzstddecoder">
+<div class="symbol-head"><span class="symbol-name">prepareRetainedZstdDecoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;(bytes: Uint8Array) =&gt; CodecResult&lt;Uint8Array&gt;&gt;</div>
+<p>Initialize once before a synchronous consumer selects an embedded compressed record.</p>
+</section>
+<section class="symbol-entry" id="s-registernativebasistranscoder">
+<div class="symbol-head"><span class="symbol-name">registerNativeBasisTranscoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: NativeBasisTranscoderBackend | undefined) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-registernativecodechost">
+<div class="symbol-head"><span class="symbol-name">registerNativeCodecHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: NativeCodecHost | undefined) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-retainedzstdbytes">
+<div class="symbol-head"><span class="symbol-name">retainedZstdBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; RetainedZstdBytes | undefined</div>
+<p>Private transport provenance, not proof of an artifact&#39;s digest or ABI.</p>
+</section>
+<section class="symbol-entry" id="s-retainedzstdbytes">
+<div class="symbol-head"><span class="symbol-name">RetainedZstdBytes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RetainedZstdBytes { byteLength; storedByteLength; storageIdentity; read }</div>
+<p>A verified transport can retain compressed storage without pinning decoded output.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>storedByteLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>storageIdentity</code></td><td>是</td><td><code>object</code></td></tr>
+<tr><td><code>read</code></td><td>是</td><td><code>() =&gt; Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-selecttranscodetarget">
+<div class="symbol-head"><span class="symbol-name">selectTranscodeTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: TranscodeSource, caps: TranscodeCaps) =&gt; TranscodeTargetFormat</div>
+</section>
+<section class="symbol-entry" id="s-texturetranscoderequest">
+<div class="symbol-head"><span class="symbol-name">TextureTranscodeRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureTranscodeRequest { encoding; data; target }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>encoding</code></td><td>是</td><td><code>&#39;basis&#39; | &#39;ktx2&#39;</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>target</code></td><td>是</td><td><code>GPUTextureFormat</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturetranscodetask">
+<div class="symbol-head"><span class="symbol-name">textureTranscodeTask</span><span class="badge">const</span></div>
+<div class="symbol-sig">TaskModule&lt;TextureTranscodeRequest, CodecResult&lt;PackedTranscodedTexture&gt;, WebAssembly.Module&gt;</div>
+</section>
+<section class="symbol-entry" id="s-transcodebasis">
+<div class="symbol-head"><span class="symbol-name">transcodeBasis</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, targetFormat: GPUTextureFormat) =&gt; Promise&lt;CodecResult&lt;TranscodedTexture&gt;&gt;</div>
+<p>Transcode a raw `.basis` file; source color remains a Meta author fact.</p>
+</section>
+<section class="symbol-entry" id="s-transcodecaps">
+<div class="symbol-head"><span class="symbol-name">TranscodeCaps</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranscodeCaps { bc; etc2; astc }</div>
+<p>Device texture-compression capabilities the transcode target selector reads.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bc</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>etc2</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>astc</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transcodechannels">
+<div class="symbol-head"><span class="symbol-name">TranscodeChannels</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TranscodeChannels = &#39;rgba&#39; | &#39;rg&#39; | &#39;r&#39;</div>
+<p>Which channels the source carries, deciding the LDR arm (data vs color).</p>
+</section>
+<section class="symbol-entry" id="s-transcodecheckpoint">
+<div class="symbol-head"><span class="symbol-name">TranscodeCheckpoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranscodeCheckpoint { aborted; yield }</div>
+<p>Cooperative checkpoint offered between levels.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>aborted</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>yield</code></td><td>是</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transcodedmip">
+<div class="symbol-head"><span class="symbol-name">TranscodedMip</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranscodedMip { level; width; height; data }</div>
+<p>One transcoded mip level (mip-major output).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>level</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transcodedtexture">
+<div class="symbol-head"><span class="symbol-name">TranscodedTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranscodedTexture { format; width; height; mips }</div>
+<p>Result of transcoding a KTX2 container into a target GPU format.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mips</code></td><td>是</td><td><code>readonly TranscodedMip[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transcodektx2">
+<div class="symbol-head"><span class="symbol-name">transcodeKtx2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed, targetFormat: GPUTextureFormat) =&gt; Promise&lt;CodecResult&lt;TranscodedTexture&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-transcodektx2packed">
+<div class="symbol-head"><span class="symbol-name">transcodeKtx2Packed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed, targetFormat: GPUTextureFormat, checkpoint?: TranscodeCheckpoint) =&gt; Promise&lt;CodecResult&lt;PackedTranscodedTexture&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-transcodemodel">
+<div class="symbol-head"><span class="symbol-name">TranscodeModel</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TranscodeModel = &#39;etc1s&#39; | &#39;uastc-ldr&#39; | &#39;uastc-hdr&#39;</div>
+<p>The DFD-derived source encoding of the Basis payload (D-3 delivery encodings).</p>
+</section>
+<section class="symbol-entry" id="s-transcodesource">
+<div class="symbol-head"><span class="symbol-name">TranscodeSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranscodeSource { model; srgb; channels; hasAlpha? }</div>
+<p>Source descriptor for target selection; all fields DFD-derived upstream.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>model</code></td><td>是</td><td><code>TranscodeModel</code></td></tr>
+<tr><td><code>srgb</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>channels</code></td><td>是</td><td><code>TranscodeChannels</code></td></tr>
+<tr><td><code>hasAlpha</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transcodetargetformat">
+<div class="symbol-head"><span class="symbol-name">TranscodeTargetFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TranscodeTargetFormat = keyof typeof TRANSCODE_TARGETS</div>
+</section>
+<section class="symbol-entry" id="s-transcodetexturepacked">
+<div class="symbol-head"><span class="symbol-name">transcodeTexturePacked</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: TextureTranscodeRequest, checkpoint?: TranscodeCheckpoint) =&gt; Promise&lt;CodecResult&lt;PackedTranscodedTexture&gt;&gt;</div>
+<p>Derive `request.target` from encoded Basis or KTX2 bytes, levels packed base first.</p>
+</section>
+<section class="symbol-entry" id="s-unpackktx2precompressed">
+<div class="symbol-head"><span class="symbol-name">unpackKtx2Precompressed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: Ktx2Parsed) =&gt; Promise&lt;CodecResult&lt;TranscodedTexture&gt;&gt;</div>
+<p>Unpack any non-Basis pre-compressed or uncompressed KTX2 container (`BC1/BC2/BC3/BC4/BC5/BC7`, `ETC2`, `ASTC 4x4/6x6`, `RGBA8`, `RG8`, scheme 0 or Zstd scheme 2).</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/codec.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

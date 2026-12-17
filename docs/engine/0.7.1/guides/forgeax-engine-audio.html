@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-audio — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-audio.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../zh/guides/forgeax-engine-audio.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-audio</span></nav>
+      <h1>forgeax-engine-audio</h1>
+      <p class="summary">ForgeAX realm-neutral ECS audio with Host-owned playback. Use when playing BGM/SFX, wiring spatial listeners or buses, transporting Worker audio, or diagnosing decode and cleanup.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-audio.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-audio.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<blockquote><p><strong>Gameplay owns <code>AudioSource</code>; the Host owns <code>AudioContext</code>.</strong> <code>@forgeax/engine/audio</code> produces the same closed audio intents in every execution tier. <code>@forgeax/engine/audio/webaudio</code> consumes them in the Host realm.</p></blockquote>
+<h2 id="takeoff">Takeoff</h2>
+<p>Pass <code>plugins: [audioPlugin()]</code> and <code>AppHostAdapter.createHostAudio: (options) =&gt; createHostAudioConsumer(undefined, options)</code> to browser <code>createApp</code>, load a clip with <code>assets.load(clipGuid, &#39;audio&#39;)</code>, spawn an entity with <code>AudioSource</code> (<code>clip</code>, <code>playing</code>, <code>loop</code>, <code>volume</code>, <code>spatialBlend</code>, <code>bus</code>), and control buses through <code>world.getResource(AUDIO_ENGINE_RESOURCE_KEY)</code>. See the compiled example in `<code>audio-playback.ts</code>`.</p>
+<p>Attach <code>Transform</code> to spatial <code>AudioSource</code> entities and <code>AudioListener</code> to the camera entity. Scene propagation supplies the emitter position and normalized local -Z direction; changed poses reach pending decode and paused panners through the same POD path. Configure <code>coneInnerAngle</code>, <code>coneOuterAngle</code> and <code>coneOuterGain</code> on the source for directional gain. Without a source transform, spatial playback uses the origin and -Z. The plugin runs listener sync after transform propagation and sends position, forward, and up as nine numeric scalars.</p>
+<p>For one-shot game sounds (footsteps, jump, pickup, UI feedback) use a cue instead of re-arming <code>AudioSource.playing</code>: <code>createSoundCuePlayer(world, audio, assets, clips, { pitchVariation, cooldownSeconds, maxVoices })</code> and call <code>cue.play()</code> or <code>cue.play([x, y, z])</code> where the event happens. The cue alternates clips, drops triggers inside its cooldown and reuses at most <code>maxVoices</code> sources. <code>EngineContent.sounds</code> from <code>@forgeax/engine/content</code> is a starter set (<code>jump</code>, <code>land</code>, <code>step-1..3</code>, <code>pickup</code>, <code>confirm</code>, <code>cancel</code>, <code>hit</code>, <code>error</code>). Verify through <code>audio.getActiveSourceCount()</code> in a game read, as <code>templates/game-3d/scripts/sound-playthrough.mjs</code> does. See &quot;Sound cues&quot; in <code>packages/audio/README.md</code>.</p>
+<h2 id="realm-contract">Realm contract</h2>
+<div class="table-wrap"><table><thead><tr><th>Owner</th><th>Data</th><th>Rule</th></tr></thead><tbody><tr><td>ECS World</td><td><code>AudioSource</code>, <code>AudioListener</code>, playing edges, source and listener pose</td><td>Realm-neutral gameplay authority</td></tr><tr><td>Engine Worker</td><td><code>createAudioIntentBackend()</code> and a per-frame intent batch</td><td>No Web Audio objects; first play carries bounded bytes or a stream index, later plays reuse the owner/handle/revision publication</td></tr><tr><td>Host</td><td><code>createHostAudioConsumer()</code> and <code>WebAudioEngine</code></td><td>Owns decode cache, <code>AudioBuffer</code>, nodes, buses, gesture resume, and <code>AudioContext</code></td></tr><tr><td>Kernel Worker</td><td>Nothing</td><td>Audio is never a Shared Kernel concern</td></tr></tbody></table></div>
+<p><code>main-serial</code>, <code>engine-worker</code>, and <code>shared</code> use the same <code>audioPlugin()</code> and intent vocabulary. The App report projects Host state at <code>app.execution.report().audio</code>. Worker queries observe the last admitted Host snapshot; before feedback they report <code>unavailable</code> and a null active count. Do not diagnose autoplay from an unavailable observation. Host audio listens for the first gesture before lazy context creation; borrowed contexts retain caller ownership. Validate gesture ordering with trusted browser input, and qualify autoplay-policy behavior without a permissive autoplay launch override.</p>
+<h2 id="components-and-controls">Components and controls</h2>
+<div class="table-wrap"><table><thead><tr><th>Surface</th><th>Purpose</th></tr></thead><tbody><tr><td><code>AudioSource.playing</code></td><td>False-to-true plays; true-to-false stops. Toggle false before replaying a one-shot.</td></tr><tr><td><code>AudioSource.paused</code> / <code>playbackRate</code></td><td>Retain position while paused; positive speed multiplier also changes pitch</td></tr><tr><td><code>AudioSource.fromPosition</code> / <code>AudioBackend.seek(entityId, seconds)</code></td><td>Start at decoded clip seconds; edits seek once; explicit backend seek supports repeated identical requests and pending decode</td></tr><tr><td><code>AudioSource.loop</code> / <code>volume</code> / <code>bus</code></td><td>Source playback and accepted bus-ID routing</td></tr><tr><td><code>AudioSource.coneInnerAngle</code> / <code>coneOuterAngle</code> / <code>coneOuterGain</code></td><td>Full cone angles in degrees and outer gain; sampled on play, default omnidirectional</td></tr><tr><td><code>AudioSource.spatialBlend</code></td><td><code>0</code> routes directly to the bus; values above <code>0</code> create a panner</td></tr><tr><td><code>AudioListener</code></td><td>Marker on the first listener entity whose world transform drives pose</td></tr><tr><td><code>AcousticRegion</code></td><td>Saved box/sphere: highest-priority normalized source routes and separate first-listener wet/send overlay; configure existing bus/effect references first. Read the Audio contract for local blend units, capacity and recovery.</td></tr><tr><td><code>AudioBackend</code></td><td>Source volume, bus volume/mute, state, active count, and destroy</td></tr></tbody></table></div>
+<h2 id="clip-and-async-safety">Clip and async safety</h2>
+<p><code>AudioClipAsset</code> is POD: buffered bytes or a validated PCM16 stream descriptor. Playback takes the asset owner and handle; the owner supplies its revision. The Host caches by owner/handle/revision, keeping <code>sourceKey</code> as provenance. Each play and music preparation uses fixed content; edits affect subsequent plays without invalidating existing voices. Stop, entity replacement and disposal fence pending decode. Preserve Host publication rejection feedback when implementing a custom transport so replay can republish rejected bytes.</p>
+<p>Set Host cache budgets with <code>createHostAudioConsumer(engine, options)</code> when the defaults do not fit the project; units and rejection behavior are defined in `<code>packages/audio/src/webaudio/README.md</code>`. Bus settings apply even before the first context is created.</p>
+<p>Inspect decode or context-resume failure through <code>backend.getState().lastError</code> or <code>app.execution.report().audio.lastError</code>. Consume <code>.code</code>, <code>.expected</code>, <code>.hint</code>, and <code>.detail</code>; do not parse the message.</p>
+<p>For an inaudible sound, first prove that the intended actor actually triggers a playing edge and owns a valid clip. Then inspect Host context/error state, source lifetime, bus/mute/volume, emitter/listener poses and distance attenuation. Test an isolated source before overlapping gunfire, and compare listener orientations with the same source position. A loaded asset, active-source count or zero console errors does not prove audible output.</p>
+<h2 id="cleanup">Cleanup</h2>
+<p><code>app.stop()</code> only stops frame scheduling. <code>app.dispose()</code> drains the Cordis realm and disposes the Host consumer exactly once: stop sources, disconnect nodes, clear source and pending-play maps, remove gesture listeners, and close the context. A poisoned World does not keep producing intents. Explicit Worker rebuild creates a fresh Host consumer so old async decode tasks cannot affect the new World identity.</p>
+<h2 id="sources-of-truth">Sources of truth</h2>
+<div class="table-wrap"><table><thead><tr><th>Contract</th><th>Owner</th></tr></thead><tbody><tr><td>Components, plugin, intent union, tick, backend protocol</td><td>`<code>packages/audio/README.md</code>`</td></tr><tr><td>Host decode/cache/node implementation</td><td>`<code>packages/audio/src/webaudio/README.md</code>`</td></tr><tr><td>App execution selection and report</td><td><a href="./forgeax-engine-app.html"><code>forgeax-engine-app</code></a></td></tr><tr><td>Asset GUID loading</td><td><a href="./forgeax-engine-assets.html"><code>forgeax-engine-assets</code></a></td></tr></tbody></table></div>
+<h2 id="simulation-participant">Simulation participant</h2>
+<p>Use the realm-neutral audio participant for portable intent/state evidence. ECS owns <code>record</code>, <code>restore</code>, fixed-tick <code>trace</code>, semantic <code>report</code>, numeric <code>tolerance</code>, and closed <code>error</code> values. The Host consumer still owns <code>AudioContext</code>, <code>AudioBuffer</code>, source nodes, and cleanup.</p>
+<p>Expose only the inspection summary through App, Preview, or Remote. Diagnose by <code>code</code>/<code>expected</code>/<code>hint</code>/<code>detail</code>, then retry with a fresh target. This is not an RHI tape or game replay surface.</p>
+<h2 id="host-filter-and-spectrum-controls">Host filter and spectrum controls</h2>
+<p>Use <code>webAudioPlugin(engine)</code> with one Host <code>WebAudioEngine</code> for native user filters and opt-in frequency analysis. After decode, <code>setFilters</code> owns an ordered chain; <code>createAnalyser</code> admits the FFT size and <code>readFrequencyData</code> writes dB into a reused caller buffer, including silence while paused. These native controls stay on the Host. Read <code>the package contract</code> for ownership, bounds, failure and borrowed-context rules.</p>
+<h2 id="configure-buses-and-long-audio">Configure buses and long audio</h2>
+<p>Declare one acyclic parent/send graph with <code>AudioBackend.configureBuses</code>, then route source <code>bus</code> IDs through it. Install shared native chains on the Host with <code>WebAudioEngine.setBusEffects</code>; read its Result and the backend state before accepting the graph. Use source Meta <code>importSettings.playback: &#39;stream&#39;</code> for supported PCM16 WAV and load the ordinary GUID. Verify Range hosting, <code>getStreamState</code> and <code>AudioState.streaming</code>; a play request or active-source count alone is not output evidence. Follow <code>the Host contract</code> for bounds, formats and recovery.</p>
+<p>Install the shared Host graph through <code>AppHostAdapter.createHostAudio</code>, including local Apps without a bootstrap. Forward the resolved options into <code>createHostAudioConsumer(engine, options)</code> and return a fresh consumer per rebuild. Keep <code>audioPlugin()</code> in gameplay; generated <code>GameHost.audio</code> refers to that same consumer&#39;s engine. The legacy execution field expires in 0.7; both fields together are rejected. Follow <code>the assembly contract</code>.</p>
+<h2 id="quantized-layered-music">Quantized layered music</h2>
+<p>Save a bounded <code>MusicScore</code> with BPM, meter, loop beats and ordinary buffered clip GUIDs. Resolve it with public <code>loadMusicScore</code>, then call <code>consumer.prepareMusic(requestId, preparedScore)</code> in the Host audio factory. Each rebuild prepares its fresh consumer. Gameplay sends complete stem gain vectors through <code>AudioBackend.music</code> at a beat or bar boundary and consumes <code>AudioState.music.receipts</code>; a scheduled receipt means native admission, while an applied receipt observes the common Context target. Worker commands carry only POD controls. They cannot prepare encoded bytes or native buffers.</p>
+<p>Use the returned epoch for subsequent mix/cancel/pause/resume/tempo controls. Late requests explicitly reject or move to the next boundary. Tempo changes preserve beat phase and change pitch; streaming stems and time stretching are unsupported. Read the <code>Audio music contract</code> and <code>Host transport contract</code> for bounds, target receipts, lifecycle and ordinary public examples. Do not create a second Context, clock or per-stem game timer.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a> · <a href="../zh/guides/forgeax-engine-audio.html">中文</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

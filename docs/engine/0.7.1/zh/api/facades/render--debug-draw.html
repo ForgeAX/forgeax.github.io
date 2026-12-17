@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/debug-draw — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/render--debug-draw.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/render--debug-draw.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>render/debug-draw</span></nav>
+      <h1>@forgeax/engine/render/debug-draw</h1>
+      <p class="summary">共 9 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--debug-draw.md">复制 Markdown</button>
+  <a class="pill-btn" href="render--debug-draw.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/debug-draw';</code></pre>
+<h2 id="exports">导出符号 (9)</h2>
+<section class="symbol-entry" id="s-createdebugdrawsource">
+<div class="symbol-head"><span class="symbol-name">createDebugDrawSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: DebugDrawSourceOptions) =&gt; DebugDrawSource</div>
+</section>
+<section class="symbol-entry" id="s-debug-overlay-shader">
+<div class="symbol-head"><span class="symbol-name">DEBUG_OVERLAY_SHADER</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ vertexWgsl: &quot;\nstruct VertexInput { @location(0) position: vec3&lt;f32&gt;, @location(1) color: vec4&lt;f32&gt;, }\nstruct VertexOutput { @builtin(position) position: vec4&lt;f32&gt;, @location(0) color: ve…</div>
+</section>
+<section class="symbol-entry" id="s-debugdrawshapes">
+<div class="symbol-head"><span class="symbol-name">DebugDrawShapes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DebugDrawShapes { line; aabb; sphere; frustum; arrow; axes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>line</code></td><td>是</td><td><code>(a: Vec3, b: Vec3, color: ColorLike) =&gt; void</code></td></tr>
+<tr><td><code>aabb</code></td><td>是</td><td><code>(min: Vec3, max: Vec3, color: ColorLike) =&gt; void</code></td></tr>
+<tr><td><code>sphere</code></td><td>是</td><td><code>(center: Vec3, radius: number, color: ColorLike, segments?: number) =&gt; void</code></td></tr>
+<tr><td><code>frustum</code></td><td>是</td><td><code>(viewProj: Mat4, color: ColorLike) =&gt; void</code></td></tr>
+<tr><td><code>arrow</code></td><td>是</td><td><code>(start: Vec3, end: Vec3, color: ColorLike, tipLength?: number) =&gt; void</code></td></tr>
+<tr><td><code>axes</code></td><td>是</td><td><code>(worldMat: Mat4, length: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-debugdrawsource">
+<div class="symbol-head"><span class="symbol-name">DebugDrawSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DebugDrawSource { hasPending(), take(), discard(), destroy(), canDraw(), pushVertex(), ensureCapacity(), stage() }</div>
+</section>
+<section class="symbol-entry" id="s-debugdrawsourceoptions">
+<div class="symbol-head"><span class="symbol-name">DebugDrawSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DebugDrawSourceOptions { initialVertexCapacity?; maxVertexCapacity? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>initialVertexCapacity</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>maxVertexCapacity</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-debugoverlaybatch">
+<div class="symbol-head"><span class="symbol-name">DebugOverlayBatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DebugOverlayBatch { bytes; vertexCount; truncated }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>truncated</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-initial-vertex-capacity">
+<div class="symbol-head"><span class="symbol-name">INITIAL_VERTEX_CAPACITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">1024</div>
+</section>
+<section class="symbol-entry" id="s-max-vertex-capacity">
+<div class="symbol-head"><span class="symbol-name">MAX_VERTEX_CAPACITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">1000000</div>
+</section>
+<section class="symbol-entry" id="s-vertex-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">VERTEX_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/render--debug-draw.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

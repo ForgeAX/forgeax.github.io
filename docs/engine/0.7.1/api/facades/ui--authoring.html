@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ui/authoring — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/ui--authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/ui--authoring.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>ui/authoring</span></nav>
+      <h1>@forgeax/engine/ui/authoring</h1>
+      <p class="summary">14 public exports (game tier)</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ui--authoring.md">Copy Markdown</button>
+  <a class="pill-btn" href="ui--authoring.md">View .md</a>
+</div>
+      <div class="body">
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ui/authoring';</code></pre>
+<h2 id="exports">Exports (14)</h2>
+<section class="symbol-entry" id="s-classifyuiauthoring">
+<div class="symbol-head"><span class="symbol-name">classifyUiAuthoring</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Omit&lt;UiAuthoringInput, &quot;readCompanion&quot;&gt;) =&gt; UiAuthoringClassification</div>
+</section>
+<section class="symbol-entry" id="s-cssauthoringoptions">
+<div class="symbol-head"><span class="symbol-name">CssAuthoringOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CssAuthoringOptions { browserExtensions?; portableOnly?; context? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>browserExtensions</code></td><td>no</td><td><code>readonly UiBrowserExtension[]</code></td></tr>
+<tr><td><code>portableOnly</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>&#39;stylesheet&#39; | &#39;declarationList&#39; | &#39;declaration&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-htmlauthoringoptions">
+<div class="symbol-head"><span class="symbol-name">HtmlAuthoringOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HtmlAuthoringOptions { browserExtensions?; portableOnly?; context?; contextElement? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>browserExtensions</code></td><td>no</td><td><code>readonly UiBrowserExtension[]</code></td></tr>
+<tr><td><code>portableOnly</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>&#39;fragment&#39; | &#39;document&#39;</code></td></tr>
+<tr><td><code>contextElement</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsecssauthoring">
+<div class="symbol-head"><span class="symbol-name">parseCssAuthoring</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, sourcePath: string, options?: CssAuthoringOptions) =&gt; UiAuthoringParse</div>
+<p>Parse once; grammar and the implementation profile are independent authorities.</p>
+</section>
+<section class="symbol-entry" id="s-parsehtmlauthoring">
+<div class="symbol-head"><span class="symbol-name">parseHtmlAuthoring</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, sourcePath: string, options?: HtmlAuthoringOptions) =&gt; UiAuthoringParse</div>
+</section>
+<section class="symbol-entry" id="s-ui-authoring-profile">
+<div class="symbol-head"><span class="symbol-name">UI_AUTHORING_PROFILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">UiAuthoringProfile</div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringcategory">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringCategory</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UiAuthoringCategory = UiAuthoringProfile[&#39;precedence&#39;][number]</div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringclassification">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringClassification</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiAuthoringClassification { category; blocking; diagnostics }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>category</code></td><td>yes</td><td><code>UiAuthoringCategory</code></td></tr>
+<tr><td><code>blocking</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly ImportDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringinput">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiAuthoringInput { browserExtensions?; sourcePath; html; css; readCompanion? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>browserExtensions</code></td><td>no</td><td><code>readonly UiBrowserExtension[]</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>html</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>css</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>readCompanion</code></td><td>no</td><td><code>( path: string, ) =&gt; Promise&lt; { readonly ok: true } | { readonly ok: false; readonly path: string; …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringparse">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringParse</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiAuthoringParse { sourcePath; source; category; diagnostics; references }</div>
+<p>Common parser output; HTML and CSS retain their own grammar and source ranges.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>category</code></td><td>yes</td><td><code>UiAuthoringCategory</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly ImportDiagnostic[]</code></td></tr>
+<tr><td><code>references</code></td><td>yes</td><td><code>readonly { readonly value: string; readonly range: ImportSourceRange; }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringprofile">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringProfile</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiAuthoringProfile { version; html; css; precedence }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>&#39;1&#39;</code></td></tr>
+<tr><td><code>html</code></td><td>yes</td><td><code>{ readonly nativeElements: readonly string[]; readonly documentElements: readonly string[]; readonl…</code></td></tr>
+<tr><td><code>css</code></td><td>yes</td><td><code>{ readonly nativeAtRules: readonly string[]; readonly nativeProperties: readonly string[]; readonly…</code></td></tr>
+<tr><td><code>precedence</code></td><td>yes</td><td><code>readonly [&#39;runtime-bound&#39;, &#39;normalizable&#39;, &#39;native&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringresult">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UiAuthoringResult = | { readonly ok: true; readonly value: UiAuthoringValue } | { readonly ok: false; readonly error: ImportError }</div>
+</section>
+<section class="symbol-entry" id="s-uiauthoringvalue">
+<div class="symbol-head"><span class="symbol-name">UiAuthoringValue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiAuthoringValue { html; css; category; diagnostics; references }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>html</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>css</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>category</code></td><td>yes</td><td><code>UiAuthoringCategory</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly ImportDiagnostic[]</code></td></tr>
+<tr><td><code>references</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validateuiauthoring">
+<div class="symbol-head"><span class="symbol-name">validateUiAuthoring</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: UiAuthoringInput) =&gt; Promise&lt;UiAuthoringResult&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/ui--authoring.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

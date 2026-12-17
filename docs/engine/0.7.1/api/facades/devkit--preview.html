@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/devkit/preview — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/devkit--preview.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/devkit--preview.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>devkit/preview</span></nav>
+      <h1>@forgeax/engine/devkit/preview</h1>
+      <p class="summary">47 public exports (game tier) — ForgeAX external game project CLI and build orchestration.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="devkit--preview.md">Copy Markdown</button>
+  <a class="pill-btn" href="devkit--preview.md">View .md</a>
+</div>
+      <div class="body">
+<p>ForgeAX external game project CLI and build orchestration.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/devkit/preview';</code></pre>
+<h2 id="exports">Exports (47)</h2>
+<section class="symbol-entry" id="s-canonicalkitreceipt">
+<div class="symbol-head"><span class="symbol-name">CanonicalKitReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CanonicalKitReceipt { schemaVersion; producer; source; recipe; cooked; package; transport }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>producer</code></td><td>yes</td><td><code>&#39;packages/devkit/scripts/build-canonical-kit.mjs&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>{ readonly sourceKey: string; readonly guid: string; readonly digest: string; readonly metaDigest: …</code></td></tr>
+<tr><td><code>recipe</code></td><td>yes</td><td><code>{ readonly digest: string; readonly value: { readonly schemaVersion: &#39;1.0.0&#39;; readonly rig: &#39;handle…</code></td></tr>
+<tr><td><code>cooked</code></td><td>yes</td><td><code>{ readonly importer: &#39;image&#39;; readonly kind: &#39;equirect&#39;; readonly sourceDigest: string; readonly me…</code></td></tr>
+<tr><td><code>package</code></td><td>yes</td><td><code>{ readonly name: &#39;@forgeax/engine-devkit&#39;; readonly root: &#39;assets/canonical-kit&#39;; }</code></td></tr>
+<tr><td><code>transport</code></td><td>yes</td><td><code>{ readonly dev: &#39;pluginPack&#39;; readonly build: &#39;pluginPack&#39;; readonly sdk: &#39;files/assets/canonical-k…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-canonicalkitreceiptvalidation">
+<div class="symbol-head"><span class="symbol-name">CanonicalKitReceiptValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CanonicalKitReceiptValidation = | { readonly ok: true; readonly value: CanonicalKitReceipt } | { readonly ok: false; readonly error: { readonly code: &#39;preview-kit-receipt-invalid&#39;; readonly expe…</div>
+</section>
+<section class="symbol-entry" id="s-canonicalpresentation">
+<div class="symbol-head"><span class="symbol-name">canonicalPresentation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: PreviewSubjectKind) =&gt; PreviewPresentation</div>
+</section>
+<section class="symbol-entry" id="s-canonicalpreviewrecipe">
+<div class="symbol-head"><span class="symbol-name">CanonicalPreviewRecipe</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CanonicalPreviewRecipe { schemaVersion; rig; environment; skybox; skylight; directionalLight; stage; camera, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>rig</code></td><td>yes</td><td><code>| Extract&lt;PreviewPresentation, { readonly kind: &#39;lit-asset&#39; }&gt;[&#39;geometry&#39;] | &#39;asset-quad&#39;</code></td></tr>
+<tr><td><code>environment</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;black&#39;</code></td></tr>
+<tr><td><code>skybox</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>skylight</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>directionalLight</code></td><td>yes</td><td><code>&#39;engine-canonical&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>stage</code></td><td>yes</td><td><code>&#39;neutral-material-checker-unlit&#39; | &#39;texture-unlit-black&#39;</code></td></tr>
+<tr><td><code>camera</code></td><td>yes</td><td><code>&#39;bounds-derived&#39; | &#39;texture-orthographic&#39;</code></td></tr>
+<tr><td><code>recipeDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createcanonicalpreviewrecipe">
+<div class="symbol-head"><span class="symbol-name">createCanonicalPreviewRecipe</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: PreviewSubjectKind) =&gt; CanonicalPreviewRecipe</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">createPreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest) =&gt; PreviewArtifactManifest</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewhost">
+<div class="symbol-head"><span class="symbol-name">createPreviewHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: PreviewHostMechanisms) =&gt; PreviewHost</div>
+</section>
+<section class="symbol-entry" id="s-createresourcepreviewreport">
+<div class="symbol-head"><span class="symbol-name">createResourcePreviewReport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Omit&lt;ResourcePreviewReport, &quot;mediaType&quot; | &quot;schemaVersion&quot;&gt;) =&gt; ResourcePreviewReport</div>
+</section>
+<section class="symbol-entry" id="s-describeresourcepreviewfailure">
+<div class="symbol-head"><span class="symbol-name">describeResourcePreviewFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(failure: ToolRuntimeError) =&gt; ResourcePreviewRecovery | undefined</div>
+</section>
+<section class="symbol-entry" id="s-evaluatematerialoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateMaterialOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatemeshoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateMeshOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MeshOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatetextureoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateTextureOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: TextureOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-evaluatevfxoracle">
+<div class="symbol-head"><span class="symbol-name">evaluateVfxOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxOracleInput) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-failedprevieworacle">
+<div class="symbol-head"><span class="symbol-name">failedPreviewOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly drawCalls?: number; readonly dispatches?: number; readonly rendererHealthy?: boolean; readonly detail: Record&lt;string, string | number | boolean&gt;; }) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-materialoracleinput">
+<div class="symbol-head"><span class="symbol-name">MaterialOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly program: string; readonly pass: string; readonly binding…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>MaterialOracleInput[&#39;requested&#39;] &amp; RasterObserved</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshoracleinput">
+<div class="symbol-head"><span class="symbol-name">MeshOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly vertexDigest: string; readonly indexDigest: string; read…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>MeshOracleInput[&#39;requested&#39;] &amp; RasterObserved</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativepreviewplugin">
+<div class="symbol-head"><span class="symbol-name">NativePreviewPlugin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePreviewPlugin { name; inject }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>inject</code></td><td>yes</td><td><code>string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-passedprevieworacle">
+<div class="symbol-head"><span class="symbol-name">passedPreviewOracle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly drawCalls: number; readonly dispatches?: number; readonly detail: Record&lt;string, string | number | boolean&gt;; }) =&gt; PreviewOracle</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactidentity">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactIdentity { runId; snapshotDigest; subjectDigest; presentationDigest; captureId; frameId }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshotDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>subjectDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>presentationDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactkind">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactKind = (typeof PREVIEW_ROLE_KINDS)[PreviewArtifactRole]</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifest { schemaVersion; identity; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>PreviewArtifactIdentity</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly PreviewArtifactManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestentry">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifestEntry { owner; kind; role; uri; digest; byteLength; mediaType; derivedFrom }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>owner</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>PreviewArtifactKind</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>PreviewArtifactRole</code></td></tr>
+<tr><td><code>uri</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>derivedFrom</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestvalidation">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactManifestValidation = | { readonly ok: true; readonly value: PreviewArtifactManifest } | { readonly ok: false; readonly error: ReturnType&lt;typeof artifactManifestError&gt; }</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactrole">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactRole = keyof typeof PREVIEW_ROLE_KINDS</div>
+</section>
+<section class="symbol-entry" id="s-previewhost">
+<div class="symbol-head"><span class="symbol-name">PreviewHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHost { withSession }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>withSession</code></td><td>yes</td><td><code>&lt;T&gt;( execute: (mechanisms: PreviewHostMechanisms) =&gt; Promise&lt;T&gt;, ) =&gt; Promise&lt;T&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewhostcapability">
+<div class="symbol-head"><span class="symbol-name">previewHostCapability</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolCapability&lt;PreviewHost&gt;</div>
+</section>
+<section class="symbol-entry" id="s-previewhostmechanisms">
+<div class="symbol-head"><span class="symbol-name">PreviewHostMechanisms</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewHostMechanisms { runId; snapshot; projectRoot; backend; signal; subject?; renderer?; artifacts? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>projectRoot</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;webgpu&#39;</code></td></tr>
+<tr><td><code>signal</code></td><td>yes</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>subject</code></td><td>no</td><td><code>{ readonly guid: string; readonly asset: Readonly&lt;Record&lt;string, unknown&gt;&gt;; readonly digest?: strin…</code></td></tr>
+<tr><td><code>renderer</code></td><td>no</td><td><code>PreviewRenderRuntime</code></td></tr>
+<tr><td><code>artifacts</code></td><td>no</td><td><code>readonly ArtifactRef[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previeworacle">
+<div class="symbol-head"><span class="symbol-name">PreviewOracle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewOracle = | { readonly status: &#39;passed&#39;; readonly subjectBound: true; readonly drawCalls: number; readonly dispatches: number; readonly rendererHealthy: true; readonly detail: Record&lt;strin…</div>
+</section>
+<section class="symbol-entry" id="s-previeworaclestatus">
+<div class="symbol-head"><span class="symbol-name">PreviewOracleStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewOracleStatus = PreviewOracle[&#39;status&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-previewpresentation">
+<div class="symbol-head"><span class="symbol-name">PreviewPresentation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewPresentation = | { readonly kind: &#39;lit-asset&#39;; readonly geometry: &#39;handle-sphere&#39; | &#39;asset-mesh&#39;; readonly skylight: &#39;engine-canonical&#39;; readonly directionalLight: &#39;engine-canonical&#39;; rea…</div>
+</section>
+<section class="symbol-entry" id="s-previewrenderruntime">
+<div class="symbol-head"><span class="symbol-name">PreviewRenderRuntime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewRenderRuntime { rendererReady; worldReady; drawCalls; nonBlackPixels; observation?; vfx?; texture? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rendererReady</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>worldReady</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>drawCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nonBlackPixels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>observation</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string | number | boolean | readonly number[]&gt;&gt;</code></td></tr>
+<tr><td><code>vfx</code></td><td>no</td><td><code>{ readonly dispatches: number; readonly indirectDraws: number; readonly subjectOutputs: number; }</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>{ readonly drawCalls: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewsubject">
+<div class="symbol-head"><span class="symbol-name">PreviewSubject</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewSubject = | { readonly kind: &#39;material&#39;; readonly guid: string; readonly digest: string } | { readonly kind: &#39;mesh&#39;; readonly guid: string; readonly digest: string } | { readonly kind: &#39;v…</div>
+</section>
+<section class="symbol-entry" id="s-previewsubjectkind">
+<div class="symbol-head"><span class="symbol-name">PreviewSubjectKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewSubjectKind = PreviewSubject[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-previewthumbnailinput">
+<div class="symbol-head"><span class="symbol-name">previewThumbnailInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: ReadonlyMap&lt;string, CatalogEntry&gt;, guid: string) =&gt; string | undefined</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-default-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_DEFAULT_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">512</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-max-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_MAX_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">4096</div>
+</section>
+<section class="symbol-entry" id="s-resource-preview-min-size">
+<div class="symbol-head"><span class="symbol-name">RESOURCE_PREVIEW_MIN_SIZE</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewargs">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewArgs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewArgs { guid; size? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>size</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewfailure">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewFailure { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>ResourcePreviewFailureCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, JsonValue&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewfailurecode">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewFailureCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ResourcePreviewFailureCode = | &#39;resource-preview-kind-mismatch&#39; | &#39;resource-preview-subject-invalid&#39; | &#39;resource-preview-oracle-failed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewrecovery">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewRecovery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewRecovery { failure; suggestedOperation?; actions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>failure</code></td><td>yes</td><td><code>ResourcePreviewFailure</code></td></tr>
+<tr><td><code>suggestedOperation</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>actions</code></td><td>yes</td><td><code>readonly ToolRecoveryAction[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resourcepreviewreport">
+<div class="symbol-head"><span class="symbol-name">ResourcePreviewReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResourcePreviewReport { mediaType; schemaVersion; runId; snapshot; subject; presentation; oracle; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>&#39;application/vnd.forgeax.resource-preview+json&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>subject</code></td><td>yes</td><td><code>PreviewSubject</code></td></tr>
+<tr><td><code>presentation</code></td><td>yes</td><td><code>PreviewPresentation</code></td></tr>
+<tr><td><code>oracle</code></td><td>yes</td><td><code>PreviewOracle</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly PreviewArtifactManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureoracleinput">
+<div class="symbol-head"><span class="symbol-name">TextureOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly boundDigest: string; readonly dimensions: readonly [numb…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>TextureOracleInput[&#39;requested&#39;] &amp; RasterObserved &amp; { readonly payloadClass: &#39;black&#39; | &#39;transparent&#39;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-thumbnail-preview">
+<div class="symbol-head"><span class="symbol-name">THUMBNAIL_PREVIEW</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly size: 128; readonly background: &quot;transparent&quot;; readonly textureChannels: readonly [true, true, true, true]; readonly lighting: &quot;neutral&quot;; readonly antialias: 0; readonly bloom: 0; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-validatecanonicalkitreceipt">
+<div class="symbol-head"><span class="symbol-name">validateCanonicalKitReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; CanonicalKitReceiptValidation</div>
+</section>
+<section class="symbol-entry" id="s-validatepreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">validatePreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest, requiredRoles: readonly PreviewArtifactRole[]) =&gt; PreviewArtifactManifestValidation</div>
+</section>
+<section class="symbol-entry" id="s-vfxoracleinput">
+<div class="symbol-head"><span class="symbol-name">VfxOracleInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxOracleInput { requested; observed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>{ readonly subjectDigest: string; readonly programFingerprint: string; readonly emitterDigest: stri…</code></td></tr>
+<tr><td><code>observed</code></td><td>yes</td><td><code>VfxOracleInput[&#39;requested&#39;] &amp; { readonly rendererHealthy: boolean; readonly dispatches: number; rea…</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/devkit--preview.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

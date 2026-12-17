@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/fbx — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/fbx.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/fbx.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>fbx</span></nav>
+      <h1>@forgeax/engine/fbx</h1>
+      <p class="summary">34 public exports (game tier) — FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="fbx.md">Copy Markdown</button>
+  <a class="pill-btn" href="fbx.md">View .md</a>
+</div>
+      <div class="body">
+<p>FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/fbx';</code></pre>
+<h2 id="exports">Exports (34)</h2>
+<section class="symbol-entry" id="s-derivefbxsourcekeys">
+<div class="symbol-head"><span class="symbol-name">deriveFbxSourceKeys</span><span class="badge">function</span></div>
+<div class="symbol-sig">(outputs: readonly FbxSourceKeyOutput[]) =&gt; FbxSourceKeyResult</div>
+</section>
+<section class="symbol-entry" id="s-fbx-error-hints">
+<div class="symbol-head"><span class="symbol-name">FBX_ERROR_HINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;keyof DetailFor, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-fbxerr">
+<div class="symbol-head"><span class="symbol-name">fbxErr</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends FbxErrorCode&gt;(code: C, detail: DetailFor[C]) =&gt; Extract&lt;FbxError, { readonly code: C; }&gt;</div>
+<p>Build a fully-typed FbxError.</p>
+</section>
+<section class="symbol-entry" id="s-fbxerror">
+<div class="symbol-head"><span class="symbol-name">FbxError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxError = { readonly [C in FbxErrorCode]: { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: DetailFor[C]; }; }[FbxErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-fbxerrorcode">
+<div class="symbol-head"><span class="symbol-name">FbxErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxErrorCode = keyof DetailFor</div>
+<p>Closed `FbxErrorCode` union derived from the private `DetailFor` map below.</p>
+</section>
+<section class="symbol-entry" id="s-fbxerrordetail">
+<div class="symbol-head"><span class="symbol-name">FbxErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxErrorDetail = DetailFor[FbxErrorCode]</div>
+<p>Discriminated detail family unifying all FbxError variants.</p>
+</section>
+<section class="symbol-entry" id="s-fbximporter">
+<div class="symbol-head"><span class="symbol-name">fbxImporter</span><span class="badge">const</span></div>
+<div class="symbol-sig">Importer</div>
+</section>
+<section class="symbol-entry" id="s-fbxlodgroupinput">
+<div class="symbol-head"><span class="symbol-name">FbxLodGroupInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxLodGroupInput { children?; threshold?; mode?; relative?; displayMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>children</code></td><td>no</td><td><code>readonly { readonly meshIndex?: unknown; readonly distance?: unknown; readonly display?: unknown; }…</code></td></tr>
+<tr><td><code>threshold</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>mode</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>relative</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>displayMode</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxlodgrouppod">
+<div class="symbol-head"><span class="symbol-name">FbxLodGroupPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxLodGroupPod { childMeshIndices; nativeThreshold?; nativeMode?; nativeDistances?; nativeDisplays?; relativeDistances?; displayMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>childMeshIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>nativeThreshold</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>nativeMode</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>nativeDistances</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>nativeDisplays</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>relativeDistances</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>displayMode</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawanimdoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawAnimDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawAnimDoc { clips? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>clips</code></td><td>no</td><td><code>readonly FbxRawClip[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawclip">
+<div class="symbol-head"><span class="symbol-name">FbxRawClip</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawClip { name?; duration; channels }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>duration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>readonly FbxRawAnimChannel[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawdocument">
+<div class="symbol-head"><span class="symbol-name">FbxRawDocument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawDocument { meshes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meshes</code></td><td>no</td><td><code>readonly FbxRawMesh[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawmaterial">
+<div class="symbol-head"><span class="symbol-name">FbxRawMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawMaterial { name?; kind; baseColor?; diffuse?; shininess?; specular?; stingrayProps? }</div>
+<p>JSON shape emitted by binding.cc WriteMaterials for a single material.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;stingray-pbs&#39; | &#39;phong&#39; | &#39;lambert&#39; | &#39;fallback&#39;</code></td></tr>
+<tr><td><code>baseColor</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>diffuse</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>shininess</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>specular</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>stingrayProps</code></td><td>no</td><td><code>{ readonly baseColor?: readonly [number, number, number]; readonly metallic?: number; readonly roug…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawmesh">
+<div class="symbol-head"><span class="symbol-name">FbxRawMesh</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawMesh { name?; vertices; indices?; attributes; polygonCount; sourceIndex; materialIndex; morphTargets?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>vertices</code></td><td>yes</td><td><code>number[]</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>number[]</code></td></tr>
+<tr><td><code>attributes</code></td><td>yes</td><td><code>Record&lt;string, number[]&gt;</code></td></tr>
+<tr><td><code>polygonCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>no</td><td><code>readonly { readonly position?: number[]; readonly normal?: number[]; readonly tangent?: number[]; }…</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>no</td><td><code>number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawnode">
+<div class="symbol-head"><span class="symbol-name">FbxRawNode</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawNode { name; transform; meshIndex; children }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>{ readonly translation: [number, number, number]; readonly rotation: [number, number, number, numbe…</code></td></tr>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>children</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawnodes">
+<div class="symbol-head"><span class="symbol-name">FbxRawNodes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawNodes { nodes?; lodGroups? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nodes</code></td><td>no</td><td><code>readonly FbxRawNode[]</code></td></tr>
+<tr><td><code>lodGroups</code></td><td>no</td><td><code>readonly FbxLodGroupInput[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawskeletondoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawSkeletonDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawSkeletonDoc { skeletons? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>skeletons</code></td><td>no</td><td><code>readonly FbxRawSkeleton[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawskindoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawSkinDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawSkinDoc { skins? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>skins</code></td><td>no</td><td><code>readonly FbxRawSkin[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawtexture">
+<div class="symbol-head"><span class="symbol-name">FbxRawTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawTexture { name?; filePath; sourceIndex }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>filePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawtextures">
+<div class="symbol-head"><span class="symbol-name">FbxRawTextures</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawTextures { textures? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>textures</code></td><td>no</td><td><code>readonly FbxRawTexture[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-initfbxwasm">
+<div class="symbol-head"><span class="symbol-name">initFbxWasm</span><span class="badge">function</span></div>
+<div class="symbol-sig">(wasmUrl?: string) =&gt; Promise&lt;void&gt;</div>
+<p>Initialize the WASM module.</p>
+</section>
+<section class="symbol-entry" id="s-isfbxwasmready">
+<div class="symbol-head"><span class="symbol-name">isFbxWasmReady</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; boolean</div>
+<p>Check if the WASM module is ready.</p>
+</section>
+<section class="symbol-entry" id="s-parseanimationclips">
+<div class="symbol-head"><span class="symbol-name">parseAnimationClips</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawAnimDoc) =&gt; AnimationClipPod[]</div>
+<p>Parse animation clips from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbx">
+<div class="symbol-head"><span class="symbol-name">parseFbx</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fbxBytes: Uint8Array) =&gt; string</div>
+<p>Parse an FBX file in-memory and return the JSON POD string.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbxlodgroup">
+<div class="symbol-head"><span class="symbol-name">parseFbxLodGroup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: FbxLodGroupInput) =&gt; Result&lt;FbxLodGroupPod, Extract&lt;FbxError, { readonly code: &quot;fbx-lod-display-mode-unsupported&quot;; }&gt;&gt;</div>
+<p>Project one native FbxLODGroup without inventing distance semantics.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbxtoobject">
+<div class="symbol-head"><span class="symbol-name">parseFbxToObject</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fbxBytes: Uint8Array) =&gt; Record&lt;string, unknown&gt;</div>
+<p>Convenience: parse FBX bytes and return the parsed POD object.</p>
+</section>
+<section class="symbol-entry" id="s-parsematerial">
+<div class="symbol-head"><span class="symbol-name">parseMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawMaterial) =&gt; MaterialPod</div>
+<p>Parse a single FBX raw material JSON node into a MaterialPod.</p>
+</section>
+<section class="symbol-entry" id="s-parsemesh">
+<div class="symbol-head"><span class="symbol-name">parseMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawMesh, sourceIndex: number) =&gt; MeshPod</div>
+</section>
+<section class="symbol-entry" id="s-parsescene">
+<div class="symbol-head"><span class="symbol-name">parseScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawNodes: FbxRawNodes) =&gt; ScenePod</div>
+</section>
+<section class="symbol-entry" id="s-parseskeleton">
+<div class="symbol-head"><span class="symbol-name">parseSkeleton</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawSkeletonDoc) =&gt; SkeletonPod</div>
+<p>Parse the first skeleton from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parseskin">
+<div class="symbol-head"><span class="symbol-name">parseSkin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawSkinDoc) =&gt; SkinPod</div>
+<p>Parse the first skin from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parsetextures">
+<div class="symbol-head"><span class="symbol-name">parseTextures</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawTextures) =&gt; TexturePod[]</div>
+</section>
+<section class="symbol-entry" id="s-sourcekeyforfbxoutput">
+<div class="symbol-head"><span class="symbol-name">sourceKeyForFbxOutput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(output: FbxSourceKeyOutput) =&gt; string | undefined</div>
+<p>Derive FBX output identity from producer semantics, never from sourceIndex.</p>
+</section>
+<section class="symbol-entry" id="s-toassetpack">
+<div class="symbol-head"><span class="symbol-name">toAssetPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(params: FbxAssetPackInput) =&gt; readonly ImportedAsset&lt;unknown&gt;[]</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/fbx.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

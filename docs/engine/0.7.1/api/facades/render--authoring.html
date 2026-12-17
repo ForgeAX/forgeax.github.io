@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/authoring — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/render--authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/render--authoring.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render/authoring</span></nav>
+      <h1>@forgeax/engine/render/authoring</h1>
+      <p class="summary">26 public exports (game tier) — Canonical ECS render schemas and renderer boundary.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--authoring.md">Copy Markdown</button>
+  <a class="pill-btn" href="render--authoring.md">View .md</a>
+</div>
+      <div class="body">
+<p>Canonical ECS render schemas and renderer boundary.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/authoring';</code></pre>
+<h2 id="exports">Exports (26)</h2>
+<section class="symbol-entry" id="s-additive-blend">
+<div class="symbol-head"><span class="symbol-name">ADDITIVE_BLEND</span><span class="badge">const</span></div>
+<div class="symbol-sig">GPUBlendState</div>
+<p>Additive light: UE `BLEND_Additive` (colour One + One).</p>
+</section>
+<section class="symbol-entry" id="s-cloudcookoptions">
+<div class="symbol-head"><span class="symbol-name">CloudCookOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CloudCookOptions { loadRendererModules?; loadSource; compilerIdentity; compile }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>loadRendererModules</code></td><td>no</td><td><code>() =&gt; Promise&lt;{ readonly imports: Readonly&lt;Record&lt;string, string&gt;&gt;; readonly sourcePaths: readonly …</code></td></tr>
+<tr><td><code>loadSource</code></td><td>yes</td><td><code>( packSourcePath: string, siblingWgsl: string, ) =&gt; Promise&lt;{ readonly source: string; readonly pat…</code></td></tr>
+<tr><td><code>compilerIdentity</code></td><td>yes</td><td><code>() =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>compile</code></td><td>yes</td><td><code>( source: string, id: string, imports?: Readonly&lt;Record&lt;string, string&gt;&gt;, ) =&gt; Promise&lt; Result&lt; { r…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cloudmaterialdecoder">
+<div class="symbol-head"><span class="symbol-name">cloudMaterialDecoder</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;CloudMaterialAsset, &quot;cloud-material&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cloudmaterialinstancedecoder">
+<div class="symbol-head"><span class="symbol-name">cloudMaterialInstanceDecoder</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;CloudMaterialInstanceAsset, &quot;cloud-material-instance&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cloudmaterialinstancekind">
+<div class="symbol-head"><span class="symbol-name">cloudMaterialInstanceKind</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetKind&lt;CloudMaterialInstanceAsset, &quot;cloud-material-instance&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cloudmaterialkind">
+<div class="symbol-head"><span class="symbol-name">cloudMaterialKind</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetKind&lt;CloudMaterialAsset, &quot;cloud-material&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cloudmaterialsource">
+<div class="symbol-head"><span class="symbol-name">CloudMaterialSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CloudMaterialSource { version; model; parameters }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>model</code></td><td>yes</td><td><code>CloudMediumModel</code></td></tr>
+<tr><td><code>parameters</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, CloudParameter&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cloudparameter">
+<div class="symbol-head"><span class="symbol-name">CloudParameter</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CloudParameter = { readonly label?: string; readonly group?: string; } &amp; ( | { readonly kind: &#39;scalar&#39;; readonly default: number; readonly unit: &#39;m&#39; | &#39;m/s&#39; | &#39;m^-1&#39; | &#39;unitless&#39;; readonly range…</div>
+</section>
+<section class="symbol-entry" id="s-cloudparametervalue">
+<div class="symbol-head"><span class="symbol-name">CloudParameterValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CloudParameterValue = number | boolean | string | CloudVector</div>
+</section>
+<section class="symbol-entry" id="s-createcloudcookers">
+<div class="symbol-head"><span class="symbol-name">createCloudCookers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CloudCookOptions) =&gt; readonly [NativeCooker&lt;CloudMaterialAsset&gt;, NativeCooker&lt;CloudMaterialInstanceAsset&gt;]</div>
+<p>Register both producers with the ordinary Pack NativeCooker host.</p>
+</section>
+<section class="symbol-entry" id="s-createfullscreenrenderfeature">
+<div class="symbol-head"><span class="symbol-name">createFullscreenRenderFeature</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: FullscreenRenderFeatureOptions) =&gt; RenderFeature&lt;boolean | undefined&gt;</div>
+<p>Describe a fullscreen effect for the single feature host.</p>
+</section>
+<section class="symbol-entry" id="s-fullscreenrenderfeatureoptions">
+<div class="symbol-head"><span class="symbol-name">FullscreenRenderFeatureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FullscreenRenderFeatureOptions { enabled? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>no</td><td><code>(context: RenderFeatureExtractContext) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glyphtext">
+<div class="symbol-head"><span class="symbol-name">GlyphText</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;GlyphText&quot;, { readonly fontHandle: &quot;asset&lt;font&gt;&quot;; readonly text: &quot;string&quot;; readonly fontSize: &quot;f32&quot;; readonly worldOriented: &quot;bool&quot;; readonly color: &quot;array&lt;f32, 4&gt;&quot;; }&gt;</div>
+<p>World-space MSDF label (camera-facing by default; `worldOriented` follows the entity transform).</p>
+</section>
+<section class="symbol-entry" id="s-mediumsample">
+<div class="symbol-head"><span class="symbol-name">MediumSample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MediumSample { extinctionPerMeter; albedo; emissivePerMeter; materialAO }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extinctionPerMeter</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>albedo</code></td><td>yes</td><td><code>CloudRgb</code></td></tr>
+<tr><td><code>emissivePerMeter</code></td><td>yes</td><td><code>CloudRgb</code></td></tr>
+<tr><td><code>materialAO</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvecloudparameters">
+<div class="symbol-head"><span class="symbol-name">resolveCloudParameters</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameters: Readonly&lt;Record&lt;string, CloudParameter&gt;&gt;, overrides: unknown, location: CloudAuthoringLocation) =&gt; Result&lt;Readonly&lt;Record&lt;string, CloudParameterValue&gt;&gt;, CloudAuthoringError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-setactivecamera">
+<div class="symbol-head"><span class="symbol-name">setActiveCamera</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: number, viewEntity?: number) =&gt; void</div>
+<p>Write the world&#39;s `ActiveCamera` resource (idempotent last-write-wins via `world.insertResource`).</p>
+</section>
+<section class="symbol-entry" id="s-sprite-premultiplied-alpha-blend">
+<div class="symbol-head"><span class="symbol-name">SPRITE_PREMULTIPLIED_ALPHA_BLEND</span><span class="badge">const</span></div>
+<div class="symbol-sig">GPUBlendState</div>
+</section>
+<section class="symbol-entry" id="s-spriteanimation">
+<div class="symbol-head"><span class="symbol-name">SpriteAnimation</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;SpriteAnimation&quot;, { readonly frameCount: &quot;u32&quot;; readonly frameDuration: &quot;f32&quot;; readonly currentFrame: &quot;u32&quot;; readonly accumDt: &quot;f32&quot;; readonly regions: &quot;array&lt;f32&gt;&quot;; readonly playbackMode:…</div>
+<p>Per-entity sprite frame-tick clock.</p>
+</section>
+<section class="symbol-entry" id="s-spriteinstances">
+<div class="symbol-head"><span class="symbol-name">SpriteInstances</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;SpriteInstances&quot;, { readonly transforms: &quot;array&lt;f32&gt;&quot;; readonly regions: &quot;array&lt;f32&gt;&quot;; }&gt;</div>
+<p>Per-entity 2D instanced-draw primitive (ECS component).</p>
+</section>
+<section class="symbol-entry" id="s-spriteinstancesdata">
+<div class="symbol-head"><span class="symbol-name">SpriteInstancesData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SpriteInstancesData = { readonly transforms: Float32Array; readonly regions: Float32Array; }</div>
+<p>Type-level hint for `data` at the `SpriteInstances` spawn site.</p>
+</section>
+<section class="symbol-entry" id="s-spriteplayback">
+<div class="symbol-head"><span class="symbol-name">SpritePlayback</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly loop: 0; readonly clamp: 1; }&gt;</div>
+<p>Grouped authoring values; the numeric ECS encoding stays owner-local.</p>
+</section>
+<section class="symbol-entry" id="s-spriteplaybackmodefromu32">
+<div class="symbol-head"><span class="symbol-name">spritePlaybackModeFromU32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; SpritePlaybackMode</div>
+<p>Map a `SpriteAnimation.playbackMode` numeric column value to the closed `SpritePlaybackMode` string-literal union.</p>
+</section>
+<section class="symbol-entry" id="s-spriteregionoverride">
+<div class="symbol-head"><span class="symbol-name">SpriteRegionOverride</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;SpriteRegionOverride&quot;, { readonly region: &quot;array&lt;f32, 4&gt;&quot;; }&gt;</div>
+<p>Per-entity sprite UV region override (sprite-only).</p>
+</section>
+<section class="symbol-entry" id="s-tilemap">
+<div class="symbol-head"><span class="symbol-name">Tilemap</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Tilemap&quot;, { readonly cols: &quot;u32&quot;; readonly rows: &quot;u32&quot;; readonly tileSize: &quot;array&lt;f32, 2&gt;&quot;; readonly chunkSize: &quot;u32&quot;; readonly tileset: &quot;asset&lt;tileset&gt;&quot;; readonly tiles: &quot;array&lt;u32&gt;&quot;; rea…</div>
+<p>One grid layer.</p>
+</section>
+<section class="symbol-entry" id="s-tilemapsort">
+<div class="symbol-head"><span class="symbol-name">TilemapSort</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ layer: 0; perCell: 1; }&gt;</div>
+<p>Whole-chunk terrain or individual cells interleaved with ordinary transparent meshes.</p>
+</section>
+<section class="symbol-entry" id="s-transparentsort">
+<div class="symbol-head"><span class="symbol-name">TransparentSort</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly layerZ: 0; readonly layerY: 1; readonly layerYZ: 2; readonly distance: 3; readonly configure: (world: World, cfg: TransparentSortConfig) =&gt; Result&lt;void, ResourceInvalidValueError&gt;…</div>
+<p>Grouped authoring values and the single configuration operation.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/render--authoring.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/bundle — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/pack--bundle.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/pack--bundle.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>pack/bundle</span></nav>
+      <h1>@forgeax/engine/pack/bundle</h1>
+      <p class="summary">9 public exports (game tier) — Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--bundle.md">Copy Markdown</button>
+  <a class="pill-btn" href="pack--bundle.md">View .md</a>
+</div>
+      <div class="body">
+<p>Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/bundle';</code></pre>
+<h2 id="exports">Exports (9)</h2>
+<section class="symbol-entry" id="s-artifactdigesthex">
+<div class="symbol-head"><span class="symbol-name">artifactDigestHex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(digest: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-assetbundlewindow">
+<div class="symbol-head"><span class="symbol-name">AssetBundleWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetBundleWindow { offset; length }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-decodedartifactrangeissue">
+<div class="symbol-head"><span class="symbol-name">decodedArtifactRangeIssue</span><span class="badge">function</span></div>
+<div class="symbol-sig">(descriptor: ArtifactDescriptor) =&gt; string | undefined</div>
+<p>Shared range admission for runtime, fixed publications and offline verification.</p>
+</section>
+<section class="symbol-entry" id="s-encodeassetbundle">
+<div class="symbol-head"><span class="symbol-name">encodeAssetBundle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: readonly Uint8Array[]) =&gt; { readonly bytes: Uint8Array; readonly windows: readonly AssetBundleWindow[]; }</div>
+</section>
+<section class="symbol-entry" id="s-matchesartifactsha256">
+<div class="symbol-head"><span class="symbol-name">matchesArtifactSha256</span><span class="badge">function</span></div>
+<div class="symbol-sig">(expected: string, digest: Uint8Array) =&gt; boolean</div>
+<p>Producer digests can use hex or base64 with an optional algorithm prefix.</p>
+</section>
+<section class="symbol-entry" id="s-readassetbundletable">
+<div class="symbol-head"><span class="symbol-name">readAssetBundleTable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;readonly AssetBundleWindow[], string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runtimeartifactdescriptorissue">
+<div class="symbol-head"><span class="symbol-name">runtimeArtifactDescriptorIssue</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; &quot;mediaType&quot; | &quot;descriptor&quot; | &quot;decodedRange&quot; | &quot;integrity&quot; | &quot;byteRange&quot; | &quot;path&quot; | &quot;delivery&quot; | undefined</div>
+<p>Validate the common descriptor fields required by verified runtime and fixed Packs.</p>
+</section>
+<section class="symbol-entry" id="s-selectdecodedartifactbytes">
+<div class="symbol-head"><span class="symbol-name">selectDecodedArtifactBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, descriptor: ArtifactDescriptor) =&gt; Result&lt;Uint8Array, string&gt;</div>
+<p>Select the original artifact bytes before its individual integrity check.</p>
+</section>
+<section class="symbol-entry" id="s-storedartifactrangeissue">
+<div class="symbol-head"><span class="symbol-name">storedArtifactRangeIssue</span><span class="badge">function</span></div>
+<div class="symbol-sig">(descriptor: ArtifactDescriptor) =&gt; string | undefined</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/pack--bundle.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

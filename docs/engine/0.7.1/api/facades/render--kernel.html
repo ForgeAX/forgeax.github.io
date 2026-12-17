@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/kernel — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/render--kernel.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/render--kernel.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render/kernel</span></nav>
+      <h1>@forgeax/engine/render/kernel</h1>
+      <p class="summary">43 public exports (game tier) — Canonical ECS render schemas and renderer boundary.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--kernel.md">Copy Markdown</button>
+  <a class="pill-btn" href="render--kernel.md">View .md</a>
+</div>
+      <div class="body">
+<p>Canonical ECS render schemas and renderer boundary.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/kernel';</code></pre>
+<h2 id="exports">Exports (43)</h2>
+<section class="symbol-entry" id="s-activemediumsurfaceartifact">
+<div class="symbol-head"><span class="symbol-name">ActiveMediumSurfaceArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ActiveMediumSurfaceArtifact { material; specializationKey; variantSet; layoutIdentity; receiptIdentity; receiptGeneration; directEntry; sceneIndexEntry }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>variantSet</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>receiptIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>receiptGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>directEntry</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sceneIndexEntry</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-adaptedfeaturebatchview">
+<div class="symbol-head"><span class="symbol-name">AdaptedFeatureBatchView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AdaptedFeatureBatchView { identity; render; width; height; selectedView? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>render</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>selectedView</code></td><td>no</td><td><code>AdaptedFeatureSelectedView | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-adaptedfeatureframeviewcontext">
+<div class="symbol-head"><span class="symbol-name">AdaptedFeatureFrameViewContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AdaptedFeatureFrameViewContext { viewIdentity?; renderView?; selectedView?; publishedData? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewIdentity</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>renderView</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>selectedView</code></td><td>no</td><td><code>AdaptedFeatureSelectedView | undefined</code></td></tr>
+<tr><td><code>publishedData</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-adaptedfeatureselectedview">
+<div class="symbol-head"><span class="symbol-name">AdaptedFeatureSelectedView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AdaptedFeatureSelectedView { position; right; up; viewProjection; cullMask? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>right</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>up</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>viewProjection</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>cullMask</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-adaptedrenderfeatureruntime">
+<div class="symbol-head"><span class="symbol-name">AdaptedRenderFeatureRuntime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AdaptedRenderFeatureRuntime { identity; stage; kernelFeature; preShadowFeature?; shadowCasterFeature?; hasShadowCasters?; prepareForFrame; prepareForBatch?, … (+11) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>stage</code></td><td>yes</td><td><code>KernelRenderFeatureStage</code></td></tr>
+<tr><td><code>kernelFeature</code></td><td>yes</td><td><code>KernelRenderFeature&lt;KernelStandardPipelineFrame&gt;</code></td></tr>
+<tr><td><code>preShadowFeature</code></td><td>no</td><td><code>KernelRenderFeature&lt;KernelStandardPipelineFrame&gt; | undefined</code></td></tr>
+<tr><td><code>shadowCasterFeature</code></td><td>no</td><td><code>KernelRenderFeature&lt;KernelStandardPipelineFrame&gt; | undefined</code></td></tr>
+<tr><td><code>hasShadowCasters</code></td><td>no</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>prepareForFrame</code></td><td>yes</td><td><code>(world: World, frameNumber: number, width: number, height: number, viewContext?:…) =&gt; boolean</code></td></tr>
+<tr><td><code>prepareForBatch</code></td><td>no</td><td><code>(world: World, frameNumber: number, views: readonly AdaptedFeatureBatchView[], p…) =&gt; boolean</code></td></tr>
+<tr><td><code>selectExecution</code></td><td>no</td><td><code>(runFrameScope: boolean, activeViewIdentity: string | undefined) =&gt; void</code></td></tr>
+<tr><td><code>getSourceFeedback</code></td><td>no</td><td><code>() =&gt; | { readonly feedback: unknown; readonly submission: Render…</code></td></tr>
+<tr><td><code>notifySubmitted</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>isFailed</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>getDiagnostics</code></td><td>yes</td><td><code>(order: number) =&gt; RenderFeatureDiagnostics</code></td></tr>
+<tr><td><code>getBufferId</code></td><td>no</td><td><code>(name: string) =&gt; BufferId | undefined</code></td></tr>
+<tr><td><code>getTextureId</code></td><td>no</td><td><code>(name: string) =&gt; TextureId | undefined</code></td></tr>
+<tr><td><code>getMaterialTextureId</code></td><td>no</td><td><code>(name: string) =&gt; TextureId | undefined</code></td></tr>
+<tr><td><code>pendingTextureReadbacks</code></td><td>no</td><td><code>() =&gt; readonly AdaptedTextureReadbackTicket[]</code></td></tr>
+<tr><td><code>resolveBufferReadbacks</code></td><td>no</td><td><code>(reader: FeatureBridgeBufferReader) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-adaptrenderfeaturetokernel">
+<div class="symbol-head"><span class="symbol-name">adaptRenderFeatureToKernel</span><span class="badge">const</span></div>
+<div class="symbol-sig">(&lt;FrameData&gt;(feature: RenderFeature&lt;FrameData&gt;, assets: KernelAssetApi, hdrFormat: GPUTextureFormat, options?: AdaptRenderFeatureOptions &amp; { readonly deviceLimits?: Readonly&lt;Record&lt;string, number&gt;&gt; |…</div>
+<p>Adapts a declarative `@forgeax/engine-render` `RenderFeature&lt;FrameData&gt;` (fullscreen post passes, compute passes, storage buffers, multi-pass intermediate render targets, custom draw passes, buffer/te</p>
+</section>
+<section class="symbol-entry" id="s-buildkernelverticesfrommeshasset">
+<div class="symbol-head"><span class="symbol-name">buildKernelVerticesFromMeshAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, uvChannel?: &quot;uv&quot; | &quot;uv1&quot;, options?: { readonly preferTangentFrame32?: boolean | undefined; }) =&gt; { readonly vertices: Float32Array; readonly skinned: boolean; readonly hasVertexColo…</div>
+</section>
+<section class="symbol-entry" id="s-createecsscenesource">
+<div class="symbol-head"><span class="symbol-name">createEcsSceneSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: KernelStandardSceneRenderer, options?: EcsSceneSourceOptions) =&gt; Result&lt;EcsSceneSource, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderhost">
+<div class="symbol-head"><span class="symbol-name">createKernelRenderHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kernel: RenderKernelExecutionTarget, options?: KernelRenderHostOptions) =&gt; Result&lt;KernelRenderHost, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderhostforcanvas">
+<div class="symbol-head"><span class="symbol-name">createKernelRenderHostForCanvas</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: WasmWgpuKernelCanvas | null, options: CreateKernelRenderHostForCanvasOptions) =&gt; Promise&lt;Result&lt;OwnedKernelRenderHost, KernelError&gt;&gt;</div>
+<p>Bootstraps a `KernelRenderHost` on a kernel that creates its own device.</p>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderhostforcanvasoptions">
+<div class="symbol-head"><span class="symbol-name">CreateKernelRenderHostForCanvasOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateKernelRenderHostForCanvasOptions {  }</div>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderhostfromrenderer">
+<div class="symbol-head"><span class="symbol-name">createKernelRenderHostFromRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: KernelStandardSceneRenderer, options?: KernelRenderHostAttachOptions) =&gt; Result&lt;KernelRenderHost, KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelwater">
+<div class="symbol-head"><span class="symbol-name">CreateKernelWater</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CreateKernelWater = (host: KernelWaterHost) =&gt; KernelWater</div>
+<p>Creates the water of a host; `kernelWater` of `@forgeax/engine-water/render`.</p>
+</section>
+<section class="symbol-entry" id="s-ecsassetsync">
+<div class="symbol-head"><span class="symbol-name">EcsAssetSync</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EcsAssetSync { consumeUnresolvedVideoErrorCount(), markManualMesh(), markManualMaterial(), markManualTexture(), getMeshDefaultMaterials(), getMeshSubmeshCount(), getMeshSubmeshMeta(), isMeshSkinned() }</div>
+</section>
+<section class="symbol-entry" id="s-ecscapsuleshadowframestate">
+<div class="symbol-head"><span class="symbol-name">EcsCapsuleShadowFrameState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsCapsuleShadowFrameState { requested; admitted; capsules; capsuleCount; fallbacks; hasShadowReceiver? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>admitted</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>capsules</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>capsuleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fallbacks</code></td><td>yes</td><td><code>Readonly&lt;Partial&lt;Record&lt;CapsuleShadowFallbackReason, number&gt;&gt;&gt;</code></td></tr>
+<tr><td><code>hasShadowReceiver</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsenvfeaturehostadapter">
+<div class="symbol-head"><span class="symbol-name">EcsEnvFeatureHostAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsEnvFeatureHostAdapter { kernel?; rgba16floatRenderable?; installKernelFeature; setFeatureEnabled }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>no</td><td><code>RenderKernelExecutionTarget | undefined</code></td></tr>
+<tr><td><code>rgba16floatRenderable</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>installKernelFeature</code></td><td>yes</td><td><code>(feature: KernelRenderFeature&lt;KernelStandardPipelineFrame&gt;) =&gt; Result&lt;void, KernelError&gt;</code></td></tr>
+<tr><td><code>setFeatureEnabled</code></td><td>yes</td><td><code>(name: string, enabled: boolean) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsenvframebinding">
+<div class="symbol-head"><span class="symbol-name">EcsEnvFrameBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsEnvFrameBinding { envCubeTextureId?; envCubeIntensity?; envCubeMipCount?; envCubePrefiltered?; envCubeRotation?; envPrefilter2dTextureId?; envSkySh?; backgroundCubeTextureId?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>envCubeTextureId</code></td><td>no</td><td><code>TextureId | undefined</code></td></tr>
+<tr><td><code>envCubeIntensity</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>envCubeMipCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>envCubePrefiltered</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>envCubeRotation</code></td><td>no</td><td><code>readonly [number, number, number, number] | undefined</code></td></tr>
+<tr><td><code>envPrefilter2dTextureId</code></td><td>no</td><td><code>TextureId | undefined</code></td></tr>
+<tr><td><code>envSkySh</code></td><td>no</td><td><code>Float32Array | undefined</code></td></tr>
+<tr><td><code>backgroundCubeTextureId</code></td><td>no</td><td><code>TextureId | undefined</code></td></tr>
+<tr><td><code>backgroundCubeMipCount</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>backgroundCubePrefiltered</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>backgroundRotationRows</code></td><td>no</td><td><code>| readonly [number, number, number, number, number, number, number, number, number] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsenvsync">
+<div class="symbol-head"><span class="symbol-name">EcsEnvSync</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EcsEnvSync { sync(), syncSkylightEquirect(), syncSkyboxBackground(), buildGpuPrefilter2dAtlas(), ensureEquirectCube(), dispose() }</div>
+<p>Synchronizes ECS `Skylight.equirect` (GGX PMREM + cosine irradiance cubemap IBL) and `SkyboxBackground.equirect` (cubemap skybox pass) onto `KernelRenderHost`.</p>
+</section>
+<section class="symbol-entry" id="s-ecsmeshsubmeshmeta">
+<div class="symbol-head"><span class="symbol-name">EcsMeshSubmeshMeta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsMeshSubmeshMeta { indexed; firstElement; elementCount; materialSlot }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>indexed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>firstElement</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>elementCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialSlot</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesource">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EcsSceneSource { create(), prepareTextureBakes(), notifyFrameReceipt(), setExternalTextureResolver(), setGpuVertexBufferResolver(), setMorphGeometryFeature(), getMeshLocalAabb(), registerMesh() }</div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesourceoptions">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsSceneSourceOptions { namespace?; resolveSkin?; autoSyncAssets?; autoPropagateTransforms? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>namespace</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>resolveSkin</code></td><td>no</td><td><code>| ((entity: EntityHandle, world: World) =&gt; EcsSceneSourceSkinBinding | undefined) | undefined</code></td></tr>
+<tr><td><code>autoSyncAssets</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>autoPropagateTransforms</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesourceskinbinding">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSourceSkinBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsSceneSourceSkinBinding { skinKey?; skinSlot?; skinInLocalSpace? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>skinKey</code></td><td>no</td><td><code>KernelResourceKey | undefined</code></td></tr>
+<tr><td><code>skinSlot</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>skinInLocalSpace</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesourcesyncoptions">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSourceSyncOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsSceneSourceSyncOptions { lights?; elapsedSeconds?; deltaSeconds?; excludedEntities?; hasDirectionalShadow?; forwardPrepassDisabled?; forceCpuMorph?; cameraEntity?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lights</code></td><td>no</td><td><code>readonly KernelStandardLightInput[] | undefined</code></td></tr>
+<tr><td><code>elapsedSeconds</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>excludedEntities</code></td><td>no</td><td><code>ReadonlySet&lt;EntityHandle&gt; | undefined</code></td></tr>
+<tr><td><code>hasDirectionalShadow</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>forwardPrepassDisabled</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>forceCpuMorph</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>cameraEntity</code></td><td>no</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>keepMeshLevels</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>preViewTranslation</code></td><td>no</td><td><code>readonly [number, number, number] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesourcesyncstats">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSourceSyncStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsSceneSourceSyncStats { upserts; dirtyTransforms; removed; trackedEntities; fullScan }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>upserts</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dirtyTransforms</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>removed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>trackedEntities</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fullScan</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extractedkernelworldview">
+<div class="symbol-head"><span class="symbol-name">ExtractedKernelWorldView</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ExtractedKernelWorldView = Omit&lt;KernelStandardFrameInput, &#39;objects&#39;&gt; &amp; { readonly lightEntities?: readonly (number | undefined)[]; readonly lightFunctionCandidates?: readonly LightFunctionAtlasC…</div>
+</section>
+<section class="symbol-entry" id="s-extractworldtokernelframe">
+<div class="symbol-head"><span class="symbol-name">extractWorldToKernelFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: ExtractWorldToKernelOptions) =&gt; KernelStandardFrameInput</div>
+<p>Extracts a complete, immutable `KernelStandardFrameInput` from an ECS `World` using canonical `@forgeax/engine-render` and `@forgeax/engine-scene` components.</p>
+</section>
+<section class="symbol-entry" id="s-extractworldtokerneloptions">
+<div class="symbol-head"><span class="symbol-name">ExtractWorldToKernelOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtractWorldToKernelOptions { width; height; skybox?; readbackTicketId?; userData?; defaultClearColor?; cameraEntity?; contactShadows? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skybox</code></td><td>no</td><td><code>KernelStandardSkyboxInput | undefined</code></td></tr>
+<tr><td><code>readbackTicketId</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>userData</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>defaultClearColor</code></td><td>no</td><td><code>readonly [number, number, number, number] | undefined</code></td></tr>
+<tr><td><code>cameraEntity</code></td><td>no</td><td><code>EntityHandle | undefined</code></td></tr>
+<tr><td><code>contactShadows</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extractworldviewtokernel">
+<div class="symbol-head"><span class="symbol-name">extractWorldViewToKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: ExtractWorldToKernelOptions) =&gt; ExtractedKernelWorldView</div>
+</section>
+<section class="symbol-entry" id="s-hardwarerayquerycapabilityresult">
+<div class="symbol-head"><span class="symbol-name">HardwareRayQueryCapabilityResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type HardwareRayQueryCapabilityResult = | { readonly supported: true } | { readonly supported: false; readonly reason: Exclude&lt;GiFallbackReason, &#39;disabled-by-config&#39; | &#39;feature-init-failed&#39;&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-kernelocclusionstatistics">
+<div class="symbol-head"><span class="symbol-name">KernelOcclusionStatistics</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelOcclusionStatistics { tested; candidates; rejectedByFirstTest; culled; visible }</div>
+<p>What the GPU occlusion test did in one frame&#39;s main opaque list.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>tested</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>candidates</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rejectedByFirstTest</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>culled</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>visible</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderhost">
+<div class="symbol-head"><span class="symbol-name">KernelRenderHost</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KernelRenderHost { create(), fromRenderer(), prepareEntityResources(), registerMesh(), registerTexture(), registerMaterial(), registerCustomShader(), setRenderTargetTextureResolver() }</div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderhostattachoptions">
+<div class="symbol-head"><span class="symbol-name">KernelRenderHostAttachOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelRenderHostAttachOptions { namespace?; resolveSkin?; hdrFormat?; outputFormat?; autoSyncAssets?; autoSyncEcsFeatures?; lumenHwrt?; gi?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>namespace</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>resolveSkin</code></td><td>no</td><td><code>EcsSceneSourceOptions[&#39;resolveSkin&#39;]</code></td></tr>
+<tr><td><code>hdrFormat</code></td><td>no</td><td><code>GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>outputFormat</code></td><td>no</td><td><code>GPUTextureFormat | undefined</code></td></tr>
+<tr><td><code>autoSyncAssets</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>autoSyncEcsFeatures</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>lumenHwrt</code></td><td>no</td><td><code>EcsLumenAutowireConfig | undefined</code></td></tr>
+<tr><td><code>gi</code></td><td>no</td><td><code>StandardGiProfile | undefined</code></td></tr>
+<tr><td><code>water</code></td><td>no</td><td><code>CreateKernelWater | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderhostoptions">
+<div class="symbol-head"><span class="symbol-name">KernelRenderHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelRenderHostOptions { sceneSourceNamespace?; resolveSkin?; autoSyncAssets?; autoSyncEcsFeatures?; lumenHwrt?; gi?; water? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sceneSourceNamespace</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>resolveSkin</code></td><td>no</td><td><code>EcsSceneSourceOptions[&#39;resolveSkin&#39;]</code></td></tr>
+<tr><td><code>autoSyncAssets</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>autoSyncEcsFeatures</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>lumenHwrt</code></td><td>no</td><td><code>EcsLumenAutowireConfig | undefined</code></td></tr>
+<tr><td><code>gi</code></td><td>no</td><td><code>StandardGiProfile | undefined</code></td></tr>
+<tr><td><code>water</code></td><td>no</td><td><code>CreateKernelWater | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderworldoptions">
+<div class="symbol-head"><span class="symbol-name">KernelRenderWorldOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelRenderWorldOptions { width; height; skybox?; readbackTicketId?; hdrReadbackTicketId?; ldrReadbackTicketId?; visibleSurfaceReadbackTicketId?; outputTextureId?, … (+44) }</div>
+</section>
+<section class="symbol-entry" id="s-kernelwater">
+<div class="symbol-head"><span class="symbol-name">KernelWater</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWater { hasSurfaces; syncFeatures; syncDraws; syncOpaqueDepth; bodyWaves; readbacks; submitted; diagnostics, … (+1) }</div>
+<p>The water of one kernel host.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hasSurfaces</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>syncFeatures</code></td><td>yes</td><td><code>(world: World, frame: KernelWaterFrame) =&gt; void</code></td></tr>
+<tr><td><code>syncDraws</code></td><td>yes</td><td><code>(world: World, elapsedSeconds: number, upserts: KernelStandardRenderObjectInput[…) =&gt; void</code></td></tr>
+<tr><td><code>syncOpaqueDepth</code></td><td>yes</td><td><code>(width: number, height: number) =&gt; void</code></td></tr>
+<tr><td><code>bodyWaves</code></td><td>yes</td><td><code>(bodyEntity: number) =&gt; | readonly { readonly directionXZ: readonly [number, number…</code></td></tr>
+<tr><td><code>readbacks</code></td><td>yes</td><td><code>() =&gt; readonly KernelStandardExtraReadback[]</code></td></tr>
+<tr><td><code>submitted</code></td><td>yes</td><td><code>(frame: KernelWaterFrame) =&gt; void</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>() =&gt; readonly Pick&lt;RenderFeatureDiagnostics, &#39;identity&#39; | &#39;statu…</code></td></tr>
+<tr><td><code>clear</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelwaterframe">
+<div class="symbol-head"><span class="symbol-name">KernelWaterFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWaterFrame { frameNumber; elapsedSeconds; deltaSeconds; displayView; cameraPosition }</div>
+<p>One frame of a host, as the simulation features read it.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameNumber</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>elapsedSeconds</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>displayView</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>cameraPosition</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelwaterhost">
+<div class="symbol-head"><span class="symbol-name">KernelWaterHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWaterHost { source; assets; supportsScene4Bgl; maxStorageBuffersPerShaderStage; capabilities; registerFeature; setFeatureEnabled; readbackTicket, … (+3) }</div>
+<p>What a kernel host lends the water it renders.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>yes</td><td><code>KernelSceneSource</code></td></tr>
+<tr><td><code>assets</code></td><td>yes</td><td><code>KernelAssetApi &amp; KernelOwnedAssetApi</code></td></tr>
+<tr><td><code>supportsScene4Bgl</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxStorageBuffersPerShaderStage</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>capabilities</code></td><td>yes</td><td><code>() =&gt; HostFeatureCapabilityFlags</code></td></tr>
+<tr><td><code>registerFeature</code></td><td>yes</td><td><code>(created: Result&lt;T, KernelError&gt;) =&gt; Result&lt;T, KernelError&gt;</code></td></tr>
+<tr><td><code>setFeatureEnabled</code></td><td>yes</td><td><code>(name: string, enabled: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>readbackTicket</code></td><td>yes</td><td><code>(ticketId: number) =&gt; Promise&lt;Result&lt;KernelReadbackResult, KernelError&gt;&gt;</code></td></tr>
+<tr><td><code>assetTexture</code></td><td>yes</td><td><code>(world: World, guid: string) =&gt; TextureId | undefined</code></td></tr>
+<tr><td><code>sceneTexture</code></td><td>yes</td><td><code>(key: string) =&gt; TextureId | undefined</code></td></tr>
+<tr><td><code>opaqueDepthTexture</code></td><td>yes</td><td><code>(width: number, height: number) =&gt; TextureId | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lumenoptionsfromstandardgi">
+<div class="symbol-head"><span class="symbol-name">lumenOptionsFromStandardGi</span><span class="badge">function</span></div>
+<div class="symbol-sig">(gi: StandardGiProfile | undefined) =&gt; LumenFeatureInstallOptions | undefined</div>
+</section>
+<section class="symbol-entry" id="s-ownedkernelrenderhost">
+<div class="symbol-head"><span class="symbol-name">OwnedKernelRenderHost</span><span class="badge">type</span></div>
+<div class="symbol-sig">type OwnedKernelRenderHost = OwnedKernelRenderHostLike&lt;KernelRenderHost&gt;</div>
+</section>
+<section class="symbol-entry" id="s-publishedcanvasframeinput">
+<div class="symbol-head"><span class="symbol-name">PublishedCanvasFrameInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishedCanvasFrameInput { id; flipY; version; disposed; snapshot?; frame? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>flipY</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>version</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>disposed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>snapshot</code></td><td>no</td><td><code>&#39;replace&#39; | &#39;reuse&#39; | undefined</code></td></tr>
+<tr><td><code>frame</code></td><td>no</td><td><code>VideoFrame | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvekernelhwrtcapability">
+<div class="symbol-head"><span class="symbol-name">resolveKernelHwrtCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kernel: RenderKernelExecutionTarget) =&gt; HardwareRayQueryCapabilityResult</div>
+<p>Evaluates whether `kernel` can execute `LumenHwrt` shaders (`enable wgpu_ray_query;` + `BINDING_KIND_SCENE_TLAS`) before compiling any shader or mutating the graph.</p>
+</section>
+<section class="symbol-entry" id="s-standardgifromlumenconfig">
+<div class="symbol-head"><span class="symbol-name">standardGiFromLumenConfig</span><span class="badge">function</span></div>
+<div class="symbol-sig">(config: EcsLumenAutowireConfig | undefined) =&gt; StandardGiProfile | undefined</div>
+</section>
+<section class="symbol-entry" id="s-writeposematrixat">
+<div class="symbol-head"><span class="symbol-name">writePoseMatrixAt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(gt: { readonly world?: Float32Array | ArrayLike&lt;number&gt; | undefined; } | undefined, t: { readonly pos: ArrayLike&lt;number&gt;; readonly quat: ArrayLike&lt;number&gt;; readonly scale: ArrayLike&lt;number&gt;; } | und…</div>
+<p>Writes an entity&#39;s 4x4 column-major world matrix directly into `out[offset..offset+16]` with zero heap allocation.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/render--kernel.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

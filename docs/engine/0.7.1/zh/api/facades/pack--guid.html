@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/guid — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/pack--guid.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/pack--guid.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>pack/guid</span></nav>
+      <h1>@forgeax/engine/pack/guid</h1>
+      <p class="summary">共 10 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--guid.md">复制 Markdown</button>
+  <a class="pill-btn" href="pack--guid.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/guid';</code></pre>
+<h2 id="exports">导出符号 (10)</h2>
+<section class="symbol-entry" id="s-assetguid">
+<div class="symbol-head"><span class="symbol-name">AssetGuid</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly parse: (dashForm: string) =&gt; GuidResult&lt;AssetGuid, PackError&gt;; readonly format: (guid: AssetGuid) =&gt; string; readonly equals: (a: AssetGuid, b: AssetGuid) =&gt; boolean; readonly random: () =…</div>
+<p>Asset byte identity is declared by the realm-neutral Types contract.</p>
+</section>
+<section class="symbol-entry" id="s-guidresult">
+<div class="symbol-head"><span class="symbol-name">GuidResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GuidResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E }</div>
+<p>Minimal Result alias for this module (structurally compatible with ScanResult).</p>
+</section>
+<section class="symbol-entry" id="s-istexturecontentdeclaration">
+<div class="symbol-head"><span class="symbol-name">isTextureContentDeclaration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(output: { readonly guid: string; readonly kind: string; readonly sourceKey?: string | undefined; }) =&gt; boolean</div>
+<p>True when a declared output is a content-identified texture whose GUID is the one its sourceKey derives.</p>
+</section>
+<section class="symbol-entry" id="s-isvalidpacksourcekey">
+<div class="symbol-head"><span class="symbol-name">isValidPackSourceKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is string</div>
+</section>
+<section class="symbol-entry" id="s-pack-source-key-re">
+<div class="symbol-head"><span class="symbol-name">PACK_SOURCE_KEY_RE</span><span class="badge">const</span></div>
+<div class="symbol-sig">RegExp</div>
+<p>Stable author-owned output identity.</p>
+</section>
+<section class="symbol-entry" id="s-packageid">
+<div class="symbol-head"><span class="symbol-name">PackageId</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly parse: (dashForm: string) =&gt; GuidResult&lt;PackageId, PackError&gt;; readonly format: (value: PackageId) =&gt; string; readonly random: () =&gt; PackageId; }</div>
+<p>Pack-level identity.</p>
+</section>
+<section class="symbol-entry" id="s-packsourcekeyfailure">
+<div class="symbol-head"><span class="symbol-name">packSourceKeyFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceKey: unknown, where?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; { readonly code: &quot;pack-source-key-invalid&quot;; readonly expected: string; readonly hint: string; readonly detail: Readonly&lt;Record&lt;strin…</div>
+<p>The one `pack-source-key-invalid` report; callers add where the key came from.</p>
+</section>
+<section class="symbol-entry" id="s-suggestpacksourcekey">
+<div class="symbol-head"><span class="symbol-name">suggestPackSourceKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: string) =&gt; string | undefined</div>
+<p>Nearest valid key for a rejected one: camelCase and spaces become kebab-case.</p>
+</section>
+<section class="symbol-entry" id="s-texture-content-source-key-prefix">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_CONTENT_SOURCE_KEY_PREFIX</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;texture-content/&quot;</div>
+<p>Prefix of the sourceKey that names a texture by its content instead of its source.</p>
+</section>
+<section class="symbol-entry" id="s-texturecontentidentity">
+<div class="symbol-head"><span class="symbol-name">textureContentIdentity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, settings: Readonly&lt;Record&lt;string, string | number | boolean&gt;&gt;) =&gt; { readonly sourceKey: string; readonly guid: string; }</div>
+<p>Identity of a texture defined only by what the runtime receives: the source bytes and every setting that changes how they decode.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/pack--guid.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

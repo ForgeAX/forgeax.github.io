@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/platform-native/web-compat — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/platform-native--web-compat.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/platform-native--web-compat.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>platform-native/web-compat</span></nav>
+      <h1>@forgeax/engine/platform-native/web-compat</h1>
+      <p class="summary">107 public exports (game tier) — ForgeAX Layer 3 native platform adapter (Platform, NativeHostSpi, V8HostSpi, binary IDB/OPFS, bounded Worker pool, NativeBridge, zero node:* in runtime core).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="platform-native--web-compat.md">Copy Markdown</button>
+  <a class="pill-btn" href="platform-native--web-compat.md">View .md</a>
+</div>
+      <div class="body">
+<p>ForgeAX Layer 3 native platform adapter (Platform, NativeHostSpi, V8HostSpi, binary IDB/OPFS, bounded Worker pool, NativeBridge, zero node:* in runtime core).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/platform-native/web-compat';</code></pre>
+<h2 id="exports">Exports (107)</h2>
+<section class="symbol-entry" id="s-attachgpucapsprobe">
+<div class="symbol-head"><span class="symbol-name">attachGpuCapsProbe</span><span class="badge">function</span></div>
+<div class="symbol-sig">(el: Record&lt;string, unknown&gt;, probe: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-bindnativeimebridge">
+<div class="symbol-head"><span class="symbol-name">bindNativeImeBridge</span><span class="badge">function</span></div>
+<div class="symbol-sig">(params: { readonly blitzUi: Pick&lt;BlitzUi, &quot;input&quot;&gt;; readonly bridge: Pick&lt;NativeBridgeTransport, &quot;hasPlugin&quot; | &quot;invoke&quot;&gt;; readonly enableUi: boolean; }) =&gt; () =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-blitzuioverlaycontroller">
+<div class="symbol-head"><span class="symbol-name">BlitzUiOverlayController</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUiOverlayController { uiDynTexId; feature; presentedFrames; uiOnlyPresentedFrames; activeCanvasLayerCount; beginTick; tick; resize, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>uiDynTexId</code></td><td>yes</td><td><code>DynamicTextureId</code></td></tr>
+<tr><td><code>feature</code></td><td>yes</td><td><code>KernelRenderFeature&lt;KernelStandardPipelineFrame&gt;</code></td></tr>
+<tr><td><code>presentedFrames</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uiOnlyPresentedFrames</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>activeCanvasLayerCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>beginTick</code></td><td>yes</td><td><code>(nowMs: number) =&gt; void</code></td></tr>
+<tr><td><code>tick</code></td><td>yes</td><td><code>(nowMs: number) =&gt; void</code></td></tr>
+<tr><td><code>resize</code></td><td>yes</td><td><code>(width: number, height: number) =&gt; void</code></td></tr>
+<tr><td><code>presentUiOnly</code></td><td>yes</td><td><code>(nowMs?: number, force?: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzuioverlayoptions">
+<div class="symbol-head"><span class="symbol-name">BlitzUiOverlayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUiOverlayOptions { kernel; blitzUi; width; height; surfaceWidth?; surfaceHeight?; backdropSupported; surfaceFormat?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>NativeRenderKernelLike</code></td></tr>
+<tr><td><code>blitzUi</code></td><td>yes</td><td><code>BlitzUi</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceWidth</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>surfaceHeight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>backdropSupported</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>surfaceFormat</code></td><td>no</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>uiOverlayStraight</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>clearColor</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>passPrefix</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>onBeforeSync</code></td><td>no</td><td><code>(nowMs: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzuiresourcereaderparams">
+<div class="symbol-head"><span class="symbol-name">BlitzUiResourceReaderParams</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUiResourceReaderParams { origin; stylesheetUrl; bundlePathMarkers?; rewriteFileUrl?; allowedUiOrigins?; fetchExternal?; uiBundle; tryReadVfsAsset, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>stylesheetUrl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bundlePathMarkers</code></td><td>no</td><td><code>readonly string[] | undefined</code></td></tr>
+<tr><td><code>rewriteFileUrl</code></td><td>no</td><td><code>((strippedPath: string, origin: string) =&gt; string | null) | undefined</code></td></tr>
+<tr><td><code>allowedUiOrigins</code></td><td>no</td><td><code>readonly string[] | undefined</code></td></tr>
+<tr><td><code>fetchExternal</code></td><td>no</td><td><code>ExternalUiResourceFetcher | undefined</code></td></tr>
+<tr><td><code>uiBundle</code></td><td>yes</td><td><code>{ readonly read: (url: string) =&gt; Promise&lt;Uint8Array&gt; }</code></td></tr>
+<tr><td><code>tryReadVfsAsset</code></td><td>yes</td><td><code>(rel: string) =&gt; Uint8Array | null</code></td></tr>
+<tr><td><code>decoder</code></td><td>yes</td><td><code>{ readonly decode: (bytes: Uint8Array) =&gt; string }</code></td></tr>
+<tr><td><code>encoder</code></td><td>no</td><td><code>TextEncoder | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bridgeroutingcontext">
+<div class="symbol-head"><span class="symbol-name">BridgeRoutingContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BridgeRoutingContext { blitzUi; kernel; window; viewport; mobile; enableUi; onMainCanvasResize?; onBridgeEvent? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>blitzUi</code></td><td>yes</td><td><code>Pick&lt;BlitzUi, &#39;input&#39; | &#39;setSafeAreaInsets&#39;&gt; &amp; Partial&lt;Pick&lt;BlitzUi, &#39;resize&#39;&gt;&gt;</code></td></tr>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>Pick&lt;NativeRenderKernelLike, &#39;trimPoolTextures&#39;&gt;</code></td></tr>
+<tr><td><code>window</code></td><td>yes</td><td><code>EventTarget</code></td></tr>
+<tr><td><code>viewport</code></td><td>yes</td><td><code>NativeViewportState</code></td></tr>
+<tr><td><code>mobile</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>enableUi</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>onMainCanvasResize</code></td><td>no</td><td><code>(w: number, h: number) =&gt; void</code></td></tr>
+<tr><td><code>onBridgeEvent</code></td><td>no</td><td><code>(event: NativeWebHostBridgePayload) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compileduioriginrule">
+<div class="symbol-head"><span class="symbol-name">CompiledUiOriginRule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompiledUiOriginRule { kind; host; port }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;exact&#39; | &#39;subdomain&#39;</code></td></tr>
+<tr><td><code>host</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>port</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compileuioriginallowlist">
+<div class="symbol-head"><span class="symbol-name">compileUiOriginAllowlist</span><span class="badge">function</span></div>
+<div class="symbol-sig">(origins: readonly string[] | undefined) =&gt; readonly CompiledUiOriginRule[]</div>
+<p>Compiles a list of external UI origin rules into normalized, fail-closed matchers.</p>
+</section>
+<section class="symbol-entry" id="s-createblitzuioverlaycontroller">
+<div class="symbol-head"><span class="symbol-name">createBlitzUiOverlayController</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BlitzUiOverlayOptions) =&gt; BlitzUiOverlayController</div>
+</section>
+<section class="symbol-entry" id="s-createblitzuiresourcereader">
+<div class="symbol-head"><span class="symbol-name">createBlitzUiResourceReader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(params: BlitzUiResourceReaderParams) =&gt; (url: string, signal?: AbortSignal) =&gt; Promise&lt;Uint8Array&gt;</div>
+<p>Creates the Blitz UI `resources.read(url, signal)` callback: 1.</p>
+</section>
+<section class="symbol-entry" id="s-creategpucapsprobe">
+<div class="symbol-head"><span class="symbol-name">createGpuCapsProbe</span><span class="badge">function</span></div>
+<div class="symbol-sig">(stats: NativeGpuCapsStats) =&gt; Record&lt;string, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnativecapturecontroller">
+<div class="symbol-head"><span class="symbol-name">createNativeCaptureController</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: NativeCaptureControllerOptions) =&gt; NativeCaptureController</div>
+</section>
+<section class="symbol-entry" id="s-createnativedocumentproxy">
+<div class="symbol-head"><span class="symbol-name">createNativeDocumentProxy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CreateNativeDocumentProxyOptions) =&gt; Document</div>
+</section>
+<section class="symbol-entry" id="s-createnativedocumentproxyoptions">
+<div class="symbol-head"><span class="symbol-name">CreateNativeDocumentProxyOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateNativeDocumentProxyOptions { blitzUi; origin; gpuCapsProbe; getImageCtor; onIframeSrc?; onVideoElement?; getPointerLockElement?; exitPointerLock?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>blitzUi</code></td><td>yes</td><td><code>Pick&lt;BlitzUi, &#39;document&#39; | &#39;loadResources&#39;&gt; &amp; Partial&lt;Pick&lt;BlitzUi, &#39;elementFromPoint&#39;&gt;&gt;</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>gpuCapsProbe</code></td><td>yes</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>getImageCtor</code></td><td>yes</td><td><code>() =&gt; (new (width?: number, height?: number) =&gt; unknown) | null</code></td></tr>
+<tr><td><code>onIframeSrc</code></td><td>no</td><td><code>NativeIframeSrcHandler</code></td></tr>
+<tr><td><code>onVideoElement</code></td><td>no</td><td><code>(el: Record&lt;string, unknown&gt;) =&gt; void</code></td></tr>
+<tr><td><code>getPointerLockElement</code></td><td>no</td><td><code>() =&gt; Element | null</code></td></tr>
+<tr><td><code>exitPointerLock</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>getFullscreenElement</code></td><td>no</td><td><code>() =&gt; Element | null</code></td></tr>
+<tr><td><code>fullscreenEnabled</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>exitFullscreen</code></td><td>no</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>getHidden</code></td><td>no</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createnativeimagebitmapfactory">
+<div class="symbol-head"><span class="symbol-name">createNativeImageBitmapFactory</span><span class="badge">function</span></div>
+<div class="symbol-sig">(decodeRgba: RgbaImageDecoder) =&gt; (source: unknown, ...rest: unknown[]) =&gt; Promise&lt;NativeImageBitmap&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnativeindexeddb">
+<div class="symbol-head"><span class="symbol-name">createNativeIndexedDB</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spi: NativeHostSpi) =&gt; { open(name: string, version?: number): MiniIdbRequest&lt;NativeIdbDatabase&gt;; deleteDatabase(name: string): MiniIdbRequest&lt;void&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-createnativeopfsstorage">
+<div class="symbol-head"><span class="symbol-name">createNativeOpfsStorage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spi: NativeHostSpi) =&gt; { getDirectory(): Promise&lt;NativeOpfsDirectoryHandle&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-createnativevfsfetch">
+<div class="symbol-head"><span class="symbol-name">createNativeVfsFetch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CreateNativeVfsFetchOptions) =&gt; (input: unknown, init?: RequestInit) =&gt; Promise&lt;Response&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnativevfsfetchoptions">
+<div class="symbol-head"><span class="symbol-name">CreateNativeVfsFetchOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateNativeVfsFetchOptions { spi; origin; bundlePathMarkers?; assetPrefixes?; rewriteFileUrl?; resolveUiBundlePath? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>spi</code></td><td>yes</td><td><code>Pick&lt; NativeHostSpi, &#39;assetExists&#39; | &#39;readAsset&#39; | &#39;readAssetCandidatesAsync&#39; | &#39;httpRequest&#39; &gt;</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bundlePathMarkers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>assetPrefixes</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>rewriteFileUrl</code></td><td>no</td><td><code>(strippedPath: string, origin: string) =&gt; string | null</code></td></tr>
+<tr><td><code>resolveUiBundlePath</code></td><td>no</td><td><code>(url: string) =&gt; string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createnativewebhost">
+<div class="symbol-head"><span class="symbol-name">createNativeWebHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: CreateNativeWebHostOptions) =&gt; Promise&lt;NativeWebHost&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnativewebhostoptions">
+<div class="symbol-head"><span class="symbol-name">CreateNativeWebHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateNativeWebHostOptions { origin?; windowTitle?; width?; height?; headless?; enableUi?; maxWorkers?; maxInFlight?, … (+25) }</div>
+</section>
+<section class="symbol-entry" id="s-createnativewindowshim">
+<div class="symbol-head"><span class="symbol-name">createNativeWindowShim</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CreateNativeWindowShimOptions) =&gt; NativeWindowShimHandle</div>
+</section>
+<section class="symbol-entry" id="s-createnativewindowshimoptions">
+<div class="symbol-head"><span class="symbol-name">CreateNativeWindowShimOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateNativeWindowShimOptions { target; spi; documentProxy; blitzDocument; getComputedStyle; viewport; initialUrl; mobile, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>target</code></td><td>yes</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>spi</code></td><td>yes</td><td><code>Pick&lt;NativeHostSpi, &#39;platform&#39; | &#39;arch&#39;&gt;</code></td></tr>
+<tr><td><code>documentProxy</code></td><td>yes</td><td><code>Document</code></td></tr>
+<tr><td><code>blitzDocument</code></td><td>yes</td><td><code>EventTarget</code></td></tr>
+<tr><td><code>getComputedStyle</code></td><td>yes</td><td><code>(el: Element) =&gt; unknown</code></td></tr>
+<tr><td><code>viewport</code></td><td>yes</td><td><code>NativeViewportState</code></td></tr>
+<tr><td><code>initialUrl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>mobile</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>locale</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>languages</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>userAgent</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>localStorage</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>fetchFn</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>createImageBitmapFn</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>imageBitmapCtor</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>imageCtor</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>xhrCtor</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>onClose</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createnativexmlhttprequestclass">
+<div class="symbol-head"><span class="symbol-name">createNativeXmlHttpRequestClass</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fetchFn: (input: string, init?: RequestInit) =&gt; Promise&lt;Response&gt;) =&gt; NativeXmlHttpRequestConstructor</div>
+</section>
+<section class="symbol-entry" id="s-createordereddisposer">
+<div class="symbol-head"><span class="symbol-name">createOrderedDisposer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(steps: readonly OrderedDisposeStep[], onBeforeDispose?: (error: unknown) =&gt; Promise&lt;void&gt; | void) =&gt; (error?: unknown) =&gt; Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createvfsokresponse">
+<div class="symbol-head"><span class="symbol-name">createVfsOkResponse</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string, bytes: Uint8Array, owned?: boolean) =&gt; Response</div>
+</section>
+<section class="symbol-entry" id="s-createvfsrangeresponse">
+<div class="symbol-head"><span class="symbol-name">createVfsRangeResponse</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string, bytes: Uint8Array, rangeStart: number, rangeEnd: number, totalLength: number, owned?: boolean) =&gt; Response</div>
+</section>
+<section class="symbol-entry" id="s-cssescape">
+<div class="symbol-head"><span class="symbol-name">cssEscape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(...args: [value: string] | []) =&gt; string</div>
+<p>W3C CSSOM `CSS.escape(value)` implementation following https://drafts.csswg.org/cssom/#serialize-an-identifier.</p>
+</section>
+<section class="symbol-entry" id="s-csssupports">
+<div class="symbol-head"><span class="symbol-name">cssSupports</span><span class="badge">function</span></div>
+<div class="symbol-sig">(...args: [conditionText: string] | [property: string, value: string]) =&gt; boolean</div>
+<p>W3C CSS Conditional Rules `CSS.supports(property, value)` / `CSS.supports(conditionText)`.</p>
+</section>
+<section class="symbol-entry" id="s-decodebase64tobytes">
+<div class="symbol-head"><span class="symbol-name">decodeBase64ToBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(b64: string) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-decodedrgbaimage">
+<div class="symbol-head"><span class="symbol-name">DecodedRgbaImage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecodedRgbaImage { width; height; data }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-dom-window-forwarded-events">
+<div class="symbol-head"><span class="symbol-name">DOM_WINDOW_FORWARDED_EVENTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Set&lt;string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-fallbacknumberformat">
+<div class="symbol-head"><span class="symbol-name">FallbackNumberFormat</span><span class="badge">class</span></div>
+<div class="symbol-sig">class FallbackNumberFormat { format(), resolvedOptions() }</div>
+</section>
+<section class="symbol-entry" id="s-fastchunkedtextdecoder">
+<div class="symbol-head"><span class="symbol-name">FastChunkedTextDecoder</span><span class="badge">class</span></div>
+<div class="symbol-sig">class FastChunkedTextDecoder { decode() }</div>
+</section>
+<section class="symbol-entry" id="s-guessmimetype">
+<div class="symbol-head"><span class="symbol-name">guessMimeType</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-hasnativecliflag">
+<div class="symbol-head"><span class="symbol-name">hasNativeCliFlag</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: readonly string[], name: string) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-installednativeglobals">
+<div class="symbol-head"><span class="symbol-name">InstalledNativeGlobals</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InstalledNativeGlobals { bridge; localStorage; workerPool; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bridge</code></td><td>yes</td><td><code>NativeBridge</code></td></tr>
+<tr><td><code>localStorage</code></td><td>yes</td><td><code>NativeLocalStorage</code></td></tr>
+<tr><td><code>workerPool</code></td><td>yes</td><td><code>NativeWorkerPool</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-installfasttextdecoder">
+<div class="symbol-head"><span class="symbol-name">installFastTextDecoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target?: Record&lt;string, unknown&gt;) =&gt; TextDecoderLike</div>
+</section>
+<section class="symbol-entry" id="s-installnativedomeventconstructors">
+<div class="symbol-head"><span class="symbol-name">installNativeDomEventConstructors</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: Record&lt;string, unknown&gt;) =&gt; NativeDomEventConstructors</div>
+<p>Ensures all standard DOM Event constructors are installed on `target` (preserving any existing compliant host constructor) and returns the resolved constructor set.</p>
+</section>
+<section class="symbol-entry" id="s-installnativeglobals">
+<div class="symbol-head"><span class="symbol-name">installNativeGlobals</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: InstallNativeGlobalsOptions) =&gt; InstalledNativeGlobals</div>
+</section>
+<section class="symbol-entry" id="s-installnativeglobalsoptions">
+<div class="symbol-head"><span class="symbol-name">InstallNativeGlobalsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InstallNativeGlobalsOptions { spi; maxWorkers?; target? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>spi</code></td><td>yes</td><td><code>NativeHostSpi</code></td></tr>
+<tr><td><code>maxWorkers</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>target</code></td><td>no</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-installuielementanimatepolyfill">
+<div class="symbol-head"><span class="symbol-name">installUiElementAnimatePolyfill</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-installwebdomshims">
+<div class="symbol-head"><span class="symbol-name">installWebDomShims</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: InstallWebDomShimsOptions) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-installwebdomshimsoptions">
+<div class="symbol-head"><span class="symbol-name">InstallWebDomShimsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InstallWebDomShimsOptions { target; blitzUi?; createElement?; attachGpuCapsProbe?; getImageCtor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>target</code></td><td>yes</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>blitzUi</code></td><td>no</td><td><code>Pick&lt;BlitzUi, &#39;customElements&#39; | &#39;ResizeObserver&#39;&gt;</code></td></tr>
+<tr><td><code>createElement</code></td><td>no</td><td><code>(tag: string) =&gt; Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>attachGpuCapsProbe</code></td><td>no</td><td><code>(el: Record&lt;string, unknown&gt;) =&gt; Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>getImageCtor</code></td><td>no</td><td><code>() =&gt; (new (width?: number, height?: number) =&gt; unknown) | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isallowedexternaluiurl">
+<div class="symbol-head"><span class="symbol-name">isAllowedExternalUiUrl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string, rules: readonly CompiledUiOriginRule[]) =&gt; boolean</div>
+<p>Returns `true` iff `url` is a valid credential-free `https:` URL whose normalized origin matches at least one compiled rule in `rules`.</p>
+</section>
+<section class="symbol-entry" id="s-max-external-ui-resource-bytes">
+<div class="symbol-head"><span class="symbol-name">MAX_EXTERNAL_UI_RESOURCE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Hard upper bound (4 MiB) on any single externally fetched UI document or sub-resource.</p>
+</section>
+<section class="symbol-entry" id="s-nativecapturecontroller">
+<div class="symbol-head"><span class="symbol-name">NativeCaptureController</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCaptureController { summary; reset; arm; attach; captureUiFallback }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>summary</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>arm</code></td><td>yes</td><td><code>(label: string) =&gt; void</code></td></tr>
+<tr><td><code>attach</code></td><td>yes</td><td><code>(renderer: NativeCaptureRendererLike | undefined) =&gt; void</code></td></tr>
+<tr><td><code>captureUiFallback</code></td><td>yes</td><td><code>(label: string, nowMs?: number) =&gt; string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecapturecontrolleroptions">
+<div class="symbol-head"><span class="symbol-name">NativeCaptureControllerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCaptureControllerOptions { kernel; spi; blitzUi?; getPixelSize }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>Pick&lt;NativeRenderKernelLike, &#39;readbackTicketSync&#39;&gt;</code></td></tr>
+<tr><td><code>spi</code></td><td>yes</td><td><code>Pick&lt;NativeHostSpi, &#39;writeDataAtomic&#39;&gt;</code></td></tr>
+<tr><td><code>blitzUi</code></td><td>no</td><td><code>Pick&lt;BlitzUi, &#39;paint&#39;&gt; &amp; { readonly document?: { readonly documentElement?: { setAttribute?(name: s…</code></td></tr>
+<tr><td><code>getPixelSize</code></td><td>yes</td><td><code>() =&gt; { width: number; height: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecapturerendererlike">
+<div class="symbol-head"><span class="symbol-name">NativeCaptureRendererLike</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCaptureRendererLike { directHost? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>directHost</code></td><td>no</td><td><code>{ render?: (scene: unknown, camera: unknown, opts?: Record&lt;string, unknown&gt;) =&gt; unknown; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecss">
+<div class="symbol-head"><span class="symbol-name">NativeCSS</span><span class="badge">const</span></div>
+<div class="symbol-sig">NativeCssNamespace</div>
+</section>
+<section class="symbol-entry" id="s-nativecssnamespace">
+<div class="symbol-head"><span class="symbol-name">NativeCssNamespace</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCssNamespace { escape; supports }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>escape</code></td><td>yes</td><td><code>typeof cssEscape</code></td></tr>
+<tr><td><code>supports</code></td><td>yes</td><td><code>typeof cssSupports</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecssstylesheet">
+<div class="symbol-head"><span class="symbol-name">NativeCSSStyleSheet</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeCSSStyleSheet { replaceSync(), replace() }</div>
+</section>
+<section class="symbol-entry" id="s-nativecustomevent">
+<div class="symbol-head"><span class="symbol-name">NativeCustomEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeCustomEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativedomeventconstructors">
+<div class="symbol-head"><span class="symbol-name">NativeDomEventConstructors</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDomEventConstructors { Event; CustomEvent; UIEvent; KeyboardEvent; MouseEvent; PointerEvent; WheelEvent; FocusEvent, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>Event</code></td><td>yes</td><td><code>typeof Event</code></td></tr>
+<tr><td><code>CustomEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>UIEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>KeyboardEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>MouseEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>PointerEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>WheelEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>FocusEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>TouchEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>InputEvent</code></td><td>yes</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedomexception">
+<div class="symbol-head"><span class="symbol-name">NativeDOMException</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeDOMException</div>
+</section>
+<section class="symbol-entry" id="s-nativedomrect">
+<div class="symbol-head"><span class="symbol-name">NativeDOMRect</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeDOMRect { fromRect() }</div>
+</section>
+<section class="symbol-entry" id="s-nativedomrectinit">
+<div class="symbol-head"><span class="symbol-name">NativeDOMRectInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDOMRectInit { x?; y?; width?; height? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativedomrectreadonly">
+<div class="symbol-head"><span class="symbol-name">NativeDOMRectReadOnly</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeDOMRectReadOnly { toJSON(), fromRect() }</div>
+</section>
+<section class="symbol-entry" id="s-nativeextensionmountspec">
+<div class="symbol-head"><span class="symbol-name">NativeExtensionMountSpec</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeExtensionMountSpec { name; path?; cliArgName? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>cliArgName</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativefocusevent">
+<div class="symbol-head"><span class="symbol-name">NativeFocusEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeFocusEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativefocuseventinit">
+<div class="symbol-head"><span class="symbol-name">NativeFocusEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeFocusEventInit { relatedTarget? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>relatedTarget</code></td><td>no</td><td><code>EventTarget | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativegpucapsstats">
+<div class="symbol-head"><span class="symbol-name">NativeGpuCapsStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeGpuCapsStats { backendName; adapterName; textureCompressionBc?; textureCompressionEtc2?; textureCompressionAstc? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>backendName</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>adapterName</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>textureCompressionBc</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureCompressionEtc2</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureCompressionAstc</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativehostglobalsinfo">
+<div class="symbol-head"><span class="symbol-name">NativeHostGlobalsInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeHostGlobalsInfo { platform?; arch?; args?; assetRoot?; dataRoot?; v8Version?; requestExit? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>platform</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>arch</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>args</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>assetRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>dataRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>v8Version</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>requestExit</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativehtmlprogresselement">
+<div class="symbol-head"><span class="symbol-name">NativeHTMLProgressElement</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeHTMLProgressElement { [Symbol.hasInstance]() }</div>
+</section>
+<section class="symbol-entry" id="s-nativeiframesrchandler">
+<div class="symbol-head"><span class="symbol-name">NativeIframeSrcHandler</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeIframeSrcHandler = ( src: string, stubWindow: NativeIframeStubWindow, origin: string, ) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-nativeiframestubwindow">
+<div class="symbol-head"><span class="symbol-name">NativeIframeStubWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeIframeStubWindow { postMessage; focus }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>postMessage</code></td><td>yes</td><td><code>(message: unknown, targetOrigin?: string) =&gt; void</code></td></tr>
+<tr><td><code>focus</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeimagebitmap">
+<div class="symbol-head"><span class="symbol-name">NativeImageBitmap</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeImageBitmap { close() }</div>
+</section>
+<section class="symbol-entry" id="s-nativeimagedata">
+<div class="symbol-head"><span class="symbol-name">NativeImageData</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeImageData</div>
+</section>
+<section class="symbol-entry" id="s-nativeinputevent">
+<div class="symbol-head"><span class="symbol-name">NativeInputEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeInputEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativeinputeventinit">
+<div class="symbol-head"><span class="symbol-name">NativeInputEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeInputEventInit { data?; inputType?; isComposing?; dataTransfer? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>data</code></td><td>no</td><td><code>string | null</code></td></tr>
+<tr><td><code>inputType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>isComposing</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>dataTransfer</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativekeyboardevent">
+<div class="symbol-head"><span class="symbol-name">NativeKeyboardEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeKeyboardEvent { getModifierState() }</div>
+</section>
+<section class="symbol-entry" id="s-nativekeyboardeventinit">
+<div class="symbol-head"><span class="symbol-name">NativeKeyboardEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeKeyboardEventInit { key?; code?; location?; repeat?; isComposing?; ctrlKey?; shiftKey?; altKey?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>code</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>location</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>repeat</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>isComposing</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>keyCode</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>charCode</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativelocalstorage">
+<div class="symbol-head"><span class="symbol-name">NativeLocalStorage</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeLocalStorage { load(), flush(), key(), getItem(), setItem(), removeItem(), clear() }</div>
+</section>
+<section class="symbol-entry" id="s-nativemouseevent">
+<div class="symbol-head"><span class="symbol-name">NativeMouseEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeMouseEvent { getModifierState() }</div>
+</section>
+<section class="symbol-entry" id="s-nativemouseeventinit">
+<div class="symbol-head"><span class="symbol-name">NativeMouseEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeMouseEventInit { clientX?; clientY?; screenX?; screenY?; pageX?; pageY?; offsetX?; offsetY?, … (+9) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>clientX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>clientY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>screenX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>screenY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pageX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pageY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>offsetX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>offsetY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>button</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>buttons</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>movementX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>movementY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>relatedTarget</code></td><td>no</td><td><code>EventTarget | null</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeopfsdirectoryhandle">
+<div class="symbol-head"><span class="symbol-name">NativeOpfsDirectoryHandle</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeOpfsDirectoryHandle { childPath(), getDirectoryHandle(), getFileHandle(), removeEntry(), entries() }</div>
+</section>
+<section class="symbol-entry" id="s-nativepointerevent">
+<div class="symbol-head"><span class="symbol-name">NativePointerEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativePointerEvent { getCoalescedEvents(), getPredictedEvents() }</div>
+</section>
+<section class="symbol-entry" id="s-nativepointereventinit">
+<div class="symbol-head"><span class="symbol-name">NativePointerEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePointerEventInit { pointerId?; pointerType?; isPrimary?; pressure?; tangentialPressure?; width?; height?; tiltX?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pointerId</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pointerType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>isPrimary</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>pressure</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>tangentialPressure</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>tiltX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>tiltY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>twist</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativerenderkernellike">
+<div class="symbol-head"><span class="symbol-name">NativeRenderKernelLike</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeRenderKernelLike = Extract&lt; ReturnType&lt;typeof createNativeRenderKernel&gt;, { ok: true } &gt;[&#39;value&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-nativetouchevent">
+<div class="symbol-head"><span class="symbol-name">NativeTouchEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeTouchEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativetoucheventinit">
+<div class="symbol-head"><span class="symbol-name">NativeTouchEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeTouchEventInit { touches?; targetTouches?; changedTouches?; ctrlKey?; shiftKey?; altKey?; metaKey? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>touches</code></td><td>no</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>targetTouches</code></td><td>no</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>changedTouches</code></td><td>no</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeuievent">
+<div class="symbol-head"><span class="symbol-name">NativeUIEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeUIEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativeuieventinit">
+<div class="symbol-head"><span class="symbol-name">NativeUIEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeUIEventInit { detail?; view?; which? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>detail</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>view</code></td><td>no</td><td><code>Window | null</code></td></tr>
+<tr><td><code>which</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeviewportstate">
+<div class="symbol-head"><span class="symbol-name">NativeViewportState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeViewportState { pixelWidth; pixelHeight; logicalWidth; logicalHeight; pixelRatio }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pixelWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>logicalWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>logicalHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelRatio</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewebhost">
+<div class="symbol-head"><span class="symbol-name">NativeWebHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWebHost { spi; installed; kernel; blitzUi; overlay; capture; document; window, … (+17) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>spi</code></td><td>yes</td><td><code>NativeHostSpi</code></td></tr>
+<tr><td><code>installed</code></td><td>yes</td><td><code>InstalledNativeGlobals</code></td></tr>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>NativeRenderKernelLike</code></td></tr>
+<tr><td><code>blitzUi</code></td><td>yes</td><td><code>BlitzUi</code></td></tr>
+<tr><td><code>overlay</code></td><td>yes</td><td><code>BlitzUiOverlayController</code></td></tr>
+<tr><td><code>capture</code></td><td>yes</td><td><code>NativeCaptureController</code></td></tr>
+<tr><td><code>document</code></td><td>yes</td><td><code>Document</code></td></tr>
+<tr><td><code>window</code></td><td>yes</td><td><code>EventTarget &amp; Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>viewport</code></td><td>yes</td><td><code>Readonly&lt;NativeViewportState&gt;</code></td></tr>
+<tr><td><code>cliArgs</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>hostGlobals</code></td><td>yes</td><td><code>NativeHostGlobalsInfo | undefined</code></td></tr>
+<tr><td><code>mobile</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>headless</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>enableUi</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>uiBackdropSupported</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>closeRequested</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>uiOnlyMode</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>initialThreadStats</code></td><td>yes</td><td><code>{ readonly backendName: string; readonly adapterName: string; readonly surfaceFormat?: string; read…</code></td></tr>
+<tr><td><code>readVfsAsset</code></td><td>yes</td><td><code>(relPath: string) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>tryReadVfsAsset</code></td><td>yes</td><td><code>(relPath: string) =&gt; Uint8Array | null</code></td></tr>
+<tr><td><code>pollWindowEvents</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>presentUiOnlyFrame</code></td><td>yes</td><td><code>(nowMs?: number, force?: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>setUiOnlyMode</code></td><td>yes</td><td><code>(enabled: boolean) =&gt; void</code></td></tr>
+<tr><td><code>tickFrame</code></td><td>yes</td><td><code>(nowMs?: number) =&gt; number</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>(error?: unknown) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewebhostbridgepayload">
+<div class="symbol-head"><span class="symbol-name">NativeWebHostBridgePayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWebHostBridgePayload { plugin; event; payload }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>plugin</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>event</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>yes</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewheelevent">
+<div class="symbol-head"><span class="symbol-name">NativeWheelEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeWheelEvent</div>
+</section>
+<section class="symbol-entry" id="s-nativewheeleventinit">
+<div class="symbol-head"><span class="symbol-name">NativeWheelEventInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWheelEventInit { deltaX?; deltaY?; deltaZ?; deltaMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>deltaX</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>deltaY</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>deltaZ</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>deltaMode</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewindowshimhandle">
+<div class="symbol-head"><span class="symbol-name">NativeWindowShimHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWindowShimHandle { window; sessionStorage; rafQueue; drainRaf; clearAllTimers }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>window</code></td><td>yes</td><td><code>EventTarget &amp; Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>sessionStorage</code></td><td>yes</td><td><code>Storage</code></td></tr>
+<tr><td><code>rafQueue</code></td><td>yes</td><td><code>Map&lt;number, (time: number) =&gt; void&gt;</code></td></tr>
+<tr><td><code>drainRaf</code></td><td>yes</td><td><code>(nowMs: number) =&gt; number</code></td></tr>
+<tr><td><code>clearAllTimers</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativexmlhttprequestconstructor">
+<div class="symbol-head"><span class="symbol-name">NativeXmlHttpRequestConstructor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeXmlHttpRequestConstructor { UNSENT; OPENED; HEADERS_RECEIVED; LOADING; DONE }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>UNSENT</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>OPENED</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>HEADERS_RECEIVED</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>LOADING</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>DONE</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativexmlhttprequestinstance">
+<div class="symbol-head"><span class="symbol-name">NativeXmlHttpRequestInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeXmlHttpRequestInstance { readyState; status; statusText; responseType; response; responseText; responseURL; onload, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>readyState</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>statusText</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>responseType</code></td><td>yes</td><td><code>&#39;&#39; | &#39;text&#39; | &#39;arraybuffer&#39; | &#39;json&#39; | &#39;blob&#39;</code></td></tr>
+<tr><td><code>response</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>responseText</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>responseURL</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>onload</code></td><td>yes</td><td><code>((ev: Event) =&gt; void) | null</code></td></tr>
+<tr><td><code>onerror</code></td><td>yes</td><td><code>((ev: Event) =&gt; void) | null</code></td></tr>
+<tr><td><code>onreadystatechange</code></td><td>yes</td><td><code>((ev: Event) =&gt; void) | null</code></td></tr>
+<tr><td><code>open</code></td><td>yes</td><td><code>(method: string, url: string) =&gt; void</code></td></tr>
+<tr><td><code>setRequestHeader</code></td><td>yes</td><td><code>(name: string, value: string) =&gt; void</code></td></tr>
+<tr><td><code>getResponseHeader</code></td><td>yes</td><td><code>(name: string) =&gt; string | null</code></td></tr>
+<tr><td><code>abort</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>send</code></td><td>yes</td><td><code>(body?: BodyInit | null) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-normalizebundledfileurl">
+<div class="symbol-head"><span class="symbol-name">normalizeBundledFileUrl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string, options: NormalizeBundledFileUrlOptions) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-normalizebundledfileurloptions">
+<div class="symbol-head"><span class="symbol-name">NormalizeBundledFileUrlOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NormalizeBundledFileUrlOptions { origin; bundlePathMarkers?; rewriteFileUrl? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bundlePathMarkers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>rewriteFileUrl</code></td><td>no</td><td><code>(strippedPath: string, origin: string) =&gt; string | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ordereddisposestep">
+<div class="symbol-head"><span class="symbol-name">OrderedDisposeStep</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OrderedDisposeStep { label; run }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt; | void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsebridgeeventpayload">
+<div class="symbol-head"><span class="symbol-name">parseBridgeEventPayload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ev: NativeBridgeEvent) =&gt; unknown</div>
+</section>
+<section class="symbol-entry" id="s-parsenativecliarg">
+<div class="symbol-head"><span class="symbol-name">parseNativeCliArg</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: readonly string[], name: string, fallback: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-patchabortsignalstatics">
+<div class="symbol-head"><span class="symbol-name">patchAbortSignalStatics</span><span class="badge">function</span></div>
+<div class="symbol-sig">(target: Record&lt;string, unknown&gt;) =&gt; void</div>
+<p>Polyfills `AbortSignal.timeout(ms)` and `AbortSignal.any(signals)` on `target.AbortSignal` when the underlying V8 Host provides `AbortController` / `AbortSignal` without newer static helpers.</p>
+</section>
+<section class="symbol-entry" id="s-pollandroutenativewindowevents">
+<div class="symbol-head"><span class="symbol-name">pollAndRouteNativeWindowEvents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: WindowEventRoutingContext) =&gt; { readonly closed: boolean; readonly eventCount: number; }</div>
+</section>
+<section class="symbol-entry" id="s-readvfsassetwithfallback">
+<div class="symbol-head"><span class="symbol-name">readVfsAssetWithFallback</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spi: Pick&lt;NativeHostSpi, &quot;assetExists&quot; | &quot;readAsset&quot;&gt;, relPath: string, prefixes?: readonly string[]) =&gt; Uint8Array | null</div>
+<p>Reads a relative VFS asset trying each configured prefix (`&#39;&#39;`, `&#39;bundle&#39;`, `&#39;assets&#39;`) and, when the requested path starts with `&#39;assets/&#39;` (e.g.</p>
+</section>
+<section class="symbol-entry" id="s-resizergbabitmap">
+<div class="symbol-head"><span class="symbol-name">resizeRgbaBitmap</span><span class="badge">function</span></div>
+<div class="symbol-sig">(src: Uint8Array, sw: number, sh: number, dw: number, dh: number) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-resolveblitzuirastersize">
+<div class="symbol-head"><span class="symbol-name">resolveBlitzUiRasterSize</span><span class="badge">function</span></div>
+<div class="symbol-sig">(viewport: Pick&lt;NativeViewportState, &quot;pixelWidth&quot; | &quot;pixelHeight&quot; | &quot;logicalWidth&quot; | &quot;logicalHeight&quot; | &quot;pixelRatio&quot;&gt;, mobile: boolean, maxMobilePixelRatio?: number) =&gt; { readonly width: number; reado…</div>
+</section>
+<section class="symbol-entry" id="s-resolvesameoriginvfsassetpath">
+<div class="symbol-head"><span class="symbol-name">resolveSameOriginVfsAssetPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(resolvedUrl: string, origin: string) =&gt; string | null</div>
+<p>Extracts a normalized, traversal-free relative VFS path for a same-origin URL (stripping query strings and hash fragments).</p>
+</section>
+<section class="symbol-entry" id="s-rgbaimagedecoder">
+<div class="symbol-head"><span class="symbol-name">RgbaImageDecoder</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RgbaImageDecoder = ( bytes: Uint8Array, ) =&gt; Result&lt;DecodedRgbaImage, Error&gt; | Promise&lt;Result&lt;DecodedRgbaImage, Error&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-routenativebridgeevent">
+<div class="symbol-head"><span class="symbol-name">routeNativeBridgeEvent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ev: NativeBridgeEvent, ctx: BridgeRoutingContext) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-sanitizecssforblitz">
+<div class="symbol-head"><span class="symbol-name">sanitizeCssForBlitz</span><span class="badge">function</span></div>
+<div class="symbol-sig">(css: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-textdecoderlike">
+<div class="symbol-head"><span class="symbol-name">TextDecoderLike</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextDecoderLike { encoding; decode }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>encoding</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>decode</code></td><td>yes</td><td><code>(input?: AllowSharedBufferSource | null) =&gt; string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-windoweventroutingcontext">
+<div class="symbol-head"><span class="symbol-name">WindowEventRoutingContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WindowEventRoutingContext { kernel; blitzUi; overlay?; window; viewport; safeArea; mobile; requestedWidth, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kernel</code></td><td>yes</td><td><code>Pick&lt;NativeRenderKernelLike, &#39;pollWindowEvents&#39; | &#39;getWindowFacts&#39;&gt;</code></td></tr>
+<tr><td><code>blitzUi</code></td><td>yes</td><td><code>Pick&lt;BlitzUi, &#39;input&#39; | &#39;resize&#39; | &#39;setSafeAreaInsets&#39;&gt;</code></td></tr>
+<tr><td><code>overlay</code></td><td>no</td><td><code>Pick&lt;BlitzUiOverlayController, &#39;resize&#39;&gt;</code></td></tr>
+<tr><td><code>window</code></td><td>yes</td><td><code>EventTarget</code></td></tr>
+<tr><td><code>viewport</code></td><td>yes</td><td><code>NativeViewportState</code></td></tr>
+<tr><td><code>safeArea</code></td><td>yes</td><td><code>{ top: number; right: number; bottom: number; left: number }</code></td></tr>
+<tr><td><code>mobile</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>requestedWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>requestedHeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pointerLock</code></td><td>no</td><td><code>ReturnType&lt;typeof createNativeWindowPointerLock&gt; | null</code></td></tr>
+<tr><td><code>syncFullscreen</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>onMainCanvasResize</code></td><td>no</td><td><code>(w: number, h: number) =&gt; void</code></td></tr>
+<tr><td><code>onVisibilityChange</code></td><td>no</td><td><code>(visible: boolean) =&gt; void</code></td></tr>
+<tr><td><code>onMinimizedChange</code></td><td>no</td><td><code>(minimized: boolean) =&gt; void</code></td></tr>
+<tr><td><code>onCloseRequested</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/platform-native--web-compat.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

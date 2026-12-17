@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi-debug/vite — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/rhi-debug--vite.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/rhi-debug--vite.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>rhi-debug/vite</span></nav>
+      <h1>@forgeax/engine/rhi-debug/vite</h1>
+      <p class="summary">共 34 个公开导出（game 层级） — Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi-debug--vite.md">复制 Markdown</button>
+  <a class="pill-btn" href="rhi-debug--vite.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi-debug/vite';</code></pre>
+<h2 id="exports">导出符号 (34)</h2>
+<section class="symbol-entry" id="s-captureprovider">
+<div class="symbol-head"><span class="symbol-name">CaptureProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureProvider { id }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-captureprovidererror">
+<div class="symbol-head"><span class="symbol-name">CaptureProviderError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CaptureProviderError = | { readonly code: &#39;capture-target-unavailable&#39;; readonly providerIds: readonly string[] } | { readonly code: &#39;capture-target-ambiguous&#39;; readonly providerIds: readonly st…</div>
+</section>
+<section class="symbol-entry" id="s-chunk-digest-header">
+<div class="symbol-head"><span class="symbol-name">CHUNK_DIGEST_HEADER</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;x-forgeax-chunk-digest&quot;</div>
+</section>
+<section class="symbol-entry" id="s-createrawtapeprovider">
+<div class="symbol-head"><span class="symbol-name">createRawTapeProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: RawTapeProviderOptions) =&gt; RawTapeProvider</div>
+</section>
+<section class="symbol-entry" id="s-createreplayproxycontroller">
+<div class="symbol-head"><span class="symbol-name">createReplayProxyController</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ReplayProxyControllerOptions) =&gt; ReplayProxyController</div>
+</section>
+<section class="symbol-entry" id="s-dispatchreplayproxyroute">
+<div class="symbol-head"><span class="symbol-name">dispatchReplayProxyRoute</span><span class="badge">function</span></div>
+<div class="symbol-sig">(controller: ReplayProxyController, pathname: string, contentType: string, body: Uint8Array) =&gt; Promise&lt;ReplayProxyHttpResponse&gt;</div>
+</section>
+<section class="symbol-entry" id="s-max-chunk-bytes">
+<div class="symbol-head"><span class="symbol-name">MAX_CHUNK_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Largest accepted chunk body; bounds dev-server memory per request.</p>
+</section>
+<section class="symbol-entry" id="s-raw-tape-route">
+<div class="symbol-head"><span class="symbol-name">RAW_TAPE_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/tape&quot;</div>
+</section>
+<section class="symbol-entry" id="s-rawtapeartifactref">
+<div class="symbol-head"><span class="symbol-name">RawTapeArtifactRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawTapeArtifactRef { kind; digest; path; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;rhi-tape&#39;</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rawtapeprovider">
+<div class="symbol-head"><span class="symbol-name">RawTapeProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawTapeProvider { accept; status; putChunk; commit }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>accept</code></td><td>是</td><td><code>(upload: RawTapeUpload) =&gt; Promise&lt;ProviderResult&lt;RawTapeArtifactRef, ViteProviderErro…</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>(runId: string, size: number) =&gt; Promise&lt; ProviderResult&lt; { readonly size: number; readonly …</code></td></tr>
+<tr><td><code>putChunk</code></td><td>是</td><td><code>(upload: TapeChunkUpload) =&gt; Promise&lt;ProviderResult&lt;TapeChunk, ViteProviderError&gt;&gt;</code></td></tr>
+<tr><td><code>commit</code></td><td>是</td><td><code>(commit: TapeCommit) =&gt; Promise&lt;ProviderResult&lt;RawTapeArtifactRef, ViteProviderErro…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rawtapeprovideroptions">
+<div class="symbol-head"><span class="symbol-name">RawTapeProviderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawTapeProviderOptions { rootDir; writeFile? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rootDir</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>writeFile</code></td><td>否</td><td><code>(path: string, bytes: Uint8Array) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rawtapeupload">
+<div class="symbol-head"><span class="symbol-name">RawTapeUpload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawTapeUpload { runId; contentType; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>contentType</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replay-close-route">
+<div class="symbol-head"><span class="symbol-name">REPLAY_CLOSE_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/replay/close&quot;</div>
+</section>
+<section class="symbol-entry" id="s-replay-inspect-work-route">
+<div class="symbol-head"><span class="symbol-name">REPLAY_INSPECT_WORK_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/replay/inspect-work&quot;</div>
+</section>
+<section class="symbol-entry" id="s-replay-open-route">
+<div class="symbol-head"><span class="symbol-name">REPLAY_OPEN_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/replay/open&quot;</div>
+</section>
+<section class="symbol-entry" id="s-replay-proxy-prefix">
+<div class="symbol-head"><span class="symbol-name">REPLAY_PROXY_PREFIX</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/replay&quot;</div>
+</section>
+<section class="symbol-entry" id="s-replay-read-resource-route">
+<div class="symbol-head"><span class="symbol-name">REPLAY_READ_RESOURCE_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/replay/read-resource&quot;</div>
+</section>
+<section class="symbol-entry" id="s-replayproxycontroller">
+<div class="symbol-head"><span class="symbol-name">ReplayProxyController</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayProxyController { open; inspectWork; readResource; close; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>open</code></td><td>是</td><td><code>(contentType: string, bytes: Uint8Array) =&gt; Promise&lt;ReplayProxyHttpResponse&gt;</code></td></tr>
+<tr><td><code>inspectWork</code></td><td>是</td><td><code>(payload: unknown) =&gt; Promise&lt;ReplayProxyHttpResponse&gt;</code></td></tr>
+<tr><td><code>readResource</code></td><td>是</td><td><code>(payload: unknown) =&gt; Promise&lt;ReplayProxyHttpResponse&gt;</code></td></tr>
+<tr><td><code>close</code></td><td>是</td><td><code>(payload: unknown) =&gt; Promise&lt;ReplayProxyHttpResponse&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayproxycontrolleroptions">
+<div class="symbol-head"><span class="symbol-name">ReplayProxyControllerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayProxyControllerOptions { rootDir?; openSession? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rootDir</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>openSession</code></td><td>否</td><td><code>ReplayProxySessionOpener</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayproxyhttpresponse">
+<div class="symbol-head"><span class="symbol-name">ReplayProxyHttpResponse</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayProxyHttpResponse { status; body }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>body</code></td><td>是</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayproxyprovider">
+<div class="symbol-head"><span class="symbol-name">ReplayProxyProvider</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplayProxyProvider = &#39;wgpu-native&#39; | &#39;dawn&#39;</div>
+</section>
+<section class="symbol-entry" id="s-replayproxysessionhandle">
+<div class="symbol-head"><span class="symbol-name">ReplayProxySessionHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayProxySessionHandle { provider; session; dispose? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>provider</code></td><td>是</td><td><code>ReplayProxyProvider</code></td></tr>
+<tr><td><code>session</code></td><td>是</td><td><code>Pick&lt;ReplaySession, &#39;inspectWork&#39; | &#39;readResource&#39; | &#39;dispose&#39;&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>否</td><td><code>() =&gt; Promise&lt;unknown&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replayproxysessionopener">
+<div class="symbol-head"><span class="symbol-name">ReplayProxySessionOpener</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplayProxySessionOpener = ( tape: Tape, bytes?: Uint8Array, ) =&gt; Promise&lt;Result&lt;ReplayProxySessionHandle, RhiDebugError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rhidebugpluginoptions">
+<div class="symbol-head"><span class="symbol-name">RhiDebugPluginOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiDebugPluginOptions { rootDir?; replayProxy? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rootDir</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>replayProxy</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhitape-mime">
+<div class="symbol-head"><span class="symbol-name">RHITAPE_MIME</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;application/x-forgeax-rhitape&quot;</div>
+</section>
+<section class="symbol-entry" id="s-selectcaptureprovider">
+<div class="symbol-head"><span class="symbol-name">selectCaptureProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(providers: readonly CaptureProvider[]) =&gt; ProviderResult&lt;CaptureProvider, CaptureProviderError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-serializereplaybytes">
+<div class="symbol-head"><span class="symbol-name">serializeReplayBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Recursively serialize any `Uint8Array` payload as a base64 string for JSON transport.</p>
+</section>
+<section class="symbol-entry" id="s-tape-chunks-route">
+<div class="symbol-head"><span class="symbol-name">TAPE_CHUNKS_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/tape/chunks&quot;</div>
+<p>GET: held chunks for `runId`+`size`; PUT: one chunk at `offset` with its digest header.</p>
+</section>
+<section class="symbol-entry" id="s-tape-commit-route">
+<div class="symbol-head"><span class="symbol-name">TAPE_COMMIT_ROUTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;/__forgeax-debug/tape/commit&quot;</div>
+<p>POST `{ size, chunks }`: verify coverage, validate the container, publish atomically.</p>
+</section>
+<section class="symbol-entry" id="s-tapechunk">
+<div class="symbol-head"><span class="symbol-name">TapeChunk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeChunk { offset; length; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>length</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapechunkupload">
+<div class="symbol-head"><span class="symbol-name">TapeChunkUpload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeChunkUpload { runId; size; offset; digest; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tapecommit">
+<div class="symbol-head"><span class="symbol-name">TapeCommit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TapeCommit { runId; size; chunks }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>chunks</code></td><td>是</td><td><code>readonly TapeChunk[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vitepluginrhidebug">
+<div class="symbol-head"><span class="symbol-name">vitePluginRhiDebug</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: RhiDebugPluginOptions) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-viteprovidererror">
+<div class="symbol-head"><span class="symbol-name">ViteProviderError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ViteProviderError = | CaptureProviderError | { readonly code: | &#39;capture-run-id-invalid&#39; | &#39;capture-mime-invalid&#39; | &#39;capture-tape-invalid&#39; | &#39;capture-upload-incomplete&#39; | &#39;capture-chunk-invalid&#39;…</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/rhi-debug--vite.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

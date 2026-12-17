@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-modeling — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-modeling.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-modeling.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-modeling</span></nav>
+      <h1>forgeax-engine-modeling</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-modeling.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-modeling.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeaX <code>.pack.ts</code> 构建中的可编辑网格建模：选择器、带标签操作、曲线、曲面、rig、UV、烘焙、MeshAsset 导出及 forgeax model 工具。用于在代码中创建、修改或检查游戏网格。</p>
+<p><code>@forgeax/engine/modeling</code> 是纯 TypeScript 的确定性、可编辑 n-gon 网格内核。<code>.pack.ts</code> 构建以普通函数调用它，将 <code>{ &#39;mesh/&lt;key&gt;&#39;: MeshAsset }</code> 返回给已有 Pack、Catalog 和 Renderer 所属模块；rig 还会返回场景和 clip。</p>
+<p>它不是编辑器，没有可点击视口，只通过 <code>forgeax model render</code> 查看成果；不是 CAD B-rep 内核，曲线和曲面会细分为网格；也不是运行时编译器，玩家加载的是导出网格。</p>
+<p>契约唯一权威为 `<code>packages/modeling/README.md</code><code>，包含数据模型、选择、会话契约和参考映射。下述每项考虑都链接一个 </code>reference/*.md<code>；按任务需要打开。示例按由小到大排列，并说明各自教学目标：</code><code>examples/README.md</code>`。</p>
+<p>专业经验，包括观察内容、取舍、阈值及错误码恢复，位于 `<code>knowledge/</code>`。按任务选择主题：</p>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>主题</th></tr></thead><tbody><tr><td>选择方案、根据图纸搭建体块</td><td><code>design-methodology</code>、<code>design-drawings</code></td></tr><tr><td>车辆、硬表面主体、面板缝隙</td><td><code>vehicle-design</code></td></tr><tr><td>平滑曲面、patch 网络、曲率质量</td><td><code>surface-quality</code>、<code>nsided-patches</code></td></tr><tr><td>角色、风格化身体、脸部、头发</td><td><code>stylized-character</code></td></tr><tr><td>机构、关节、运动能力</td><td><code>mechanism-design</code></td></tr><tr><td>细节目录、动画展示</td><td><code>detail-catalog</code>、<code>animation-presentation</code></td></tr><tr><td>UV 切线、低模、烘焙</td><td><code>uv-cuts-lowpoly</code>、<code>baking-uv</code></td></tr><tr><td>水密网格、公差</td><td><code>watertight-tolerance</code></td></tr></tbody></table></div>
+<h2 id="section">最小构建</h2>
+<pre><code class="language-ts">import { definePack, definePackageId } from &#39;@forgeax/engine/pack/source&#39;;
+import { model, sel } from &#39;@forgeax/engine/modeling&#39;;
+
+export default definePack({
+  schemaVersion: &#39;2.0.0&#39;,
+  packageId: definePackageId(&#39;01900000-0000-7000-8000-00000000a0de&#39;),
+  parameters: [{ name: &#39;depth&#39;, type: &#39;f32&#39;, default: 0.03, minimum: 0.005, maximum: 0.1 }],
+  build: ({ values: p }) =&gt; {
+    const m = model();
+    m.box({ size: [0.42, 0.3, 0.36], tag: &#39;shell&#39; });
+    m.inset(sel.tag(&#39;shell&#39;).and(sel.facing(&#39;+z&#39;, 10)).largest().one(), {
+      thickness: 0.02, region: &#39;merged&#39;, label: &#39;visor&#39;,
+    });
+    m.extrude(sel.createdBy(&#39;visor&#39;, &#39;inner&#39;), { distance: -p.depth, region: &#39;merged&#39;, label: &#39;visor-depth&#39; });
+    m.markSharp(sel.edges.dihedral(&#39;&gt;&#39;, 40));
+    m.uv.project({ mode: &#39;box&#39;, scale: 0.5 });
+    m.assign(sel.createdBy(&#39;visor-depth&#39;, &#39;top&#39;), &#39;glow&#39;);
+    return m.finish({ key: &#39;helmet&#39;, normals: { mode: &#39;weighted&#39; } });
+  },
+});</code></pre>
+<p>查看成果：<code>forgeax model render --source &lt;file&gt;.pack.ts --json</code>，再打开其列出的 PNG。准确参数使用 <code>forgeax help model &lt;command&gt;</code>，参见<code>工具</code>。</p>
+<h2 id="section-2">不变量</h2>
+<ul><li><strong>Y 向上，+Z 向前</strong>；单位米，角度度。<code>facing(&#39;+y&#39;)</code> 指顶面。</li><li><strong>选择器是表达式</strong>，每次调用都重新求值，不保留面或顶点 ID。空选择失败为 <code>model-selection-empty</code>，绝不表示全部；全部使用 <code>sel.all()</code>。</li><li><strong>身份由你命名：</strong> <code>tag</code> 在派生后保留；操作的 <code>label</code> 写入角色，通过 <code>sel.createdBy(label, role)</code> 读回。无标签操作不添加角色。</li><li><strong>幅值没有默认值，</strong>包括 <code>distance</code>、<code>thickness</code>、尺寸和分段数。</li><li><strong>首次失败会使会话中毒；</strong> <code>finish()</code> 返回该 <code>ModelingError</code>，含 <code>code</code>、<code>hint</code> 及 <code>detail.site = { op, opIndex, label }</code>。修复该调用。失败应改用另一构造时，用 <code>m.try(() =&gt; ...)</code> 回滚一个块。</li><li><strong>拓扑编辑产生的新面没有 UV：</strong> 最后一次编辑后再投影或展开；<code>finish()</code> 要求完整 <code>uv0</code>。</li><li><strong>输出只依赖源码和参数：</strong> 不使用 <code>Date</code>、<code>Math.random</code> 或 <code>fetch</code>，从种子派生变化。</li><li><strong>预算：</strong> Pack build 15 秒，每次 <code>forgeax model</code> 重建 60 秒，运行时重建应接近 100 ms。重型工作转入 cooked <code>MeshJob</code>，参见<code>工具预算</code>。</li></ul>
+<h2 id="section-3">需要考虑的方面</h2>
+<p>每项建模任务会涉及其中一些，没有固定顺序，多数任务可跳过部分内容。</p>
+<p><strong>用途和观察距离。</strong> 谁会看到资产、距离多远、是否运动，决定面数预算、细节级别以及是否需要 rig 或烘焙。游戏距离下的道具需要清晰轮廓和材质分区，而不是支撑线；参见<code>导出性能层级</code>。<code>node packages/modeling/bench/scale-f1.mjs --fixture f1 --out &lt;file&gt;</code> 用大型夹具测量内核规模表现。</p>
+<p><strong>形体来源。</strong> Pack <code>parameters</code> 保存值得调整的尺寸。参考图转为设计图；<code>m.threeView</code> 将 2 至 3 个正交轮廓相交形成体块，<code>extrudeContour</code> 将单轮廓转为棱柱。参见<code>图纸</code>及 <code>body-blockout</code> 示例。</p>
+<p><strong>形状策略。</strong> 按形体选择构造方式，可自由混合：</p>
+<div class="table-wrap"><table><thead><tr><th>形体</th><th>起点</th><th>参考</th></tr></thead><tbody><tr><td>方盒、机械加工、面板结构</td><td>基元、<code>inset</code>、<code>extrude</code>、<code>shell</code>、<code>mirror</code></td><td><code>operations</code></td></tr><tr><td>缺口、孔洞、并集</td><td>闭合操作数上的布尔运算</td><td><code>booleans</code></td></tr><tr><td>管、框架、线缆、弹簧、分枝</td><td><code>sweep</code>、<code>loft</code>、<code>pipeNetwork</code>、<code>array</code></td><td><code>sweep-deform</code></td></tr><tr><td>有机身体、头部、生物</td><td>低模 cage，再 <code>subdivide</code>、折痕、<code>arap</code> 和变形器；低多边形使用 <code>loft</code> 截面和平面法线</td><td><code>sweep-deform</code></td></tr><tr><td>服装、层、发片</td><td><code>shrinkwrap</code>、<code>layer</code>、<code>strands</code>、<code>knife</code></td><td><code>artist-editing</code></td></tr><tr><td>平滑 A 级面板、车身</td><td>NURBS 曲线和曲面、patch 网络</td><td><code>surfaces</code></td></tr><tr><td>团块融合、低模切面、重拓扑</td><td><code>voxel</code>、<code>simplify</code>、<code>remesh</code>；<code>lowpoly({ slivers })</code> 移除狭长面</td><td><code>voxels-remesh</code></td></tr><tr><td>过细而不宜建模的格栅、通风口、薄孔</td><td><code>thinHole</code> / <code>thinHoleCheck</code>，属于烘焙配方，不是几何</td><td><code>uv-bake</code>，示例 <code>thin-vent</code></td></tr><tr><td>现有网格</td><td><code>lift</code></td><td><code>operations</code></td></tr></tbody></table></div>
+<p>对称形体建一半再 <code>mirror</code>。各部件用独立函数构建，再 <code>append</code>；向 session 构建内容的函数就是复用单位，参见<code>跨 Pack 复用</code>。</p>
+<p><strong>细节。</strong> 边缘处理（<code>bevel</code>、圆角、混合、支撑线）、面板线和闭合缝，以及螺栓、铰链、齿轮、销接头等机械配方见 <code>detail</code>。<code>markSharp</code> 将硬法线标记为创作意图，不存在焊接角阈值。</p>
+<p><strong>运动。</strong> 不通过旋转网格面制作动画。将部件绑定到 <code>rig</code>，给关节设置限制并为路径打关键帧；其 <code>finish</code> 导出部件网格、场景和 clip。干涉、净空和运动能力检查由同一所属模块负责，参见 <code>rig</code>，以及 <code>limb-choreography</code>、<code>door-hinge</code>、<code>transforming-limb</code> 示例。</p>
+<p><strong>外观。</strong> 使用 <code>assign(faces, slot)</code> 分配材质槽。相同表面的面共用一个槽，通过 <code>Materials.surface</code> 选择着色模型，用 <code>finish({ key, packageId, materials })</code> 把用到的材质绑定到网格。在相同几何和贴图上切换顺光、逆光，对照专用材质的效果（示例 <code>orchid-station</code>）。材质配方、纹理和文字见 <code>materials</code>。UV 投影、展开、自动图表（<code>uv.unwrap</code> / <code>uv.auto</code> 可显式选择 <code>refine: &#39;slim&#39;</code>）、trim sheet 及高模到低模烘焙见 <code>uv-bake</code>，示例 <code>armor-bake</code>。<code>cage-clip</code> 和 <code>stray-detail</code> 烘焙问题携带聚类结果及修复 <code>hint</code>。分类表面遮罩需显式设置 <code>BakeSlot.materialId</code> 并烘焙 <code>materialId</code>；外观颜色和循环默认调色板不能建立材质身份。</p>
+<p><strong>观察与验证。</strong> 经常渲染并查看；数字不能独自揭示形状错误。<code>forgeax model render</code> 绘制真实 Engine 帧，包括正交图、线框、覆盖层、剖面、X 光、斑马纹和曲率。<code>replay</code> 展示每一步，<code>select</code> 尝试选择器，<code>history</code> 将面映射到源码行，<code>validate</code> 查找拓扑和自交问题；<code>validate({ shells })</code> 在只做过一次并集的实体仍有重叠 shell 时报告 <code>shell-overlap</code>。<code>diff</code> 比较变体，<code>pose</code> / <code>interference</code> 检查 rig。参见<code>工具</code>及<code>验证</code>。<code>m.checkpoint(&#39;name&#39;)</code> 标记可被工具渲染或选择的状态。</p>
+<p><strong>交付。</strong> <code>finish({ key, normals })</code> 导出网格；法线模式、LOD 和 cooked job 见 <code>export</code>。蒙皮 LOD 通过 <code>reduceSkinForLod</code> 减少关节，参见 <code>rig</code>。rig 场景要求 Pack 声明 <code>sceneComponents</code>。<code>model render --materials auto</code> 将 Pack 的 <code>material/&lt;slot&gt;</code> 输出绑定到同名槽，<code>materialBinding</code> 报告各槽。<code>model render</code> 还返回 <code>renderer { backend, adapter, software }</code>；Lavapipe 或 SwiftShader 上 <code>software</code> 为 true，这类渲染得到的纯像素结论需注明。烘焙和完整场景通过游戏工程中的 <code>forgeax project preview</code> 查看，参见 <code>forgeax-engine-cli</code>。</p>
+<p>输出网格、材质和处理后纹理的离线配方可使用 <code>AssetsJob</code> 和 <code>assetsJobSources</code>；通过 <code>createMeshJobCooker</code> 注册，并将其 <code>cache</code> 转给 <code>bakeMaps</code>。配方保留在 Pack 静态导入闭包中；同一 job 通过已有 Pack 生产器提供声明的输出，不另建工程自有缓存或烘焙默认值。</p>
+<h2 id="section-4">失败模式</h2>
+<div class="table-wrap"><table><thead><tr><th>症状</th><th>常见原因</th></tr></thead><tbody><tr><td><code>+z</code> 上 <code>model-selection-empty</code></td><td>习惯使用 Z-up；hint 指明可匹配的轴</td></tr><tr><td>按索引选取的面在编辑后失效</td><td>改用 tag 或 label/role 选择</td></tr><tr><td><code>finish</code> 在 <code>uv0</code> 失败</td><td>UV 调用后又编辑拓扑；最后再投影或展开</td></tr><tr><td>inset、shell、bevel 出现 <code>model-degenerate</code></td><td>幅值超过面或壁允许范围，读取 <code>expected</code></td></tr><tr><td><code>model-work-budget</code></td><td>面过多或 build 工作太重；减少负载或 cook 为 <code>MeshJob</code></td></tr><tr><td>Validate 通过但形状不对</td><td>验证检查拓扑，不检查设计要求；渲染后比较</td></tr><tr><td>面留在较早 rig 部件上</td><td>绑定标签拼错导致未选中；比较 <code>rig.parts()</code></td></tr><tr><td>曲面有切面感或接缝</td><td>缺少 sharp/smooth 意图或分段过少；使用 <code>--overlays &#39;[&quot;sharp&quot;]&#39;</code> 渲染</td></tr><tr><td>Engine 检出中 <code>forgeax: command not found</code></td><td>从 Engine 根目录运行 <code>node packages/engine/dist/bin/forgeax.mjs</code></td></tr><tr><td><code>model-render-backend-unavailable</code></td><td>无 Vulkan 设备；软件驱动见<code>工具 render</code></td></tr><tr><td>渲染颜色与 Pack 材质不同</td><td><code>model render</code> 默认 <code>--materials palette</code>；传入 <code>--materials auto</code>，输出命名为 <code>material/&lt;slot&gt;</code>；rig 需要 <code>finish({ materials })</code>，参见 <code>rig</code></td></tr><tr><td>加载时 <code>pack-parameter-invalid</code></td><td><code>parameters</code> 必须是非空数组；至少声明一个可调尺寸</td></tr><tr><td><code>model-capability-unavailable</code></td><td>超出此版本能力，包括 ABF/ARAP unwrap、原生计算、MCP；使用现有能力构建</td></tr></tbody></table></div>
+<p>封闭失败联合及 <code>detail</code> 结构见 <code>README 会话契约与错误</code>。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-modeling.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/brep — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/modeling--brep.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/modeling--brep.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>modeling/brep</span></nav>
+      <h1>@forgeax/engine/modeling/brep</h1>
+      <p class="summary">共 220 个公开导出（game 层级） — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--brep.md">复制 Markdown</button>
+  <a class="pill-btn" href="modeling--brep.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/brep';</code></pre>
+<h2 id="exports">导出符号 (220)</h2>
+<section class="symbol-entry" id="s-applypattern">
+<div class="symbol-head"><span class="symbol-name">applyPattern</span><span class="badge">function</span></div>
+<div class="symbol-sig">(base: Shape, tools: readonly Shape[], op?: BooleanOp) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Applies each tool copy to `base` in order with `op`; stops at the first copy the boolean refuses.</p>
+</section>
+<section class="symbol-entry" id="s-axisrotation">
+<div class="symbol-head"><span class="symbol-name">axisRotation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(axis: 0 | 1 | 2, angle: number) =&gt; Placement[&quot;rot&quot;]</div>
+<p>Rotation about a coordinate axis by `angle` radians (right-handed).</p>
+</section>
+<section class="symbol-entry" id="s-blendside">
+<div class="symbol-head"><span class="symbol-name">BlendSide</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendSide { surface; reversed; inward }</div>
+<p>One side of an edge: the face&#39;s surface, its orientation, and the unit direction into the face across the edge.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>Surface</code></td></tr>
+<tr><td><code>reversed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>inward</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-booleanop">
+<div class="symbol-head"><span class="symbol-name">BooleanOp</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BooleanOp = &#39;union&#39; | &#39;difference&#39; | &#39;intersect&#39;</div>
+<p>Solid boolean operation between two exact B-rep shapes.</p>
+</section>
+<section class="symbol-entry" id="s-booleansolids">
+<div class="symbol-head"><span class="symbol-name">booleanSolids</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Shape, b: Shape, op: BooleanOp) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Exact solid boolean (`union`, `difference`, `intersect`) delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-box">
+<div class="symbol-head"><span class="symbol-name">box</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BoxOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-boxoptions">
+<div class="symbol-head"><span class="symbol-name">BoxOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BoxOptions { size }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-branchpcurve">
+<div class="symbol-head"><span class="symbol-name">BranchPCurve</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BranchPCurve = PCurve | { readonly kind: &#39;lifted&#39;; readonly at: (t: number) =&gt; P2 }</div>
+<p>A trim on one surface: a closed-form `PCurve`, or the lifted closure when the pair has none.</p>
+</section>
+<section class="symbol-entry" id="s-branchpcurvepoint">
+<div class="symbol-head"><span class="symbol-name">branchPCurvePoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(p: BranchPCurve, t: number) =&gt; P2</div>
+</section>
+<section class="symbol-entry" id="s-branchspan">
+<div class="symbol-head"><span class="symbol-name">BranchSpan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BranchSpan { t0; t1; shiftA; shiftB }</div>
+<p>A piece of a branch inside one sheet of both surfaces; `shiftA`/`shiftB` move its pcurve there.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>t0</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>shiftA</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>shiftB</code></td><td>是</td><td><code>P2</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-branchspans">
+<div class="symbol-head"><span class="symbol-name">BranchSpans</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BranchSpans { cuts; spans }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>cuts</code></td><td>是</td><td><code>readonly SpanCut[]</code></td></tr>
+<tr><td><code>spans</code></td><td>是</td><td><code>readonly BranchSpan[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-brep-hints">
+<div class="symbol-head"><span class="symbol-name">BREP_HINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;BrepDetailCode, string&gt;&gt;</div>
+<p>The next step for each B-rep reason; it replaces the generic outer-code hint in `brepError`.</p>
+</section>
+<section class="symbol-entry" id="s-brep-json-format">
+<div class="symbol-head"><span class="symbol-name">BREP_JSON_FORMAT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax-brep&quot;</div>
+<p>Document tag; a reader refuses any other `format` and any `version` it does not know.</p>
+</section>
+<section class="symbol-entry" id="s-brep-json-version">
+<div class="symbol-head"><span class="symbol-name">BREP_JSON_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-brep-limits">
+<div class="symbol-head"><span class="symbol-name">BREP_LIMITS</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly faces: 4096; readonly edges: 4096; }</div>
+<p>Largest Shape a session keeps (chosen, not measured; revisit with B-E0f evidence).</p>
+</section>
+<section class="symbol-entry" id="s-brepdetailcode">
+<div class="symbol-head"><span class="symbol-name">BrepDetailCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrepDetailCode = | &#39;brep-bad-argument&#39; | &#39;brep-pcurve-unsupported&#39; | &#39;brep-tol-exceeded&#39; | &#39;brep-index-range&#39; | &#39;brep-loop-open&#39; | &#39;brep-edge-use&#39; | &#39;brep-pcurve-mismatch&#39; | &#39;brep-vertex-mismatc…</div>
+<p>The closed list of reasons an exact-stage operation reports; carried in `ModelingError.detail.brep`.</p>
+</section>
+<section class="symbol-entry" id="s-breperror">
+<div class="symbol-head"><span class="symbol-name">brepError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(brep: BrepDetailCode, expected: string, ids?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; ModelingError</div>
+</section>
+<section class="symbol-entry" id="s-brepfail">
+<div class="symbol-head"><span class="symbol-name">brepFail</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T = never&gt;(brep: BrepDetailCode, expected: string, ids?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; Result&lt;T, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-brepissue">
+<div class="symbol-head"><span class="symbol-name">BrepIssue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrepIssue { code; message; ids }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>BrepDetailCode</code></td></tr>
+<tr><td><code>message</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>ids</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildoptions">
+<div class="symbol-head"><span class="symbol-name">BuildOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildOptions { frame?; label?; role? }</div>
+<p>Placement, naming and tolerance shared by every builder.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>frame</code></td><td>否</td><td><code>Frame</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-camera">
+<div class="symbol-head"><span class="symbol-name">Camera</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Camera = | { readonly kind: &#39;orthographic&#39;; readonly direction: P3 } | { readonly kind: &#39;perspective&#39;; readonly eye: P3 }</div>
+<p>An orthographic view along `direction` (from the viewer into the scene) or a perspective eye.</p>
+</section>
+<section class="symbol-entry" id="s-chamferbetween">
+<div class="symbol-head"><span class="symbol-name">chamferBetween</span><span class="badge">function</span></div>
+<div class="symbol-sig">(edge: Curve, t: number, a: BlendSide, b: BlendSide, d: number, tol: number) =&gt; Result&lt;EdgeBlend, ModelingError&gt;</div>
+<p>The equal-distance chamfer of an edge between faces `a` and `b`: the ruled face through the two setback curves at distance `d` from the edge (chord distance on a curved section).</p>
+</section>
+<section class="symbol-entry" id="s-chamferedgegeometry">
+<div class="symbol-head"><span class="symbol-name">chamferEdgeGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, e: number, d: number) =&gt; Result&lt;EdgeBlend, ModelingError&gt;</div>
+<p>`chamferBetween` for edge `e` of a shape.</p>
+</section>
+<section class="symbol-entry" id="s-circularpattern">
+<div class="symbol-head"><span class="symbol-name">circularPattern</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tool: Shape, options: CircularPatternOptions) =&gt; Result&lt;Shape[], ModelingError&gt;</div>
+<p>`count` copies of `tool` turned about `axis`; copy 0 is `tool` itself.</p>
+</section>
+<section class="symbol-entry" id="s-circularpatternoptions">
+<div class="symbol-head"><span class="symbol-name">CircularPatternOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CircularPatternOptions { axis; count; sweep? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>axis</code></td><td>是</td><td><code>PatternLine</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sweep</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-classifyonface">
+<div class="symbol-head"><span class="symbol-name">classifyOnFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(trim: FaceTrim, p: P3, uv?: P2) =&gt; TrimClass</div>
+<p>Class of a 3D point on (or within tolerance of) the face&#39;s surface.</p>
+</section>
+<section class="symbol-entry" id="s-clearance">
+<div class="symbol-head"><span class="symbol-name">Clearance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Clearance { kind; gap; errorBound; pointA; pointB; footA; footB; depth, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>ClearanceKind</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>errorBound</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pointA</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>pointB</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>footA</code></td><td>是</td><td><code>Foot</code></td></tr>
+<tr><td><code>footB</code></td><td>是</td><td><code>Foot</code></td></tr>
+<tr><td><code>depth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>deepest</code></td><td>是</td><td><code>{ readonly point: P3; readonly of: &#39;a&#39; | &#39;b&#39; } | undefined</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clearancebetween">
+<div class="symbol-head"><span class="symbol-name">clearanceBetween</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Shape, b: Shape, options?: ClearanceOptions) =&gt; Result&lt;Clearance, ModelingError&gt;</div>
+<p>Minimum distance between two closed solids with witness points, and whether they are clear, touching, interfering or nested, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-clearancekind">
+<div class="symbol-head"><span class="symbol-name">ClearanceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClearanceKind = &#39;clear&#39; | &#39;touching&#39; | &#39;interfering&#39; | &#39;contained&#39;</div>
+<p>`clear`: the solids are apart by `gap &gt; touch`.</p>
+</section>
+<section class="symbol-entry" id="s-clearanceoptions">
+<div class="symbol-head"><span class="symbol-name">ClearanceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClearanceOptions { sampleDepth? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sampleDepth</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closest">
+<div class="symbol-head"><span class="symbol-name">Closest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Closest { distance; errorBound; point; foot; work }</div>
+<p>The nearest point of a face, an edge or a shape to a probe point.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>errorBound</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>foot</code></td><td>是</td><td><code>Foot</code></td></tr>
+<tr><td><code>work</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closestonedge">
+<div class="symbol-head"><span class="symbol-name">closestOnEdge</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, edge: number, p: P3, _options?: SearchOptions) =&gt; Result&lt;Closest, ModelingError&gt;</div>
+<p>Closest point of one edge to `p`.</p>
+</section>
+<section class="symbol-entry" id="s-closestonface">
+<div class="symbol-head"><span class="symbol-name">closestOnFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, face: number, p: P3, _options?: SearchOptions) =&gt; Result&lt;Closest, ModelingError&gt;</div>
+<p>Closest point of one face (its trimmed interior and its boundary edges) to `p`.</p>
+</section>
+<section class="symbol-entry" id="s-closestonshape">
+<div class="symbol-head"><span class="symbol-name">closestOnShape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, p: P3, options?: SearchOptions) =&gt; Result&lt;Closest, ModelingError&gt;</div>
+<p>Closest point of the whole shape (surface, not solid) to `p`.</p>
+</section>
+<section class="symbol-entry" id="s-coedge">
+<div class="symbol-head"><span class="symbol-name">Coedge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Coedge { edge; reversed; pcurve }</div>
+<p>One use of an edge by a face; `reversed` traverses the edge from `t1` to `t0`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>edge</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reversed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pcurve</code></td><td>是</td><td><code>PCurve</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-collidercandidate">
+<div class="symbol-head"><span class="symbol-name">ColliderCandidate</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ColliderCandidate = | { readonly kind: &#39;box&#39;; readonly center: P3; readonly half: P3; readonly volumeRatio: number; readonly maxDeviation: number; } | { readonly kind: &#39;sphere&#39;; readonly center:…</div>
+<p>`maxDeviation` is measured over the tessellated surface samples only.</p>
+</section>
+<section class="symbol-entry" id="s-colliderfit">
+<div class="symbol-head"><span class="symbol-name">colliderFit</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: ColliderFitOptions) =&gt; Result&lt;ColliderFitReport, ModelingError&gt;</div>
+<p>Fit box, sphere, capsule, and convex-hull collider candidates to a B-rep shape, delegated to Rust/WASM.</p>
+</section>
+<section class="symbol-entry" id="s-colliderfitoptions">
+<div class="symbol-head"><span class="symbol-name">ColliderFitOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColliderFitOptions { angle?; chord? }</div>
+<p>Data-only fit of a B-rep shape by simple collider primitives.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>chord</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-colliderfitreport">
+<div class="symbol-head"><span class="symbol-name">ColliderFitReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColliderFitReport { shapeVolume; sampleCount; candidates }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>shapeVolume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>candidates</code></td><td>是</td><td><code>readonly ColliderCandidate[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cone">
+<div class="symbol-head"><span class="symbol-name">cone</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ConeOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-coneoptions">
+<div class="symbol-head"><span class="symbol-name">ConeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ConeOptions { radius; height }</div>
+<p>Base circle at `-height / 2`, apex at `+height / 2`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-constraintinspection">
+<div class="symbol-head"><span class="symbol-name">ConstraintInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ConstraintInspection { constraints; byKind; byOrigin; trimmedFaces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>constraints</code></td><td>是</td><td><code>readonly FeatureConstraint[]</code></td></tr>
+<tr><td><code>byKind</code></td><td>是</td><td><code>Readonly&lt;Record&lt;ConstraintKind, number&gt;&gt;</code></td></tr>
+<tr><td><code>byOrigin</code></td><td>是</td><td><code>Readonly&lt;Record&lt;ConstraintOrigin, number&gt;&gt;</code></td></tr>
+<tr><td><code>trimmedFaces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-constraintkind">
+<div class="symbol-head"><span class="symbol-name">ConstraintKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ConstraintKind = &#39;align-tangent&#39; | &#39;even-count&#39; | &#39;continue-across&#39;</div>
+<p>What a quad layout must honour along a B-rep curve.</p>
+</section>
+<section class="symbol-entry" id="s-constraintorigin">
+<div class="symbol-head"><span class="symbol-name">ConstraintOrigin</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ConstraintOrigin = &#39;trim-loop&#39; | &#39;sharp-edge&#39; | &#39;g1-chain&#39;</div>
+<p>Which B-rep fact produced the constraint; informational, for inspection and tests.</p>
+</section>
+<section class="symbol-entry" id="s-constraintsofface">
+<div class="symbol-head"><span class="symbol-name">constraintsOfFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(set: FeatureConstraintSet, face: number) =&gt; FeatureConstraint[]</div>
+</section>
+<section class="symbol-entry" id="s-contact">
+<div class="symbol-head"><span class="symbol-name">Contact</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Contact = | { readonly kind: &#39;separate&#39; } | { readonly kind: &#39;contact&#39;; readonly gap: number } | { readonly kind: &#39;containment&#39;; readonly inner: &#39;a&#39; | &#39;b&#39;; readonly clearance: number }</div>
+</section>
+<section class="symbol-entry" id="s-continuity">
+<div class="symbol-head"><span class="symbol-name">Continuity</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Continuity = &#39;open&#39; | &#39;G0&#39; | &#39;G1&#39; | &#39;G2&#39;</div>
+<p>How well two faces join along an edge, worst to best: `open` the two faces do not meet; `G0` they meet in a crease; `G1` the normals agree; `G2` the normals and the normal curvature across the edge ag</p>
+</section>
+<section class="symbol-entry" id="s-continuityoptions">
+<div class="symbol-head"><span class="symbol-name">ContinuityOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ContinuityOptions { gapTol?; angleTol?; curvatureTol?; samples? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>gapTol</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>angleTol</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureTol</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-continuityreport">
+<div class="symbol-head"><span class="symbol-name">ContinuityReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ContinuityReport { edges; skipped; counts }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly EdgeContinuity[]</code></td></tr>
+<tr><td><code>skipped</code></td><td>是</td><td><code>readonly ContinuitySkip[]</code></td></tr>
+<tr><td><code>counts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;Continuity, number&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-continuitysample">
+<div class="symbol-head"><span class="symbol-name">ContinuitySample</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ContinuitySample { t; point; gap; angle; curvature; grade }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>t</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>curvature</code></td><td>是</td><td><code>readonly [number, number] | undefined</code></td></tr>
+<tr><td><code>grade</code></td><td>是</td><td><code>Continuity</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-continuityskip">
+<div class="symbol-head"><span class="symbol-name">ContinuitySkip</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ContinuitySkip { edge; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>edge</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>&#39;boundary&#39; | &#39;non-manifold&#39; | &#39;degenerate&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-curve">
+<div class="symbol-head"><span class="symbol-name">Curve</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Curve = | { readonly kind: &#39;line&#39;; readonly o: P3; readonly d: P3 } | { readonly kind: &#39;circle&#39;; readonly frame: Frame; readonly radius: number } | { readonly kind: &#39;ellipse&#39;; readonly frame: Fr…</div>
+<p>3D curves: `line` `o + t d` (|d| = 1), `circle` `o + r(cos t x + sin t y)`, `ellipse` `o + a cos t x + b sin t y`.</p>
+</section>
+<section class="symbol-entry" id="s-curvepoint">
+<div class="symbol-head"><span class="symbol-name">curvePoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(c: Curve, t: number) =&gt; P3</div>
+</section>
+<section class="symbol-entry" id="s-curvetangent">
+<div class="symbol-head"><span class="symbol-name">curveTangent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(c: Curve, t: number) =&gt; P3</div>
+<p>Derivative with respect to the curve parameter.</p>
+</section>
+<section class="symbol-entry" id="s-cutbranch">
+<div class="symbol-head"><span class="symbol-name">cutBranch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Surface, b: Surface, branch: IntersectionBranch, tol: number, samples?: number) =&gt; BranchSpans</div>
+<p>Cut `branch` (an intersection of `a` and `b`) at every seam crossing, pole and apex of either surface.</p>
+</section>
+<section class="symbol-entry" id="s-cylinder">
+<div class="symbol-head"><span class="symbol-name">cylinder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CylinderOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cylinderoptions">
+<div class="symbol-head"><span class="symbol-name">CylinderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CylinderOptions { radius; height }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-deepfreeze">
+<div class="symbol-head"><span class="symbol-name">deepFreeze</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; T</div>
+</section>
+<section class="symbol-entry" id="s-defect">
+<div class="symbol-head"><span class="symbol-name">Defect</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Defect = | { readonly kind: &#39;duplicate-vertex&#39;; readonly vertices: readonly [number, number]; readonly distance: number; } | { readonly kind: &#39;vertex-gap&#39;; readonly vertex: number; readonly edge…</div>
+</section>
+<section class="symbol-entry" id="s-defectkind">
+<div class="symbol-head"><span class="symbol-name">DefectKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DefectKind = Defect[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-deletefaces">
+<div class="symbol-head"><span class="symbol-name">deleteFaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, faces: readonly number[]) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Remove faces from their shells; the result is an open shell wherever a deleted face had a neighbor.</p>
+</section>
+<section class="symbol-entry" id="s-derivefeatureconstraints">
+<div class="symbol-head"><span class="symbol-name">deriveFeatureConstraints</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape) =&gt; Result&lt;FeatureConstraintSet, ModelingError&gt;</div>
+<p>Derives the constraints from topology and surface kinds only (exact continuity grades from `measureContinuity`, never a tessellation).</p>
+</section>
+<section class="symbol-entry" id="s-deserializeshape">
+<div class="symbol-head"><span class="symbol-name">deserializeShape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(text: string) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Parse text from {@link serializeShape}.</p>
+</section>
+<section class="symbol-entry" id="s-draftedprism">
+<div class="symbol-head"><span class="symbol-name">draftedPrism</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DraftedPrismOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A convex prism whose side faces are tilted inward by a draft angle.</p>
+</section>
+<section class="symbol-entry" id="s-draftedprismoptions">
+<div class="symbol-head"><span class="symbol-name">DraftedPrismOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DraftedPrismOptions { profile; height; angle; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edge">
+<div class="symbol-head"><span class="symbol-name">Edge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Edge { curve; t0; t1; v0; v1; tol }</div>
+<p>`curve = -1` is a degenerate edge (a pole or apex): `v0 = v1` and exactly one coedge uses it.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>curve</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t0</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v0</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tol</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgeblend">
+<div class="symbol-head"><span class="symbol-name">EdgeBlend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeBlend { family; convex; surface; reversed; spine?; contactA; contactB; section, … (+3) }</div>
+<p>Closed-form blend geometry of one edge: the blend surface with its orientation, the spine (the ball-center path, or the corner for a chamfer) and the two contact curves, all parameterized by the edge </p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>family</code></td><td>是</td><td><code>Section[&#39;family&#39;]</code></td></tr>
+<tr><td><code>convex</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>surface</code></td><td>是</td><td><code>Surface</code></td></tr>
+<tr><td><code>reversed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>spine</code></td><td>否</td><td><code>Curve</code></td></tr>
+<tr><td><code>contactA</code></td><td>是</td><td><code>Curve</code></td></tr>
+<tr><td><code>contactB</code></td><td>是</td><td><code>Curve</code></td></tr>
+<tr><td><code>section</code></td><td>是</td><td><code>Section</code></td></tr>
+<tr><td><code>center</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>a</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>P2</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgecontinuity">
+<div class="symbol-head"><span class="symbol-name">EdgeContinuity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeContinuity { edge; faces; seam; grade; gap; angle; curvatureJump; unevaluated, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>edge</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>seam</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>grade</code></td><td>是</td><td><code>Continuity</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureJump</code></td><td>是</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>unevaluated</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>readonly ContinuitySample[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-editresult">
+<div class="symbol-head"><span class="symbol-name">EditResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EditResult { shape; provenance }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>shape</code></td><td>是</td><td><code>Shape</code></td></tr>
+<tr><td><code>provenance</code></td><td>是</td><td><code>Provenance</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extrude">
+<div class="symbol-head"><span class="symbol-name">extrude</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ExtrudeOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-extrudeoptions">
+<div class="symbol-head"><span class="symbol-name">ExtrudeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtrudeOptions { profile; holes?; depth }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>holes</code></td><td>否</td><td><code>readonly (readonly P2[])[]</code></td></tr>
+<tr><td><code>depth</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-face">
+<div class="symbol-head"><span class="symbol-name">Face</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Face { surface; loops; reversed; label; role }</div>
+<p>`reversed` flips the outward normal relative to `dp/du x dp/dv`; loops keep their (u, v) orientation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>loops</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>reversed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>label</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-facecurve">
+<div class="symbol-head"><span class="symbol-name">FaceCurve</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FaceCurve { face; uv; points; closed }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uv</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly P3[]</code></td></tr>
+<tr><td><code>closed</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-facemeasure">
+<div class="symbol-head"><span class="symbol-name">FaceMeasure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FaceMeasure { area; volume }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>area</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-facequery">
+<div class="symbol-head"><span class="symbol-name">FaceQuery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FaceQuery { label?; labelPrefix?; role?; surface?; normal?; near? }</div>
+<p>Every given key must match; an absent key matches all faces.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>labelPrefix</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>surface</code></td><td>否</td><td><code>SurfaceKind</code></td></tr>
+<tr><td><code>normal</code></td><td>否</td><td><code>{ readonly dir: P3; readonly angle?: number }</code></td></tr>
+<tr><td><code>near</code></td><td>否</td><td><code>{ readonly point: P3; readonly radius: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-facereference">
+<div class="symbol-head"><span class="symbol-name">faceReference</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, f: number) =&gt; { point: P3; normal: P3; }</div>
+<p>A face&#39;s reference point and outward normal; selectors and tests use the same evaluation.</p>
+</section>
+<section class="symbol-entry" id="s-facetrim">
+<div class="symbol-head"><span class="symbol-name">faceTrim</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, f: number, band?: number) =&gt; FaceTrim</div>
+<p>The trim descriptor of face `f` of `shape`; `band` defaults to the shape tolerance.</p>
+</section>
+<section class="symbol-entry" id="s-facetrim">
+<div class="symbol-head"><span class="symbol-name">FaceTrim</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FaceTrim { shape; face; surface; periods; band }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>shape</code></td><td>是</td><td><code>Shape</code></td></tr>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>surface</code></td><td>是</td><td><code>Surface</code></td></tr>
+<tr><td><code>periods</code></td><td>是</td><td><code>TrimPeriods</code></td></tr>
+<tr><td><code>band</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-featureconstraint">
+<div class="symbol-head"><span class="symbol-name">FeatureConstraint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FeatureConstraint { id; kind; origin; edges; faces; loop?; hard }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>ConstraintKind</code></td></tr>
+<tr><td><code>origin</code></td><td>是</td><td><code>ConstraintOrigin</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>loop</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>hard</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-featureconstraintset">
+<div class="symbol-head"><span class="symbol-name">FeatureConstraintSet</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FeatureConstraintSet { constraints; trimmedFaces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>constraints</code></td><td>是</td><td><code>readonly FeatureConstraint[]</code></td></tr>
+<tr><td><code>trimmedFaces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filletbetween">
+<div class="symbol-head"><span class="symbol-name">filletBetween</span><span class="badge">function</span></div>
+<div class="symbol-sig">(edge: Curve, t: number, a: BlendSide, b: BlendSide, radius: number, tol: number) =&gt; Result&lt;EdgeBlend, ModelingError&gt;</div>
+<p>The constant-radius rolling-ball fillet of an edge between faces `a` and `b` (sides as seen at edge parameter `t`).</p>
+</section>
+<section class="symbol-entry" id="s-filletbox">
+<div class="symbol-head"><span class="symbol-name">filletBox</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: FilletBoxOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A box whose 12 edges are filleted with one constant radius.</p>
+</section>
+<section class="symbol-entry" id="s-filletboxoptions">
+<div class="symbol-head"><span class="symbol-name">FilletBoxOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FilletBoxOptions { size; radius; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filletcylinder">
+<div class="symbol-head"><span class="symbol-name">filletCylinder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: FilletCylinderOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A cylinder whose top and bottom circular rims are rounded by `fillet`.</p>
+</section>
+<section class="symbol-entry" id="s-filletcylinderoptions">
+<div class="symbol-head"><span class="symbol-name">FilletCylinderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FilletCylinderOptions { radius; height; fillet; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>fillet</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filletedgegeometry">
+<div class="symbol-head"><span class="symbol-name">filletEdgeGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, e: number, radius: number) =&gt; Result&lt;EdgeBlend, ModelingError&gt;</div>
+<p>`filletBetween` for edge `e` of a shape.</p>
+</section>
+<section class="symbol-entry" id="s-filletprism">
+<div class="symbol-head"><span class="symbol-name">filletPrism</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: FilletPrismOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A prism whose selected vertical edges are rounded by per-vertex radii.</p>
+</section>
+<section class="symbol-entry" id="s-filletprismoptions">
+<div class="symbol-head"><span class="symbol-name">FilletPrismOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FilletPrismOptions { profile; height; radii; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>radii</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-finddefects">
+<div class="symbol-head"><span class="symbol-name">findDefects</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: HealOptions) =&gt; Result&lt;readonly Defect[], ModelingError&gt;</div>
+<p>Detect duplicate vertices, vertex/edge gaps, free edges and slivers on `shape`.</p>
+</section>
+<section class="symbol-entry" id="s-foot">
+<div class="symbol-head"><span class="symbol-name">Foot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Foot = | { readonly kind: &#39;face&#39;; readonly id: number; readonly u: number; readonly v: number; readonly point: P3; } | { readonly kind: &#39;edge&#39;; readonly id: number; readonly t: number; readonly …</div>
+<p>Where a query result touches a Shape: a face at (u, v), an edge at parameter t, or a vertex.</p>
+</section>
+<section class="symbol-entry" id="s-frame">
+<div class="symbol-head"><span class="symbol-name">Frame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Frame { o; x; y; z }</div>
+<p>Right-handed orthonormal frame, `y = z x x`; stored so no consumer recomputes it.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>o</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>x</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>y</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>z</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-framedefect">
+<div class="symbol-head"><span class="symbol-name">frameDefect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(f: Frame) =&gt; string | undefined</div>
+<p>Why a frame is not a right-handed orthonormal one, or `undefined`: `non-finite-frame`, `non-unit-axis`, `non-orthogonal-axes` or `left-handed` (`x` cross `y` must point along `z`).</p>
+</section>
+<section class="symbol-entry" id="s-heal">
+<div class="symbol-head"><span class="symbol-name">heal</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: HealOptions) =&gt; Result&lt;HealResult, ModelingError&gt;</div>
+<p>Heal bounded-tolerance defects on `shape` and return the repaired shape, provenance and report.</p>
+</section>
+<section class="symbol-entry" id="s-healoptions">
+<div class="symbol-head"><span class="symbol-name">HealOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HealOptions { tol? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tol</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-healreport">
+<div class="symbol-head"><span class="symbol-name">HealReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HealReport { before; repairs; unrepaired; issuesBefore; issuesAfter; valid; notes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>before</code></td><td>是</td><td><code>readonly Defect[]</code></td></tr>
+<tr><td><code>repairs</code></td><td>是</td><td><code>readonly Repair[]</code></td></tr>
+<tr><td><code>unrepaired</code></td><td>是</td><td><code>readonly Unrepaired[]</code></td></tr>
+<tr><td><code>issuesBefore</code></td><td>是</td><td><code>readonly BrepIssue[]</code></td></tr>
+<tr><td><code>issuesAfter</code></td><td>是</td><td><code>readonly BrepIssue[]</code></td></tr>
+<tr><td><code>valid</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>notes</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-healresult">
+<div class="symbol-head"><span class="symbol-name">HealResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HealResult { report }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>report</code></td><td>是</td><td><code>HealReport</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-holeloops">
+<div class="symbol-head"><span class="symbol-name">holeLoops</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, face: number) =&gt; number[]</div>
+<p>The hole loops of a face as shape loop indices.</p>
+</section>
+<section class="symbol-entry" id="s-housing">
+<div class="symbol-head"><span class="symbol-name">housing</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: HousingOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A rectangular base with one cylindrical boss unioned on and one through-bore cut through it.</p>
+</section>
+<section class="symbol-entry" id="s-housingoptions">
+<div class="symbol-head"><span class="symbol-name">HousingOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HousingOptions { size; bossX; bossRadius; bossHeight; boreRadius; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>bossX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bossRadius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bossHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boreRadius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-identity-placement">
+<div class="symbol-head"><span class="symbol-name">IDENTITY_PLACEMENT</span><span class="badge">const</span></div>
+<div class="symbol-sig">Placement</div>
+<p>The identity placement.</p>
+</section>
+<section class="symbol-entry" id="s-infaceuv">
+<div class="symbol-head"><span class="symbol-name">inFaceUv</span><span class="badge">function</span></div>
+<div class="symbol-sig">(trim: FaceTrim, uv: P2) =&gt; boolean</div>
+<p>Whether (u, v), on the periodic cover, lies inside the face&#39;s loops.</p>
+</section>
+<section class="symbol-entry" id="s-inspectconstraints">
+<div class="symbol-head"><span class="symbol-name">inspectConstraints</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape) =&gt; Result&lt;ConstraintInspection, ModelingError&gt;</div>
+<p>A JSON-safe summary for AI callers: the derived set plus counts per kind and origin.</p>
+</section>
+<section class="symbol-entry" id="s-intersectfaces">
+<div class="symbol-head"><span class="symbol-name">intersectFaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: SsiFace, b: SsiFace, options?: SsiOptions) =&gt; Result&lt;SsiResult, ModelingError&gt;</div>
+<p>Intersect two untrimmed faces (at least one NURBS) by marched SSI with cubic fitting, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-intersectionbranch">
+<div class="symbol-head"><span class="symbol-name">IntersectionBranch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntersectionBranch { curve; t0; t1; closed; onA; onB; receipt }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>curve</code></td><td>是</td><td><code>Curve</code></td></tr>
+<tr><td><code>t0</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>closed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>onA</code></td><td>是</td><td><code>BranchPCurve</code></td></tr>
+<tr><td><code>onB</code></td><td>是</td><td><code>BranchPCurve</code></td></tr>
+<tr><td><code>receipt</code></td><td>是</td><td><code>IntersectionReceipt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-intersectionpartial">
+<div class="symbol-head"><span class="symbol-name">IntersectionPartial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntersectionPartial { code; surfaces; gap; contact?; reason? }</div>
+<p>A pair the analytic route does not trace as branches: never a silent drop.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>IntersectionPartialCode</code></td></tr>
+<tr><td><code>surfaces</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>number | null</code></td></tr>
+<tr><td><code>contact</code></td><td>否</td><td><code>P3</code></td></tr>
+<tr><td><code>reason</code></td><td>否</td><td><code>SsiReason</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-intersectionpartialcode">
+<div class="symbol-head"><span class="symbol-name">IntersectionPartialCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type IntersectionPartialCode = Extract&lt; BrepDetailCode, &#39;brep-ssi-tangent&#39; | &#39;brep-ssi-coincident&#39; | &#39;brep-ssi-unsupported&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-intersectionreceipt">
+<div class="symbol-head"><span class="symbol-name">IntersectionReceipt</span><span class="badge">type</span></div>
+<div class="symbol-sig">type IntersectionReceipt = &#39;closed-form&#39; | { readonly bound: number }</div>
+<p>`closed-form`: a line, circle or ellipse lying on both surfaces by construction, every sample within tolerance.</p>
+</section>
+<section class="symbol-entry" id="s-intersectionwindow">
+<div class="symbol-head"><span class="symbol-name">IntersectionWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntersectionWindow { c; r }</div>
+<p>Bounding ball for unbounded analytic sections (such as plane-plane lines).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>c</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>r</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-intersectoptions">
+<div class="symbol-head"><span class="symbol-name">IntersectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntersectOptions { window?; ids? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>window</code></td><td>否</td><td><code>IntersectionWindow</code></td></tr>
+<tr><td><code>ids</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-intersectsurfaces">
+<div class="symbol-head"><span class="symbol-name">intersectSurfaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Surface, b: Surface, tol: number, options?: IntersectOptions) =&gt; Result&lt;SurfaceIntersection, ModelingError&gt;</div>
+<p>Intersection of two analytic or NURBS surfaces, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-joinedcurve">
+<div class="symbol-head"><span class="symbol-name">JoinedCurve</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface JoinedCurve { points; closed; faces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly P3[]</code></td></tr>
+<tr><td><code>closed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-linearpattern">
+<div class="symbol-head"><span class="symbol-name">linearPattern</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tool: Shape, options: LinearPatternOptions) =&gt; Result&lt;Shape[], ModelingError&gt;</div>
+<p>`count` copies of `tool` in a row; copy 0 is `tool` itself.</p>
+</section>
+<section class="symbol-entry" id="s-linearpatternoptions">
+<div class="symbol-head"><span class="symbol-name">LinearPatternOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LinearPatternOptions { direction; spacing; count }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>direction</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>spacing</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loft">
+<div class="symbol-head"><span class="symbol-name">loft</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: LoftOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Lofts planar polygonal sections (optionally with holes and different vertex counts) into one solid.</p>
+</section>
+<section class="symbol-entry" id="s-loftoptions">
+<div class="symbol-head"><span class="symbol-name">LoftOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LoftOptions { sections; mode?; samples?; label?; role? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sections</code></td><td>是</td><td><code>readonly LoftSection[]</code></td></tr>
+<tr><td><code>mode</code></td><td>否</td><td><code>&#39;ruled&#39; | &#39;smooth&#39;</code></td></tr>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loftsection">
+<div class="symbol-head"><span class="symbol-name">LoftSection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LoftSection { profile; holes?; frame }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>holes</code></td><td>否</td><td><code>readonly (readonly P2[])[]</code></td></tr>
+<tr><td><code>frame</code></td><td>是</td><td><code>Frame</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loop">
+<div class="symbol-head"><span class="symbol-name">Loop</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Loop { coedges; outer }</div>
+<p>Coedges head to tail in (u, v); outer loops run counter-clockwise, holes clockwise.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>coedges</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>outer</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-makeframe">
+<div class="symbol-head"><span class="symbol-name">makeFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(o: P3, z: P3, xHint?: P3) =&gt; Frame</div>
+<p>Right-handed orthonormal frame at `o` with axis `z`; `x` is `xHint` made orthogonal to `z` (a deterministic perpendicular when absent or parallel to `z`).</p>
+</section>
+<section class="symbol-entry" id="s-measure">
+<div class="symbol-head"><span class="symbol-name">measure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape) =&gt; Result&lt;Measure, ModelingError&gt;</div>
+<p>Closed-form area and divergence-theorem volume per face, summed per shell; no tessellation.</p>
+</section>
+<section class="symbol-entry" id="s-measure">
+<div class="symbol-head"><span class="symbol-name">Measure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Measure { area; volume; centroid; faces; shells }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>area</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>centroid</code></td><td>是</td><td><code>P3 | null</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly FaceMeasure[]</code></td></tr>
+<tr><td><code>shells</code></td><td>是</td><td><code>readonly FaceMeasure[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-measurecontinuity">
+<div class="symbol-head"><span class="symbol-name">measureContinuity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: ContinuityOptions) =&gt; Result&lt;ContinuityReport, ModelingError&gt;</div>
+<p>Per edge G0 / G1 / G2 measure straight from the exact surfaces and pcurves, never a tessellation.</p>
+</section>
+<section class="symbol-entry" id="s-measuretrimmedface">
+<div class="symbol-head"><span class="symbol-name">measureTrimmedFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, faceIndex: number) =&gt; TrimmedFaceMeasure</div>
+<p>Green-boundary integrals on the face&#39;s oriented loops, including every hole and degenerate trim.</p>
+</section>
+<section class="symbol-entry" id="s-mergeedges">
+<div class="symbol-head"><span class="symbol-name">mergeEdges</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, edgeA: number, edgeB: number) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Merge two colinear/co-circular edges meeting at a degree-2 vertex into one edge.</p>
+</section>
+<section class="symbol-entry" id="s-mergefaces">
+<div class="symbol-head"><span class="symbol-name">mergeFaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, faceA: number, faceB: number) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Merge two adjacent faces sharing the same carrier surface into one face.</p>
+</section>
+<section class="symbol-entry" id="s-mirrorpair">
+<div class="symbol-head"><span class="symbol-name">mirrorPair</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tool: Shape, line: PatternLine) =&gt; Result&lt;Shape[], ModelingError&gt;</div>
+<p>`tool` and its half turn about `line`.</p>
+</section>
+<section class="symbol-entry" id="s-nurbssegment">
+<div class="symbol-head"><span class="symbol-name">nurbsSegment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(points: readonly P2[], options?: InterpolateOptions) =&gt; Result&lt;ProfileSegment, ModelingError&gt;</div>
+<p>Profile segment through `points` ([radius, z] pairs, the first being the previous profile point and the last the segment end) by interpolation with `interpolate`.</p>
+</section>
+<section class="symbol-entry" id="s-offsetsurface">
+<div class="symbol-head"><span class="symbol-name">offsetSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface, d: number, reversed?: boolean) =&gt; Result&lt;Surface, ModelingError&gt;</div>
+<p>The surface every point of `s` reaches when moved `d` along the oriented outward normal (`reversed` faces flip it).</p>
+</section>
+<section class="symbol-entry" id="s-parambox">
+<div class="symbol-head"><span class="symbol-name">ParamBox</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParamBox = readonly [readonly [number, number], readonly [number, number]]</div>
+<p>`[[u0, u1], [v0, v1]]` in the parameters of one surface.</p>
+</section>
+<section class="symbol-entry" id="s-patternline">
+<div class="symbol-head"><span class="symbol-name">PatternLine</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PatternLine { origin; direction }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>direction</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pcurve">
+<div class="symbol-head"><span class="symbol-name">PCurve</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PCurve = | { readonly kind: &#39;line&#39;; readonly o: P2; readonly d: P2 } | { readonly kind: &#39;circle&#39;; readonly c: P2; readonly r: number; readonly phase: number; readonly dir: 1 | -1; } | { readonly…</div>
+<p>A curve in the (u, v) of one face, parameterized by the parameter of the EDGE it trims (so `surface(pcurve(t)) = curve(t)`): `line` is `o + t d`, `circle` is `c + r (cos(dir t + phase), sin(dir t + ph</p>
+</section>
+<section class="symbol-entry" id="s-pcurvepoint">
+<div class="symbol-head"><span class="symbol-name">pcurvePoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(p: PCurve, t: number) =&gt; P2</div>
+</section>
+<section class="symbol-entry" id="s-pipeelbow">
+<div class="symbol-head"><span class="symbol-name">pipeElbow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PipeElbowOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A hollow 90 degree pipe elbow in the xy plane.</p>
+</section>
+<section class="symbol-entry" id="s-pipeelbowoptions">
+<div class="symbol-head"><span class="symbol-name">PipeElbowOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipeElbowOptions { bend; outer; inner; leg; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bend</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>outer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inner</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>leg</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-placement">
+<div class="symbol-head"><span class="symbol-name">Placement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Placement { rot; t }</div>
+<p>A rigid placement: a proper rotation (rows of `rot` are its axes) followed by a translation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rot</code></td><td>是</td><td><code>readonly [P3, P3, P3]</code></td></tr>
+<tr><td><code>t</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-plane">
+<div class="symbol-head"><span class="symbol-name">Plane</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Plane { origin; normal }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>normal</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-planesection">
+<div class="symbol-head"><span class="symbol-name">PlaneSection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PlaneSection { plane; curves; coplanarFaces; residual; chordResidual }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>plane</code></td><td>是</td><td><code>Plane</code></td></tr>
+<tr><td><code>curves</code></td><td>是</td><td><code>readonly JoinedCurve[]</code></td></tr>
+<tr><td><code>coplanarFaces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>residual</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>chordResidual</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilesegment">
+<div class="symbol-head"><span class="symbol-name">ProfileSegment</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileSegment = | { readonly kind: &#39;line&#39;; readonly to: P2 } | { readonly kind: &#39;arc&#39;; readonly to: P2; readonly center: P2; readonly ccw?: boolean; } | { readonly kind: &#39;nurbs&#39;; readonly to: P…</div>
+<p>One profile edge in the (radius, z) plane, from the previous point to `to`.</p>
+</section>
+<section class="symbol-entry" id="s-provenance">
+<div class="symbol-head"><span class="symbol-name">Provenance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Provenance { faces; edges; vertices }</div>
+<p>For every entity of an edited Shape, the ids in the input Shape it derives from (empty: created by the edit).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly (readonly number[])[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly (readonly number[])[]</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>readonly (readonly number[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadoptions">
+<div class="symbol-head"><span class="symbol-name">QuadOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadOptions { size; crease?; source?; trimmed?; isoQuadric?; fallback?; dominantSjFloor? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>crease</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>否</td><td><code>QuadSource</code></td></tr>
+<tr><td><code>trimmed</code></td><td>否</td><td><code>&#39;blossom&#39; | &#39;blossom-penalty&#39; | &#39;quad-dominant&#39; | &#39;blossom-row&#39; | &#39;reject&#39;</code></td></tr>
+<tr><td><code>isoQuadric</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>fallback</code></td><td>否</td><td><code>&#39;split-3&#39;</code></td></tr>
+<tr><td><code>dominantSjFloor</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadrangulate">
+<div class="symbol-head"><span class="symbol-name">quadrangulate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options: QuadOptions) =&gt; Result&lt;QuadResult, ModelingError&gt;</div>
+<p>Quadrangulates an exact B-rep `Shape` into an `EditMesh`, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-quadreport">
+<div class="symbol-head"><span class="symbol-name">QuadReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadReport { faces; quads; triangles; degenerate; scaledJacobian; openEdges; nonManifoldEdges; singularities }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>quads</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>degenerate</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>scaledJacobian</code></td><td>是</td><td><code>{ readonly min: number; readonly mean: number }</code></td></tr>
+<tr><td><code>openEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nonManifoldEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>singularities</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadresult">
+<div class="symbol-head"><span class="symbol-name">QuadResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadResult { mesh; faceRanges; report; faceQuality; curvedDensity }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mesh</code></td><td>是</td><td><code>EditMesh</code></td></tr>
+<tr><td><code>faceRanges</code></td><td>是</td><td><code>readonly (readonly [number, number])[]</code></td></tr>
+<tr><td><code>report</code></td><td>是</td><td><code>QuadReport</code></td></tr>
+<tr><td><code>faceQuality</code></td><td>是</td><td><code>readonly FaceQuality[]</code></td></tr>
+<tr><td><code>curvedDensity</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadsource">
+<div class="symbol-head"><span class="symbol-name">QuadSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QuadSource = &#39;analytic&#39; | &#39;boolean&#39; | &#39;cut&#39; | &#39;trim&#39; | &#39;merge&#39;</div>
+</section>
+<section class="symbol-entry" id="s-removehole">
+<div class="symbol-head"><span class="symbol-name">removeHole</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, face: number, loop: number) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Fill a hole: drop the hole loop, delete the faces that make its wall (everything reached across the loop&#39;s edges), and drop the matching hole loop on the far side of a through hole.</p>
+</section>
+<section class="symbol-entry" id="s-repair">
+<div class="symbol-head"><span class="symbol-name">Repair</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Repair { kind; at; amount; vertices; edges; faces }</div>
+<p>One applied repair; ids are those of the input Shape, `at` is where it happened.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>RepairKind</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>amount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-repairkind">
+<div class="symbol-head"><span class="symbol-name">RepairKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RepairKind = | &#39;merge-vertices&#39; | &#39;raise-edge-tolerance&#39; | &#39;fit-vertex&#39; | &#39;sew-edges&#39; | &#39;merge-sliver-face&#39; | &#39;merge-sliver-edge&#39;</div>
+</section>
+<section class="symbol-entry" id="s-replaceface">
+<div class="symbol-head"><span class="symbol-name">replaceFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, face: number, options: ReplaceFaceOptions) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Move a face onto another surface that contains its boundary.</p>
+</section>
+<section class="symbol-entry" id="s-replacefaceoptions">
+<div class="symbol-head"><span class="symbol-name">ReplaceFaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplaceFaceOptions { surface; pcurves? }</div>
+<p>Replace the surface under a face&#39;s boundary; pcurves come from closed forms unless given per coedge.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>Surface</code></td></tr>
+<tr><td><code>pcurves</code></td><td>否</td><td><code>Readonly&lt;Record&lt;number, PCurve&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-revolve">
+<div class="symbol-head"><span class="symbol-name">revolve</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: RevolveOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-revolveoptions">
+<div class="symbol-head"><span class="symbol-name">RevolveOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RevolveOptions { profile }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-revolveprofile">
+<div class="symbol-head"><span class="symbol-name">revolveProfile</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: RevolveProfileOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Revolve a mixed line/arc/NURBS profile about the frame z axis, delegated to Rust/WASM.</p>
+</section>
+<section class="symbol-entry" id="s-revolveprofileoptions">
+<div class="symbol-head"><span class="symbol-name">RevolveProfileOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RevolveProfileOptions { start; segments; angle?; frame?; label?; role? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>start</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>segments</code></td><td>是</td><td><code>readonly ProfileSegment[]</code></td></tr>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>frame</code></td><td>否</td><td><code>Frame</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-revolveshell">
+<div class="symbol-head"><span class="symbol-name">revolveShell</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: RevolveShellOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Hollow solid of revolution: the outer meridian minus its mitred inward offset, closed by the rim face.</p>
+</section>
+<section class="symbol-entry" id="s-revolveshelloptions">
+<div class="symbol-head"><span class="symbol-name">RevolveShellOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RevolveShellOptions { profile; thickness }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>thickness</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sampledmesh">
+<div class="symbol-head"><span class="symbol-name">SampledMesh</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SampledMesh { mesh; samples; owner }</div>
+<p>The mesh vertices sampled on each B-rep edge, in edge order from `t0` to `t1`; every use of an edge shares them.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mesh</code></td><td>是</td><td><code>EditMesh</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>ReadonlyMap&lt;number, readonly number[]&gt;</code></td></tr>
+<tr><td><code>owner</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-searchoptions">
+<div class="symbol-head"><span class="symbol-name">SearchOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SearchOptions { tol?; maxError?; stopBelow?; budget? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tol</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxError</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>stopBelow</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>budget</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-section">
+<div class="symbol-head"><span class="symbol-name">Section</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Section { family; origin; axis; x; y; edge; a; b, … (+3) }</div>
+<p>The 2D section in which a blend between two analytic faces is solved in closed form.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>family</code></td><td>是</td><td><code>&#39;extrusion&#39; | &#39;revolution&#39;</code></td></tr>
+<tr><td><code>origin</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>axis</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>x</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>y</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>edge</code></td><td>是</td><td><code>Curve</code></td></tr>
+<tr><td><code>a</code></td><td>是</td><td><code>Element2</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>Element2</code></td></tr>
+<tr><td><code>ta</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>tb</code></td><td>是</td><td><code>P2</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>P2</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sectionbyplane">
+<div class="symbol-head"><span class="symbol-name">sectionByPlane</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, plane: Plane, options?: SectionOptions) =&gt; Result&lt;PlaneSection, ModelingError&gt;</div>
+<p>Traces the intersection of the plane with every face of the shape as polylines on the real surface.</p>
+</section>
+<section class="symbol-entry" id="s-sectionoptions">
+<div class="symbol-head"><span class="symbol-name">SectionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SectionOptions { resolution?; flatTol? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resolution</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>flatTol</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-selectface">
+<div class="symbol-head"><span class="symbol-name">selectFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, query: FaceQuery) =&gt; Result&lt;number, ModelingError&gt;</div>
+<p>Exactly one matching face; zero or several matches is `brep-bad-argument` with the match count.</p>
+</section>
+<section class="symbol-entry" id="s-selectfaces">
+<div class="symbol-head"><span class="symbol-name">selectFaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, query: FaceQuery) =&gt; Result&lt;readonly number[], ModelingError&gt;</div>
+<p>Face indices, ascending, whose label, role, surface kind, normal and position all match `query`.</p>
+</section>
+<section class="symbol-entry" id="s-serializeshape">
+<div class="symbol-head"><span class="symbol-name">serializeShape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: Shape) =&gt; Result&lt;string, ModelingError&gt;</div>
+<p>The exact JSON text of a Shape: finite doubles print in the shortest form that parses back to the same bits (and `-0` is kept), keys follow one fixed order, so equal Shapes give equal text and a diges</p>
+</section>
+<section class="symbol-entry" id="s-shape">
+<div class="symbol-head"><span class="symbol-name">Shape</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Shape { tol; maxTol; vertices; curves; surfaces; edges; coedges; loops, … (+2) }</div>
+<p>Frozen, hashable, JSON-serializable exact shape: plain data addressed by integer indices.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tol</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxTol</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>readonly Vertex[]</code></td></tr>
+<tr><td><code>curves</code></td><td>是</td><td><code>readonly Curve[]</code></td></tr>
+<tr><td><code>surfaces</code></td><td>是</td><td><code>readonly Surface[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly Edge[]</code></td></tr>
+<tr><td><code>coedges</code></td><td>是</td><td><code>readonly Coedge[]</code></td></tr>
+<tr><td><code>loops</code></td><td>是</td><td><code>readonly Loop[]</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly Face[]</code></td></tr>
+<tr><td><code>shells</code></td><td>是</td><td><code>readonly Shell[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shapedistance">
+<div class="symbol-head"><span class="symbol-name">shapeDistance</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Shape, b: Shape, options?: SearchOptions) =&gt; Result&lt;ShapeDistance, ModelingError&gt;</div>
+<p>Exact minimum distance and contact classification between two shapes.</p>
+</section>
+<section class="symbol-entry" id="s-shapedistance">
+<div class="symbol-head"><span class="symbol-name">ShapeDistance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShapeDistance { distance; errorBound; contact; pointA; pointB; footA; footB }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>errorBound</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>contact</code></td><td>是</td><td><code>Contact</code></td></tr>
+<tr><td><code>pointA</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>pointB</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>footA</code></td><td>是</td><td><code>Foot</code></td></tr>
+<tr><td><code>footB</code></td><td>是</td><td><code>Foot</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shapelowerbound">
+<div class="symbol-head"><span class="symbol-name">shapeLowerBound</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Shape, b: Shape) =&gt; Result&lt;number, ModelingError&gt;</div>
+<p>A rigorous lower bound of the distance between two shapes: the nearest pair of root bounding boxes.</p>
+</section>
+<section class="symbol-entry" id="s-shapepatch">
+<div class="symbol-head"><span class="symbol-name">ShapePatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShapePatch { name; surface; trims? }</div>
+<p>One face patch.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>surface</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>trims</code></td><td>否</td><td><code>readonly (readonly Point2[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shapesurfaces">
+<div class="symbol-head"><span class="symbol-name">shapeSurfaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: ShapeSurfacesOptions) =&gt; Result&lt;ShapeSurfaces, ModelingError&gt;</div>
+<p>Convert analytic carriers and rectangular NURBS domains exactly into NURBS patches.</p>
+</section>
+<section class="symbol-entry" id="s-shapesurfaces">
+<div class="symbol-head"><span class="symbol-name">ShapeSurfaces</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShapeSurfaces { surfaces; faces; skipped }</div>
+<p>Exact NURBS views of Shape faces, with the source face index for every emitted patch.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surfaces</code></td><td>是</td><td><code>ShapePatch[]</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number[]</code></td></tr>
+<tr><td><code>skipped</code></td><td>是</td><td><code>{ readonly face: number; readonly reason: string }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shapesurfacesoptions">
+<div class="symbol-head"><span class="symbol-name">ShapeSurfacesOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShapeSurfacesOptions { arcDegrees? }</div>
+<p>Circular carrier spans are split into exact rational arcs no wider than this angle.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>arcDegrees</code></td><td>否</td><td><code>90 | 120</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shell">
+<div class="symbol-head"><span class="symbol-name">Shell</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Shell { faces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shelltopology">
+<div class="symbol-head"><span class="symbol-name">ShellTopology</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShellTopology { vertices; edges; faces; euler; genus }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>euler</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>genus</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-signeddistance">
+<div class="symbol-head"><span class="symbol-name">signedDistance</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, p: P3, options?: SearchOptions) =&gt; Result&lt;SignedDistance, ModelingError&gt;</div>
+<p>Exact signed distance to a closed shape&#39;s surface (negative inside, 0 on surface, positive outside).</p>
+</section>
+<section class="symbol-entry" id="s-signeddistance">
+<div class="symbol-head"><span class="symbol-name">SignedDistance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SignedDistance { value; errorBound; point; foot }</div>
+<p>Distance to the closed shape&#39;s surface, negative inside; 0 within the shape&#39;s tolerance of the surface.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>errorBound</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>foot</code></td><td>是</td><td><code>Foot</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-silhouette">
+<div class="symbol-head"><span class="symbol-name">silhouette</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, camera: Camera, options?: SilhouetteOptions) =&gt; Result&lt;Silhouette, ModelingError&gt;</div>
+<p>Extract smooth silhouette contours and sharp/open silhouette edges, delegated to Rust/WASM.</p>
+</section>
+<section class="symbol-entry" id="s-silhouette">
+<div class="symbol-head"><span class="symbol-name">Silhouette</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Silhouette { contours; edges; residual }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>contours</code></td><td>是</td><td><code>readonly JoinedCurve[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly (readonly P3[])[]</code></td></tr>
+<tr><td><code>residual</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-silhouetteoptions">
+<div class="symbol-head"><span class="symbol-name">SilhouetteOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SilhouetteOptions { resolution?; edgeSamples? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resolution</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>edgeSamples</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-simplify">
+<div class="symbol-head"><span class="symbol-name">simplify</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Repeatedly merge redundant faces and edges until a fixed point is reached.</p>
+</section>
+<section class="symbol-entry" id="s-spancut">
+<div class="symbol-head"><span class="symbol-name">SpanCut</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SpanCut { t; on; kind; p }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>t</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>on</code></td><td>是</td><td><code>&#39;a&#39; | &#39;b&#39;</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>SpanCutKind</code></td></tr>
+<tr><td><code>p</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-spancutkind">
+<div class="symbol-head"><span class="symbol-name">SpanCutKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SpanCutKind = &#39;u-seam&#39; | &#39;v-seam&#39; | &#39;pole&#39; | &#39;apex&#39;</div>
+<p>E1b step 1: cut an intersection branch where it leaves the principal parameter domain of either surface, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-sphere">
+<div class="symbol-head"><span class="symbol-name">sphere</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SphereOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sphereoptions">
+<div class="symbol-head"><span class="symbol-name">SphereOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SphereOptions { radius }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-splitedge">
+<div class="symbol-head"><span class="symbol-name">splitEdge</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, edge: number, t: number) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Split an edge at interior parameter `t`, updating every face that uses it.</p>
+</section>
+<section class="symbol-entry" id="s-splitface">
+<div class="symbol-head"><span class="symbol-name">splitFace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, face: number, options: SplitFaceOptions) =&gt; Result&lt;EditResult, ModelingError&gt;</div>
+<p>Split a face along a constant `u` or `v` isoline into two faces.</p>
+</section>
+<section class="symbol-entry" id="s-splitfaceoptions">
+<div class="symbol-head"><span class="symbol-name">SplitFaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SplitFaceOptions { axis; at }</div>
+<p>Iso-parameter split specification for `splitFace`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>axis</code></td><td>是</td><td><code>&#39;u&#39; | &#39;v&#39;</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssibranch">
+<div class="symbol-head"><span class="symbol-name">SsiBranch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiBranch { closed; points; uvA; uvB; curve; onA; onB; bound, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>closed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly P3[]</code></td></tr>
+<tr><td><code>uvA</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>uvB</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>curve</code></td><td>是</td><td><code>NurbsCurve</code></td></tr>
+<tr><td><code>onA</code></td><td>是</td><td><code>NurbsCurve</code></td></tr>
+<tr><td><code>onB</code></td><td>是</td><td><code>NurbsCurve</code></td></tr>
+<tr><td><code>bound</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ends</code></td><td>是</td><td><code>readonly [SsiEnd, SsiEnd]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssiend">
+<div class="symbol-head"><span class="symbol-name">SsiEnd</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SsiEnd = &#39;closed&#39; | &#39;boundary&#39; | &#39;near-tangent&#39; | &#39;singular&#39; | &#39;step-limit&#39;</div>
+<p>Why one end of a branch stopped.</p>
+</section>
+<section class="symbol-entry" id="s-ssiface">
+<div class="symbol-head"><span class="symbol-name">SsiFace</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiFace { surface; bounds? }</div>
+<p>One untrimmed face of a surface-surface intersection: the surface and the (u, v) rectangle it covers.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>Surface</code></td></tr>
+<tr><td><code>bounds</code></td><td>否</td><td><code>ParamBox</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssiissue">
+<div class="symbol-head"><span class="symbol-name">SsiIssue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiIssue { code; reason; point?; branch? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;model-partial&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>SsiReason</code></td></tr>
+<tr><td><code>point</code></td><td>否</td><td><code>P3</code></td></tr>
+<tr><td><code>branch</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssioptions">
+<div class="symbol-head"><span class="symbol-name">SsiOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiOptions { tol?; minAngle?; seedResolution?; sag?; maxSteps? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tol</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>minAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>seedResolution</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>sag</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxSteps</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssireason">
+<div class="symbol-head"><span class="symbol-name">SsiReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SsiReason = | &#39;ssi-near-tangent&#39; | &#39;ssi-tangent-contact&#39; | &#39;ssi-singular&#39; | &#39;ssi-step-limit&#39; | &#39;ssi-fit-tolerance&#39; | &#39;ssi-pair-unsupported&#39; | &#39;ssi-seed-budget&#39;</div>
+<p>Reasons a result is `partial`: never a silent drop.</p>
+</section>
+<section class="symbol-entry" id="s-ssiresult">
+<div class="symbol-head"><span class="symbol-name">SsiResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiResult { status; branches; issues; stats }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>是</td><td><code>&#39;ok&#39; | &#39;partial&#39;</code></td></tr>
+<tr><td><code>branches</code></td><td>是</td><td><code>readonly SsiBranch[]</code></td></tr>
+<tr><td><code>issues</code></td><td>是</td><td><code>readonly SsiIssue[]</code></td></tr>
+<tr><td><code>stats</code></td><td>是</td><td><code>SsiStats</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ssistats">
+<div class="symbol-head"><span class="symbol-name">SsiStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SsiStats { leaves; seeds; steps }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>leaves</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>seeds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>steps</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surface">
+<div class="symbol-head"><span class="symbol-name">Surface</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Surface = | { readonly kind: &#39;plane&#39;; readonly frame: Frame } | { readonly kind: &#39;cylinder&#39;; readonly frame: Frame; readonly radius: number } | { readonly kind: &#39;sphere&#39;; readonly frame: Frame; …</div>
+<p>Analytic surfaces.</p>
+</section>
+<section class="symbol-entry" id="s-surfacederivatives">
+<div class="symbol-head"><span class="symbol-name">surfaceDerivatives</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface, u: number, v: number) =&gt; { du: P3; dv: P3; }</div>
+<p>First partial derivatives `dp/du`, `dp/dv`.</p>
+</section>
+<section class="symbol-entry" id="s-surfacedomain">
+<div class="symbol-head"><span class="symbol-name">surfaceDomain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface) =&gt; SurfaceDomain</div>
+</section>
+<section class="symbol-entry" id="s-surfacedomain">
+<div class="symbol-head"><span class="symbol-name">SurfaceDomain</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceDomain { uPeriod; vPeriod; uMin; uMax; vMin; vMax }</div>
+<p>Period (0 = none) and bounds of each surface parameter.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>uPeriod</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vPeriod</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uMin</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uMax</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vMin</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vMax</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfaceintersection">
+<div class="symbol-head"><span class="symbol-name">SurfaceIntersection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceIntersection { branches; partials }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>branches</code></td><td>是</td><td><code>readonly IntersectionBranch[]</code></td></tr>
+<tr><td><code>partials</code></td><td>是</td><td><code>readonly IntersectionPartial[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfaceinverse">
+<div class="symbol-head"><span class="symbol-name">surfaceInverse</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface, p: P3) =&gt; SurfaceInverse</div>
+<p>Closest-point parameters by closed form.</p>
+</section>
+<section class="symbol-entry" id="s-surfaceinverse">
+<div class="symbol-head"><span class="symbol-name">SurfaceInverse</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceInverse { u; v; dist }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>u</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>dist</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacekind">
+<div class="symbol-head"><span class="symbol-name">SurfaceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceKind = Surface[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-surfacenormal">
+<div class="symbol-head"><span class="symbol-name">surfaceNormal</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface, u: number, v: number) =&gt; P3</div>
+<p>Closed-form unit normal `dp/du x dp/dv` direction; defined at poles and the apex.</p>
+</section>
+<section class="symbol-entry" id="s-surfacepoint">
+<div class="symbol-head"><span class="symbol-name">surfacePoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: Surface, u: number, v: number) =&gt; P3</div>
+</section>
+<section class="symbol-entry" id="s-sweep">
+<div class="symbol-head"><span class="symbol-name">sweep</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: SweepOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Sweep a closed polygonal profile (with optional holes) along a curve path, delegated to Rust/WASM.</p>
+</section>
+<section class="symbol-entry" id="s-sweepoptions">
+<div class="symbol-head"><span class="symbol-name">SweepOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SweepOptions { profile; holes?; path; range?; stations?; fitTolerance?; twist?; xHint?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>readonly P2[]</code></td></tr>
+<tr><td><code>holes</code></td><td>否</td><td><code>readonly (readonly P2[])[]</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>Curve</code></td></tr>
+<tr><td><code>range</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>stations</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>fitTolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>twist</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>xHint</code></td><td>否</td><td><code>P3</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tessellate">
+<div class="symbol-head"><span class="symbol-name">tessellate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: TessellateOptions) =&gt; Result&lt;EditMesh, ModelingError&gt;</div>
+<p>Tessellates an exact B-rep `Shape` into an `EditMesh`, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-tessellateoptions">
+<div class="symbol-head"><span class="symbol-name">TessellateOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TessellateOptions { angle?; chord?; crease?; uv? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>chord</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>crease</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>uv</code></td><td>否</td><td><code>UvOptions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tessellatesampled">
+<div class="symbol-head"><span class="symbol-name">tessellateSampled</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: TessellateOptions) =&gt; Result&lt;SampledMesh, ModelingError&gt;</div>
+<p>`tessellate` plus the per-edge sample ids and face owners, delegated to the Rust/WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-torus">
+<div class="symbol-head"><span class="symbol-name">torus</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: TorusOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-torusoptions">
+<div class="symbol-head"><span class="symbol-name">TorusOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TorusOptions { major; minor }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>major</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>minor</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transformshape">
+<div class="symbol-head"><span class="symbol-name">transformShape</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, placement: Placement) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>Moves a shape rigidly.</p>
+</section>
+<section class="symbol-entry" id="s-trimclass">
+<div class="symbol-head"><span class="symbol-name">TrimClass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TrimClass = &#39;in&#39; | &#39;out&#39; | &#39;on&#39;</div>
+<p>E1b step 2: classify a 3D point against the trimmed domain of one face, delegated to Rust/WASM.</p>
+</section>
+<section class="symbol-entry" id="s-trimmedfacemeasure">
+<div class="symbol-head"><span class="symbol-name">TrimmedFaceMeasure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TrimmedFaceMeasure { area; volume; moment }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>area</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>moment</code></td><td>是</td><td><code>P3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tub">
+<div class="symbol-head"><span class="symbol-name">tub</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: TubOptions) =&gt; Result&lt;Shape, ModelingError&gt;</div>
+<p>A rectangular open-top tub with an independent thickness on each of its four walls.</p>
+</section>
+<section class="symbol-entry" id="s-tuboptions">
+<div class="symbol-head"><span class="symbol-name">TubOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TubOptions { outer; height; walls; floor; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>outer</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>walls</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>floor</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unrepaired">
+<div class="symbol-head"><span class="symbol-name">Unrepaired</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Unrepaired { defect; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>defect</code></td><td>是</td><td><code>Defect</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validate">
+<div class="symbol-head"><span class="symbol-name">validate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape, options?: ValidationOptions) =&gt; ValidationReport</div>
+<p>Structural and geometric consistency of a Shape; never throws.</p>
+</section>
+<section class="symbol-entry" id="s-validationreport">
+<div class="symbol-head"><span class="symbol-name">ValidationReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ValidationReport { ok; issues; shells; solid? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>issues</code></td><td>是</td><td><code>readonly BrepIssue[]</code></td></tr>
+<tr><td><code>shells</code></td><td>是</td><td><code>readonly ShellTopology[]</code></td></tr>
+<tr><td><code>solid</code></td><td>否</td><td><code>SolidReport</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vertex">
+<div class="symbol-head"><span class="symbol-name">Vertex</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Vertex { p; tol }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>p</code></td><td>是</td><td><code>P3</code></td></tr>
+<tr><td><code>tol</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wrapperiod">
+<div class="symbol-head"><span class="symbol-name">wrapPeriod</span><span class="badge">function</span></div>
+<div class="symbol-sig">(u: number) =&gt; number</div>
+<p>`u` modulo a full turn in [0, 2 pi) for any finite input; values within 1e-9 below the seam snap to 0.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/modeling--brep.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

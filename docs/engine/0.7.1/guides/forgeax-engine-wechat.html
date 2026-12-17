@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-wechat — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-wechat.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../zh/guides/forgeax-engine-wechat.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-wechat</span></nav>
+      <h1>forgeax-engine-wechat</h1>
+      <p class="summary">ForgeAX WeChat Mini Game development and diagnosis. Use when building or running an ordinary game with official AI DevTools, validating simulator/phone behavior, or investigating native UI, rendering, performance and memory.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-wechat.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-wechat.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<p>Use Tencent&#39;s installed <code>wechatide-skill</code> for the exact official CLI contract. This skill supplies Engine integration, reusable tools and field-tested diagnosis. Start with the relevant row; the historical observations in Sources are scoped results, not a requirement to repeat every past experiment.</p>
+<h2 id="choose-the-next-action">Choose the next action</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Read</th></tr></thead><tbody><tr><td>New session or an unfamiliar symptom</td><td>Field guide</td></tr><tr><td>Install/find official tools; connect a remote machine</td><td>Setup</td></tr><tr><td>Login QR, client authorization, pending tasks and tool-result handling</td><td>Tooling</td></tr><tr><td>Build, compress, validate and transfer the ordinary publication</td><td>Build</td></tr><tr><td>Own one simulator, find the actual game realm, inspect UI and drive controls</td><td>Simulator</td></tr><tr><td>Discover a phone, use official preview, capture original failures and edit forms</td><td>Android device</td></tr><tr><td>Startup stalls, missing native error fields, package reads or plugin waits</td><td>Structured startup workflow</td></tr><tr><td>Prepare independent native contacts on Android</td><td>Multi-touch</td></tr><tr><td>WASM growth, native completion or resources not retiring</td><td>Memory diagnosis</td></tr><tr><td>Slow frames, host contention, UI/scene CPU and GPU attribution</td><td>Performance</td></tr><tr><td>Repeatable walk/run/jump and camera rotation with completed-frame timing</td><td>Gameplay benchmark</td></tr><tr><td>HTML/CSS layout, glyphs, controls and GPU UI parity</td><td>Blitz</td></tr><tr><td>Joystick, run, jump, camera and input cancellation</td><td>Mobile game</td></tr><tr><td>Clipped/missing pixels or an unexplained backend difference</td><td>Canvas positive control, then RHI capture and shader sources</td></tr><tr><td>Native clock/display, missing globals, resource startup or Host lifecycle</td><td>Engine integration</td></tr><tr><td>Local execution, classic Worker or V2 admission and integration</td><td>Worker execution</td></tr><tr><td>Native sockets, audio, remote resources or disk cache</td><td>Native services</td></tr><tr><td>Select a reusable script or its regression suite</td><td>Toolbox</td></tr><tr><td>Decide what a result proves and publish evidence</td><td>Verification</td></tr><tr><td>Check official authorities or dated qualification</td><td>Sources</td></tr></tbody></table></div>
+<h2 id="quick-start-workflow">Quick start &amp; workflow</h2>
+<ol><li>Build the WeChat Mini Game bundle from the game root via the Engine CLI (<code>pnpm exec forgeax help project package --json</code> for target flags) so the WASM/glue/asset bundle closure stays aligned.</li><li>Confirm <code>compileType: &quot;game&quot;</code>, the project path, AppID, and target in WeChat DevTools (using Tencent&#39;s installed <code>wechatide-skill</code> for official DevTools CLI operations).</li><li>Debug in the cheapest environment that reproduces the issue: desktop browser WebGL for gameplay/logic, WeChat simulator for native Host/UI/bundle startup, and a real device for GPU drivers, touch, network and frame-rate checks.</li><li>For rendering defects without an obvious startup/asset error, capture a frame with <a href="./forgeax-engine-rhi-debug.html">forgeax-engine-rhi-debug</a>. Keep AppIDs, account state, QR images and raw logs out of tracked sources.</li></ol>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a> · <a href="../zh/guides/forgeax-engine-wechat.html">中文</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

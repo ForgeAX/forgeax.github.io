@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX Engine 创作指南 — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-authoring.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>ForgeAX Engine 创作指南</span></nav>
+      <h1>ForgeAX Engine 创作指南</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-authoring.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-authoring.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。代码示例保持原文。</p></div>
+<h2 id="section">快速开始</h2>
+<ul><li><strong>工程规则与命令</strong>：游戏根目录 <code>AGENTS.md</code>。</li><li><strong>能力与默认行为</strong>：<code>Engine 概览</code>。</li><li><strong>导入路径与签名</strong>：<code>API 索引</code>（按需查阅，比翻 <code>node_modules</code> 更快）。</li><li><strong>CLI 参数</strong>：<code>pnpm exec forgeax help --tree --json</code> 或 <code>pnpm exec forgeax help &lt;command&gt; --json</code>。</li></ul>
+<p>在 Engine 安装目录外新建项目时需指定模板（<code>game-3d</code> 提供可运行的 3D 示例，<code>empty</code> 为空白起点；省略 <code>--template</code> 会返回 <code>engine-template-required</code>）：</p>
+<pre><code class="language-bash">forgeax project new &lt;dir&gt; --template game-3d
+forgeax project new &lt;dir&gt; --template empty</code></pre>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>game-3d</code> 自带示例场景、物理、角色、材质和 UI Pack。可按游戏目标自由保留、修改、替换或删除任意示例目录（删除目录时同步移除 <code>assets/world/world.pack.ts</code> 或 <code>forge.json</code> 里对应的 GUID 引用即可）。</p></div>
+<p><code>forgeax project new</code> 会在 <code>onboarding.read</code> 中返回生成项目的 <code>AGENTS.md</code> 与本技能路径。</p>
+<h3 id="engine-hud">最小 Engine 插件 + HUD 示例</h3>
+<p>Engine root 构建场景并持有游戏状态，frontend root 持有 DOM。二者通过 <code>gameHost.port</code> 通信，<code>project play</code> 可读取注册的 projection。每个插件从 <code>*.pack.ts</code> 导出为 <code>kind: &#39;plugin&#39;</code> 输出，并在 <code>forge.json#roots</code> 中选中。源码：`<code>authoring-plugin-hud.ts</code>`。</p>
+<p>&lt;!-- verified-example: packages/engine/examples/authoring-plugin-hud.ts --&gt;</p>
+<pre><code class="language-ts">import type {} from &#39;@forgeax/engine/app&#39;;
+import type {} from &#39;@forgeax/engine/assets-runtime&#39;;
+import { defineSystem, Update } from &#39;@forgeax/engine/ecs&#39;;
+import { createBoxGeometry } from &#39;@forgeax/engine/geometry&#39;;
+import type { Plugin } from &#39;@forgeax/engine/plugin&#39;;
+import { Materials, MeshFilter, MeshRenderer } from &#39;@forgeax/engine/render&#39;;
+import { Transform } from &#39;@forgeax/engine/scene&#39;;
+
+// Engine root: builds the scene, pushes HUD state and exposes a read projection.
+export const game: Plugin.Object&lt;Record&lt;string, never&gt;&gt; = {
+  name: &#39;my-game/engine&#39;,
+  inject: [&#39;world&#39;, &#39;assets&#39;, &#39;gameHost&#39;],
+  apply(ctx) {
+    const { world, assets, gameHost: host } = ctx;
+    ctx.effect(function* () {
+      host?.setPointerLockAllowed?.(false); // cursor-aimed game: no mouse-look lock
+      const mesh = assets!.create(createBoxGeometry(1, 1, 1).unwrap()).unwrap();
+      yield () =&gt; assets!.release(mesh).unwrap();
+      const material = assets!
+        .create(Materials.standard({ baseColor: [0.8, 0.3, 0.2, 1] }))
+        .unwrap();
+      yield () =&gt; assets!.release(material).unwrap();
+      const box = world
+        .spawn(
+          { component: Transform, data: { pos: [0, 0.5, 0] } },
+          { component: MeshFilter, data: { assetHandle: mesh } },
+          { component: MeshRenderer, data: { materials: [material] } },
+        )
+        .unwrap();
+      yield () =&gt; world.despawn(box).unwrap();
+      let score = 0;
+      const updateHud = defineSystem({
+        name: &#39;my-game/hud&#39;,
+        queries: [],
+        fn: () =&gt; host?.port?.postMessage({ channel: &#39;hud&#39;, state: { score: ++score } }),
+      });
+      world.addSystem(Update, updateHud).unwrap();
+      yield () =&gt; world.removeSystem(Update, updateHud).unwrap();
+      const unregister = host?.gameProjection?.registerRead({
+        id: &#39;my-game.state&#39;,
+        title: &#39;Score&#39;,
+        read: () =&gt; ({ score }),
+      });
+      if (unregister) yield unregister;
+    });
+  },
+};
+
+// Frontend root: owns the DOM and listens on the same channel.
+export const hud: Plugin.Object&lt;Record&lt;string, never&gt;&gt; = {
+  name: &#39;my-game/hud&#39;,
+  inject: [&#39;gameHost&#39;],
+  apply(ctx) {
+    const host = ctx.gameHost!;
+    ctx.effect(function* () {
+      const port = host.presentationPort ?? host.port;
+      const label = host.uiRoot?.appendChild(document.createElement(&#39;div&#39;));
+      const receive = (event: MessageEvent&lt;{ channel?: string; state?: { score?: number } }&gt;) =&gt; {
+        if (event.data?.channel === &#39;hud&#39; &amp;&amp; label)
+          label.textContent = `Score ${event.data.state?.score ?? 0}`;
+      };
+      port?.addEventListener(&#39;message&#39;, receive);
+      port?.start();
+      yield () =&gt; {
+        port?.removeEventListener(&#39;message&#39;, receive);
+        label?.remove();
+      };
+    });
+  },
+};</code></pre>
+<h2 id="section-2">专题技能路由（按需打开）</h2>
+<p>引擎能力只有在 <code>forge.json</code>、插件、组件、资产或相机配置中显式使用时才会启用。按需打开对应技能即可：</p>
+<div class="table-wrap"><table><thead><tr><th>需求</th><th>技能</th></tr></thead><tbody><tr><td>帧循环、执行层级、输入、插件装配</td><td><code>forgeax-engine-app</code>、<code>forgeax-engine-ecs</code></td></tr><tr><td>场景、资源导入（glTF/FBX/纹理/音频/字体）、Pack、GUID 加载</td><td><code>forgeax-engine-assets</code></td></tr><tr><td><code>.pack.ts</code> 中的程序化或可编辑硬表面网格建模</td><td><code>forgeax-engine-modeling</code></td></tr><tr><td>PBR 材质、纹理、自定义 WGSL 着色器</td><td><code>forgeax-engine-material</code>、<code>forgeax-engine-shader</code></td></tr><tr><td>光照、阴影、天空、雾、抗锯齿、后处理、体积云</td><td><a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a></td></tr><tr><td>自定义体积云纹理组制作</td><td><a href="./forgeax-engine-cloud-authoring.html"><code>forgeax-engine-cloud-authoring</code></a></td></tr><tr><td>湖、河、海、波浪、泡沫、浮力、水下</td><td><a href="./forgeax-engine-water.html"><code>forgeax-engine-water</code></a></td></tr><tr><td>粒子、轨迹、条带、光束、GPU VFX</td><td><code>forgeax-engine-vfx</code></td></tr><tr><td>刚体、碰撞体、射线检测、角色运动</td><td><code>forgeax-engine-physics</code></td></tr><tr><td>寻路、NavMesh、避障</td><td><code>forgeax-engine-navigation</code></td></tr><tr><td>HUD、菜单、弹窗、可移植 HTML/CSS UI</td><td><code>forgeax-engine-ui</code></td></tr><tr><td>BGM、SFX、3D 空间音频、音频总线</td><td><code>forgeax-engine-audio</code></td></tr><tr><td>即时模式调试图形</td><td><code>forgeax-engine-debug-draw</code></td></tr><tr><td>黑帧、错误绑定、GPU Pass 检查</td><td><code>forgeax-engine-rhi-debug</code></td></tr><tr><td>CLI 命令、实时开发、预览、游玩脚本、打包</td><td><a href="./forgeax-engine-cli.html"><code>forgeax-engine-cli</code></a></td></tr></tbody></table></div>
+<p>如需查看引擎能力全名清单，可按需查阅<code>能力目录</code>。</p>
+<p>&lt;a id=&quot;visual-check-tips&quot;&gt;&lt;/a&gt;</p>
+<h2 id="section-3">画面检查建议</h2>
+<ul><li>调整光照、材质、雾或相机时，可在已运行的 <code>dev start --headless true</code> 上用 <code>forgeax dev look --hide-ui true --json</code> 快速截场景图。</li><li>不跑游戏逻辑、只看场景时，可用 <code>forgeax asset preview --kind scene --guid &lt;guid&gt; --json</code> 通过创作相机渲染 <code>SceneAsset</code>。</li><li>需要验证真实输入、玩法状态和最终画面时，使用 <code>forgeax project play &lt;script&gt; --json</code>。</li><li>看图时通常值得留意：曝光与明暗（无爆白或死黑）、色彩饱和度（雾或冷色 <code>Skylight</code> 可能让画面发灰）、主体与背景对比、相机构图与遮挡，以及是否替换掉了占位模板资产。</li></ul>
+<h2 id="pluginasset">PluginAsset 创作</h2>
+<p>小型原生行为可直接从 <code>*.pack.ts</code> 导出，复杂实现拆分到普通 TypeScript 模块即可。持久定义放在 Pack 中，由 <code>forge.json#roots</code> 按 GUID 选中。排查插件定义可用 <code>forgeax asset plugin inspect</code>，场景与 DOM 清理统一放在 <code>ctx.effect()</code> 中。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-authoring.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

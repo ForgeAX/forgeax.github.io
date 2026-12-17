@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/navigation/path — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/navigation--path.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/navigation--path.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>navigation/path</span></nav>
+      <h1>@forgeax/engine/navigation/path</h1>
+      <p class="summary">共 18 个公开导出（game 层级） — Bounded graph/grid and static NavMesh queries, local avoidance and ECS physical character following.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="navigation--path.md">复制 Markdown</button>
+  <a class="pill-btn" href="navigation--path.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Bounded graph/grid and static NavMesh queries, local avoidance and ECS physical character following.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/navigation/path';</code></pre>
+<h2 id="exports">导出符号 (18)</h2>
+<section class="symbol-entry" id="s-advancepathdistance">
+<div class="symbol-head"><span class="symbol-name">advancePathDistance</span><span class="badge">function</span></div>
+<div class="symbol-sig">(distance: number, speed: number, delta: number, length: number, loop: boolean) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-createpathsample">
+<div class="symbol-head"><span class="symbol-name">createPathSample</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; { position: Vec3; rotation: quat.Quat; tangent: Vec3; normal: Vec3; right: Vec3; local: Vec3; matrix: mat3.Mat3; model: quat.Quat; roll: quat.Quat; }</div>
+</section>
+<section class="symbol-entry" id="s-desiredpathpose">
+<div class="symbol-head"><span class="symbol-name">DesiredPathPose</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;DesiredPathPose&quot;, { readonly position: &quot;array&lt;f32, 3&gt;&quot;; readonly rotation: &quot;array&lt;f32, 4&gt;&quot;; readonly valid: &quot;bool&quot;; }&gt;</div>
+<p>World-space desired pose; a motor owns actual movement.</p>
+</section>
+<section class="symbol-entry" id="s-path">
+<div class="symbol-head"><span class="symbol-name">Path</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Path&quot;, { readonly points: &quot;array&lt;f32&gt;&quot;; readonly closed: &quot;bool&quot;; readonly parameterization: &quot;enum&quot;; readonly subdivisions: &quot;u32&quot;; readonly up: &quot;array&lt;f32, 3&gt;&quot;; }&gt;</div>
+<p>Authored through an ordinary SceneAsset; points are local XYZ triples.</p>
+</section>
+<section class="symbol-entry" id="s-path-max-points">
+<div class="symbol-head"><span class="symbol-name">PATH_MAX_POINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">4096</div>
+</section>
+<section class="symbol-entry" id="s-path-max-subdivisions">
+<div class="symbol-head"><span class="symbol-name">PATH_MAX_SUBDIVISIONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">65536</div>
+</section>
+<section class="symbol-entry" id="s-pathaxis">
+<div class="symbol-head"><span class="symbol-name">PathAxis</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly positiveX: 0; readonly negativeX: 1; readonly positiveY: 2; readonly negativeY: 3; readonly positiveZ: 4; readonly negativeZ: 5; }</div>
+</section>
+<section class="symbol-entry" id="s-pathdefinition">
+<div class="symbol-head"><span class="symbol-name">PathDefinition</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PathDefinition = ShapeOf&lt;SchemaOf&lt;typeof Path&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-patherror">
+<div class="symbol-head"><span class="symbol-name">PathError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PathError = { readonly expected: string; readonly hint: string; } &amp; ( | { readonly code: &#39;path-invalid-input&#39;; readonly detail: { readonly field: string } } | { readonly code: &#39;path-binding-inva…</div>
+</section>
+<section class="symbol-entry" id="s-patherrorcode">
+<div class="symbol-head"><span class="symbol-name">PathErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PathErrorCode = PathError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-pathfollower">
+<div class="symbol-head"><span class="symbol-name">PathFollower</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;PathFollower&quot;, { readonly path: &quot;entity&quot;; readonly distance: &quot;f64&quot;; readonly speed: &quot;f64&quot;; readonly paused: &quot;bool&quot;; readonly loop: &quot;bool&quot;; readonly followTangent: &quot;bool&quot;; readonly forwardA…</div>
+<p>Distance and signed speed are world units and world units/second.</p>
+</section>
+<section class="symbol-entry" id="s-pathfolloworder">
+<div class="symbol-head"><span class="symbol-name">PathFollowOrder</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+<p>Stable ordering contracts shared by this owner&#39;s system implementations.</p>
+</section>
+<section class="symbol-entry" id="s-pathmotion">
+<div class="symbol-head"><span class="symbol-name">PathMotion</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly scene: 0; readonly desired: 1; }</div>
+</section>
+<section class="symbol-entry" id="s-pathparameterization">
+<div class="symbol-head"><span class="symbol-name">PathParameterization</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly uniform: 0; readonly centripetal: 1; readonly chordal: 2; }</div>
+</section>
+<section class="symbol-entry" id="s-pathplugin">
+<div class="symbol-head"><span class="symbol-name">pathPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+<p>One native lifetime per World.</p>
+</section>
+<section class="symbol-entry" id="s-pathsample">
+<div class="symbol-head"><span class="symbol-name">PathSample</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PathSample = ReturnType&lt;typeof createPathSample&gt;</div>
+</section>
+<section class="symbol-entry" id="s-preparedpath">
+<div class="symbol-head"><span class="symbol-name">PreparedPath</span><span class="badge">class</span></div>
+<div class="symbol-sig">class PreparedPath { point(), tangent(), positionAtDistance(), parameterAtDistance(), sample() }</div>
+<p>Derived, private buffers; all followers share the same immutable preparation.</p>
+</section>
+<section class="symbol-entry" id="s-preparepath">
+<div class="symbol-head"><span class="symbol-name">preparePath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: PathDefinition, instance?: Mat4) =&gt; Result&lt;PreparedPath, PathError&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/navigation--path.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

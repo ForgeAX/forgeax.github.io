@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/source-node — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/pack--source-node.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/pack--source-node.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>pack/source-node</span></nav>
+      <h1>@forgeax/engine/pack/source-node</h1>
+      <p class="summary">18 public exports (game tier) — Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--source-node.md">Copy Markdown</button>
+  <a class="pill-btn" href="pack--source-node.md">View .md</a>
+</div>
+      <div class="body">
+<p>Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/source-node';</code></pre>
+<h2 id="exports">Exports (18)</h2>
+<section class="symbol-entry" id="s-createlazyscriptablepackdefinition">
+<div class="symbol-head"><span class="symbol-name">createLazyScriptablePackDefinition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly sourcePath: string; readonly definition: AnyScriptablePackDefinition; readonly sourceClosure: readonly ScriptablePackSourceClosureEntry[]; readonly executors: ScriptablePackModuleE…</div>
+<p>Metadata owns no worker; each execution owns one bounded, recyclable lease.</p>
+</section>
+<section class="symbol-entry" id="s-createscriptablepackmetadatacache">
+<div class="symbol-head"><span class="symbol-name">createScriptablePackMetadataCache</span><span class="badge">function</span></div>
+<div class="symbol-sig">(maxEntries?: number) =&gt; ScriptablePackMetadataCache</div>
+<p>Least-recently-used entries leave first; the owner clears the rest on disposal.</p>
+</section>
+<section class="symbol-entry" id="s-createscriptablepackmoduleexecutorpool">
+<div class="symbol-head"><span class="symbol-name">createScriptablePackModuleExecutorPool</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ScriptablePackModuleExecutorPoolOptions) =&gt; ScriptablePackModuleExecutorPool</div>
+</section>
+<section class="symbol-entry" id="s-createscriptablepacksourcesnapshot">
+<div class="symbol-head"><span class="symbol-name">createScriptablePackSourceSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: { readonly metadataCache?: ScriptablePackMetadataCache | undefined; }) =&gt; ScriptablePackSourceSnapshot</div>
+<p>The build owner retains one snapshot; a later build always starts a new one.</p>
+</section>
+<section class="symbol-entry" id="s-inventoryscriptablepacksource">
+<div class="symbol-head"><span class="symbol-name">inventoryScriptablePackSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourcePath: string, initialSourceText?: string, resolveImport?: (sourcePath: string, specifier: string) =&gt; Promise&lt;string | undefined&gt;, snapshot?: ScriptablePackSourceSnapshot) =&gt; Promise&lt;readonly S…</div>
+<p>A standalone inventory has a fresh snapshot; build owners may share one explicitly.</p>
+</section>
+<section class="symbol-entry" id="s-loadscriptablepack">
+<div class="symbol-head"><span class="symbol-name">loadScriptablePack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourcePath: string, options?: LoadScriptablePackOptions) =&gt; Promise&lt;ScriptablePackLoadResult&gt;</div>
+<p>Load a ScriptablePack source contract in an isolated module executor.</p>
+</section>
+<section class="symbol-entry" id="s-loadscriptablepackoptions">
+<div class="symbol-head"><span class="symbol-name">LoadScriptablePackOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LoadScriptablePackOptions { packageBinding?; signal?; timeoutMs?; buildTimeoutMs?; executor?; metadataOnly?; sourceSnapshot? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>packageBinding</code></td><td>no</td><td><code>ScriptablePackPackageBinding</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>buildTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>executor</code></td><td>no</td><td><code>ScriptablePackModuleExecutor</code></td></tr>
+<tr><td><code>metadataOnly</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>sourceSnapshot</code></td><td>no</td><td><code>ScriptablePackSourceSnapshot</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptable-pack-build-timeout-env">
+<div class="symbol-head"><span class="symbol-name">SCRIPTABLE_PACK_BUILD_TIMEOUT_ENV</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;FORGEAX_SCRIPTABLE_PACK_BUILD_TIMEOUT_MS&quot;</div>
+</section>
+<section class="symbol-entry" id="s-scriptable-pack-build-timeout-ms">
+<div class="symbol-head"><span class="symbol-name">SCRIPTABLE_PACK_BUILD_TIMEOUT_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">120000</div>
+<p>Trusted production and Workspace authoring may prepare complete geometry.</p>
+</section>
+<section class="symbol-entry" id="s-scriptable-pack-max-build-timeout-ms">
+<div class="symbol-head"><span class="symbol-name">SCRIPTABLE_PACK_MAX_BUILD_TIMEOUT_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">1800000</div>
+<p>Upper bound for a host-raised build budget; a build stays finite.</p>
+</section>
+<section class="symbol-entry" id="s-scriptable-pack-module-timeout-ms">
+<div class="symbol-head"><span class="symbol-name">SCRIPTABLE_PACK_MODULE_TIMEOUT_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">120000</div>
+<p>Module-initialization bound for Pack inventory and production.</p>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildtimeoutms">
+<div class="symbol-head"><span class="symbol-name">scriptablePackBuildTimeoutMs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(env?: Readonly&lt;Record&lt;string, string | undefined&gt;&gt;) =&gt; number</div>
+<p>The trusted build bound for this host.</p>
+</section>
+<section class="symbol-entry" id="s-scriptablepackmetadatacache">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackMetadataCache</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackMetadataCache { get; set; clear }</div>
+<p>Completed metadata shared across snapshots by one long-lived owner, such as a resident DevKit backend.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>get</code></td><td>yes</td><td><code>(closureKey: string) =&gt; Readonly&lt;AnyScriptablePackDefinition&gt; | undefined</code></td></tr>
+<tr><td><code>set</code></td><td>yes</td><td><code>(closureKey: string, definition: Readonly&lt;AnyScriptablePackDefinition&gt;) =&gt; void</code></td></tr>
+<tr><td><code>clear</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackmoduleexecutor">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackModuleExecutor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackModuleExecutor { load; dispose? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>load</code></td><td>yes</td><td><code>(sourcePath: string, sources?: Readonly&lt;Record&lt;string, string&gt;&gt;) =&gt; Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>no</td><td><code>(reason: &#39;complete&#39; | &#39;timeout&#39; | &#39;failure&#39;) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackmoduleexecutorpool">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackModuleExecutorPool</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackModuleExecutorPool { acquire; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>acquire</code></td><td>yes</td><td><code>() =&gt; Promise&lt;ScriptablePackModuleExecutor&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackmoduleexecutorpooloptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackModuleExecutorPoolOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackModuleExecutorPoolOptions { maxWorkers?; maxTasksPerWorker? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxWorkers</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxTasksPerWorker</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackpackagebinding">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackPackageBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackPackageBinding { name; root }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksourcesnapshot">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSourceSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSourceSnapshot { inputs; paths; observeFile; observePaths; inventory; imports; readText; digest, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>inputs</code></td><td>yes</td><td><code>ReadonlyMap&lt;string, string&gt;</code></td></tr>
+<tr><td><code>paths</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>observeFile</code></td><td>yes</td><td><code>(path: string) =&gt; Promise&lt;boolean&gt;</code></td></tr>
+<tr><td><code>observePaths</code></td><td>yes</td><td><code>(subject: string, enumerate: () =&gt; Promise&lt;readonly string[]&gt;) =&gt; Promise&lt;readonly string[]&gt;</code></td></tr>
+<tr><td><code>inventory</code></td><td>yes</td><td><code>(sourcePath: string, sourceText?: string, resolveImport?: ScriptablePackImportRe…) =&gt; Promise&lt;readonly ScriptablePackSourceClosureEntry[]&gt;</code></td></tr>
+<tr><td><code>imports</code></td><td>yes</td><td><code>(path: string, options?: { readonly includeTypeOnly?: boolean }) =&gt; Promise&lt;readonly string[]&gt;</code></td></tr>
+<tr><td><code>readText</code></td><td>yes</td><td><code>(path: string) =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>(path: string) =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>moduleSources</code></td><td>yes</td><td><code>(sourcePath: string) =&gt; Promise&lt;{ readonly entry: string; readonly sources: Record&lt;…</code></td></tr>
+<tr><td><code>metadata</code></td><td>yes</td><td><code>(sourcePath: string, evaluate: () =&gt; Promise&lt;MetadataResult&gt;) =&gt; Promise&lt;MetadataResult&gt;</code></td></tr>
+<tr><td><code>verify</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Result&lt;void, PackAuthoringError&gt;&gt;</code></td></tr>
+<tr><td><code>releaseResolvers</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/pack--source-node.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

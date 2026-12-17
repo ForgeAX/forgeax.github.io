@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/vfx/render — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/vfx--render.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/vfx--render.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>vfx/render</span></nav>
+      <h1>@forgeax/engine/vfx/render</h1>
+      <p class="summary">共 42 个公开导出（game 层级） — Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="vfx--render.md">复制 Markdown</button>
+  <a class="pill-btn" href="vfx--render.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/vfx/render';</code></pre>
+<h2 id="exports">导出符号 (42)</h2>
+<section class="symbol-entry" id="s-createcameraprovider">
+<div class="symbol-head"><span class="symbol-name">createCameraProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VfxDataInterfaceAvailabilitySource) =&gt; VfxDataInterfaceProvider&lt;&quot;camera&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createscenedepthprovider">
+<div class="symbol-head"><span class="symbol-name">createSceneDepthProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VfxDataInterfaceAvailabilitySource) =&gt; VfxDataInterfaceProvider&lt;&quot;scene-depth&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createstructuredinputprovider">
+<div class="symbol-head"><span class="symbol-name">createStructuredInputProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: { readonly snapshot: (generation: number, context?: VfxDataInterfaceCaptureContext) =&gt; Uint8Array | undefined; }) =&gt; VfxDataInterfaceProvider&lt;&quot;structured-input&quot;&gt;</div>
+<p>Source POD snapshots, never caller-created GPU buffers.</p>
+</section>
+<section class="symbol-entry" id="s-createtopologyresourceplan">
+<div class="symbol-head"><span class="symbol-name">createTopologyResourcePlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: unknown) =&gt; Result&lt;TopologyResourcePlan, TopologyResourceError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createvfxdatainterfaceregistry">
+<div class="symbol-head"><span class="symbol-name">createVfxDataInterfaceRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(initialProviders?: readonly VfxDataInterfaceProvider[]) =&gt; VfxDataInterfaceRegistry</div>
+</section>
+<section class="symbol-entry" id="s-createvfxrenderinspectsnapshot">
+<div class="symbol-head"><span class="symbol-name">createVfxRenderInspectSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxRenderInspectInput) =&gt; VfxRenderInspectSnapshot</div>
+</section>
+<section class="symbol-entry" id="s-createvfxruntimehost">
+<div class="symbol-head"><span class="symbol-name">createVfxRuntimeHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: VfxRuntimeHostOptions) =&gt; VfxRuntimeHost</div>
+</section>
+<section class="symbol-entry" id="s-createwatersurfaceprovider">
+<div class="symbol-head"><span class="symbol-name">createWaterSurfaceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VfxWaterSurfaceAvailabilitySource) =&gt; VfxDataInterfaceProvider&lt;&quot;water-surface&quot;&gt;</div>
+<p>One provider atomically binds the Water grid and its matching solver-normal view.</p>
+</section>
+<section class="symbol-entry" id="s-encodeeventbuffer">
+<div class="symbol-head"><span class="symbol-name">encodeEventBuffer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(intent: Pick&lt;VfxGpuTickIntent, &quot;emitter&quot; | &quot;channelInputs&quot;&gt;) =&gt; Uint8Array</div>
+<p>Pack the tick inputs and GPU-produced events into one typed storage resource.</p>
+</section>
+<section class="symbol-entry" id="s-encodeeventinputs">
+<div class="symbol-head"><span class="symbol-name">encodeEventInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(intent: Pick&lt;VfxGpuTickIntent, &quot;emitter&quot; | &quot;channelInputs&quot;&gt;) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-eventcapacity">
+<div class="symbol-head"><span class="symbol-name">eventCapacity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(emitter: VfxGpuEmitterProgram) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-eventinputcapacity">
+<div class="symbol-head"><span class="symbol-name">eventInputCapacity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(emitter: VfxGpuEmitterProgram) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-gpuparticlerenderfeature">
+<div class="symbol-head"><span class="symbol-name">gpuParticleRenderFeature</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: GpuParticleFeatureOptions) =&gt; VfxParticleRenderFeature</div>
+</section>
+<section class="symbol-entry" id="s-observestageplan">
+<div class="symbol-head"><span class="symbol-name">observeStagePlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(candidate: ReturnType&lt;typeof validatedStagePlan&gt;, generation: number, lastKnownGoodStage: VfxValidatedStagePlan | undefined) =&gt; VfxStagePlanObservation</div>
+</section>
+<section class="symbol-entry" id="s-particle-input-shader-identifiers">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_INPUT_SHADER_IDENTIFIERS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ billboard: &quot;forgeax::vfx-render.particles.billboard-inputs&quot;; mesh: &quot;forgeax::vfx-render.particles.mesh-inputs&quot;; ribbon: &quot;forgeax::vfx-render.particles.ribbon-inputs&quot;; trail: &quot;forgeax::vfx-…</div>
+<p>Built-in shader variants with one explicit vec4 material-input lane block.</p>
+</section>
+<section class="symbol-entry" id="s-particle-shader-identifiers">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_SHADER_IDENTIFIERS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ billboard: &quot;forgeax::vfx-render.particles.billboard&quot;; mesh: &quot;forgeax::vfx-render.particles.mesh&quot;; ribbon: &quot;forgeax::vfx-render.particles.ribbon&quot;; trail: &quot;forgeax::vfx-render.particles.trai…</div>
+</section>
+<section class="symbol-entry" id="s-particlematerialinputpreparationerror">
+<div class="symbol-head"><span class="symbol-name">ParticleMaterialInputPreparationError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleMaterialInputPreparationError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;vfx-material-input-missing&#39; | &#39;vfx-material-input-wrong-type&#39; | &#39;vfx-material-input-stale&#39; | &#39;vf…</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly material?: ParticleRendererSourceV3[&#39;material&#39;]; readonly name?: string; readonly lane?:…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlerendercamera">
+<div class="symbol-head"><span class="symbol-name">ParticleRenderCamera</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleRenderCamera { position; right; up; viewProjection }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>right</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>up</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>viewProjection</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlerendercamerasource">
+<div class="symbol-head"><span class="symbol-name">ParticleRenderCameraSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleRenderCameraSource { read }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>( world: World, views: readonly RenderFeatureExtractView[], ) =&gt; ParticleRenderCamera | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparedparticlematerialinputs">
+<div class="symbol-head"><span class="symbol-name">PreparedParticleMaterialInputs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedParticleMaterialInputs { definitions; lanes; stride }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>definitions</code></td><td>是</td><td><code>readonly MaterialParticleInput[]</code></td></tr>
+<tr><td><code>lanes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>stride</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareparticlematerialinputs">
+<div class="symbol-head"><span class="symbol-name">prepareParticleMaterialInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: ParticleRendererSourceV3, material: MaterialAsset | undefined, reflected?: readonly MaterialParticleInput[]) =&gt; Result&lt;PreparedParticleMaterialInputs, ParticleMaterialInputPreparationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-resolvebillboardadvancedstate">
+<div class="symbol-head"><span class="symbol-name">resolveBillboardAdvancedState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: Extract&lt;ParticleRendererSourceV3, { readonly kind: &quot;billboard&quot;; }&gt;, sample: BillboardAdvancedSample) =&gt; ResultErr&lt;{ code: &quot;vfx-renderer-depth-missing&quot;; expected: string; hint: string; deta…</div>
+</section>
+<section class="symbol-entry" id="s-stagedispatches">
+<div class="symbol-head"><span class="symbol-name">stageDispatches</span><span class="badge">function</span></div>
+<div class="symbol-sig">(plan: VfxValidatedStagePlan, workgroups: number, bindings: RenderFeatureGpuBindingsRef) =&gt; readonly RenderFeatureGpuDispatch[]</div>
+</section>
+<section class="symbol-entry" id="s-topologycapacitysnapshot">
+<div class="symbol-head"><span class="symbol-name">topologyCapacitySnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(plan: TopologyResourcePlan, input: TopologyCapacityInput) =&gt; { readonly topology: &quot;ribbon&quot; | &quot;trail&quot; | &quot;beam&quot;; readonly capacity: number; readonly produced: number; readonly dropped: number; readonl…</div>
+</section>
+<section class="symbol-entry" id="s-topologyrecoveryhint">
+<div class="symbol-head"><span class="symbol-name">topologyRecoveryHint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(topology: ParticleTopologyKind, reason: &quot;capacity&quot; | &quot;broken&quot; | &quot;degenerate&quot; | &quot;device&quot;) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-validatedstageplan">
+<div class="symbol-head"><span class="symbol-name">validatedStagePlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reflection: VfxGpuStageReflection[] | readonly VfxGpuStageReflection[] | undefined, generation: number) =&gt; { readonly ok: true; readonly value: VfxValidatedStagePlan; } | { readonly ok: false; reado…</div>
+<p>Validate the compiler reflection before a RenderFeature can contribute it.</p>
+</section>
+<section class="symbol-entry" id="s-vfx-event-bytes">
+<div class="symbol-head"><span class="symbol-name">VFX_EVENT_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-vfx-event-input-bytes">
+<div class="symbol-head"><span class="symbol-name">VFX_EVENT_INPUT_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceavailabilitysource">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceAvailabilitySource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceAvailabilitySource { available; sampleCount?; resource?; recovery?; retainRecovery? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td>是</td><td><code>(generation: number, context?: VfxDataInterfaceCaptureContext) =&gt; boolean</code></td></tr>
+<tr><td><code>sampleCount</code></td><td>否</td><td><code>1 | 4</code></td></tr>
+<tr><td><code>resource</code></td><td>否</td><td><code>( generation: number, context?: VfxDataInterfaceCaptureContext, ) =&gt; VfxDataInterfaceResource[&#39;reso…</code></td></tr>
+<tr><td><code>recovery</code></td><td>否</td><td><code>( generation: number, context?: VfxDataInterfaceCaptureContext, ) =&gt; VfxDataInterfaceResource[&#39;reco…</code></td></tr>
+<tr><td><code>retainRecovery</code></td><td>否</td><td><code>VfxDataInterfaceProvider[&#39;retainRecovery&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxdatainterfaceregistry">
+<div class="symbol-head"><span class="symbol-name">VfxDataInterfaceRegistry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxDataInterfaceRegistry { providers; snapshot; register; retainRecovery; resolve }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>providers</code></td><td>是</td><td><code>readonly VfxDataInterfaceProvider[]</code></td></tr>
+<tr><td><code>snapshot</code></td><td>是</td><td><code>| { readonly generation: number; readonly result: Result&lt;VfxDataInterfaceResolution, VfxDataInterfa…</code></td></tr>
+<tr><td><code>register</code></td><td>是</td><td><code>(provider: VfxDataInterfaceProvider) =&gt; Result&lt;void, VfxDataInterfaceError&gt;</code></td></tr>
+<tr><td><code>retainRecovery</code></td><td>是</td><td><code>(resource: VfxDataInterfaceResource) =&gt; Result&lt;VfxDataInterfaceRecoveryLease | undefined, VfxDataIn…</code></td></tr>
+<tr><td><code>resolve</code></td><td>是</td><td><code>(requirements: readonly VfxDataInterfaceRequirement[], generation: number, conte…) =&gt; Result&lt;VfxDataInterfaceResolution, VfxDataInterfaceError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxrenderobservation">
+<div class="symbol-head"><span class="symbol-name">VfxRenderObservation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRenderObservation { frameNumber; dispatches; indirectDraws; subjectOutputs }</div>
+<p>Bounded receipt of VFX work that reached KernelRenderGraph submission.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>frameNumber</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>dispatches</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indirectDraws</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>subjectOutputs</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehost">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHost { feature; createRenderFeature; dataInterfaces; inspect; acquireControl; resolveDataInterfaces; attachWorld; detachWorld }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>feature</code></td><td>是</td><td><code>ReturnType&lt;typeof gpuParticleRenderFeature&gt;</code></td></tr>
+<tr><td><code>createRenderFeature</code></td><td>是</td><td><code>(providers?: readonly VfxDataInterfaceProvider[]) =&gt; ReturnType&lt;typeof gpuParticleRenderFeature&gt;</code></td></tr>
+<tr><td><code>dataInterfaces</code></td><td>是</td><td><code>VfxDataInterfaceRegistry</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>(world: World) =&gt; VfxRuntimeHostInspectSnapshot | undefined</code></td></tr>
+<tr><td><code>acquireControl</code></td><td>是</td><td><code>(world: World) =&gt; Result&lt;VfxRuntimeHostControl, VfxRuntimeHostControlError&gt;</code></td></tr>
+<tr><td><code>resolveDataInterfaces</code></td><td>是</td><td><code>(input: { readonly requirements: readonly VfxDataInterfaceRequirement[]; readonl…) =&gt; Result&lt;VfxDataInterfaceResolution, VfxDataInterfaceError&gt;</code></td></tr>
+<tr><td><code>attachWorld</code></td><td>是</td><td><code>(input: { readonly world: World; readonly assets: AssetRegistry; }) =&gt; Promise&lt;Result&lt;{ readonly state: &#39;attached&#39; | &#39;already-atta…</code></td></tr>
+<tr><td><code>detachWorld</code></td><td>是</td><td><code>(input: { readonly world: World; }) =&gt; Promise&lt;Result&lt;{ readonly state: &#39;detached&#39; | &#39;not-attached…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehostcontrol">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHostControl</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHostControl { generation; replay; setEmitterSessionEnabled; setPlayerRenderConsumption; patchPlayerParameters; submitChannel }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>replay</code></td><td>是</td><td><code>(input: { readonly player: EntityHandle; readonly replayInput?: VfxReplayInput&lt;V…) =&gt; Result&lt;{ readonly state: &#39;queued&#39;; readonly generation: num…</code></td></tr>
+<tr><td><code>setEmitterSessionEnabled</code></td><td>是</td><td><code>(input: { readonly player: EntityHandle; readonly emitterId: string; readonly en…) =&gt; Result&lt; { readonly state: &#39;enabled&#39; | &#39;disabled&#39;; readonly …</code></td></tr>
+<tr><td><code>setPlayerRenderConsumption</code></td><td>是</td><td><code>(input: { readonly player: EntityHandle; readonly enabled: boolean; }) =&gt; Result&lt; { readonly state: &#39;enabled&#39; | &#39;paused&#39;; readonly ge…</code></td></tr>
+<tr><td><code>patchPlayerParameters</code></td><td>是</td><td><code>(input: { readonly player: EntityHandle; readonly values: Partial&lt;VfxValueMap&gt;; }) =&gt; Result&lt; { readonly state: &#39;queued&#39;; readonly generation: nu…</code></td></tr>
+<tr><td><code>submitChannel</code></td><td>是</td><td><code>(input: { readonly player: EntityHandle; readonly channel: string; readonly payl…) =&gt; Result&lt; { readonly state: &#39;queued&#39;; readonly generation: nu…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehostcontrolerror">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHostControlError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHostControlError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;vfx-host-control-world-detached&#39; | &#39;vfx-host-control-stale-generation&#39; | &#39;vfx-host-control-runti…</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly requestedGeneration?: number; readonly currentGeneration?: number; readonly player?: Ent…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehosterror">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHostError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHostError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;vfx-host-loader-install-failed&#39; | &#39;vfx-host-world-attach-failed&#39; | &#39;vfx-host-world-detach-failed&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly cause: unknown }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehostinspectsnapshot">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHostInspectSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHostInspectSnapshot { generation; renderGeneration; players; diagnostics }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>renderGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>players</code></td><td>是</td><td><code>readonly VfxGpuPlayerInspectSnapshot[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>readonly VfxGpuRuntimeDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxruntimehostoptions">
+<div class="symbol-head"><span class="symbol-name">VfxRuntimeHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxRuntimeHostOptions { dependencies?; isolateViewGraph?; instanceArenas?; nativePlanning?; retainedResources?; camera; sceneSdf?; maxQueuedTicks?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>dependencies</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>isolateViewGraph</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>instanceArenas</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>nativePlanning</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>retainedResources</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>camera</code></td><td>是</td><td><code>ParticleRenderCameraSource</code></td></tr>
+<tr><td><code>sceneSdf</code></td><td>否</td><td><code>{ read( world: World, ): RenderFeatureSceneSdfDescriptor | undefined; }</code></td></tr>
+<tr><td><code>maxQueuedTicks</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>providers</code></td><td>否</td><td><code>readonly VfxDataInterfaceProvider[]</code></td></tr>
+<tr><td><code>providersForWorld</code></td><td>否</td><td><code>(world: World) =&gt; readonly VfxDataInterfaceProvider[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxstageplanerror">
+<div class="symbol-head"><span class="symbol-name">VfxStagePlanError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxStagePlanError { code; stageId; hint }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;stage-id-invalid&#39; | &#39;stage-entry-point-invalid&#39; | &#39;stage-domain-invalid&#39; | &#39;stage-resource-inval…</code></td></tr>
+<tr><td><code>stageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxstageplanobservation">
+<div class="symbol-head"><span class="symbol-name">VfxStagePlanObservation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxStagePlanObservation { validatedStagePlan; stageReadiness; stageOutput; lastKnownGoodStage }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>validatedStagePlan</code></td><td>是</td><td><code>VfxValidatedStagePlan</code></td></tr>
+<tr><td><code>stageReadiness</code></td><td>是</td><td><code>readonly VfxStageReadiness[]</code></td></tr>
+<tr><td><code>stageOutput</code></td><td>是</td><td><code>&#39;active&#39; | &#39;last-known-good&#39; | &#39;empty&#39;</code></td></tr>
+<tr><td><code>lastKnownGoodStage</code></td><td>是</td><td><code>| { readonly fingerprint: string; readonly generation: number } | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxstagereadiness">
+<div class="symbol-head"><span class="symbol-name">VfxStageReadiness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxStageReadiness { id; state; generation; lastKnownGoodGeneration?; retryable; error? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>是</td><td><code>&#39;ready&#39; | &#39;candidate-rejected&#39;</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lastKnownGoodGeneration</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>retryable</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>error</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxvalidatedstageplan">
+<div class="symbol-head"><span class="symbol-name">VfxValidatedStagePlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxValidatedStagePlan { stages; fingerprint; generation }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stages</code></td><td>是</td><td><code>readonly VfxGpuStageReflection[]</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxwatersurfaceavailabilitysource">
+<div class="symbol-head"><span class="symbol-name">VfxWaterSurfaceAvailabilitySource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxWaterSurfaceAvailabilitySource { available; surface }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td>是</td><td><code>(generation: number) =&gt; boolean</code></td></tr>
+<tr><td><code>surface</code></td><td>是</td><td><code>(generation: number) =&gt; | { readonly identity: VfxWaterSurfaceIdentity; readonly grid: VfxDataInter…</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/vfx--render.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

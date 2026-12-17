@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/audio — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/audio.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/audio.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>audio</span></nav>
+      <h1>@forgeax/engine/audio</h1>
+      <p class="summary">共 62 个公开导出（game 层级） — ECS audio, Host Web Audio playback, and asset import entries for ForgeAX.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="audio.md">复制 Markdown</button>
+  <a class="pill-btn" href="audio.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>ECS audio, Host Web Audio playback, and asset import entries for ForgeAX.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/audio';</code></pre>
+<h2 id="exports">导出符号 (62)</h2>
+<section class="symbol-entry" id="s-acousticenvironment">
+<div class="symbol-head"><span class="symbol-name">AcousticEnvironment</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AcousticEnvironment { bus; wet?; sends }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bus</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>wet</code></td><td>否</td><td><code>AcousticParameter</code></td></tr>
+<tr><td><code>sends</code></td><td>是</td><td><code>readonly { readonly target: string; readonly gain: AcousticParameter }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-acousticfailure">
+<div class="symbol-head"><span class="symbol-name">acousticFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reason: string) =&gt; Result&lt;never, AudioError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-acousticparameter">
+<div class="symbol-head"><span class="symbol-name">AcousticParameter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AcousticParameter { weight; value }</div>
+<p>Blend an absolute parameter target with its latest explicit value.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>weight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-acousticregion">
+<div class="symbol-head"><span class="symbol-name">AcousticRegion</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AcousticRegion&quot;, { readonly enabled: &quot;bool&quot;; readonly shape: &quot;enum&quot;; readonly halfExtents: &quot;array&lt;f32, 3&gt;&quot;; readonly radius: &quot;f32&quot;; readonly priority: &quot;i32&quot;; readonly blendDistance: &quot;f32&quot;;…</div>
+</section>
+<section class="symbol-entry" id="s-acousticroutes">
+<div class="symbol-head"><span class="symbol-name">AcousticRoutes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AcousticRoutes { fallback; buses }</div>
+<p>An automatic layer over the latest explicit source bus.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fallback</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>buses</code></td><td>是</td><td><code>readonly { readonly bus: string; readonly gain: number }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-acousticshapevalue">
+<div class="symbol-head"><span class="symbol-name">AcousticShapeValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly box: 0; readonly sphere: 1; }</div>
+<p>Ordinary SceneAsset fields; no physics trigger or second asset registry.</p>
+</section>
+<section class="symbol-entry" id="s-acquireaudioplaybackrate">
+<div class="symbol-head"><span class="symbol-name">acquireAudioPlaybackRate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: AudioBackend, scale?: number) =&gt; AudioPlaybackRateLease</div>
+<p>Minimum active contribution wins.</p>
+</section>
+<section class="symbol-entry" id="s-audio-engine-resource-key">
+<div class="symbol-head"><span class="symbol-name">AUDIO_ENGINE_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;AudioBackend&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audio-error-hints">
+<div class="symbol-head"><span class="symbol-name">AUDIO_ERROR_HINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;&quot;stream-failed&quot; | &quot;context-creation-failed&quot; | &quot;decode-failed&quot; | &quot;context-suspended&quot; | &quot;invalid-clip-handle&quot; | &quot;bus-not-found&quot; | &quot;control-failed&quot;, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audiobackend">
+<div class="symbol-head"><span class="symbol-name">AudioBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioBackend { prepareClips?; music; setAcousticRoutes; setAcousticEnvironment; reportError; play; stop; setVolume, … (+16) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>prepareClips</code></td><td>否</td><td><code>(requestId: string, assets: AssetReferenceOwner, clips: readonly AssetHandle&lt;&#39;au…) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>music</code></td><td>是</td><td><code>(command: MusicCommand) =&gt; void</code></td></tr>
+<tr><td><code>setAcousticRoutes</code></td><td>是</td><td><code>(entityId: number, routes: AcousticRoutes) =&gt; void</code></td></tr>
+<tr><td><code>setAcousticEnvironment</code></td><td>是</td><td><code>(environment: readonly AcousticEnvironment[]) =&gt; void</code></td></tr>
+<tr><td><code>reportError</code></td><td>是</td><td><code>(error: AudioError) =&gt; void</code></td></tr>
+<tr><td><code>play</code></td><td>是</td><td><code>(entityId: number, assets: AssetReferenceOwner, clip: AssetHandle&lt;&#39;audio&#39;&gt;, opts…) =&gt; void</code></td></tr>
+<tr><td><code>stop</code></td><td>是</td><td><code>(entityId: number) =&gt; void</code></td></tr>
+<tr><td><code>setVolume</code></td><td>是</td><td><code>(entityId: number, volume: number) =&gt; void</code></td></tr>
+<tr><td><code>setGlobalPlaybackRate</code></td><td>是</td><td><code>(scale: number) =&gt; void</code></td></tr>
+<tr><td><code>setPlaybackRate</code></td><td>是</td><td><code>(entityId: number, playbackRate: number) =&gt; void</code></td></tr>
+<tr><td><code>setPaused</code></td><td>是</td><td><code>(entityId: number, paused: boolean) =&gt; void</code></td></tr>
+<tr><td><code>seek</code></td><td>是</td><td><code>(entityId: number, position: number) =&gt; void</code></td></tr>
+<tr><td><code>configureBuses</code></td><td>是</td><td><code>(buses: readonly AudioBus[]) =&gt; void</code></td></tr>
+<tr><td><code>setBus</code></td><td>是</td><td><code>(entityId: number, bus: BusName) =&gt; void</code></td></tr>
+<tr><td><code>setBusWet</code></td><td>是</td><td><code>(bus: BusName, wet: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusLowPass</code></td><td>是</td><td><code>(bus: BusName, owner: string, filter: { readonly cutoffHz: number; readonly q: n…) =&gt; void</code></td></tr>
+<tr><td><code>setBusSendGain</code></td><td>是</td><td><code>(bus: BusName, target: BusName, gain: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusVolume</code></td><td>是</td><td><code>(busName: BusName, volume: number) =&gt; void</code></td></tr>
+<tr><td><code>setBusMute</code></td><td>是</td><td><code>(busName: BusName, muted: boolean) =&gt; void</code></td></tr>
+<tr><td><code>setSourcePose</code></td><td>是</td><td><code>(entityId: number, pose: AudioSourcePose) =&gt; void</code></td></tr>
+<tr><td><code>setListenerPose</code></td><td>是</td><td><code>(pose: AudioListenerPose) =&gt; void</code></td></tr>
+<tr><td><code>getState</code></td><td>是</td><td><code>() =&gt; AudioState</code></td></tr>
+<tr><td><code>getActiveSourceCount</code></td><td>是</td><td><code>() =&gt; number | null</code></td></tr>
+<tr><td><code>destroy</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiobackendplugin">
+<div class="symbol-head"><span class="symbol-name">audioBackendPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(backend: AudioBackend) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-audiobus">
+<div class="symbol-head"><span class="symbol-name">AudioBus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioBus { id; parent; volume?; muted?; sends? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parent</code></td><td>是</td><td><code>string | null</code></td></tr>
+<tr><td><code>volume</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>muted</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>sends</code></td><td>否</td><td><code>readonly AudioBusSend[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiobussend">
+<div class="symbol-head"><span class="symbol-name">AudioBusSend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioBusSend { bus; gain; tap }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bus</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>gain</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tap</code></td><td>是</td><td><code>&#39;pre-fader&#39; | &#39;post-fader&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audioclipasset">
+<div class="symbol-head"><span class="symbol-name">AudioClipAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioClipAsset = { readonly kind: &#39;audio&#39;; readonly sourceKey: string; readonly mediaType: `audio/${string}`; } &amp; ( | { readonly bytes: Uint8Array; readonly stream?: never } | { readonly bytes?:…</div>
+</section>
+<section class="symbol-entry" id="s-audioclipidentity">
+<div class="symbol-head"><span class="symbol-name">AudioClipIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioClipIdentity { owner; handle; revision }</div>
+<p>Wire identity comes only from the asset owner; sourceKey remains provenance.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>owner</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>handle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiocontribution">
+<div class="symbol-head"><span class="symbol-name">audioContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;AudioClipAsset, &quot;audio&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audioerror">
+<div class="symbol-head"><span class="symbol-name">AudioError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AudioError { fromDetail() }</div>
+</section>
+<section class="symbol-entry" id="s-audioerrorcode">
+<div class="symbol-head"><span class="symbol-name">AudioErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioErrorCode = AudioErrorDetail[&#39;code&#39;]</div>
+<p>Closed `AudioErrorCode` union.</p>
+</section>
+<section class="symbol-entry" id="s-audioerrordetail">
+<div class="symbol-head"><span class="symbol-name">AudioErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioErrorDetail = | { readonly code: &#39;stream-failed&#39;; readonly reason: | &#39;unsupported-format&#39; | &#39;range-unsupported&#39; | &#39;range-oversized&#39; | &#39;integrity-failed&#39; | &#39;network-failed&#39; | &#39;budget-exceede…</div>
+</section>
+<section class="symbol-entry" id="s-audiointent">
+<div class="symbol-head"><span class="symbol-name">AudioIntent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioIntent = | { readonly kind: &#39;cancel-clip-preparation&#39;; readonly requestId: string } | { readonly kind: &#39;prepare-clips&#39;; readonly requestId: string; readonly clips: readonly { readonly asset…</div>
+</section>
+<section class="symbol-entry" id="s-audiointentbackend">
+<div class="symbol-head"><span class="symbol-name">AudioIntentBackend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioIntentBackend { rejectPublication }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rejectPublication</code></td><td>是</td><td><code>(asset: AudioClipIdentity) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiointentbackendoptions">
+<div class="symbol-head"><span class="symbol-name">AudioIntentBackendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioIntentBackendOptions { emit; maxPublishedBytes?; maxPublishedSources?; state? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>emit</code></td><td>是</td><td><code>(intent: AudioIntent) =&gt; void | AudioClipIdentity</code></td></tr>
+<tr><td><code>maxPublishedBytes</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxPublishedSources</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>state</code></td><td>否</td><td><code>() =&gt; AudioState | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiolistener">
+<div class="symbol-head"><span class="symbol-name">AudioListener</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AudioListener&quot;, {}&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audiolistenerpose">
+<div class="symbol-head"><span class="symbol-name">AudioListenerPose</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioListenerPose { upX; upY; upZ }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>upX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>upY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>upZ</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audioplaybackratelease">
+<div class="symbol-head"><span class="symbol-name">AudioPlaybackRateLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioPlaybackRateLease { active; scale; set; release }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>active</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>scale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>set</code></td><td>是</td><td><code>(scale: number) =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audioplayoptions">
+<div class="symbol-head"><span class="symbol-name">AudioPlayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioPlayOptions { acousticRoutes?; fromPosition?; playbackRate?; paused?; loop; volume; spatialBlend; spatialModel?, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>acousticRoutes</code></td><td>否</td><td><code>AcousticRoutes</code></td></tr>
+<tr><td><code>fromPosition</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>playbackRate</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>paused</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>loop</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>spatialBlend</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>spatialModel</code></td><td>否</td><td><code>AudioSpatialModel</code></td></tr>
+<tr><td><code>bus</code></td><td>是</td><td><code>BusName</code></td></tr>
+<tr><td><code>sourcePose</code></td><td>否</td><td><code>AudioSourcePose</code></td></tr>
+<tr><td><code>coneInnerAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>coneOuterAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>coneOuterGain</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audioplugin">
+<div class="symbol-head"><span class="symbol-name">audioPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-audiopreparationreceipt">
+<div class="symbol-head"><span class="symbol-name">AudioPreparationReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioPreparationReceipt { requestId; status; sourceCount; failure? }</div>
+<p>Caller generates a fresh request ID for each preparation, including rebuilds.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requestId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>&#39;pending&#39; | &#39;ready&#39; | &#39;rejected&#39;</code></td></tr>
+<tr><td><code>sourceCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>failure</code></td><td>否</td><td><code>Pick&lt;AudioError, &#39;code&#39; | &#39;expected&#39; | &#39;hint&#39; | &#39;detail&#39;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiosource">
+<div class="symbol-head"><span class="symbol-name">AudioSource</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AudioSource&quot;, { readonly clip: &quot;asset&lt;audio&gt;&quot;; readonly playing: &quot;bool&quot;; readonly loop: &quot;bool&quot;; readonly paused: &quot;bool&quot;; readonly playbackRate: &quot;f32&quot;; readonly fromPosition: &quot;f32&quot;; readonl…</div>
+</section>
+<section class="symbol-entry" id="s-audiosourcepose">
+<div class="symbol-head"><span class="symbol-name">AudioSourcePose</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioSourcePose { positionX; positionY; positionZ; forwardX; forwardY; forwardZ }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positionX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>positionY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>positionZ</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>forwardX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>forwardY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>forwardZ</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiospatialmodel">
+<div class="symbol-head"><span class="symbol-name">AudioSpatialModel</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioSpatialModel = &#39;equalpower&#39; | &#39;hrtf&#39;</div>
+</section>
+<section class="symbol-entry" id="s-audiospatialmodelvalue">
+<div class="symbol-head"><span class="symbol-name">AudioSpatialModelValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly equalpower: 0; readonly hrtf: 1; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-audiostate">
+<div class="symbol-head"><span class="symbol-name">AudioState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AudioState { preparation?; cache?; music?; streaming?; contextState; activeSourceCount; lastError }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>preparation</code></td><td>否</td><td><code>AudioPreparationReceipt</code></td></tr>
+<tr><td><code>cache</code></td><td>否</td><td><code>{ readonly sources: number; readonly encodedBytes: number; readonly decodedBytes: number; readonly …</code></td></tr>
+<tr><td><code>music</code></td><td>否</td><td><code>MusicState</code></td></tr>
+<tr><td><code>streaming</code></td><td>否</td><td><code>{ readonly encodedBytes: number; readonly pcmBytes: number; readonly pendingBytes: number; readonly…</code></td></tr>
+<tr><td><code>contextState</code></td><td>是</td><td><code>&#39;running&#39; | &#39;suspended&#39; | &#39;closed&#39; | &#39;unavailable&#39;</code></td></tr>
+<tr><td><code>activeSourceCount</code></td><td>是</td><td><code>number | null</code></td></tr>
+<tr><td><code>lastError</code></td><td>是</td><td><code>AudioError | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-audiotickorder">
+<div class="symbol-head"><span class="symbol-name">AudioTickOrder</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-audioticksystem">
+<div class="symbol-head"><span class="symbol-name">audioTickSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, backend: TickBackend) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-busname">
+<div class="symbol-head"><span class="symbol-name">BusName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BusName = string</div>
+</section>
+<section class="symbol-entry" id="s-createacousticregionsystem">
+<div class="symbol-head"><span class="symbol-name">createAcousticRegionSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; { reset(backend: AudioBackend): void; update(world: World, backend: AudioBackend): Result&lt;void, AudioError&gt;; }</div>
+<p>Per-World projection.</p>
+</section>
+<section class="symbol-entry" id="s-createaudiointentbackend">
+<div class="symbol-head"><span class="symbol-name">createAudioIntentBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: AudioIntentBackendOptions) =&gt; AudioIntentBackend</div>
+</section>
+<section class="symbol-entry" id="s-createsoundcueplayer">
+<div class="symbol-head"><span class="symbol-name">createSoundCuePlayer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, audio: AudioBackend, assets: AssetReferenceOwner, clips: readonly AssetHandle&lt;&quot;audio&quot;&gt;[], cue?: SoundCue, seed?: number) =&gt; SoundCuePlayer</div>
+<p>Create a player for one cue from clips the caller has loaded.</p>
+</section>
+<section class="symbol-entry" id="s-default-audio-buses">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_AUDIO_BUSES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly AudioBus[]</div>
+</section>
+<section class="symbol-entry" id="s-ismusicstate">
+<div class="symbol-head"><span class="symbol-name">isMusicState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is MusicState</div>
+<p>Result-report admission uses the same bounded vocabulary as the transport.</p>
+</section>
+<section class="symbol-entry" id="s-listenerposefromworldmatrix">
+<div class="symbol-head"><span class="symbol-name">listenerPoseFromWorldMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: Float32Array) =&gt; { upX: number; upY: number; upZ: number; positionX: number; positionY: number; positionZ: number; forwardX: number; forwardY: number; forwardZ: number; }</div>
+</section>
+<section class="symbol-entry" id="s-loadmusicscore">
+<div class="symbol-head"><span class="symbol-name">loadMusicScore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(score: MusicScore, assets: AssetRegistry) =&gt; Promise&lt;Result&lt;MusicPreparation, RuntimeAssetError | MusicFailure&gt;&gt;</div>
+<p>Resolve ordinary GUIDs in the existing asset owner; preparation samples their current values.</p>
+</section>
+<section class="symbol-entry" id="s-music-limits">
+<div class="symbol-head"><span class="symbol-name">MUSIC_LIMITS</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly stems: 16; readonly pending: 128; readonly receipts: 256; }</div>
+<p>Shared production and report-admission capacities for one music transport.</p>
+</section>
+<section class="symbol-entry" id="s-musiccommand">
+<div class="symbol-head"><span class="symbol-name">MusicCommand</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MusicCommand = { readonly requestId: number } &amp; ( | { readonly kind: &#39;prepare&#39;; readonly score: MusicPreparation } | { readonly kind: &#39;mix&#39;; readonly epoch: number; readonly gains: readonly numb…</div>
+<p>The Host assigns epochs.</p>
+</section>
+<section class="symbol-entry" id="s-musicfailure">
+<div class="symbol-head"><span class="symbol-name">musicFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(code: MusicFailureCode, reason: string) =&gt; MusicFailure</div>
+</section>
+<section class="symbol-entry" id="s-musicfailure">
+<div class="symbol-head"><span class="symbol-name">MusicFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MusicFailure { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>MusicFailureCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly reason: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-musicfailurecode">
+<div class="symbol-head"><span class="symbol-name">MusicFailureCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MusicFailureCode = (typeof MUSIC_FAILURE_CODES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-musicpreparation">
+<div class="symbol-head"><span class="symbol-name">MusicPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MusicPreparation { assets; stems }</div>
+<p>Host-only preparation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>assets</code></td><td>是</td><td><code>AssetReferenceOwner</code></td></tr>
+<tr><td><code>stems</code></td><td>是</td><td><code>readonly { readonly clip: AssetHandle&lt;&#39;audio&#39;&gt;; readonly offsetSeconds?: number; }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-musicreceipt">
+<div class="symbol-head"><span class="symbol-name">MusicReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MusicReceipt { requestId; epoch; status; targetTime?; targetBeat?; deferred?; failure? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requestId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>(typeof MUSIC_RECEIPT_STATUSES)[number]</code></td></tr>
+<tr><td><code>targetTime</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>targetBeat</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>deferred</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>failure</code></td><td>否</td><td><code>MusicFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-musicscore">
+<div class="symbol-head"><span class="symbol-name">MusicScore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MusicScore { bpm; beatsPerBar; loopBeats; stems }</div>
+<p>Saved author data.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bpm</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>beatsPerBar</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>loopBeats</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>stems</code></td><td>是</td><td><code>readonly { readonly clip: GuidString; readonly offsetSeconds?: number }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-musicstate">
+<div class="symbol-head"><span class="symbol-name">MusicState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MusicState { epoch; phase; bpm; beat; sampleRate; pending; nodes; pendingHighWater, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>phase</code></td><td>是</td><td><code>(typeof MUSIC_PHASES)[number]</code></td></tr>
+<tr><td><code>bpm</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>beat</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sampleRate</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pending</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nodes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pendingHighWater</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nodeHighWater</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>receipts</code></td><td>是</td><td><code>readonly MusicReceipt[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareaudiobuses">
+<div class="symbol-head"><span class="symbol-name">prepareAudioBuses</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: readonly AudioBus[]) =&gt; Result&lt;readonly AudioBus[], AudioError&gt;</div>
+<p>Snapshot and validate all audible edges together: a send cannot introduce feedback.</p>
+</section>
+<section class="symbol-entry" id="s-sound-cue-limits">
+<div class="symbol-head"><span class="symbol-name">SOUND_CUE_LIMITS</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly voices: 16; readonly clips: 32; }</div>
+</section>
+<section class="symbol-entry" id="s-soundcue">
+<div class="symbol-head"><span class="symbol-name">SoundCue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SoundCue { volume?; volumeVariation?; pitchVariation?; cooldownSeconds?; maxVoices?; bus? }</div>
+<p>Saved author data of one cue; clips are loaded separately through the asset owner.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>volume</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>volumeVariation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>pitchVariation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>cooldownSeconds</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxVoices</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>bus</code></td><td>否</td><td><code>BusName</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-soundcueplayer">
+<div class="symbol-head"><span class="symbol-name">SoundCuePlayer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SoundCuePlayer { play; stop; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>play</code></td><td>是</td><td><code>(position?: readonly [number, number, number]) =&gt; boolean</code></td></tr>
+<tr><td><code>stop</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourceposefromworldmatrix">
+<div class="symbol-head"><span class="symbol-name">sourcePoseFromWorldMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: Float32Array) =&gt; AudioSourcePose</div>
+<p>Scene and listener forward both use local -Z.</p>
+</section>
+<section class="symbol-entry" id="s-validateacousticenvironment">
+<div class="symbol-head"><span class="symbol-name">validateAcousticEnvironment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(environment: readonly AcousticEnvironment[]) =&gt; Result&lt;void, AudioError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validateacousticroutes">
+<div class="symbol-head"><span class="symbol-name">validateAcousticRoutes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(routes: AcousticRoutes) =&gt; Result&lt;void, AudioError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validaudiostream">
+<div class="symbol-head"><span class="symbol-name">validAudioStream</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is AudioStreamManifest</div>
+</section>
+<section class="symbol-entry" id="s-validmusicbpm">
+<div class="symbol-head"><span class="symbol-name">validMusicBpm</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bpm: number) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-validmusicscore">
+<div class="symbol-head"><span class="symbol-name">validMusicScore</span><span class="badge">function</span></div>
+<div class="symbol-sig">(score: MusicScore | MusicPreparation) =&gt; boolean</div>
+<p>Timing and offsets have the same contract before and after GUID resolution.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/audio.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

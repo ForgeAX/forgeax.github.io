@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Line — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="cli" data-path="api/cli/index.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/cli/index.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><span>Command Line</span></nav>
+      <h1>Command Line</h1>
+      <p class="summary">52 forgeax CLI commands extracted from DevKit tool definitions.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="index.md">Copy Markdown</button>
+  <a class="pill-btn" href="index.md">View .md</a>
+</div>
+      <div class="body">
+<blockquote><p>ForgeAX Engine 0.7.1 · 52 commands extracted from DevKit tool definitions</p></blockquote>
+<p>Run any command with <code>forgeax &lt;command&gt; [flags]</code>. Add <code>--json</code> for machine-readable output and <code>--help</code> for runtime schema help.</p>
+<h2 id="asset">asset</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax asset atlas</code></td><td>Builds a deterministic PNG atlas and sidecar through the Pack producer.</td><td><code>--max-atlas-size</code>, <code>--json</code>, <code>--input</code>, <code>--name</code>, <code>--output</code></td></tr><tr><td><code>forgeax asset guid</code></td><td>Prints the stable AssetGuid a Pack package id and sourceKey derive (UUIDv5), for example for material refs and effect renderer fields.</td><td><code>--json</code>, <code>--package-id</code>, <code>--key</code></td></tr><tr><td><code>forgeax asset import</code></td><td>Imports a source asset through the project asset authority.</td><td><code>--path</code>, <code>--dry-run</code>, <code>--json</code></td></tr><tr><td><code>forgeax asset plugin create</code></td><td>Creates a same-file .pack.ts behavior, or a Pack referencing an existing module.</td><td><code>--path</code>, <code>--module</code>, <code>--export</code>, <code>--config</code>, <code>--dry-run</code>, <code>--package-id</code>, <code>--source-key</code></td></tr><tr><td><code>forgeax asset plugin inspect</code></td><td>Inspects source plugin definitions and project root references.</td><td><code>--guid</code></td></tr><tr><td><code>forgeax asset preview</code></td><td>Produces canonical GUID-based resource evidence through the owning preview plugin; --kind scene renders a SceneAsset through its authored camera without running the game.</td><td><code>--backend</code>, <code>--kind</code>, <code>--guid</code>, <code>--output</code>, <code>--headless</code>, <code>--json</code>, <code>--width</code>, <code>--height</code></td></tr><tr><td><code>forgeax asset shader-check</code></td><td>Checks authored shader sources.</td><td>—</td></tr></tbody></table></div>
+<h2 id="backend">backend</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax backend start</code></td><td>start the Engine workspace backend independently of browsers and runs.</td><td><code>--host-pack</code></td></tr><tr><td><code>forgeax backend status</code></td><td>status the Engine workspace backend independently of browsers and runs.</td><td>—</td></tr><tr><td><code>forgeax backend stop</code></td><td>stop the Engine workspace backend independently of browsers and runs.</td><td>—</td></tr></tbody></table></div>
+<h2 id="dev">dev</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax dev capture</code></td><td>Capture live project</td><td><code>--output</code>, <code>--checkpoint</code></td></tr><tr><td><code>forgeax dev eval</code></td><td>Evaluate live project</td><td><code>--code</code>, <code>--timeout-ms</code>, <code>--lease</code></td></tr><tr><td><code>forgeax dev find</code></td><td>Find scene entities</td><td><code>--name</code>, <code>--limit</code></td></tr><tr><td><code>forgeax dev focus</code></td><td>Focus observation camera</td><td><code>--distance</code>, <code>--name</code>, <code>--ref</code>, <code>--target</code>, <code>--position</code>, <code>--up</code></td></tr><tr><td><code>forgeax dev look</code></td><td>Look at live project</td><td><code>--output</code>, <code>--cameras</code>, <code>--max-items</code>, <code>--viewports</code>, <code>--hide-ui</code>, <code>--view</code>, <code>--samples</code></td></tr><tr><td><code>forgeax dev reload</code></td><td>Reload live project</td><td>—</td></tr><tr><td><code>forgeax dev start</code></td><td>Starts one persistent DevKit owner and its controlled browser Page.</td><td><code>--backend</code>, <code>--workers</code>, <code>--animation</code>, <code>--headless</code>, <code>--rhi-capture</code></td></tr><tr><td><code>forgeax dev status</code></td><td>Live status</td><td>—</td></tr><tr><td><code>forgeax dev stop</code></td><td>Stop live project</td><td>—</td></tr><tr><td><code>forgeax dev verify</code></td><td>Verify live runtime</td><td><code>--require-ui</code>, <code>--timeout-ms</code>, <code>--output</code>, <code>--checkpoint</code></td></tr></tbody></table></div>
+<h2 id="native">native</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax native doctor</code></td><td>Reports local V8 13.6 SDK cache, built Layer 1/2 V8 Host artifacts, mobile host templates, and Android SDK availability.</td><td>—</td></tr><tr><td><code>forgeax native scaffold-host</code></td><td>Generates a committable Android Gradle or iOS XcodeGen commercial host shell backed by forgeax-runtime.aar or ForgeaxRuntime.xcframework.</td><td>—</td></tr><tr><td><code>forgeax native scan-node</code></td><td>Enforces the zero-node:* redline on a built JS bundle file or directory before packaging for V8 Host.</td><td>—</td></tr></tbody></table></div>
+<h2 id="preview">preview</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax preview analyze</code></td><td>Validates artifact identity and required evidence without starting a browser.</td><td>—</td></tr></tbody></table></div>
+<h2 id="profile">profile</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax profile capture</code></td><td>Captures one bounded CPU profile from a live App host.</td><td><code>--json</code>, <code>--output</code>, <code>--revision</code>, <code>--frame-limit</code>, <code>--event-limit</code></td></tr><tr><td><code>forgeax profile compare</code></td><td>Compares two profile ArtifactRefs without starting a browser.</td><td><code>--json</code>, <code>--left-file</code>, <code>--right-file</code></td></tr><tr><td><code>forgeax profile frame</code></td><td>Selects one frame from a profile ArtifactRef.</td><td><code>--artifact</code>, <code>--frame-id</code>, <code>--json</code></td></tr><tr><td><code>forgeax profile phase</code></td><td>Selects one phase from a profile ArtifactRef.</td><td><code>--json</code>, <code>--artifact</code>, <code>--source</code>, <code>--phase</code></td></tr><tr><td><code>forgeax profile summary</code></td><td>Projects a profile ArtifactRef into an offline summary.</td><td>—</td></tr></tbody></table></div>
+<h2 id="project">project</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax project browse</code></td><td>Read or register Node-visible project metadata without preparing a runtime.</td><td>—</td></tr><tr><td><code>forgeax project build</code></td><td>Builds the project through the existing Vite and Pack authorities.</td><td><code>--target</code>, <code>--player</code>, <code>--native</code>, <code>--platform</code>, <code>--arch</code>, <code>--appid</code>, <code>--material-profile</code>, <code>--html-head</code>, <code>--min-length</code>, <code>--sourcemap</code>, <code>--viewport-debug-view</code>, <code>--json</code>, <code>--animation</code>, <code>--base</code>, <code>--out-dir</code></td></tr><tr><td><code>forgeax project capture</code></td><td>Starts a temporary project and captures evidence.</td><td><code>--output</code>, <code>--backend</code>, <code>--width</code>, <code>--height</code>, <code>--wait-ms</code>, <code>--headless</code>, <code>--require-ui</code>, <code>--deterministic</code></td></tr><tr><td><code>forgeax project check</code></td><td>Runs project diagnostics, dry-cooks authored material and particle-effect packs offline, and reports the supported HTML/CSS authoring profile without starting a live instance.</td><td>—</td></tr><tr><td><code>forgeax project engine check</code></td><td>Checks the project Engine binding.</td><td>—</td></tr><tr><td><code>forgeax project engine status</code></td><td>Reports the project Engine binding.</td><td>—</td></tr><tr><td><code>forgeax project engine unlink</code></td><td>Removes the local Engine binding.</td><td>—</td></tr><tr><td><code>forgeax project engine use-local</code></td><td>Binds the project to a local Engine source.</td><td>—</td></tr><tr><td><code>forgeax project import</code></td><td>Read or register Node-visible project metadata without preparing a runtime.</td><td><code>--path</code>, <code>--json</code></td></tr><tr><td><code>forgeax project init</code></td><td>Initializes the local project and its dependencies.</td><td><code>--install</code>, <code>--dry-run</code></td></tr><tr><td><code>forgeax project list</code></td><td>Read or register Node-visible project metadata without preparing a runtime.</td><td>—</td></tr><tr><td><code>forgeax project new</code></td><td>Creates a project from an Engine template.</td><td><code>--dry-run</code>, <code>--template</code>, <code>--id</code>, <code>--name</code>, <code>--package-name</code></td></tr><tr><td><code>forgeax project package</code></td><td>Packages the built project for delivery.</td><td><code>--format</code>, <code>--platform</code>, <code>--arch</code>, <code>--sign-store</code>, <code>--prepare-only</code>, <code>--compress</code>, <code>--json</code>, <code>--portable</code></td></tr><tr><td><code>forgeax project play</code></td><td>Starts a temporary project (or serves its built release with --release), runs a playthrough module with real input, and verifies the final frame.</td><td><code>--script</code>, <code>--backend</code>, <code>--headless</code>, <code>--viewports</code>, <code>--require-ui</code>, <code>--timeout-ms</code>, <code>--from</code>, <code>--steps</code>, <code>--a</code>, <code>--time-scale</code>, <code>--session</code>, <code>--owner</code>, <code>--release</code>, <code>--dist</code>, <code>--headers</code>, <code>--detail</code>, <code>--progress</code>, <code>--json</code></td></tr><tr><td><code>forgeax project preview</code></td><td>Serves the built project for inspection.</td><td><code>--dist</code>, <code>--json</code></td></tr><tr><td><code>forgeax project root set</code></td><td>References a plugin asset in one realm; null removes the root reference.</td><td><code>--realm</code>, <code>--guid</code></td></tr><tr><td><code>forgeax project skill install</code></td><td>Installs the project skill surface.</td><td>—</td></tr><tr><td><code>forgeax project skill verify</code></td><td>Verifies the project skill surface.</td><td>—</td></tr><tr><td><code>forgeax project test</code></td><td>Runs the project test gate.</td><td>—</td></tr><tr><td><code>forgeax project view</code></td><td>Starts the installed Engine View and opens the selected project.</td><td>—</td></tr></tbody></table></div>
+<h2 id="xr">xr</h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Description</th><th>Key flags</th></tr></thead><tbody><tr><td><code>forgeax xr build-apk</code></td><td>Cross-compiles libforgeax_native_runtime.so (aarch64-linux-android, openxr-vulkan) and builds a signed vendor-neutral OpenXR 1.1 APK.</td><td>—</td></tr><tr><td><code>forgeax xr doctor</code></td><td>Reports Android SDK/NDK/JDK, Rust aarch64-linux-android target, OpenXR flavor manifests, build/verify scripts, and online ADB emulators/headsets.</td><td>—</td></tr><tr><td><code>forgeax xr verify</code></td><td>Installs/launches the OpenXR APK on an explicit ADB target or emulator, collects structured FORGEAX_XR_TELEMETRY, enforces Tier 2/3 acceptance gates, and writes JSON + HTML reports.</td><td>—</td></tr></tbody></table></div>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/cli/index.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

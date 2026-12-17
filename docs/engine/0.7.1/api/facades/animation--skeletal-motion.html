@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/animation/skeletal-motion — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/animation--skeletal-motion.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/animation--skeletal-motion.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>animation/skeletal-motion</span></nav>
+      <h1>@forgeax/engine/animation/skeletal-motion</h1>
+      <p class="summary">13 public exports (game tier) — Animation graph and playback domain.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="animation--skeletal-motion.md">Copy Markdown</button>
+  <a class="pill-btn" href="animation--skeletal-motion.md">View .md</a>
+</div>
+      <div class="body">
+<p>Animation graph and playback domain.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/animation/skeletal-motion';</code></pre>
+<h2 id="exports">Exports (13)</h2>
+<section class="symbol-entry" id="s-bindskeletalmotion">
+<div class="symbol-head"><span class="symbol-name">bindSkeletalMotion</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, player: EntityHandle, definition: SkeletalMotionDefinition) =&gt; Result&lt;SkeletalMotionBinding, SkeletalMotionFailure&gt;</div>
+</section>
+<section class="symbol-entry" id="s-physicalbone">
+<div class="symbol-head"><span class="symbol-name">PhysicalBone</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PhysicalBone { target; offset; rotation; mass; additionalSolverIterations?; shape; collisionGroups? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>target</code></td><td>yes</td><td><code>AnimationTargetIdValue</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>rotation</code></td><td>yes</td><td><code>PhysicsQuaternion</code></td></tr>
+<tr><td><code>mass</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>additionalSolverIterations</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>shape</code></td><td>yes</td><td><code>| { readonly kind: &#39;capsule&#39;; readonly radius: number; readonly halfHeight: number } | { readonly k…</code></td></tr>
+<tr><td><code>collisionGroups</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-physicalbonejoint">
+<div class="symbol-head"><span class="symbol-name">PhysicalBoneJoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PhysicalBoneJoint { bodyA; bodyB; anchorA; anchorB; axisA; axisB; limits }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bodyA</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bodyB</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>anchorA</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>anchorB</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>axisA</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>axisB</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>limits</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionbinding">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkeletalMotionBinding { status; failure; fixedSteps; bodyEntities; writerEntities; springEvidence; simulate; setPhysicsWeight, … (+3) }</div>
+<p>One player lease owns simulation state, bodies and the final local pose commit.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;bound&#39; | &#39;waiting-physics&#39; | &#39;active&#39; | &#39;failed&#39; | &#39;disposed&#39;</code></td></tr>
+<tr><td><code>failure</code></td><td>yes</td><td><code>SkeletalMotionFailure | undefined</code></td></tr>
+<tr><td><code>fixedSteps</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bodyEntities</code></td><td>yes</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>writerEntities</code></td><td>yes</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>springEvidence</code></td><td>yes</td><td><code>readonly { readonly lengthError: number; readonly penetration: number; }[]</code></td></tr>
+<tr><td><code>simulate</code></td><td>yes</td><td><code>(targets: readonly AnimationTargetIdValue[]) =&gt; Result&lt;void, SkeletalMotionFailure&gt;</code></td></tr>
+<tr><td><code>setPhysicsWeight</code></td><td>yes</td><td><code>(weight: number) =&gt; Result&lt;void, SkeletalMotionFailure&gt;</code></td></tr>
+<tr><td><code>setSpringWeight</code></td><td>yes</td><td><code>(index: number, weight: number) =&gt; Result&lt;void, SkeletalMotionFailure&gt;</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotiondefinition">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkeletalMotionDefinition { springs?; physical? }</div>
+<p>Save as ordinary PluginAsset configuration alongside an authored Scene rig.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>springs</code></td><td>no</td><td><code>readonly SpringBoneChain[]</code></td></tr>
+<tr><td><code>physical</code></td><td>no</td><td><code>{ readonly bones: readonly PhysicalBone[]; readonly joints: readonly PhysicalBoneJoint[]; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionerror">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SkeletalMotionError</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionerrorcode">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SkeletalMotionErrorCode = keyof MotionErrorDetails</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionfailure">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SkeletalMotionFailure = { [Code in SkeletalMotionErrorCode]: SkeletalMotionError&lt;Code&gt;; }[SkeletalMotionErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionplugin">
+<div class="symbol-head"><span class="symbol-name">skeletalMotionPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: { readonly physics?: boolean; }) =&gt; Plugin</div>
+<p>Install once in the same realm as fixed animation, Scene and optional Physics.</p>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionresource">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionResource</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;MotionOwner&gt;</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionwriterentities">
+<div class="symbol-head"><span class="symbol-name">skeletalMotionWriterEntities</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; readonly EntityHandle[]</div>
+<p>Current World-local Scene writers, including zero-weight and waiting-physics bindings.</p>
+</section>
+<section class="symbol-entry" id="s-springbonechain">
+<div class="symbol-head"><span class="symbol-name">SpringBoneChain</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SpringBoneChain { targets; stiffness; damping; gravity; radius; maxAngle; collisions?; iterations? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>targets</code></td><td>yes</td><td><code>readonly AnimationTargetIdValue[]</code></td></tr>
+<tr><td><code>stiffness</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>damping</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gravity</code></td><td>yes</td><td><code>PhysicsVector</code></td></tr>
+<tr><td><code>radius</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxAngle</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>collisions</code></td><td>no</td><td><code>readonly { readonly target: AnimationTargetIdValue; readonly center: PhysicsVector; readonly radius…</code></td></tr>
+<tr><td><code>iterations</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validateskeletalmotiondefinition">
+<div class="symbol-head"><span class="symbol-name">validateSkeletalMotionDefinition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SkeletalMotionDefinition) =&gt; Result&lt;void, SkeletalMotionFailure&gt;</div>
+<p>Runtime admission also protects plain JSON callers, before entities or writes exist.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/animation--skeletal-motion.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

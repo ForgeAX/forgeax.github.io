@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX Engine authoring — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../zh/guides/forgeax-engine-authoring.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>ForgeAX Engine authoring</span></nav>
+      <h1>ForgeAX Engine authoring</h1>
+      <p class="summary">ForgeAX game authoring and capability discovery. Use when creating a project, selecting Engine features, or checking a playable game.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-authoring.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-authoring.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<h2 id="quick-start">Quick start</h2>
+<ul><li><strong>Project rules &amp; commands</strong>: game-root <code>AGENTS.md</code>.</li><li><strong>Capabilities &amp; defaults</strong>: <code>Engine overview</code>.</li><li><strong>Import paths &amp; signatures</strong>: <code>API index</code> (handy before grepping <code>node_modules</code>).</li><li><strong>CLI flags</strong>: <code>pnpm exec forgeax help --tree --json</code> or <code>pnpm exec forgeax help &lt;command&gt; --json</code>.</li></ul>
+<p>Create a new project outside the Engine install by selecting a template (<code>game-3d</code> for a runnable 3D starter, <code>empty</code> for a blank starting point; omitting <code>--template</code> returns <code>engine-template-required</code>):</p>
+<pre><code class="language-bash">forgeax project new &lt;dir&gt; --template game-3d
+forgeax project new &lt;dir&gt; --template empty</code></pre>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>game-3d</code> ships starter scene, physics, character, material and UI packs. Keep, adapt, replace or remove any starter folder as fits your game (update its GUID reference in <code>assets/world/world.pack.ts</code> or <code>forge.json</code> when deleting a folder).</p></div>
+<p><code>forgeax project new</code> returns <code>onboarding.read</code> pointing to the generated project&#39;s <code>AGENTS.md</code> and this skill.</p>
+<h3 id="minimal-engine-plugin-hud-example">Minimal engine plugin + HUD example</h3>
+<p>The engine root builds the scene and owns game state; the frontend root owns the DOM. They communicate over <code>gameHost.port</code>, and <code>project play</code> can read registered projections. Export each plugin from a <code>*.pack.ts</code> as a <code>kind: &#39;plugin&#39;</code> output and select it in <code>forge.json#roots</code>. Source: `<code>authoring-plugin-hud.ts</code>`.</p>
+<p>&lt;!-- verified-example: packages/engine/examples/authoring-plugin-hud.ts --&gt;</p>
+<pre><code class="language-ts">import type {} from &#39;@forgeax/engine/app&#39;;
+import type {} from &#39;@forgeax/engine/assets-runtime&#39;;
+import { defineSystem, Update } from &#39;@forgeax/engine/ecs&#39;;
+import { createBoxGeometry } from &#39;@forgeax/engine/geometry&#39;;
+import type { Plugin } from &#39;@forgeax/engine/plugin&#39;;
+import { Materials, MeshFilter, MeshRenderer } from &#39;@forgeax/engine/render&#39;;
+import { Transform } from &#39;@forgeax/engine/scene&#39;;
+
+// Engine root: builds the scene, pushes HUD state and exposes a read projection.
+export const game: Plugin.Object&lt;Record&lt;string, never&gt;&gt; = {
+  name: &#39;my-game/engine&#39;,
+  inject: [&#39;world&#39;, &#39;assets&#39;, &#39;gameHost&#39;],
+  apply(ctx) {
+    const { world, assets, gameHost: host } = ctx;
+    ctx.effect(function* () {
+      host?.setPointerLockAllowed?.(false); // cursor-aimed game: no mouse-look lock
+      const mesh = assets!.create(createBoxGeometry(1, 1, 1).unwrap()).unwrap();
+      yield () =&gt; assets!.release(mesh).unwrap();
+      const material = assets!
+        .create(Materials.standard({ baseColor: [0.8, 0.3, 0.2, 1] }))
+        .unwrap();
+      yield () =&gt; assets!.release(material).unwrap();
+      const box = world
+        .spawn(
+          { component: Transform, data: { pos: [0, 0.5, 0] } },
+          { component: MeshFilter, data: { assetHandle: mesh } },
+          { component: MeshRenderer, data: { materials: [material] } },
+        )
+        .unwrap();
+      yield () =&gt; world.despawn(box).unwrap();
+      let score = 0;
+      const updateHud = defineSystem({
+        name: &#39;my-game/hud&#39;,
+        queries: [],
+        fn: () =&gt; host?.port?.postMessage({ channel: &#39;hud&#39;, state: { score: ++score } }),
+      });
+      world.addSystem(Update, updateHud).unwrap();
+      yield () =&gt; world.removeSystem(Update, updateHud).unwrap();
+      const unregister = host?.gameProjection?.registerRead({
+        id: &#39;my-game.state&#39;,
+        title: &#39;Score&#39;,
+        read: () =&gt; ({ score }),
+      });
+      if (unregister) yield unregister;
+    });
+  },
+};
+
+// Frontend root: owns the DOM and listens on the same channel.
+export const hud: Plugin.Object&lt;Record&lt;string, never&gt;&gt; = {
+  name: &#39;my-game/hud&#39;,
+  inject: [&#39;gameHost&#39;],
+  apply(ctx) {
+    const host = ctx.gameHost!;
+    ctx.effect(function* () {
+      const port = host.presentationPort ?? host.port;
+      const label = host.uiRoot?.appendChild(document.createElement(&#39;div&#39;));
+      const receive = (event: MessageEvent&lt;{ channel?: string; state?: { score?: number } }&gt;) =&gt; {
+        if (event.data?.channel === &#39;hud&#39; &amp;&amp; label)
+          label.textContent = `Score ${event.data.state?.score ?? 0}`;
+      };
+      port?.addEventListener(&#39;message&#39;, receive);
+      port?.start();
+      yield () =&gt; {
+        port?.removeEventListener(&#39;message&#39;, receive);
+        label?.remove();
+      };
+    });
+  },
+};</code></pre>
+<h2 id="topic-skill-routing-open-on-demand">Topic skill routing (open on demand)</h2>
+<p>Available capabilities are enabled only when your <code>forge.json</code>, plugins, components, assets or camera settings select them. Open a skill only when you need its details:</p>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Skill</th></tr></thead><tbody><tr><td>Frame loop, execution tier, input, plugin assembly</td><td><code>forgeax-engine-app</code>, <code>forgeax-engine-ecs</code></td></tr><tr><td>Scenes, imports (glTF/FBX/textures/audio/fonts), Packs, GUID loading</td><td><code>forgeax-engine-assets</code></td></tr><tr><td>Procedural or editable hard-surface meshes in <code>.pack.ts</code></td><td><code>forgeax-engine-modeling</code></td></tr><tr><td>PBR materials, textures, custom WGSL shaders</td><td><code>forgeax-engine-material</code>, <code>forgeax-engine-shader</code></td></tr><tr><td>Lighting, shadows, sky, fog, AA, post-processing, volumetric clouds</td><td><a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a></td></tr><tr><td>Custom volumetric cloud texture sets</td><td><a href="./forgeax-engine-cloud-authoring.html"><code>forgeax-engine-cloud-authoring</code></a></td></tr><tr><td>Lakes, rivers, oceans, waves, foam, buoyancy, underwater</td><td><a href="./forgeax-engine-water.html"><code>forgeax-engine-water</code></a></td></tr><tr><td>Particles, trails, ribbons, beams, GPU VFX</td><td><code>forgeax-engine-vfx</code></td></tr><tr><td>Rigid bodies, colliders, raycasts, character movement</td><td><code>forgeax-engine-physics</code></td></tr><tr><td>Pathfinding, NavMesh, avoidance</td><td><code>forgeax-engine-navigation</code></td></tr><tr><td>HUDs, menus, modals, portable HTML/CSS UI</td><td><code>forgeax-engine-ui</code></td></tr><tr><td>BGM, SFX, 3D spatial audio, buses</td><td><code>forgeax-engine-audio</code></td></tr><tr><td>Immediate-mode debug shapes</td><td><code>forgeax-engine-debug-draw</code></td></tr><tr><td>Black frame, wrong bindings, GPU pass inspection</td><td><code>forgeax-engine-rhi-debug</code></td></tr><tr><td>CLI commands, live dev, preview, playthrough, packaging</td><td><a href="./forgeax-engine-cli.html"><code>forgeax-engine-cli</code></a></td></tr></tbody></table></div>
+<p>For a full list of engine capability names, see <code>the capability catalog</code> if needed.</p>
+<h2 id="visual-check-tips">Visual check tips</h2>
+<ul><li>Use <code>forgeax dev look --hide-ui true --json</code> against a running <code>dev start --headless true</code> for quick scene screenshots while tuning lighting, materials, fog or camera framing.</li><li>Use <code>forgeax asset preview --kind scene --guid &lt;guid&gt; --json</code> to render a <code>SceneAsset</code> through its authored camera without running gameplay.</li><li>Use <code>forgeax project play &lt;script&gt; --json</code> when you want to verify real input, gameplay state and final frames.</li><li>Useful things to sanity-check when inspecting a screenshot: exposure/brightness (no blown-out whites or crushed blacks), colour saturation (fog or cool <code>Skylight</code> fill can wash out colours), figure/ground contrast, camera framing/occlusion, and whether placeholder template assets were replaced as intended.</li></ul>
+<h2 id="plugin-asset-authoring">Plugin asset authoring</h2>
+<p>Export small native behaviors from a <code>*.pack.ts</code> file and split larger implementations into regular TypeScript modules. Persistent definitions live in Packs, and <code>forge.json#roots</code> selects their GUIDs. Use <code>forgeax asset plugin inspect</code> if you need to check a plugin&#39;s <code>sourceKey</code> or definitions, and keep scene/DOM cleanup inside <code>ctx.effect()</code>.</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a> · <a href="../zh/guides/forgeax-engine-authoring.html">中文</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

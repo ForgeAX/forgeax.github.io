@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ui/preview — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/ui--preview.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/ui--preview.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>ui/preview</span></nav>
+      <h1>@forgeax/engine/ui/preview</h1>
+      <p class="summary">共 21 个公开导出（game 层级）</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ui--preview.md">复制 Markdown</button>
+  <a class="pill-btn" href="ui--preview.md">查看 .md</a>
+</div>
+      <div class="body">
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ui/preview';</code></pre>
+<h2 id="exports">导出符号 (21)</h2>
+<section class="symbol-entry" id="s-captureuipreview">
+<div class="symbol-head"><span class="symbol-name">captureUiPreview</span><span class="badge">function</span></div>
+<div class="symbol-sig">(session: UiPreviewSession, adapter: UiPreviewCaptureAdapter) =&gt; Promise&lt;UiResult&lt;UiPreviewCapture&gt;&gt;</div>
+<p>Capture a mounted preview only after every readiness and failure gate passes.</p>
+</section>
+<section class="symbol-entry" id="s-createdompartscenario">
+<div class="symbol-head"><span class="symbol-name">createDomPartScenario</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DomPartScenarioOptions) =&gt; UiPreviewScenario</div>
+<p>Build a small development-time scenario from the public data-ui-part seam.</p>
+</section>
+<section class="symbol-entry" id="s-createuipreviewsession">
+<div class="symbol-head"><span class="symbol-name">createUiPreviewSession</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: UiPreviewSessionOptions) =&gt; UiPreviewSession</div>
+</section>
+<section class="symbol-entry" id="s-dompartscenariooptions">
+<div class="symbol-head"><span class="symbol-name">DomPartScenarioOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DomPartScenarioOptions { requiredParts; prepare? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requiredParts</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>prepare</code></td><td>否</td><td><code>( context: UiPreviewScenarioContext, parts: Readonly&lt;Record&lt;string, Element&gt;&gt;, ) =&gt; UiResult&lt;UiPrev…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewassetchanged">
+<div class="symbol-head"><span class="symbol-name">UiPreviewAssetChanged</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewAssetChanged { guids; sourcePath; revision }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewassetchangesubscription">
+<div class="symbol-head"><span class="symbol-name">UiPreviewAssetChangeSubscription</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UiPreviewAssetChangeSubscription = ( listener: (change: UiPreviewAssetChanged) =&gt; Promise&lt;UiResult&lt;UiInstance | null&gt;&gt;, ) =&gt; () =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-uipreviewassetreadresult">
+<div class="symbol-head"><span class="symbol-name">UiPreviewAssetReadResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UiPreviewAssetReadResult = | UiResult&lt;UiAsset&gt; | { readonly ok: false; readonly error: ImportError }</div>
+</section>
+<section class="symbol-entry" id="s-uipreviewcapture">
+<div class="symbol-head"><span class="symbol-name">UiPreviewCapture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewCapture { png; evidence }</div>
+<p>Successful capture payload.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>png</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>evidence</code></td><td>是</td><td><code>UiPreviewCaptureEvidence</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewcaptureadapter">
+<div class="symbol-head"><span class="symbol-name">UiPreviewCaptureAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewCaptureAdapter { viewport; deviceScaleFactor; readiness; freezeClock; screenshot }</div>
+<p>Browser capability seam; the engine does not depend on Playwright types.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>viewport</code></td><td>是</td><td><code>UiPreviewViewport</code></td></tr>
+<tr><td><code>deviceScaleFactor</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>readiness</code></td><td>是</td><td><code>() =&gt; UiPreviewCaptureReadiness | Promise&lt;UiPreviewCaptureReadiness&gt;</code></td></tr>
+<tr><td><code>freezeClock</code></td><td>是</td><td><code>() =&gt; UiPreviewCaptureClockResult | Promise&lt;UiPreviewCaptureClockResult&gt;</code></td></tr>
+<tr><td><code>screenshot</code></td><td>是</td><td><code>() =&gt; | Uint8Array | ArrayBuffer | Blob | UiResult&lt;Uint8Array&gt; | Promise&lt;Uint8Array | ArrayBuffer |…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewcaptureevidence">
+<div class="symbol-head"><span class="symbol-name">UiPreviewCaptureEvidence</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewCaptureEvidence { viewport; deviceScaleFactor; clock; scenario; parts; dom; resources; lifecycle }</div>
+<p>Serializable behavior evidence paired atomically with one PNG.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>viewport</code></td><td>是</td><td><code>UiPreviewViewport</code></td></tr>
+<tr><td><code>deviceScaleFactor</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>clock</code></td><td>是</td><td><code>UiPreviewClock</code></td></tr>
+<tr><td><code>scenario</code></td><td>是</td><td><code>{ readonly ready: boolean }</code></td></tr>
+<tr><td><code>parts</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>dom</code></td><td>是</td><td><code>{ readonly hostCount: number; readonly html: string; readonly focused: boolean; }</code></td></tr>
+<tr><td><code>resources</code></td><td>是</td><td><code>{ readonly fonts: boolean; readonly images: number; readonly failures: readonly string[]; }</code></td></tr>
+<tr><td><code>lifecycle</code></td><td>是</td><td><code>{ readonly state: UiPreviewSession[&#39;state&#39;]; readonly disposed: boolean; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewcapturefailures">
+<div class="symbol-head"><span class="symbol-name">UiPreviewCaptureFailures</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewCaptureFailures { console; page; request }</div>
+<p>Browser failures that invalidate a capture even when the DOM is visible.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>console</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>page</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>request</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewcapturereadiness">
+<div class="symbol-head"><span class="symbol-name">UiPreviewCaptureReadiness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewCaptureReadiness { viewport; deviceScale; fonts; resources; scenario; clock; failures }</div>
+<p>All gates that must be true before an adapter may produce PNG bytes.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>viewport</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>deviceScale</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>fonts</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>resources</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>scenario</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>clock</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>failures</code></td><td>是</td><td><code>UiPreviewCaptureFailures</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewclock">
+<div class="symbol-head"><span class="symbol-name">UiPreviewClock</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewClock { timeMs }</div>
+<p>The animation time frozen by the browser adapter for this capture.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>timeMs</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewrect">
+<div class="symbol-head"><span class="symbol-name">UiPreviewRect</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewRect { x?; y?; width; height }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewscenario">
+<div class="symbol-head"><span class="symbol-name">UiPreviewScenario</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewScenario { requiredParts; prepare }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requiredParts</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>prepare</code></td><td>是</td><td><code>( context: UiPreviewScenarioContext, ) =&gt; UiResult&lt;UiPreviewScenarioReady&gt; | Promise&lt;UiResult&lt;UiPre…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewscenariocontext">
+<div class="symbol-head"><span class="symbol-name">UiPreviewScenarioContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewScenarioContext { instance; signal }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>instance</code></td><td>是</td><td><code>UiInstance</code></td></tr>
+<tr><td><code>signal</code></td><td>是</td><td><code>AbortSignal</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewscenarioready">
+<div class="symbol-head"><span class="symbol-name">UiPreviewScenarioReady</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewScenarioReady { parts; ready }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, Element&gt;&gt;</code></td></tr>
+<tr><td><code>ready</code></td><td>是</td><td><code>true</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewsession">
+<div class="symbol-head"><span class="symbol-name">UiPreviewSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewSession { guid; state; instance; open; rebuild; retry; handleAssetChanged; subscribeToAssetChanges, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>是</td><td><code>UiPreviewState</code></td></tr>
+<tr><td><code>instance</code></td><td>是</td><td><code>UiInstance | null</code></td></tr>
+<tr><td><code>open</code></td><td>是</td><td><code>() =&gt; Promise&lt;UiResult&lt;UiInstance&gt;&gt;</code></td></tr>
+<tr><td><code>rebuild</code></td><td>是</td><td><code>() =&gt; Promise&lt;UiResult&lt;UiInstance&gt;&gt;</code></td></tr>
+<tr><td><code>retry</code></td><td>是</td><td><code>() =&gt; Promise&lt;UiResult&lt;UiInstance&gt;&gt;</code></td></tr>
+<tr><td><code>handleAssetChanged</code></td><td>是</td><td><code>(change: UiPreviewAssetChanged) =&gt; Promise&lt;UiResult&lt;UiInstance | null&gt;&gt;</code></td></tr>
+<tr><td><code>subscribeToAssetChanges</code></td><td>是</td><td><code>(subscribe: UiPreviewAssetChangeSubscription) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; UiResult&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewsessionoptions">
+<div class="symbol-head"><span class="symbol-name">UiPreviewSessionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewSessionOptions { guid; readAsset; root; rect; layer?; onAction?; scenario?; scenarioTimeoutMs? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>readAsset</code></td><td>是</td><td><code>(guid: string) =&gt; Promise&lt;UiPreviewAssetReadResult&gt;</code></td></tr>
+<tr><td><code>root</code></td><td>是</td><td><code>HTMLElement</code></td></tr>
+<tr><td><code>rect</code></td><td>是</td><td><code>UiPreviewRect</code></td></tr>
+<tr><td><code>layer</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>onAction</code></td><td>否</td><td><code>(name: string, event: Event) =&gt; void</code></td></tr>
+<tr><td><code>scenario</code></td><td>否</td><td><code>UiPreviewScenario</code></td></tr>
+<tr><td><code>scenarioTimeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uipreviewstate">
+<div class="symbol-head"><span class="symbol-name">UiPreviewState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UiPreviewState = &#39;loading&#39; | &#39;mounted&#39; | &#39;rebuilding&#39; | &#39;failed&#39; | &#39;disposed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-uipreviewviewport">
+<div class="symbol-head"><span class="symbol-name">UiPreviewViewport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPreviewViewport { width; height }</div>
+<p>Fixed browser viewport used as part of deterministic capture evidence.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/ui--preview.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

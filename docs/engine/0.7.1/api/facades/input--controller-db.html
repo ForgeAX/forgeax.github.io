@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/input/controller-db — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/input--controller-db.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/input--controller-db.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>input/controller-db</span></nav>
+      <h1>@forgeax/engine/input/controller-db</h1>
+      <p class="summary">10 public exports (game tier) — Frame-start scanned, frozen InputSnapshot Resource (logical keyboard key and physical code held/press/release edges + mouse.position/movementDelta + mouse.button(0|1|2)) + browser PointerLock backend for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="input--controller-db.md">Copy Markdown</button>
+  <a class="pill-btn" href="input--controller-db.md">View .md</a>
+</div>
+      <div class="body">
+<p>Frame-start scanned, frozen InputSnapshot Resource (logical keyboard key and physical code held/press/release edges + mouse.position/movementDelta + mouse.button(0|1|2)) + browser PointerLock backend for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/input/controller-db';</code></pre>
+<h2 id="exports">Exports (10)</h2>
+<section class="symbol-entry" id="s-buildguidfromvidpid">
+<div class="symbol-head"><span class="symbol-name">buildGuidFromVidPid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vid: number, pid: number, bus?: number) =&gt; string</div>
+<p>Build a 32-char SDL GUID hex from a VID/PID pair (D-13 strategy 2): bus (default USB 0x03) + CRC=0 + VID + fill + PID + fill + version=0 + driver sig/data=0.</p>
+</section>
+<section class="symbol-entry" id="s-controllerdb">
+<div class="symbol-head"><span class="symbol-name">ControllerDb</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ControllerDb = Readonly&lt;Record&lt;string, readonly ControllerDbEntry[]&gt;&gt;</div>
+<p>Parsed controller DB: SDL GUID (32-char hex) -&gt; one entry per platform section.</p>
+</section>
+<section class="symbol-entry" id="s-controllerdbentry">
+<div class="symbol-head"><span class="symbol-name">ControllerDbEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ControllerDbEntry { platform; tokens }</div>
+<p>One controller-DB row: its platform section + parsed mapping tokens.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>platform</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>tokens</code></td><td>yes</td><td><code>MappingTokens</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-controllerplatform">
+<div class="symbol-head"><span class="symbol-name">ControllerPlatform</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ControllerPlatform = (typeof CONTROLLER_PLATFORMS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-extractguidfromgamepadid">
+<div class="symbol-head"><span class="symbol-name">extractGuidFromGamepadId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(id: string) =&gt; string | undefined</div>
+</section>
+<section class="symbol-entry" id="s-mappingtoken">
+<div class="symbol-head"><span class="symbol-name">MappingToken</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MappingToken = | { readonly kind: &#39;button&#39;; readonly index: number } | { readonly kind: &#39;axis&#39;; readonly index: number; readonly half?: &#39;+&#39; | &#39;-&#39; } | { readonly kind: &#39;hat&#39;; readonly index: numb…</div>
+<p>A single mapping token target: physical button / axis / hat index.</p>
+</section>
+<section class="symbol-entry" id="s-mappingtokens">
+<div class="symbol-head"><span class="symbol-name">MappingTokens</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MappingTokens = Readonly&lt;Record&lt;string, MappingToken&gt;&gt;</div>
+<p>Parsed mapping tokens for one controller entry, keyed by the SDL logical name (`a`, `b`, `leftx`, `dpup`, `lefttrigger`, ...).</p>
+</section>
+<section class="symbol-entry" id="s-parsecontrollerdb">
+<div class="symbol-head"><span class="symbol-name">parseControllerDb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(txt: string) =&gt; ControllerDb</div>
+<p>Parse a gamecontrollerdb.txt string into a ControllerDb map.</p>
+</section>
+<section class="symbol-entry" id="s-platformfromuseragent">
+<div class="symbol-head"><span class="symbol-name">platformFromUserAgent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ua: string) =&gt; ControllerPlatform | undefined</div>
+</section>
+<section class="symbol-entry" id="s-selectbestmappingentry">
+<div class="symbol-head"><span class="symbol-name">selectBestMappingEntry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(db: ControllerDb, guid: string, platform: string | undefined) =&gt; ControllerDbEntry | undefined</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/input--controller-db.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

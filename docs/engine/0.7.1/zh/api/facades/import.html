@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/import — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/import.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/import.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>import</span></nav>
+      <h1>@forgeax/engine/import</h1>
+      <p class="summary">共 178 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="import.md">复制 Markdown</button>
+  <a class="pill-btn" href="import.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/import';</code></pre>
+<h2 id="exports">导出符号 (178)</h2>
+<section class="symbol-entry" id="s-assembleruntimepackcontent">
+<div class="symbol-head"><span class="symbol-name">assembleRuntimePackContent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packageId: string, assets: DirectPackJson[&quot;assets&quot;], blobs: Record&lt;string, PackBlob&gt;, options?: Pick&lt;RuntimePackContent, &quot;programs&quot; | &quot;dependencies&quot;&gt;) =&gt; RuntimePackContent</div>
+</section>
+<section class="symbol-entry" id="s-assetoutputinput">
+<div class="symbol-head"><span class="symbol-name">AssetOutputInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetOutputInput { guid; sourceKey; asset; cookers?; sourcePath?; projectRoot? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>asset</code></td><td>是</td><td><code>Asset | PluginAssetSource | ParticleEffectAssetSource</code></td></tr>
+<tr><td><code>cookers</code></td><td>否</td><td><code>Pick&lt;NativeCookerRegistry, &#39;runDraft&#39;&gt;</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>projectRoot</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetoutputpayload">
+<div class="symbol-head"><span class="symbol-name">AssetOutputPayload</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AssetOutputPayload = AssetOutputPayloadByKind[ScriptablePackAssetKind]</div>
+</section>
+<section class="symbol-entry" id="s-assetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">AssetOutputProducer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetOutputProducer { kind; version; produce }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>version</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>produce</code></td><td>是</td><td><code>(input: AssetOutputInput) =&gt; Result&lt;AssetOutputProduct, ImportError&gt; | Promise&lt;Result&lt;As…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetoutputproducerregistry">
+<div class="symbol-head"><span class="symbol-name">AssetOutputProducerRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetOutputProducerRegistry { register(), get(), versions() }</div>
+</section>
+<section class="symbol-entry" id="s-assetoutputproduct">
+<div class="symbol-head"><span class="symbol-name">AssetOutputProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetOutputProduct { inputFingerprint?; sourceDependencies? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>inputFingerprint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDependencies</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildproductionfailure">
+<div class="symbol-head"><span class="symbol-name">BuildProductionFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildProductionFailure { code; expected; hint; detail?; cause? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>unknown</code></td></tr>
+<tr><td><code>cause</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildproductionfile">
+<div class="symbol-head"><span class="symbol-name">BuildProductionFile</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildProductionFile { type; fileName?; name?; originalFileName?; source }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>是</td><td><code>&#39;asset&#39;</code></td></tr>
+<tr><td><code>fileName</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>originalFileName</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string | Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildproductionoptions">
+<div class="symbol-head"><span class="symbol-name">BuildProductionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildProductionOptions { inventory; cwd; basePrefix; generation; cookers; importerRegistry; fsForImport; cookedCurrentProjection, … (+9) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>inventory</code></td><td>是</td><td><code>CatalogBuildResult</code></td></tr>
+<tr><td><code>cwd</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>basePrefix</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>cookers</code></td><td>是</td><td><code>readonly NativeCooker[]</code></td></tr>
+<tr><td><code>importerRegistry</code></td><td>是</td><td><code>ImporterRegistry</code></td></tr>
+<tr><td><code>fsForImport</code></td><td>是</td><td><code>ImportRunnerFs</code></td></tr>
+<tr><td><code>cookedCurrentProjection</code></td><td>是</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>authoredCookedCurrentProjection</code></td><td>是</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+<tr><td><code>runtimeBinding</code></td><td>否</td><td><code>Pick&lt;RuntimeAssetBinding, &#39;scopeId&#39; | &#39;generation&#39;&gt;</code></td></tr>
+<tr><td><code>sourceSnapshot</code></td><td>否</td><td><code>ScriptablePackSourceSnapshot</code></td></tr>
+<tr><td><code>enginePackageRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>buildCacheRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>buildCacheSeedRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>producerIdentity</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sink</code></td><td>是</td><td><code>BuildProductionSink</code></td></tr>
+<tr><td><code>fail</code></td><td>是</td><td><code>(failure: BuildProductionFailure) =&gt; Error</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildproductionsink">
+<div class="symbol-head"><span class="symbol-name">BuildProductionSink</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildProductionSink { emitFile; getFileName; fileUrl }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>emitFile</code></td><td>是</td><td><code>(file: BuildProductionFile) =&gt; string</code></td></tr>
+<tr><td><code>getFileName</code></td><td>是</td><td><code>(referenceId: string) =&gt; string</code></td></tr>
+<tr><td><code>fileUrl</code></td><td>是</td><td><code>(fileName: string) =&gt; string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildscriptablepack">
+<div class="symbol-head"><span class="symbol-name">buildScriptablePack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ScriptablePackBuildOptions) =&gt; Promise&lt;ScriptablePackBuildResult&gt;</div>
+<p>Node producer assembly.</p>
+</section>
+<section class="symbol-entry" id="s-buildscriptablepackworklist">
+<div class="symbol-head"><span class="symbol-name">buildScriptablePackWorklist</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ScriptablePackBuildWorklistOptions) =&gt; Promise&lt;Result&lt;ScriptablePackBuildWorklistProduct, ScriptablePackBuildFailure&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-builtin-scriptable-pack-scene-components">
+<div class="symbol-head"><span class="symbol-name">BUILTIN_SCRIPTABLE_PACK_SCENE_COMPONENTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly ScriptablePackSceneComponent[]</div>
+<p>Built-in Engine ECS component schemas pre-registered for ScriptablePack SceneAsset production.</p>
+</section>
+<section class="symbol-entry" id="s-canonicalscriptablesourcepath">
+<div class="symbol-head"><span class="symbol-name">canonicalScriptableSourcePath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourcePath: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-catalogimporterpolicy">
+<div class="symbol-head"><span class="symbol-name">catalogImporterPolicy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(importer: string, hostImporterKeys: ReadonlySet&lt;string&gt;) =&gt; CatalogImporterPolicy</div>
+<p>Resolve Catalog visibility from provider registration, not from a Vite adapter&#39;s importer list.</p>
+</section>
+<section class="symbol-entry" id="s-catalogimporterpolicy">
+<div class="symbol-head"><span class="symbol-name">CatalogImporterPolicy</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CatalogImporterPolicy { disposition; expected; hint }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>disposition</code></td><td>是</td><td><code>&#39;publish&#39; | &#39;exclude&#39; | &#39;missing&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-catalogimporterpolicyfor">
+<div class="symbol-head"><span class="symbol-name">catalogImporterPolicyFor</span><span class="badge">const</span></div>
+<div class="symbol-sig">(keys?: ReadonlySet&lt;string&gt;) =&gt; (importer: string) =&gt; CatalogImporterPolicy</div>
+</section>
+<section class="symbol-entry" id="s-catalogsourcedeclaration">
+<div class="symbol-head"><span class="symbol-name">CatalogSourceDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CatalogSourceDeclaration { sourcePath; declaration }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>declaration</code></td><td>是</td><td><code>ScanSourceDeclaration</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-commitimportpublication">
+<div class="symbol-head"><span class="symbol-name">commitImportPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(candidate: StagedImportPublication) =&gt; Promise&lt;ImportPublicationResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-containssourcepackageerror">
+<div class="symbol-head"><span class="symbol-name">containsSourcePackageError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(error: unknown, seen?: Set&lt;unknown&gt;) =&gt; boolean</div>
+<p>Return whether an error chain contains a source-package/import contract error.</p>
+</section>
+<section class="symbol-entry" id="s-cookmeshcollision">
+<div class="symbol-head"><span class="symbol-name">cookMeshCollision</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, setting: unknown) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Source Meta opts in; an ordinary mesh publication retains its GUID and reference closure.</p>
+</section>
+<section class="symbol-entry" id="s-cookmeshdistancefieldproduct">
+<div class="symbol-head"><span class="symbol-name">cookMeshDistanceFieldProduct</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, meshGuid: string, sampling: number | { readonly resolution: number; }, sectionSidedness: readonly (0 | 1)[]) =&gt; Promise&lt;MeshDistanceFieldProduct&gt;</div>
+<p>Explicit build-time source operation; the mesh retains its existing GUID.</p>
+</section>
+<section class="symbol-entry" id="s-createassetoutputproducerregistry">
+<div class="symbol-head"><span class="symbol-name">createAssetOutputProducerRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sceneComponents?: readonly ScriptablePackSceneComponent[]) =&gt; AssetOutputProducerRegistry</div>
+</section>
+<section class="symbol-entry" id="s-createdeclaredpackassetsnapshotsource">
+<div class="symbol-head"><span class="symbol-name">createDeclaredPackAssetSnapshotSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declarations: ReadonlyMap&lt;string, ScanSourceDeclaration&gt;, cookers?: readonly NativeCooker[], availableGuids?: readonly AssetGuidType[], externalImport?: ScriptablePackExternalImportOptions) =&gt; Scrip…</div>
+<p>Current-inventory content reads; identity-only references never invoke a producer.</p>
+</section>
+<section class="symbol-entry" id="s-createfixedruntimepacksnapshot">
+<div class="symbol-head"><span class="symbol-name">createFixedRuntimePackSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: FixedPackPublication, sources?: ReadonlyMap&lt;string, RuntimePackSnapshot&gt;) =&gt; Promise&lt;RuntimePackSnapshot&gt;</div>
+<p>Package fixed dependencies into the same closure DAG used by authored recipes.</p>
+</section>
+<section class="symbol-entry" id="s-createimportproduct">
+<div class="symbol-head"><span class="symbol-name">createImportProduct</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P = unknown&gt;(input: TerminalImportProduct&lt;P&gt;) =&gt; Result&lt;TerminalImportProduct&lt;P&gt;, ImportProductContractError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createpackbuildproductcache">
+<div class="symbol-head"><span class="symbol-name">createPackBuildProductCache</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly root: string; readonly seedRoot?: string; readonly outputVersions: Readonly&lt;Record&lt;string, string&gt;&gt;; readonly cookers: readonly NativeCooker[]; readonly identityRoot?: string; })…</div>
+<p>Immutable Pack products are optional DDC evidence, never author authority.</p>
+</section>
+<section class="symbol-entry" id="s-createpreexternalizedsceneassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">createPreExternalizedSceneAssetOutputProducer</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-createruntimepacktaskkinds">
+<div class="symbol-head"><span class="symbol-name">createRuntimePackTaskKinds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(importModule?: (url: string) =&gt; Promise&lt;Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;) =&gt; { &quot;runtime-pack.build&quot;: { load: () =&gt; TaskModule&lt;RuntimePackBuildInput, RuntimePackContent, unknown&gt;; workerOnly: boole…</div>
+<p>App supplies browser delivery only in the Worker that imports the program.</p>
+</section>
+<section class="symbol-entry" id="s-createsceneassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">createSceneAssetOutputProducer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sceneComponents?: readonly ScriptablePackSceneComponent[]) =&gt; AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-createscriptablepackproductcache">
+<div class="symbol-head"><span class="symbol-name">createScriptablePackProductCache</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly root: string; readonly seedRoot?: string; readonly outputVersions: Readonly&lt;Record&lt;string, string&gt;&gt;; readonly cookers: readonly NativeCooker[]; readonly identityRoot?: string; })…</div>
+<p>Immutable Pack products are optional DDC evidence, never author authority.</p>
+</section>
+<section class="symbol-entry" id="s-createscriptablepackstagedassetsnapshotsource">
+<div class="symbol-head"><span class="symbol-name">createScriptablePackStagedAssetSnapshotSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ScriptablePackStagedSnapshotOptions) =&gt; ScriptablePackAssetSnapshotSource &amp; { prepareByGuid(guid: AssetGuidType): Promise&lt;Result&lt;void, ScriptablePackSnapshotError&gt;&gt;; }</div>
+<p>One-build authority for current-generation ScriptablePack content reads.</p>
+</section>
+<section class="symbol-entry" id="s-createsourcepackagebuildddc">
+<div class="symbol-head"><span class="symbol-name">createSourcePackageBuildDdc</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly root: string | undefined; readonly identityRoot: string; readonly producerIdentity: string | undefined; readonly cookers: readonly NativeCooker[] | undefined; }) =&gt; Promise&lt;Sourc…</div>
+<p>Build and live dev use the same producer identity and Pack product store.</p>
+</section>
+<section class="symbol-entry" id="s-createstandardassetoutputproducerregistry">
+<div class="symbol-head"><span class="symbol-name">createStandardAssetOutputProducerRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sceneComponents?: readonly ScriptablePackSceneComponent[]) =&gt; AssetOutputProducerRegistry</div>
+</section>
+<section class="symbol-entry" id="s-ddcpack">
+<div class="symbol-head"><span class="symbol-name">DdcPack</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcPack { schemaVersion; kind; packageId?; provenance?; revision?; diagnostics?; assets }</div>
+<p>The logical Pack v2 document consumed by the shared finalizer.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;internal-text-package&#39;</code></td></tr>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>provenance</code></td><td>否</td><td><code>ProviderProvenance</code></td></tr>
+<tr><td><code>revision</code></td><td>否</td><td><code>ResourceRevision</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>否</td><td><code>readonly CatalogDiagnostic[]</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>ReadonlyArray&lt;{ readonly guid: string; readonly kind: string; readonly name?: string; readonly sour…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-declaredpackexternaloutputs">
+<div class="symbol-head"><span class="symbol-name">declaredPackExternalOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declarations: ReadonlyMap&lt;string, ScanSourceDeclaration&gt; | readonly ScanSourceDeclaration[], cookers?: readonly NativeCooker[], requiredGuids?: readonly AssetGuidType[], externalImport?: ScriptableP…</div>
+<p>Stage materialized outputs owned by Meta or an already-cooked Pack v2 document.</p>
+</section>
+<section class="symbol-entry" id="s-default-catalog-importer-keys">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_CATALOG_IMPORTER_KEYS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;image&quot;, &quot;gltf&quot;, &quot;fbx&quot;, &quot;obj&quot;, &quot;stl&quot;, &quot;svg&quot;, &quot;audio&quot;, &quot;font&quot;, &quot;ui&quot;]</div>
+<p>Provider keys whose external declarations have a standard Catalog route.</p>
+</section>
+<section class="symbol-entry" id="s-derivedefaultlodscreensizes">
+<div class="symbol-head"><span class="symbol-name">deriveDefaultLodScreenSizes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(levelCount: number) =&gt; readonly number[]</div>
+<p>Shared first-import screen-size defaults for the lower levels: 0.25, then 0.4x per level (a sphere filling a quarter of the view height, then 2.5x farther per level).</p>
+</section>
+<section class="symbol-entry" id="s-directpackcookinput">
+<div class="symbol-head"><span class="symbol-name">directPackCookInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: DirectPackAssetProjection, sourcePath: string) =&gt; { guid: string; source: unknown; sourceKey: string; sourcePath: string; refs: readonly string[]; }</div>
+<p>Shared native cooker input for an output from a direct v3 declaration.</p>
+</section>
+<section class="symbol-entry" id="s-directpacktransport">
+<div class="symbol-head"><span class="symbol-name">DirectPackTransport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackTransport { outputs; projected }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>outputs</code></td><td>是</td><td><code>readonly AssetPublicationOutput[]</code></td></tr>
+<tr><td><code>projected</code></td><td>是</td><td><code>{ readonly packageId: string; readonly assets: readonly DirectPackAssetProjection[]; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-directpacktransportinput">
+<div class="symbol-head"><span class="symbol-name">DirectPackTransportInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackTransportInput { projected; sourcePath; displaySourcePath?; sourceRevision; policy; availableGuids?; availableKinds?; deferReferenceValidation?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>projected</code></td><td>是</td><td><code>DirectPackTransport[&#39;projected&#39;]</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>displaySourcePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>policy</code></td><td>是</td><td><code>PackageFinalizePolicy</code></td></tr>
+<tr><td><code>availableGuids</code></td><td>否</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>availableKinds</code></td><td>否</td><td><code>ReadonlyMap&lt;string, string&gt;</code></td></tr>
+<tr><td><code>deferReferenceValidation</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>cookers</code></td><td>否</td><td><code>readonly NativeCooker[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodemeshdistancefieldproduct">
+<div class="symbol-head"><span class="symbol-name">encodeMeshDistanceFieldProduct</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; Promise&lt;MeshDistanceFieldProduct | undefined&gt;</div>
+<p>Re-publication uses the same asset-local artifact and validates against current geometry.</p>
+</section>
+<section class="symbol-entry" id="s-finalizeimportproducts">
+<div class="symbol-head"><span class="symbol-name">finalizeImportProducts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(product: ImportProduct&lt;unknown&gt;, inputFingerprint: string) =&gt; Promise&lt;readonly CookProduct[]&gt;</div>
+<p>Convert each importer asset into the shared completed producer product.</p>
+</section>
+<section class="symbol-entry" id="s-finalizesourcepackage">
+<div class="symbol-head"><span class="symbol-name">finalizeSourcePackage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(product: ImportProduct&lt;unknown&gt;, finalizer: ((product: ImportProduct&lt;unknown&gt;, options: ImportProductFinalizeOptions) =&gt; ImportProductFinalizeResult | Promise&lt;ImportProductFinalizeResult&gt;) | undefin…</div>
+<p>Apply an importer-owned transport finalizer without teaching the adapter its kind.</p>
+</section>
+<section class="symbol-entry" id="s-iesimporter">
+<div class="symbol-head"><span class="symbol-name">iesImporter</span><span class="badge">const</span></div>
+<div class="symbol-sig">Importer</div>
+</section>
+<section class="symbol-entry" id="s-importassetproduct">
+<div class="symbol-head"><span class="symbol-name">ImportAssetProduct</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ImportAssetProduct = Pick&lt; ImportedAsset&lt;P&gt;, &#39;payload&#39; | &#39;refs&#39; | &#39;artifacts&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-importcontext">
+<div class="symbol-head"><span class="symbol-name">ImportContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportContext { source; readSource; readSibling; decodeImage; subAssets; importSettings; sourceOverrides? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>readSource</code></td><td>是</td><td><code>() =&gt; Promise&lt; | { readonly ok: true; readonly value: Uint8Array …</code></td></tr>
+<tr><td><code>readSibling</code></td><td>是</td><td><code>(uri: string) =&gt; Promise&lt; | { readonly ok: true; readonly value: Uint8Array …</code></td></tr>
+<tr><td><code>decodeImage</code></td><td>是</td><td><code>(bytes: Uint8Array, mimeType: &#39;image/png&#39; | &#39;image/jpeg&#39; | &#39;image/x-tga&#39; | &#39;imag…) =&gt; Promise&lt; | { readonly ok: true; readonly value: { readonly …</code></td></tr>
+<tr><td><code>subAssets</code></td><td>是</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+<tr><td><code>importSettings</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>sourceOverrides</code></td><td>否</td><td><code>SourceOverrideMap</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importer">
+<div class="symbol-head"><span class="symbol-name">Importer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Importer { key; import; capabilities?; finalize? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>import</code></td><td>是</td><td><code>(ctx: ImportContext) =&gt; Promise&lt;any&gt; | any</code></td></tr>
+<tr><td><code>capabilities</code></td><td>否</td><td><code>ImporterCapabilities</code></td></tr>
+<tr><td><code>finalize</code></td><td>否</td><td><code>( product: ImportProduct&lt;unknown&gt;, options: ImportProductFinalizeOptions, ) =&gt; ImportProductFinaliz…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importerregistry">
+<div class="symbol-head"><span class="symbol-name">ImporterRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ImporterRegistry { register(), get(), registeredImporters(), contextCapabilities(), shouldPublishCatalog() }</div>
+<p>Injectable `meta.importer` -&gt; {@link Importer} table held by the import runner.</p>
+</section>
+<section class="symbol-entry" id="s-importerror">
+<div class="symbol-head"><span class="symbol-name">ImportError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ImportError { internal(), readFailed(), sourceDiagnostic() }</div>
+</section>
+<section class="symbol-entry" id="s-importpackartifactpaths">
+<div class="symbol-head"><span class="symbol-name">importPackArtifactPaths</span><span class="badge">function</span></div>
+<div class="symbol-sig">(pack: unknown) =&gt; readonly string[] | undefined</div>
+</section>
+<section class="symbol-entry" id="s-importproductcontracterror">
+<div class="symbol-head"><span class="symbol-name">ImportProductContractError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportProductContractError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;import-product-invalid&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly field: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importpublicationartifact">
+<div class="symbol-head"><span class="symbol-name">ImportPublicationArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportPublicationArtifact { path; mediaType; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>mediaType</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importpublicationerror">
+<div class="symbol-head"><span class="symbol-name">ImportPublicationError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportPublicationError { code; expected; hint; detail; diagnostic }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>SourcePackageError[&#39;code&#39;]</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>diagnostic</code></td><td>是</td><td><code>SourcePackageError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importpublicationinput">
+<div class="symbol-head"><span class="symbol-name">ImportPublicationInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportPublicationInput { traceTiming?; root; guid; desiredKey; pack; previousCatalog; nextCatalog; publishedGuids, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>traceTiming</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>root</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>desiredKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pack</code></td><td>是</td><td><code>unknown</code></td></tr>
+<tr><td><code>previousCatalog</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>nextCatalog</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>publishedGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>否</td><td><code>readonly ImportPublicationArtifact[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importpublicationresult">
+<div class="symbol-head"><span class="symbol-name">ImportPublicationResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ImportPublicationResult = | { readonly ok: true; readonly key: string; readonly head: DdcHead; readonly catalog: readonly CatalogEntry[]; readonly revision: ResourceRevision; } | { readonly ok: …</div>
+</section>
+<section class="symbol-entry" id="s-importpublicationsnapshot">
+<div class="symbol-head"><span class="symbol-name">ImportPublicationSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportPublicationSnapshot { key; head; catalog; revision; pack; artifacts }</div>
+<p>A validated current projection; restoring it never writes a DDC head.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>head</code></td><td>是</td><td><code>DdcHead</code></td></tr>
+<tr><td><code>catalog</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>ResourceRevision</code></td></tr>
+<tr><td><code>pack</code></td><td>是</td><td><code>unknown</code></td></tr>
+<tr><td><code>artifacts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, DdcArtifact&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importrunnerfs">
+<div class="symbol-head"><span class="symbol-name">ImportRunnerFs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImportRunnerFs { sourceIdentityFor?; readSource; readSibling?; decodeImage? }</div>
+<p>Filesystem + decode capabilities the runner needs to drive an importer.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceIdentityFor</code></td><td>否</td><td><code>(sourcePath: string) =&gt; string</code></td></tr>
+<tr><td><code>readSource</code></td><td>是</td><td><code>(sourcePath: string) =&gt; Promise&lt; | { readonly ok: true; readonly value: Uint8Array …</code></td></tr>
+<tr><td><code>readSibling</code></td><td>否</td><td><code>(sourcePath: string, uri: string) =&gt; Promise&lt; | { readonly ok: true; readonly value: Uint8Array …</code></td></tr>
+<tr><td><code>decodeImage</code></td><td>否</td><td><code>ImportContext[&#39;decodeImage&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-importsourcekeys">
+<div class="symbol-head"><span class="symbol-name">importSourceKeys</span><span class="badge">function</span></div>
+<div class="symbol-sig">(subAssets: RunImportMeta[&quot;subAssets&quot;]) =&gt; ReadonlyMap&lt;string, string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-lightmapuverror">
+<div class="symbol-head"><span class="symbol-name">LightmapUvError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LightmapUvError = { readonly [K in LightmapUvErrorCode]: LightmapUvErrorOf&lt;K&gt;; }[LightmapUvErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-lightmapuverrorcode">
+<div class="symbol-head"><span class="symbol-name">LightmapUvErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LightmapUvErrorCode = keyof LightmapUvErrorDetailByCode</div>
+</section>
+<section class="symbol-entry" id="s-lightmapuverrordetailbycode">
+<div class="symbol-head"><span class="symbol-name">LightmapUvErrorDetailByCode</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightmapUvErrorDetailByCode { &#39;lightmap-uv-missing&#39;; &#39;lightmap-uv-out-of-range&#39;; &#39;lightmap-uv-overlap&#39;; &#39;lod-lightmap-uv-mismatch&#39; }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>&#39;lightmap-uv-missing&#39;</code></td><td>是</td><td><code>{ readonly lodIndex: number; readonly uvSet: LightmapUvSet }</code></td></tr>
+<tr><td><code>&#39;lightmap-uv-out-of-range&#39;</code></td><td>是</td><td><code>{ readonly lodIndex: number; readonly uvSet: LightmapUvSet; readonly vertexIndex: number; readonly …</code></td></tr>
+<tr><td><code>&#39;lightmap-uv-overlap&#39;</code></td><td>是</td><td><code>{ readonly lodIndex: number; readonly uvSet: LightmapUvSet; readonly triangles: readonly [number, n…</code></td></tr>
+<tr><td><code>&#39;lod-lightmap-uv-mismatch&#39;</code></td><td>是</td><td><code>{ readonly lodIndex: number; readonly uvSet: LightmapUvSet; readonly triangle: number; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightmapuvset">
+<div class="symbol-head"><span class="symbol-name">LightmapUvSet</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LightmapUvSet = (typeof UV_ATTRIBUTE_KEYS)[number]</div>
+<p>A mesh UV set that can carry the lightmap parameterization; `uv1` by default.</p>
+</section>
+<section class="symbol-entry" id="s-lightmapuvstorage">
+<div class="symbol-head"><span class="symbol-name">LightmapUvStorage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LightmapUvStorage = | { readonly storage: &#39;shared&#39; } | { readonly storage: &#39;per-lod&#39;; readonly diagnostic: LightmapUvErrorOf&lt;&#39;lod-lightmap-uv-mismatch&#39;&gt;; }</div>
+<p>Lightmap storage chosen for one baked mesh.</p>
+</section>
+<section class="symbol-entry" id="s-lm63parseerror">
+<div class="symbol-head"><span class="symbol-name">Lm63ParseError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Lm63ParseError { code; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;invalid-ies&#39; | &#39;unsupported-tilt&#39; | &#39;unsupported-photometric-type&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lm63typec">
+<div class="symbol-head"><span class="symbol-name">Lm63TypeC</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Lm63TypeC { tilt; verticalAnglesDeg; horizontalAnglesDeg; candela }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tilt</code></td><td>是</td><td><code>&#39;NONE&#39;</code></td></tr>
+<tr><td><code>verticalAnglesDeg</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>horizontalAnglesDeg</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>candela</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">materialAssetOutputProducer</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-materializepreparedscriptablepack">
+<div class="symbol-head"><span class="symbol-name">materializePreparedScriptablePack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(prepared: Pick&lt;PreparedScriptablePack, &quot;product&quot; | &quot;finalized&quot;&gt;, paths: ScriptablePackTransportPaths, sink: ScriptablePackTransportSink, pack?: FinalizedPackageTransport[&quot;pack&quot;] | RuntimePackPublica…</div>
+<p>Materialize a dynamic Pack product through the same dev transport seam.</p>
+</section>
+<section class="symbol-entry" id="s-meshassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">meshAssetOutputProducer</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-meshbinencodeerror">
+<div class="symbol-head"><span class="symbol-name">MeshBinEncodeError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshBinEncodeError = | MeshBinContractError | { readonly code: &#39;mesh-bin-payload-invalid&#39;; readonly subject: &#39;mesh-bin&#39;; readonly sourceKey: string; readonly expected: string; readonly actual: s…</div>
+</section>
+<section class="symbol-entry" id="s-meshdistancefieldproduct">
+<div class="symbol-head"><span class="symbol-name">MeshDistanceFieldProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDistanceFieldProduct { payload; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>payload</code></td><td>是</td><td><code>MeshDistanceFieldDescriptor</code></td></tr>
+<tr><td><code>artifacts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;&#39;distance-field.bin&#39;, ImportedArtifactBody&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshlodbounds">
+<div class="symbol-head"><span class="symbol-name">MeshLodBounds</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshLodBounds { min; max }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshlodcontracterror">
+<div class="symbol-head"><span class="symbol-name">MeshLodContractError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshLodContractError = | { readonly code: &#39;mesh-lod-contract-invalid&#39;; readonly reason: string } | { readonly code: &#39;mesh-lod-topology-change&#39;; readonly reason: string; readonly previousIndices:…</div>
+</section>
+<section class="symbol-entry" id="s-meshlodcontractinput">
+<div class="symbol-head"><span class="symbol-name">MeshLodContractInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshLodContractInput { lods; lodHysteresis?; rootMeshGuid?; refs?; generation?; rootBounds?; lodBounds?; rootMaterialSlots?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>lods</code></td><td>是</td><td><code>readonly Readonly&lt;{ meshGuid: string; screenSize: number }&gt;[]</code></td></tr>
+<tr><td><code>lodHysteresis</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>rootMeshGuid</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>refs</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>generation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>rootBounds</code></td><td>否</td><td><code>MeshLodBounds</code></td></tr>
+<tr><td><code>lodBounds</code></td><td>否</td><td><code>readonly MeshLodBounds[]</code></td></tr>
+<tr><td><code>rootMaterialSlots</code></td><td>否</td><td><code>readonly MeshLodMaterialSlot[]</code></td></tr>
+<tr><td><code>lodMaterialSlots</code></td><td>否</td><td><code>readonly (readonly MeshLodMaterialSlot[])[]</code></td></tr>
+<tr><td><code>relations</code></td><td>否</td><td><code>readonly MeshLodRelation[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshlodmaterialslot">
+<div class="symbol-head"><span class="symbol-name">MeshLodMaterialSlot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshLodMaterialSlot { sourceKey }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshlodmetaentry">
+<div class="symbol-head"><span class="symbol-name">MeshLodMetaEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshLodMetaEntry { sourceKey; meshGuid; screenSize? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>meshGuid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>screenSize</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshlodrelation">
+<div class="symbol-head"><span class="symbol-name">MeshLodRelation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshLodRelation { from; to }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>to</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-normaliseforpack">
+<div class="symbol-head"><span class="symbol-name">normaliseForPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Shared digest and Pack projection: supported numeric views become arrays, rather than the indexed objects that JSON.stringify produces for native views.</p>
+</section>
+<section class="symbol-entry" id="s-normalizesourcepackageerror">
+<div class="symbol-head"><span class="symbol-name">normalizeSourcePackageError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(cause: unknown, context: SourcePackageErrorContext) =&gt; SourcePackageError</div>
+</section>
+<section class="symbol-entry" id="s-packbuildcachesubject">
+<div class="symbol-head"><span class="symbol-name">PackBuildCacheSubject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBuildCacheSubject { definition; discoverySourceClosure? }</div>
+<p>Identity and captured files shared by every Pack producer&#39;s existing DDC.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>definition</code></td><td>是</td><td><code>Pick&lt;AnyScriptablePackDefinition, &#39;packageId&#39;&gt;</code></td></tr>
+<tr><td><code>discoverySourceClosure</code></td><td>否</td><td><code>readonly ScriptablePackSourceClosureEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packbuildproduct">
+<div class="symbol-head"><span class="symbol-name">PackBuildProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBuildProduct { product; stagedOutputs; externalEvidence; inputFingerprint; publication? }</div>
+<p>Shared terminal product envelope for every Pack source form.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>product</code></td><td>是</td><td><code>TerminalImportProduct&lt;unknown&gt;</code></td></tr>
+<tr><td><code>stagedOutputs</code></td><td>是</td><td><code>readonly ScriptablePackStagedOutput[]</code></td></tr>
+<tr><td><code>externalEvidence</code></td><td>是</td><td><code>readonly AssetPublicationExternalEvidence[]</code></td></tr>
+<tr><td><code>inputFingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>publication</code></td><td>否</td><td><code>AssetPublicationEnvelope</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packmeshbin">
+<div class="symbol-head"><span class="symbol-name">packMeshBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: MeshPayloadIn, sourceKey: string, refs?: readonly string[], storage?: &quot;interleaved&quot; | &quot;static-streams&quot;) =&gt; Result&lt;Uint8Array, MeshBinEncodeError&gt;</div>
+<p>Encode file-backed mesh bytes with explicit physical stream versioning.</p>
+</section>
+<section class="symbol-entry" id="s-parselm63typec">
+<div class="symbol-head"><span class="symbol-name">parseLm63TypeC</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Result&lt;Lm63TypeC, Lm63ParseError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-parseproducerreadiness">
+<div class="symbol-head"><span class="symbol-name">parseProducerReadiness</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; ProducerReadinessResult</div>
+</section>
+<section class="symbol-entry" id="s-planscriptablepackinputs">
+<div class="symbol-head"><span class="symbol-name">planScriptablePackInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declarations: ReadonlyMap&lt;string, ScanSourceDeclaration&gt;, instances: ReadonlyMap&lt;string, PackInstanceResolution&gt;, options: { readonly sourceSnapshot: ScriptablePackSourceSnapshot; readonly executors…</div>
+</section>
+<section class="symbol-entry" id="s-pluginassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">pluginAssetOutputProducer</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-preparedirectpacktransport">
+<div class="symbol-head"><span class="symbol-name">prepareDirectPackTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: DirectPackTransportInput) =&gt; Promise&lt;Result&lt;DirectPackTransport, unknown&gt;&gt;</div>
+<p>Cook one direct v3 Pack through the same producer/finalizer seam as pack.ts.</p>
+</section>
+<section class="symbol-entry" id="s-preparedscriptablepack">
+<div class="symbol-head"><span class="symbol-name">PreparedScriptablePack</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedScriptablePack { product; finalized; revision; publication }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>product</code></td><td>是</td><td><code>ScriptablePackBuildProduct</code></td></tr>
+<tr><td><code>finalized</code></td><td>是</td><td><code>FinalizedPackageTransport</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>ResourceRevision</code></td></tr>
+<tr><td><code>publication</code></td><td>是</td><td><code>AssetPublicationEnvelope</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareimportedpackpublication">
+<div class="symbol-head"><span class="symbol-name">prepareImportedPackPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: ImportProduct&lt;unknown&gt;, policy: PackageFinalizePolicy, identity: (transport: ImportedPackTransport, product: ImportProduct&lt;unknown&gt;) =&gt; ImportedPackIdentity, owner?: { readonly finalize: Non…</div>
+<p>Assemble the published Pack and its navigation facts after the host finalizes URLs.</p>
+</section>
+<section class="symbol-entry" id="s-prepareruntimepackanchor">
+<div class="symbol-head"><span class="symbol-name">prepareRuntimePackAnchor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: RuntimePackContent, resolved: ResolvedPackParameterInheritance) =&gt; Result&lt;RuntimePackContent, RuntimePackError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-prepareruntimepackcontent">
+<div class="symbol-head"><span class="symbol-name">prepareRuntimePackContent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packageId: string, assets: PackOutputMap, options?: { readonly programs?: RuntimePackContent[&quot;programs&quot;]; readonly sceneComponents?: readonly ScriptablePackSceneComponentInput[]; readonly dependenci…</div>
+<p>Direct agent-created data uses the ordinary output producers and native Pack source form.</p>
+</section>
+<section class="symbol-entry" id="s-producebuildassets">
+<div class="symbol-head"><span class="symbol-name">produceBuildAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: BuildProductionOptions) =&gt; Promise&lt;PackIndexEntry[]&gt;</div>
+</section>
+<section class="symbol-entry" id="s-producerreadiness">
+<div class="symbol-head"><span class="symbol-name">ProducerReadiness</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProducerReadiness = &#39;before-consume&#39; | &#39;on-demand&#39;</div>
+</section>
+<section class="symbol-entry" id="s-producerreadinesserror">
+<div class="symbol-head"><span class="symbol-name">ProducerReadinessError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProducerReadinessError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;producer-readiness-invalid&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>&quot;&#39;before-consume&#39; or &#39;on-demand&#39;&quot;</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>&#39;set producerReadiness to before-consume or on-demand&#39;</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly value: unknown }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-producerreadinessresult">
+<div class="symbol-head"><span class="symbol-name">ProducerReadinessResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProducerReadinessResult = | { readonly ok: true; readonly value: ProducerReadiness } | { readonly ok: false; readonly error: ProducerReadinessError }</div>
+</section>
+<section class="symbol-entry" id="s-producescriptablepackproducts">
+<div class="symbol-head"><span class="symbol-name">produceScriptablePackProducts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ScriptablePackProductionOptions) =&gt; Promise&lt;Result&lt;ReadonlyMap&lt;string, PreparedScriptablePack&gt;, unknown&gt;&gt;</div>
+<p>Build ScriptablePack sources in one generation and hand their terminal products to the ordinary Pack v2 finalizer.</p>
+</section>
+<section class="symbol-entry" id="s-producesourcepackage">
+<div class="symbol-head"><span class="symbol-name">produceSourcePackage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SourcePackageProducerInput) =&gt; Promise&lt;SourcePackageProducerResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectimportpack">
+<div class="symbol-head"><span class="symbol-name">projectImportPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(product: Pick&lt;ImportProduct&lt;unknown&gt;, &quot;assets&quot;&gt;, meta?: RunImportMeta, payload?: (asset: ImportProduct&lt;unknown&gt;[&quot;assets&quot;][number]) =&gt; unknown) =&gt; DdcPack</div>
+<p>Project validated producer assets to the canonical logical Pack v2 document.</p>
+</section>
+<section class="symbol-entry" id="s-projectimportproductforbuild">
+<div class="symbol-head"><span class="symbol-name">projectImportProductForBuild</span><span class="badge">function</span></div>
+<div class="symbol-sig">(product: Pick&lt;ImportProduct&lt;unknown&gt;, &quot;assets&quot;&gt;) =&gt; DdcPack</div>
+</section>
+<section class="symbol-entry" id="s-projectmaterialpacktransport">
+<div class="symbol-head"><span class="symbol-name">projectMaterialPackTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(pack: unknown) =&gt; unknown</div>
+<p>Omit only shader bytes whose verified external transport is already published.</p>
+</section>
+<section class="symbol-entry" id="s-projectpackbuildcatalog">
+<div class="symbol-head"><span class="symbol-name">projectPackBuildCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(product: PackBuildProduct, sourcePath: string, packageIdentity: PackageId, packageUrl: string) =&gt; PackIndexEntry[]</div>
+<p>Project cooked Pack outputs identically for development and production catalogs.</p>
+</section>
+<section class="symbol-entry" id="s-projectpreparedpackpublication">
+<div class="symbol-head"><span class="symbol-name">projectPreparedPackPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(prepared: Pick&lt;DirectPackTransport, &quot;product&quot; | &quot;finalized&quot; | &quot;outputs&quot;&gt; | PreparedScriptablePack, sourcePath: string, generation: number) =&gt; AssetPublicationEnvelope</div>
+</section>
+<section class="symbol-entry" id="s-projectruntimepacktools">
+<div class="symbol-head"><span class="symbol-name">projectRuntimePackTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(content: RuntimePackContent) =&gt; ReadonlyMap&lt;string, ToolCommandContract&gt;</div>
+<p>Derived native tool contracts; the inline source remains the only durable declaration.</p>
+</section>
+<section class="symbol-entry" id="s-publishimportedcatalogrows">
+<div class="symbol-head"><span class="symbol-name">publishImportedCatalogRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: PackIndexEntry[], publication: PublishedImportRows, receiptUrls?: ReadonlyMap&lt;string, string&gt;) =&gt; PackIndexEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-readfloat16le">
+<div class="symbol-head"><span class="symbol-name">readFloat16LE</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, offset: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-readimportpack">
+<div class="symbol-head"><span class="symbol-name">readImportPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string, guid: string, binding: Pick&lt;RuntimeAssetBinding, &quot;scopeId&quot; | &quot;generation&quot;&gt;, publication?: { readonly generation: number; readonly receiptKey?: string; }) =&gt; Promise&lt;{ readonly pack: un…</div>
+<p>Read the accepted Meta transport for a newly opened runtime scope.</p>
+</section>
+<section class="symbol-entry" id="s-readimportpublication">
+<div class="symbol-head"><span class="symbol-name">readImportPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: ImportPublicationInput) =&gt; Promise&lt;ImportPublicationSnapshot | undefined&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rebindpreparedscriptablepack">
+<div class="symbol-head"><span class="symbol-name">rebindPreparedScriptablePack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: ScriptablePackInput, prepared: PreparedScriptablePack) =&gt; Promise&lt;Result&lt;PreparedScriptablePack, unknown&gt;&gt;</div>
+<p>The worklist exposes authored staged outputs to its readers.</p>
+</section>
+<section class="symbol-entry" id="s-reconciledmeshlodmeta">
+<div class="symbol-head"><span class="symbol-name">ReconciledMeshLodMeta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReconciledMeshLodMeta { lods }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>lods</code></td><td>是</td><td><code>readonly (MeshLodMetaEntry &amp; { readonly screenSize: number })[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-reconcilemeshlodmeta">
+<div class="symbol-head"><span class="symbol-name">reconcileMeshLodMeta</span><span class="badge">function</span></div>
+<div class="symbol-sig">(previousInput: unknown, next: readonly MeshLodMetaEntry[]) =&gt; Result&lt;ReconciledMeshLodMeta, MeshLodContractError&gt;</div>
+<p>Read retained sidecar LOD facts, ignoring incomplete legacy entries, then preserve them by sourceKey while permitting only suffix changes.</p>
+</section>
+<section class="symbol-entry" id="s-resampletypec">
+<div class="symbol-head"><span class="symbol-name">resampleTypeC</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Lm63TypeC) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-resolvepluginprogram">
+<div class="symbol-head"><span class="symbol-name">resolvePluginProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourcePath: string, module: PluginModuleReference, projectRoot?: string) =&gt; { readonly program: string; readonly module: string; readonly export: string; }</div>
+<p>Source identity is independent of bytes, config, target and machine location.</p>
+</section>
+<section class="symbol-entry" id="s-restoreimportpublication">
+<div class="symbol-head"><span class="symbol-name">restoreImportPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(candidate: StagedImportPublication) =&gt; Promise&lt;void&gt;</div>
+</section>
+<section class="symbol-entry" id="s-runimport">
+<div class="symbol-head"><span class="symbol-name">runImport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meta: RunImportMeta, registry: ImporterRegistry, fs: ImportRunnerFs, cookers?: Pick&lt;NativeCookerRegistry, &quot;get&quot; | &quot;runDraft&quot;&gt;) =&gt; Promise&lt;RunImportResult&gt;</div>
+<p>Run the importer for one parsed meta sidecar and produce its DDC.</p>
+</section>
+<section class="symbol-entry" id="s-runimportmeta">
+<div class="symbol-head"><span class="symbol-name">RunImportMeta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RunImportMeta { importer; source; sourceRevision?; packageId?; provenance?; revision?; diagnostics?; importSettings?, … (+2) }</div>
+<p>Minimal parsed-meta shape the runner reads (a superset of the sidecar).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>importer</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>provenance</code></td><td>否</td><td><code>ProviderProvenance</code></td></tr>
+<tr><td><code>revision</code></td><td>否</td><td><code>ResourceRevision</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>否</td><td><code>readonly CatalogDiagnostic[]</code></td></tr>
+<tr><td><code>importSettings</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>sourceOverrides</code></td><td>否</td><td><code>SourceOverrideMap</code></td></tr>
+<tr><td><code>subAssets</code></td><td>是</td><td><code>ReadonlyArray&lt; ImportSubAsset &amp; { readonly relations?: readonly AssetRelation[]; } &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runimportok">
+<div class="symbol-head"><span class="symbol-name">RunImportOk</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RunImportOk = | { readonly skipped: &#39;shader&#39; } | { readonly product: TerminalImportProduct; readonly cookProducts: readonly CookProduct[] }</div>
+<p>Terminal producer data for explicit Pack projection, or a reserved shader declaration.</p>
+</section>
+<section class="symbol-entry" id="s-runimportresult">
+<div class="symbol-head"><span class="symbol-name">RunImportResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RunImportResult = | { readonly ok: true; readonly value: RunImportOk } | { readonly ok: false; readonly error: ImportErrorType }</div>
+<p>Result envelope returned by {@link runImport} (mirrors the engine `Result&lt;T,E&gt;` shape).</p>
+</section>
+<section class="symbol-entry" id="s-runsourcepackageimport">
+<div class="symbol-head"><span class="symbol-name">runSourcePackageImport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SourcePackageProducerInput) =&gt; Promise&lt;SourcePackageImportResult&gt;</div>
+<p>Share product admission; only consumers needing publication receipts reconstruct cached CookProducts.</p>
+</section>
+<section class="symbol-entry" id="s-runtimepackcacheentry">
+<div class="symbol-head"><span class="symbol-name">RuntimePackCacheEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackCacheEntry { inputFingerprint; digest; content }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>inputFingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>content</code></td><td>是</td><td><code>RuntimePackContent</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackcachestore">
+<div class="symbol-head"><span class="symbol-name">RuntimePackCacheStore</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackCacheStore { read; write }</div>
+<p>Complete records are replaceable, disposable data owned by the platform adapter.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>(key: string, signal: AbortSignal) =&gt; Promise&lt;Uint8Array | undefined&gt;</code></td></tr>
+<tr><td><code>write</code></td><td>是</td><td><code>(key: string, bytes: Uint8Array&lt;ArrayBuffer&gt;, signal: AbortSignal) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackcontent">
+<div class="symbol-head"><span class="symbol-name">RuntimePackContent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackContent { source; programs?; blobs?; dependencies? }</div>
+<p>Durable author content.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>DirectPackJson | RuntimeScriptablePackSource</code></td></tr>
+<tr><td><code>programs</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, RuntimePackProgram&gt;&gt;</code></td></tr>
+<tr><td><code>blobs</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, PackBlob&gt;&gt;</code></td></tr>
+<tr><td><code>dependencies</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackerror">
+<div class="symbol-head"><span class="symbol-name">RuntimePackError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;runtime-pack-invalid&#39; | &#39;runtime-pack-conflict&#39; | &#39;runtime-pack-dependency-unavailable&#39; | &#39;runti…</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly packageId: string; readonly cause: unknown }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackexecution">
+<div class="symbol-head"><span class="symbol-name">RuntimePackExecution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackExecution { instance; request; status; lastKnownGood?; error? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>instance</code></td><td>是</td><td><code>PackInstanceJson</code></td></tr>
+<tr><td><code>request</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>&#39;pending&#39; | &#39;current&#39; | &#39;failed&#39; | &#39;cancelled&#39; | &#39;withdrawn&#39;</code></td></tr>
+<tr><td><code>lastKnownGood</code></td><td>否</td><td><code>{ readonly values: PackInstanceJson[&#39;values&#39;]; readonly generation: number; }</code></td></tr>
+<tr><td><code>error</code></td><td>否</td><td><code>RuntimePackError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackpinnedasset">
+<div class="symbol-head"><span class="symbol-name">RuntimePackPinnedAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackPinnedAsset { asset; digest; generation; row; recipe? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>是</td><td><code>Asset | (() =&gt; Promise&lt;Asset&gt;)</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>row</code></td><td>是</td><td><code>CatalogEntry</code></td></tr>
+<tr><td><code>recipe</code></td><td>否</td><td><code>RuntimePackRecipe</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackproducer">
+<div class="symbol-head"><span class="symbol-name">RuntimePackProducer</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RuntimePackProducer { rows(), catalogRow(), inspect(), programEntries(), snapshot(), packageUrlFor(), programConflict(), failExecution() }</div>
+<p>Producer state only.</p>
+</section>
+<section class="symbol-entry" id="s-runtimepackproduceroptions">
+<div class="symbol-head"><span class="symbol-name">RuntimePackProducerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackProducerOptions { target?; scopeId; baseUrl?; imports?; programHost?; tasks?; assetSource?; validate, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>target</code></td><td>否</td><td><code>PluginBuildTarget</code></td></tr>
+<tr><td><code>scopeId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>baseUrl</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;</code></td></tr>
+<tr><td><code>programHost</code></td><td>否</td><td><code>PackProgramHost</code></td></tr>
+<tr><td><code>tasks</code></td><td>否</td><td><code>TaskExecutor</code></td></tr>
+<tr><td><code>assetSource</code></td><td>否</td><td><code>{ exportSource?( versions: ReadonlyMap&lt;string, string&gt;, signal?: AbortSignal, ): Promise&lt;RuntimePac…</code></td></tr>
+<tr><td><code>validate</code></td><td>是</td><td><code>( publication: RuntimePackPublicationState, fetcher: PackageFetcher, dependencies: ReadonlyMap&lt; str…</code></td></tr>
+<tr><td><code>isPreparationCurrent</code></td><td>否</td><td><code>(publication: RuntimePackPublicationState) =&gt; boolean</code></td></tr>
+<tr><td><code>onCommit</code></td><td>否</td><td><code>(publication: RuntimePackPublicationState) =&gt; void</code></td></tr>
+<tr><td><code>cache</code></td><td>否</td><td><code>Map&lt;string, RuntimePackCacheEntry&gt; | RuntimePackCacheStore</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackprogram">
+<div class="symbol-head"><span class="symbol-name">RuntimePackProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackProgram { artifact; source? }</div>
+<p>The verified artifact is the execution authority; JS originals need no duplicate copy.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>artifact</code></td><td>是</td><td><code>PackProgram</code></td></tr>
+<tr><td><code>source</code></td><td>否</td><td><code>PackProgramSource</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackpublicationreceipt">
+<div class="symbol-head"><span class="symbol-name">RuntimePackPublicationReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackPublicationReceipt { packageId?; status; publication?; rows }</div>
+<p>Operation result is publication evidence; source bytes are exported explicitly.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>RuntimePackPublicationState[&#39;status&#39;]</code></td></tr>
+<tr><td><code>publication</code></td><td>否</td><td><code>AssetPublicationEnvelope</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackpublicationstate">
+<div class="symbol-head"><span class="symbol-name">RuntimePackPublicationState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackPublicationState { packageId?; status; content; publication?; rows }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>&#39;admitted&#39; | &#39;withdrawn&#39;</code></td></tr>
+<tr><td><code>content</code></td><td>是</td><td><code>RuntimePackContent | FixedPackPublication</code></td></tr>
+<tr><td><code>publication</code></td><td>否</td><td><code>RuntimePackPublication</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackrecipe">
+<div class="symbol-head"><span class="symbol-name">RuntimePackRecipe</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RuntimePackRecipe = ( | { readonly content: RuntimePackContent; readonly instance?: PackInstanceJson } | { readonly fixed: FixedPackPublication } ) &amp; { readonly dependencies: ReadonlyMap&lt;string,…</div>
+<p>The immutable production inputs retained by a pinned dependency, never a runtime registry.</p>
+</section>
+<section class="symbol-entry" id="s-runtimepacksnapshot">
+<div class="symbol-head"><span class="symbol-name">RuntimePackSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackSnapshot { schemaVersion; binary?; packs; instances; recipeRoots?; closure? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;runtime-pack-source/2&#39; | &#39;runtime-pack-source/3&#39;</code></td></tr>
+<tr><td><code>binary</code></td><td>否</td><td><code>PackBinary</code></td></tr>
+<tr><td><code>packs</code></td><td>是</td><td><code>readonly RuntimePackContent[]</code></td></tr>
+<tr><td><code>instances</code></td><td>是</td><td><code>readonly PackInstanceJson[]</code></td></tr>
+<tr><td><code>recipeRoots</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>closure</code></td><td>否</td><td><code>{ readonly contents: Readonly&lt;Record&lt;string, RuntimePackContent&gt;&gt;; readonly recipes: Readonly&lt;Recor…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepacktaskkinds">
+<div class="symbol-head"><span class="symbol-name">runtimePackTaskKinds</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ &quot;runtime-pack.build&quot;: { load: () =&gt; TaskModule&lt;RuntimePackBuildInput, RuntimePackContent, unknown&gt;; workerOnly: boolean; maxInFlight: number; }; }</div>
+</section>
+<section class="symbol-entry" id="s-runtimescriptablepacksource">
+<div class="symbol-head"><span class="symbol-name">RuntimeScriptablePackSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimeScriptablePackSource { program; sceneComponents? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>program</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sceneComponents</code></td><td>否</td><td><code>readonly ScriptablePackSceneComponentInput[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackassetsnapshot">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackAssetSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackAssetSnapshot { asset; generation; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>是</td><td><code>PackOutput</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackassetsnapshotsource">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackAssetSnapshotSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackAssetSnapshotSource { readByGuid }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>readByGuid</code></td><td>是</td><td><code>(guid: AssetGuidType) =&gt; Promise&lt;Result&lt;ScriptablePackAssetSnapshot, ScriptablePackR…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildOptions { cookers? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>cookers</code></td><td>否</td><td><code>readonly NativeCooker[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildproduct">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildProduct { publication? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>publication</code></td><td>否</td><td><code>AssetPublicationEnvelope</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildproductcache">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildProductCache</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildProductCache { dependencies?; read; write }</div>
+<p>Optional producer cache; the worklist still owns current-generation reference validation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>dependencies</code></td><td>否</td><td><code>(subject: PackBuildCacheSubject) =&gt; Promise&lt; | { readonly outputs: readonly string[]; readonly …</code></td></tr>
+<tr><td><code>read</code></td><td>是</td><td><code>(subject: PackBuildCacheSubject, resolve?: ScriptablePackDependencyResolver) =&gt; Promise&lt;ScriptablePackBuildProduct | undefined&gt;</code></td></tr>
+<tr><td><code>write</code></td><td>是</td><td><code>(subject: PackBuildCacheSubject, product: ScriptablePackBuildProduct) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildresult">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackBuildResult = Result&lt; ScriptablePackBuildProduct, ScriptablePackBuildFailure &gt;</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildworkitem">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildWorkItem</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildWorkItem { definition; sourcePath; subjectPackageId?; values?; inheritedValues?; sourceClosure?; publicationGeneration? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>definition</code></td><td>是</td><td><code>AnyScriptablePackDefinition</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>subjectPackageId</code></td><td>否</td><td><code>PackageId</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>inheritedValues</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, PackParameterValue&gt;&gt;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>否</td><td><code>readonly ScriptablePackSourceClosureEntry[]</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildworklistoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildWorklistOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildWorklistOptions { cookers? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>cookers</code></td><td>否</td><td><code>readonly NativeCooker[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackbuildworklistproduct">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackBuildWorklistProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackBuildWorklistProduct { products; buildProducts; stagedOutputs; iterations }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>products</code></td><td>是</td><td><code>readonly TerminalImportProduct&lt;unknown&gt;[]</code></td></tr>
+<tr><td><code>buildProducts</code></td><td>是</td><td><code>readonly ScriptablePackBuildProduct[]</code></td></tr>
+<tr><td><code>stagedOutputs</code></td><td>是</td><td><code>readonly ScriptablePackStagedOutput[]</code></td></tr>
+<tr><td><code>iterations</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackdomainerror">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackDomainError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackDomainError { code; expected; hint; detail? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackexternalimportoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackExternalImportOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackExternalImportOptions { importerRegistry; fsForImport }</div>
+<p>Build-time capabilities required to expose ordinary Meta products to a Pack.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>importerRegistry</code></td><td>是</td><td><code>ImporterRegistry</code></td></tr>
+<tr><td><code>fsForImport</code></td><td>是</td><td><code>ImportRunnerFs</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackfingerprint">
+<div class="symbol-head"><span class="symbol-name">scriptablePackFingerprint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackinput">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackInput { sourcePath; displaySourcePath; definition; sourceClosure; publicationGeneration; policy; transportIdentity?; subjectPackageId?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>displaySourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>definition</code></td><td>是</td><td><code>AnyScriptablePackDefinition</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly ScriptablePackSourceClosureEntry[]</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>policy</code></td><td>是</td><td><code>| PackageFinalizePolicy | ((product: ScriptablePackBuildProduct) =&gt; PackageFinalizePolicy)</code></td></tr>
+<tr><td><code>transportIdentity</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>subjectPackageId</code></td><td>否</td><td><code>PackageIdType</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>inheritedValues</code></td><td>否</td><td><code>Readonly&lt; Record&lt;string, PackParameterValue&gt; &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackproductionoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackProductionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackProductionOptions { sources; buildCacheRoot?; cacheIdentityRoot?; buildCacheSeedRoot?; declaredExternalOutputs?; assetSource?; cookers?; availableGuids?, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sources</code></td><td>是</td><td><code>readonly ScriptablePackInput[]</code></td></tr>
+<tr><td><code>buildCacheRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>cacheIdentityRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>buildCacheSeedRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>declaredExternalOutputs</code></td><td>否</td><td><code>readonly ScriptablePackStagedOutput[]</code></td></tr>
+<tr><td><code>assetSource</code></td><td>否</td><td><code>ScriptablePackAssetSnapshotSource</code></td></tr>
+<tr><td><code>cookers</code></td><td>否</td><td><code>readonly NativeCooker[]</code></td></tr>
+<tr><td><code>availableGuids</code></td><td>否</td><td><code>ReadonlySet&lt;string&gt;</code></td></tr>
+<tr><td><code>availableKinds</code></td><td>否</td><td><code>ReadonlyMap&lt;string, string&gt;</code></td></tr>
+<tr><td><code>incomingRefs</code></td><td>否</td><td><code>ReadonlyMap&lt;string, readonly string[]&gt;</code></td></tr>
+<tr><td><code>maxPasses</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxConcurrency</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>onProgress</code></td><td>否</td><td><code>ScriptablePackBuildWorklistOptions[&#39;onProgress&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksnapshoterror">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSnapshotError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackSnapshotError = | AssetError | ImportError | PackAuthoringError | ScriptablePackDomainError</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksourceclosureentry">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSourceClosureEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSourceClosureEntry { path; digest }</div>
+<p>Source closure evidence used to fence one isolated build generation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackstagedoutput">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackStagedOutput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackStagedOutput { guid; sourceKey; asset; digest? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>AssetGuidType</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>asset</code></td><td>是</td><td><code>PackOutput</code></td></tr>
+<tr><td><code>digest</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackstagedowner">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackStagedOwner</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackStagedOwner { id; guids; build }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>guids</code></td><td>是</td><td><code>readonly AssetGuidType[]</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>(source: ScriptablePackAssetSnapshotSource) =&gt; Promise&lt;Result&lt;readonly ScriptablePackStagedOutput[], Scrip…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackstagedsnapshotoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackStagedSnapshotOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackStagedSnapshotOptions { generation; owners; declaredExternalOutputs?; missingOwner? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>owners</code></td><td>是</td><td><code>readonly ScriptablePackStagedOwner[]</code></td></tr>
+<tr><td><code>declaredExternalOutputs</code></td><td>否</td><td><code>readonly ScriptablePackStagedOutput[]</code></td></tr>
+<tr><td><code>missingOwner</code></td><td>否</td><td><code>(guid: string) =&gt; AssetError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacktransportpaths">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackTransportPaths</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackTransportPaths { packagePath; artifactPath; receiptPath }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packagePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>artifactPath</code></td><td>是</td><td><code>(path: string) =&gt; string</code></td></tr>
+<tr><td><code>receiptPath</code></td><td>是</td><td><code>(guid: string) =&gt; string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacktransportsink">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackTransportSink</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackTransportSink { writePackage; writeArtifact; writeReceipt }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>writePackage</code></td><td>是</td><td><code>(path: string, body: string) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>writeArtifact</code></td><td>是</td><td><code>(path: string, bytes: Uint8Array, mimeType: string) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>writeReceipt</code></td><td>是</td><td><code>(path: string, body: string) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shader-reserved-importer-key">
+<div class="symbol-head"><span class="symbol-name">SHADER_RESERVED_IMPORTER_KEY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;shader&quot;</div>
+<p>Reserved `meta.importer` key consumed by vite-plugin-shader, not the import runner.</p>
+</section>
+<section class="symbol-entry" id="s-sourcedeclarationforcatalogpath">
+<div class="symbol-head"><span class="symbol-name">sourceDeclarationForCatalogPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourcePath: string, declarations: ReadonlyMap&lt;string, ScanSourceDeclaration&gt;, sourceIdentityFor?: (sourcePath: string) =&gt; string, cwd?: any) =&gt; CatalogSourceDeclaration | undefined</div>
+<p>Resolve a Catalog row&#39;s logical source locator back to its physical scanner declaration.</p>
+</section>
+<section class="symbol-entry" id="s-sourcepackageassetsbyguid">
+<div class="symbol-head"><span class="symbol-name">sourcePackageAssetsByGuid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: SourcePackageProduct) =&gt; ReadonlyMap&lt;string, ImportedAsset&lt;unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackagebuildddc">
+<div class="symbol-head"><span class="symbol-name">SourcePackageBuildDdc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageBuildDdc { products; producerIdentity; identityRoot; isCurrent? }</div>
+<p>Meta uses the ordinary Pack product DDC, with the host&#39;s sealed producer identity.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>products</code></td><td>是</td><td><code>ScriptablePackBuildProductCache</code></td></tr>
+<tr><td><code>producerIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>identityRoot</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>否</td><td><code>() =&gt; Promise&lt;boolean&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageclosuredetail">
+<div class="symbol-head"><span class="symbol-name">SourcePackageClosureDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageClosureDetail { stage; declaredGuids; producedGuids; missingGuids; unexpectedGuids; duplicateGuids }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>是</td><td><code>&#39;closure&#39;</code></td></tr>
+<tr><td><code>declaredGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>producedGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>missingGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>unexpectedGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>duplicateGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageclosureerror">
+<div class="symbol-head"><span class="symbol-name">SourcePackageClosureError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageClosureError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;source-package-guid-closure-mismatch&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>SourcePackageClosureDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerror">
+<div class="symbol-head"><span class="symbol-name">sourcePackageError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(code: SourcePackageErrorCode, context: SourcePackageErrorContext, detail: Omit&lt;SourcePackageErrorDetail, keyof SourcePackageErrorContext&gt;) =&gt; SourcePackageError</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerror">
+<div class="symbol-head"><span class="symbol-name">SourcePackageError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageError {  }</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerrorcode">
+<div class="symbol-head"><span class="symbol-name">SourcePackageErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SourcePackageErrorCode = keyof typeof SOURCE_PACKAGE_ERROR_POLICY</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerrorcontext">
+<div class="symbol-head"><span class="symbol-name">SourcePackageErrorContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageErrorContext { sourceMeta; anchorGuid; affectedGuids; producer; importer }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceMeta</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>anchorGuid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>affectedGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>producer</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>importer</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerrordetail">
+<div class="symbol-head"><span class="symbol-name">SourcePackageErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageErrorDetail { stage; reason?; missing?; unexpected?; registeredImporters?; ddcError?; ddcCommitResult? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>是</td><td><code>SourcePackageErrorStage</code></td></tr>
+<tr><td><code>reason</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>missing</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>unexpected</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>registeredImporters</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>ddcError</code></td><td>否</td><td><code>DdcBrowserError</code></td></tr>
+<tr><td><code>ddcCommitResult</code></td><td>否</td><td><code>Exclude&lt;DdcCommitResult[&#39;result&#39;], &#39;current&#39;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageerrorstage">
+<div class="symbol-head"><span class="symbol-name">SourcePackageErrorStage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SourcePackageErrorStage = | &#39;meta&#39; | &#39;importer&#39; | &#39;conversion&#39; | &#39;closure&#39; | &#39;ddc&#39; | &#39;route-integrity&#39;</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageproducerinput">
+<div class="symbol-head"><span class="symbol-name">SourcePackageProducerInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageProducerInput { meta; registry; fs; cookers?; ddc? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>meta</code></td><td>是</td><td><code>RunImportMeta</code></td></tr>
+<tr><td><code>registry</code></td><td>是</td><td><code>ImporterRegistry</code></td></tr>
+<tr><td><code>fs</code></td><td>是</td><td><code>ImportRunnerFs</code></td></tr>
+<tr><td><code>cookers</code></td><td>否</td><td><code>readonly NativeCooker[]</code></td></tr>
+<tr><td><code>ddc</code></td><td>否</td><td><code>SourcePackageBuildDdc</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageproducerresult">
+<div class="symbol-head"><span class="symbol-name">SourcePackageProducerResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SourcePackageProducerResult = | { readonly ok: true; readonly value: SourcePackageProduct } | { readonly ok: false; readonly error: SourcePackageClosureError | ImportError }</div>
+</section>
+<section class="symbol-entry" id="s-sourcepackageproduct">
+<div class="symbol-head"><span class="symbol-name">SourcePackageProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourcePackageProduct { anchorGuid; declaredGuids; product }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>anchorGuid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>declaredGuids</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>product</code></td><td>是</td><td><code>ImportProduct&lt;unknown&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedimportpublication">
+<div class="symbol-head"><span class="symbol-name">StagedImportPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedImportPublication { input; ddc; key; head; catalog; revision }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>input</code></td><td>是</td><td><code>ImportPublicationInput</code></td></tr>
+<tr><td><code>ddc</code></td><td>是</td><td><code>StagedSourcePackageDdc</code></td></tr>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>head</code></td><td>是</td><td><code>DdcHead</code></td></tr>
+<tr><td><code>catalog</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>ResourceRevision</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedimportpublicationresult">
+<div class="symbol-head"><span class="symbol-name">StagedImportPublicationResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StagedImportPublicationResult = | { readonly ok: true; readonly candidate: StagedImportPublication } | { readonly ok: false; readonly error: ImportPublicationError; readonly head: DdcHead }</div>
+</section>
+<section class="symbol-entry" id="s-stageimportpublication">
+<div class="symbol-head"><span class="symbol-name">stageImportPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: ImportPublicationInput) =&gt; Promise&lt;StagedImportPublicationResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-stageruntimepackoutput">
+<div class="symbol-head"><span class="symbol-name">stageRuntimePackOutput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: Pick&lt;DirectPackJson[&quot;assets&quot;][string], &quot;kind&quot; | &quot;payload&quot; | &quot;refs&quot;&gt; &amp; { readonly guid: string; readonly artifacts?: Readonly&lt;Record&lt;string, ImportedArtifactBody&gt;&gt;; }, blobs: Record&lt;string, Pa…</div>
+<p>Assemble an already produced output using the caller&#39;s byte ownership and hash policy.</p>
+</section>
+<section class="symbol-entry" id="s-terminalimportproduct">
+<div class="symbol-head"><span class="symbol-name">TerminalImportProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerminalImportProduct { refs; artifacts; receipts; diagnostics; sourceRevision; sourceKey? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>refs</code></td><td>是</td><td><code>readonly AssetRef[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, ImportedArtifactBody&gt;&gt;</code></td></tr>
+<tr><td><code>receipts</code></td><td>是</td><td><code>readonly CookReceipt[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureassetoutputproducer">
+<div class="symbol-head"><span class="symbol-name">textureAssetOutputProducer</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetOutputProducer</div>
+</section>
+<section class="symbol-entry" id="s-validateiesprofilepayload">
+<div class="symbol-head"><span class="symbol-name">validateIesProfilePayload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;IesProfileAsset, Error&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatelightmapuvs">
+<div class="symbol-head"><span class="symbol-name">validateLightmapUvs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(levels: readonly [MeshAsset, ...MeshAsset[]], uvSet?: LightmapUvSet) =&gt; Result&lt;LightmapUvStorage, LightmapUvError&gt;</div>
+<p>Validate the lightmap UV set of a baked mesh across its LOD chain, LOD0 first.</p>
+</section>
+<section class="symbol-entry" id="s-validatemeshlodcontract">
+<div class="symbol-head"><span class="symbol-name">validateMeshLodContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MeshLodContractInput) =&gt; Result&lt;Readonly&lt;{ lods: readonly Readonly&lt;{ meshGuid: string; screenSize: number; }&gt;[]; }&gt;, MeshLodContractError&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/import.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

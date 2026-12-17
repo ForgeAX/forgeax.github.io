@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/assets-runtime/internal — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/assets-runtime--internal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/assets-runtime--internal.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>assets-runtime/internal</span></nav>
+      <h1>@forgeax/engine/assets-runtime/internal</h1>
+      <p class="summary">共 46 个公开导出（game 层级） — Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="assets-runtime--internal.md">复制 Markdown</button>
+  <a class="pill-btn" href="assets-runtime--internal.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/assets-runtime/internal';</code></pre>
+<h2 id="exports">导出符号 (46)</h2>
+<section class="symbol-entry" id="s-adoptwithmeshranges">
+<div class="symbol-head"><span class="symbol-name">adoptWithMeshRanges</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T, E&gt;(owner: AssetReferenceOwner, adopt: () =&gt; Result&lt;T, E&gt;, edits: () =&gt; readonly { readonly handle: AssetHandle&lt;&quot;mesh&quot;&gt;; readonly input: readonly MeshRange[]; }[] | undefined) =&gt; Result&lt;T, AssetEr…</div>
+<p>Commit admitted mesh content ranges with a producer&#39;s existing asset adoption.</p>
+</section>
+<section class="symbol-entry" id="s-assetadoption">
+<div class="symbol-head"><span class="symbol-name">AssetAdoption</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetAdoption { reader; adopt; copyStagedMesh; commit; retire; stepRetirement; inspect }</div>
+<p>A short-lived operation of the existing owner, never a public asset registry.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>reader</code></td><td>是</td><td><code>AssetAdoptionReader</code></td></tr>
+<tr><td><code>adopt</code></td><td>是</td><td><code>(target: K, input: T, dependencies?: readonly number[], prepare?: (owned: T, rea…) =&gt; Result&lt;AssetHandle&lt;K&gt;, AssetError | E&gt;</code></td></tr>
+<tr><td><code>copyStagedMesh</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>commit</code></td><td>是</td><td><code>(beforeCommit?: () =&gt; void) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>retire</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>stepRetirement</code></td><td>是</td><td><code>(maxWork: number) =&gt; Result&lt;AssetAdoptionStatus, AssetError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; AssetAdoptionStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetadoptionreader">
+<div class="symbol-head"><span class="symbol-name">AssetAdoptionReader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetAdoptionReader { read; borrow; version; kind; dependencies; borrowClosure; validate }</div>
+<p>Explicit private preparation capability; ordinary owner reads stay committed.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;T, AssetError&gt;</code></td></tr>
+<tr><td><code>borrow</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;T, AssetError&gt;</code></td></tr>
+<tr><td><code>version</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;number, AssetError&gt;</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;string, AssetError&gt;</code></td></tr>
+<tr><td><code>dependencies</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;readonly number[], AssetError&gt;</code></td></tr>
+<tr><td><code>borrowClosure</code></td><td>是</td><td><code>(roots: readonly number[]) =&gt; Result&lt;ReadonlyMap&lt;number, T&gt;, AssetError&gt;</code></td></tr>
+<tr><td><code>validate</code></td><td>是</td><td><code>(handle: number, target?: string) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetadoptionstatus">
+<div class="symbol-head"><span class="symbol-name">AssetAdoptionStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetAdoptionStatus { phase; assets; bytes; consumerReferences; processedReferences }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>是</td><td><code>&#39;preparing&#39; | &#39;committed&#39; | &#39;retiring&#39; | &#39;retired&#39; | &#39;closed&#39;</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>consumerReferences</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>processedReferences</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetchange">
+<div class="symbol-head"><span class="symbol-name">AssetChange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetChange { stableKind?; handle; revision; removed; fields; ranges }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stableKind</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>handle</code></td><td>是</td><td><code>AssetHandle</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>removed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>fields</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>ranges</code></td><td>是</td><td><code>readonly AssetRange[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetclosure">
+<div class="symbol-head"><span class="symbol-name">AssetClosure</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetClosure { has(), version(), begin(), clear() }</div>
+<p>A consumer&#39;s held dependency closure.</p>
+</section>
+<section class="symbol-entry" id="s-assetcontentcapture">
+<div class="symbol-head"><span class="symbol-name">AssetContentCapture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetContentCapture { step; inspect; retire }</div>
+<p>One independent acquisition of a sealed fixed closure.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>step</code></td><td>是</td><td><code>(maxAssets: number) =&gt; Result&lt;AssetContentLease | undefined, AssetError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; AssetContentCaptureStatus</code></td></tr>
+<tr><td><code>retire</code></td><td>是</td><td><code>() =&gt; Result&lt;AssetRetirement, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetcontentcapturestatus">
+<div class="symbol-head"><span class="symbol-name">AssetContentCaptureStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetContentCaptureStatus { phase; copiedAssets; copiedBytes; reservedBytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>是</td><td><code>&#39;capturing&#39; | &#39;complete&#39; | &#39;cancelled&#39;</code></td></tr>
+<tr><td><code>copiedAssets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>copiedBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reservedBytes</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetcontentlease">
+<div class="symbol-head"><span class="symbol-name">AssetContentLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetContentLease { handles; bytes; read; retire }</div>
+<p>Engine-only fixed closure plus real holds; borrowed values must not be edited or outlive retirement.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>handles</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>read</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;T, AssetError&gt;</code></td></tr>
+<tr><td><code>retire</code></td><td>是</td><td><code>() =&gt; Result&lt;AssetRetirement, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetdatabytes">
+<div class="symbol-head"><span class="symbol-name">assetDataBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, rootFields?: Map&lt;string, number&gt;, binaryStorage?: &quot;copy&quot; | &quot;receive&quot;) =&gt; number</div>
+<p>Logical owned bytes, including scalar storage and keys; VM overhead is measured separately.</p>
+</section>
+<section class="symbol-entry" id="s-assetobserver">
+<div class="symbol-head"><span class="symbol-name">AssetObserver</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetObserver { read; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>() =&gt; Result&lt;AssetChangeBatch, AssetError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetrange">
+<div class="symbol-head"><span class="symbol-name">AssetRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetRange { path; byteOffset; byteLength; rowBytes?; byteStride? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rowBytes</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>byteStride</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetreader">
+<div class="symbol-head"><span class="symbol-name">AssetReader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetReader { identity; resolveAsset }</div>
+<p>A realm-local accepted asset view.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>resolveAsset</code></td><td>是</td><td><code>(handle: number, revision?: number) =&gt; Result&lt;T, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetretirement">
+<div class="symbol-head"><span class="symbol-name">AssetRetirement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetRetirement { step; inspect }</div>
+<p>One owner-held cleanup cursor.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>step</code></td><td>是</td><td><code>(maxReferences: number) =&gt; Result&lt;AssetRetirementStatus, AssetError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; AssetRetirementStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetretirementstatus">
+<div class="symbol-head"><span class="symbol-name">AssetRetirementStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetRetirementStatus { done; pendingReferences; processedReferences; retiredAssets; retiredBytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>done</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pendingReferences</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>processedReferences</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>retiredAssets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>retiredBytes</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetrevisionguard">
+<div class="symbol-head"><span class="symbol-name">AssetRevisionGuard</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetRevisionGuard { version; matchesCurrent; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;number, AssetError&gt;</code></td></tr>
+<tr><td><code>matchesCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetsnapshot">
+<div class="symbol-head"><span class="symbol-name">AssetSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetSnapshot { read }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>(handle: number) =&gt; Result&lt;T, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetversion">
+<div class="symbol-head"><span class="symbol-name">AssetVersion</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetVersion { handle; revision; value; delta?; matchesCurrent; retain; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>handle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>T</code></td></tr>
+<tr><td><code>delta</code></td><td>否</td><td><code>AssetVersionDelta</code></td></tr>
+<tr><td><code>matchesCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retain</code></td><td>是</td><td><code>() =&gt; AssetVersion&lt;T&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetversiondelta">
+<div class="symbol-head"><span class="symbol-name">AssetVersionDelta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetVersionDelta { from; fields; ranges }</div>
+<p>Engine-only fixed content lease.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>fields</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>ranges</code></td><td>是</td><td><code>readonly AssetRange[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindreceivedasset">
+<div class="symbol-head"><span class="symbol-name">bindReceivedAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner, handle: AssetHandle, guid: string, kind: string) =&gt; void</div>
+<p>Give a handle received from another registry the GUID it has at its source, so a reference by GUID resolves here.</p>
+</section>
+<section class="symbol-entry" id="s-completeembeddedmaterial">
+<div class="symbol-head"><span class="symbol-name">completeEmbeddedMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: CookedMaterialRecord) =&gt; MaterialReady | MaterialLoadError</div>
+<p>An embedded publication already owns the exact artifact bytes admitted by Pack.</p>
+</section>
+<section class="symbol-entry" id="s-completesourcematerialpayload">
+<div class="symbol-head"><span class="symbol-name">completeSourceMaterialPayload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(guid: string, record: SourceCookedMaterialRecord, rasterSources: MaterialRasterSourcePublication) =&gt; SourceMaterialPayload | MaterialLoadError</div>
+<p>The compact record and original source declaration have passed their Pack validators.</p>
+</section>
+<section class="symbol-entry" id="s-copyassetdata">
+<div class="symbol-head"><span class="symbol-name">copyAssetData</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(input: T) =&gt; T</div>
+<p>Private runtime storage captures logical views, never their unrelated backing bytes.</p>
+</section>
+<section class="symbol-entry" id="s-copyassetrows">
+<div class="symbol-head"><span class="symbol-name">copyAssetRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Uint8Array, sourceStride: number, target: Uint8Array, targetStride: number, rowBytes: number, rows: number) =&gt; void</div>
+<p>Copy validated byte rows between packed or strided views.</p>
+</section>
+<section class="symbol-entry" id="s-copystaticmeshrange">
+<div class="symbol-head"><span class="symbol-name">copyStaticMeshRange</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, range: Pick&lt;AssetRange, &quot;byteOffset&quot; | &quot;byteLength&quot; | &quot;rowBytes&quot; | &quot;byteStride&quot;&gt;, packed: Uint8Array, direction: &quot;gather&quot; | &quot;scatter&quot;) =&gt; void</div>
+<p>Gather to a compact packet or scatter its owned bytes into the actual stream intervals.</p>
+</section>
+<section class="symbol-entry" id="s-creatematerialloader">
+<div class="symbol-head"><span class="symbol-name">createMaterialLoader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: MaterialLoaderOptions) =&gt; { load(request: MaterialLoadRequest): Promise&lt;MaterialReady | MaterialLoadError&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-createscenecontentpublicationtask">
+<div class="symbol-head"><span class="symbol-name">createSceneContentPublicationTask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, content: AssetContentLease, root: number) =&gt; SceneContentPublicationTask</div>
+<p>Validate root and nested producer receipts against one sealed exact closure.</p>
+</section>
+<section class="symbol-entry" id="s-decodedmaterialtemplate">
+<div class="symbol-head"><span class="symbol-name">DecodedMaterialTemplate</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecodedMaterialTemplate { publication; sources }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>publication</code></td><td>是</td><td><code>MaterialTemplatePublication</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>MaterialTemplateSources</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshpresentationinput">
+<div class="symbol-head"><span class="symbol-name">MeshPresentationInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPresentationInput { bytes; capture; sent? }</div>
+<p>A Render reservation can be refused without capturing a private Mesh.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>capture</code></td><td>是</td><td><code>() =&gt; MeshAsset</code></td></tr>
+<tr><td><code>sent</code></td><td>否</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparematerialsourceprogram">
+<div class="symbol-head"><span class="symbol-name">PrepareMaterialSourceProgram</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PrepareMaterialSourceProgram = ( recipe: MaterialRasterSourceRecipe, ) =&gt; Promise&lt;Result&lt;Uint8Array, ShaderError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectmaterialtemplate">
+<div class="symbol-head"><span class="symbol-name">projectMaterialTemplate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceTemplate: DecodedMaterialTemplate, generation: number, prepared: PreparedMaterialShaderTemplate, shaderRegistry: ShaderRegistry, artifactRegistry: MaterialArtifactRegistry) =&gt; MaterialRenderPr…</div>
+<p>Admit a template without constructing any target programs.</p>
+</section>
+<section class="symbol-entry" id="s-readmaterialcontent">
+<div class="symbol-head"><span class="symbol-name">readMaterialContent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: AssetReader, handle: number) =&gt; ResultErr&lt;AssetError&gt; | ResultOk&lt;{ passes: [] | MaterialPassList; parameters: readonly MaterialParameter[]; values: Readonly&lt;Record&lt;string, MaterialValue | nu…</div>
+<p>Runtime materials are complete content; inheritance is resolved before adoption.</p>
+</section>
+<section class="symbol-entry" id="s-realmretention">
+<div class="symbol-head"><span class="symbol-name">realmRetention</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RetentionBudget</div>
+<p>The budget every read cache of this realm shares.</p>
+</section>
+<section class="symbol-entry" id="s-retainedbytes">
+<div class="symbol-head"><span class="symbol-name">RetainedBytes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RetainedBytes { oldest; releaseOldest }</div>
+<p>A cache whose completed bytes count against a shared retention budget.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>oldest</code></td><td>是</td><td><code>() =&gt; number | undefined</code></td></tr>
+<tr><td><code>releaseOldest</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-retentionbudget">
+<div class="symbol-head"><span class="symbol-name">RetentionBudget</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RetentionBudget { join(), leave(), tick(), add(), fits(), settle(), trim(), step() }</div>
+<p>One byte budget for the read caches of a realm.</p>
+</section>
+<section class="symbol-entry" id="s-runtimeassetreference">
+<div class="symbol-head"><span class="symbol-name">runtimeAssetReference</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner, guid: string) =&gt; AssetHandle | undefined</div>
+<p>Borrow a source identity already adopted by this owner; it grants no new hold.</p>
+</section>
+<section class="symbol-entry" id="s-runtimeassetregistry">
+<div class="symbol-head"><span class="symbol-name">runtimeAssetRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner | undefined) =&gt; AssetRegistry</div>
+<p>Narrow the World reference seam to its installed runtime service for domain work.</p>
+</section>
+<section class="symbol-entry" id="s-runtimeassets">
+<div class="symbol-head"><span class="symbol-name">runtimeAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner | undefined) =&gt; AssetRecords</div>
+<p>Package-internal borrowed reads.</p>
+</section>
+<section class="symbol-entry" id="s-runtimeassetsource">
+<div class="symbol-head"><span class="symbol-name">runtimeAssetSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner, handle: number) =&gt; string | undefined</div>
+</section>
+<section class="symbol-entry" id="s-runtimematerialdeclaration">
+<div class="symbol-head"><span class="symbol-name">runtimeMaterialDeclaration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner, payload: object) =&gt; object | undefined</div>
+<p>Identity of the admitted fields and passes.</p>
+</section>
+<section class="symbol-entry" id="s-scenecontentpublicationguard">
+<div class="symbol-head"><span class="symbol-name">SceneContentPublicationGuard</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneContentPublicationGuard { validate }</div>
+<p>Derived proof only.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>validate</code></td><td>是</td><td><code>() =&gt; Result&lt;void, Failure&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenecontentpublicationtask">
+<div class="symbol-head"><span class="symbol-name">SceneContentPublicationTask</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneContentPublicationTask { step; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>step</code></td><td>是</td><td><code>(maxWork: number) =&gt; Result&lt;SceneContentPublicationGuard | undefined, Failure&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stepretainedbytes">
+<div class="symbol-head"><span class="symbol-name">stepRetainedBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(now?: number) =&gt; void</div>
+<p>Advance this realm&#39;s idle release; call once per frame.</p>
+</section>
+<section class="symbol-entry" id="s-trimretainedbytes">
+<div class="symbol-head"><span class="symbol-name">trimRetainedBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; void</div>
+<p>Release every releasable entry this realm retains.</p>
+</section>
+<section class="symbol-entry" id="s-unbindreceivedasset">
+<div class="symbol-head"><span class="symbol-name">unbindReceivedAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: AssetReferenceOwner, handle: AssetHandle, guid: string) =&gt; void</div>
+<p>Withdraw the identity `bindReceivedAsset` gave a handle.</p>
+</section>
+<section class="symbol-entry" id="s-visitstaticmeshrange">
+<div class="symbol-head"><span class="symbol-name">visitStaticMeshRange</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, range: Pick&lt;AssetRange, &quot;byteOffset&quot; | &quot;byteLength&quot; | &quot;rowBytes&quot; | &quot;byteStride&quot;&gt;, visit: (slot: number, physicalOffset: number, physicalStride: number, packedOffset: number, packedS…</div>
+<p>Wire vertex offsets always address canonical rows.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/assets-runtime--internal.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

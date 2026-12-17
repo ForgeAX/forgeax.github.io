@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/shader-compiler — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/shader-compiler.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/shader-compiler.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>shader-compiler</span></nav>
+      <h1>@forgeax/engine/shader-compiler</h1>
+      <p class="summary">共 133 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="shader-compiler.md">复制 Markdown</button>
+  <a class="pill-btn" href="shader-compiler.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/shader-compiler';</code></pre>
+<h2 id="exports">导出符号 (133)</h2>
+<section class="symbol-entry" id="s-buildmaterialsourcecatalog">
+<div class="symbol-head"><span class="symbol-name">buildMaterialSourceCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialSourceCatalogInput) =&gt; Result&lt;MaterialSourceCatalog, MaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-capturematerialsourcesnapshot">
+<div class="symbol-head"><span class="symbol-name">captureMaterialSourceSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], reader?: { readonly readText?: (path: string) =&gt; Promise&lt;string&gt;; readonly paths?: (roots: readonly string[]) =&gt; Promise&lt;readonly string[]&gt;; }) =&gt; Promise&lt;MaterialSourceSna…</div>
+<p>Capture once for a fenced build, independently of live/default cooker behavior.</p>
+</section>
+<section class="symbol-entry" id="s-characterizematerialwgslprofile">
+<div class="symbol-head"><span class="symbol-name">characterizeMaterialWgslProfile</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; readonly MaterialWgslProfileCapability[]</div>
+</section>
+<section class="symbol-entry" id="s-checkbindgroupoverflow">
+<div class="symbol-head"><span class="symbol-name">checkBindGroupOverflow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bgls: readonly BindGroupLayoutDescriptor[], materialShaderPath: string) =&gt; Result&lt;void, ShaderError&gt;</div>
+<p>Pre-check for material-shader BGL overflow (AC-07).</p>
+</section>
+<section class="symbol-entry" id="s-collectmaterialcookrefs">
+<div class="symbol-head"><span class="symbol-name">collectMaterialCookRefs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: Partial&lt;MaterialAsset&gt;) =&gt; MaterialCookRefs</div>
+</section>
+<section class="symbol-entry" id="s-collectmaterialsources">
+<div class="symbol-head"><span class="symbol-name">collectMaterialSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], engineRoots?: readonly string[], reader?: { readonly readText?: (path: string) =&gt; Promise&lt;string&gt;; readonly paths?: (roots: readonly string[]) =&gt; Promise&lt;readonly string[]&gt;…</div>
+</section>
+<section class="symbol-entry" id="s-comparederivedmaterialinterface">
+<div class="symbol-head"><span class="symbol-name">compareDerivedMaterialInterface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(derived: DerivedMaterialInterface, reflection: Pick&lt;ParsedReflection, &quot;boundGlobals&quot;&gt;, ignoredParameters?: ReadonlySet&lt;string&gt;, allowEngineResources?: boolean, allowSceneRowPadding?: boolean, engine…</div>
+</section>
+<section class="symbol-entry" id="s-comparematerialbindings">
+<div class="symbol-head"><span class="symbol-name">compareMaterialBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(schema: readonly ParamSchemaEntry[], actualBgls: readonly BindGroupLayoutDescriptor[], materialShaderPath: string, ignoredParameters?: ReadonlySet&lt;string&gt;) =&gt; Result&lt;void, ShaderError&gt;</div>
+<p>Check the root-owned material bindings that occur in this Pass.</p>
+</section>
+<section class="symbol-entry" id="s-compilefailed">
+<div class="symbol-head"><span class="symbol-name">compileFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly lineNum?: number | undefined; readonly linePos?: number | undefined; readonly compilerMessages?: readonly GPUCompilationMessage[] | …</div>
+<p>`shader-compile-failed`: naga parse_str or Validator::validate failure.</p>
+</section>
+<section class="symbol-entry" id="s-compilelightfunctionmaterial">
+<div class="symbol-head"><span class="symbol-name">compileLightFunctionMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: LightFunctionCookRequest, compiler: PreparedShaderCompiler) =&gt; Result&lt;CookedLightFunctionMaterial, MaterialCookError&gt;</div>
+<p>Synchronously compile a Light Function material using a prepared portable compiler.</p>
+</section>
+<section class="symbol-entry" id="s-compileoptions">
+<div class="symbol-head"><span class="symbol-name">CompileOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompileOptions { computeEntry?; renderEntries?; id?; imports?; generatedParameters?; surfaceModel?; surfaceModule?; defines?, … (+2) }</div>
+<p>Options accepted by `compileShader`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>computeEntry</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>renderEntries</code></td><td>否</td><td><code>{ readonly vertex: string; readonly fragment?: string; readonly colorFormats?: readonly GPUTextureF…</code></td></tr>
+<tr><td><code>id</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>否</td><td><code>Record&lt;string, string&gt;</code></td></tr>
+<tr><td><code>generatedParameters</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>否</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>defines</code></td><td>否</td><td><code>Record&lt;string, boolean&gt;</code></td></tr>
+<tr><td><code>dynamicOffsets</code></td><td>否</td><td><code>readonly { readonly group: number; readonly binding: number }[]</code></td></tr>
+<tr><td><code>valueMemberReads</code></td><td>否</td><td><code>&#39;shader-value-member-reads/1&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compileresult">
+<div class="symbol-head"><span class="symbol-name">CompileResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompileResult { wgsl; glsl; bindings; manifestEntry; deps; uvSetCount; reflection }</div>
+<p>Success-branch value of `compileShader`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>glsl</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>是</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>manifestEntry</code></td><td>是</td><td><code>ManifestEntry</code></td></tr>
+<tr><td><code>deps</code></td><td>是</td><td><code>string[]</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reflection</code></td><td>是</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compileshader">
+<div class="symbol-head"><span class="symbol-name">compileShader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawSource: string, options?: CompileOptions) =&gt; Promise&lt;Result&lt;CompileResult, ShaderErrorType&gt;&gt;</div>
+<p>Build-time pure function: WGSL -&gt; triplet artefacts + reflection derivation.</p>
+</section>
+<section class="symbol-entry" id="s-composedmaterial">
+<div class="symbol-head"><span class="symbol-name">ComposedMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComposedMaterial { material; pass }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-composelightfunctionsource">
+<div class="symbol-head"><span class="symbol-name">composeLightFunctionSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: LightFunctionCompositionRequest) =&gt; Result&lt;LightFunctionComposition, MaterialError&gt;</div>
+<p>Resolve, validate, and compose a Light Function module into the Atlas bake template.</p>
+</section>
+<section class="symbol-entry" id="s-composematerial">
+<div class="symbol-head"><span class="symbol-name">composeMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: MaterialComposeRequest, compiler?: MaterialComposeCompiler) =&gt; Promise&lt;Result&lt;ComposedMaterial, unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-composesurfacesource">
+<div class="symbol-head"><span class="symbol-name">composeSurfaceSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: SurfaceCompositionRequest) =&gt; Result&lt;SurfaceComposition, MaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cookedlightfunctionmaterial">
+<div class="symbol-head"><span class="symbol-name">CookedLightFunctionMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedLightFunctionMaterial { resolved; lightFunctionModule; parameters; paramSchema; generatedModule; layoutIdentity; sourceClosure; sourceClosureDigest, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resolved</code></td><td>是</td><td><code>ResolvedMaterial</code></td></tr>
+<tr><td><code>lightFunctionModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly MaterialParameter[]</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>是</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+<tr><td><code>generatedModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>isDynamic</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>readsFrameTime</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>usesExternalTexture</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>variants</code></td><td>是</td><td><code>Readonly&lt;Record&lt;LightFunctionAtlasFormat, LightFunctionBakeVariant&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cookedmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">CookedMaterialRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedMaterialRecord { schemaVersion; guid; authored?; materialGuid?; publicationGeneration?; specializationKey?; programs; artifactDigest?, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;material-cook/5&#39;</code></td></tr>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>authored</code></td><td>否</td><td><code>MaterialAsset</code></td></tr>
+<tr><td><code>materialGuid</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>programs</code></td><td>是</td><td><code>readonly MaterialCookProgram[]</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>parameterContract</code></td><td>否</td><td><code>MaterialParameterContract</code></td></tr>
+<tr><td><code>resolved</code></td><td>是</td><td><code>{ readonly passes: readonly MaterialPass[]; readonly parameters: readonly MaterialParameter[]; read…</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>MaterialCookRefs</code></td></tr>
+<tr><td><code>receipt</code></td><td>是</td><td><code>MaterialCookReceipt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cookedraymaterial">
+<div class="symbol-head"><span class="symbol-name">CookedRayMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedRayMaterial { asset; program; sourceClosure }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>是</td><td><code>MaterialAsset</code></td></tr>
+<tr><td><code>program</code></td><td>是</td><td><code>RaySurfaceProgram</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cooklightfunctionmaterial">
+<div class="symbol-head"><span class="symbol-name">cookLightFunctionMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: LightFunctionCookRequest, compile?: typeof compileShader) =&gt; Promise&lt;Result&lt;CookedLightFunctionMaterial, MaterialCookError&gt;&gt;</div>
+<p>Cook a Light Function material into all 3 Atlas bake variants (rgba8unorm, r8unorm, rgba16float).</p>
+</section>
+<section class="symbol-entry" id="s-cookmaterialasset">
+<div class="symbol-head"><span class="symbol-name">cookMaterialAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: MaterialCookRequest, compile?: typeof compileShader, selectedPasses?: readonly string[], preparedSurfaces?: MaterialSurfacePreparation) =&gt; Promise&lt;Result&lt;MaterialCookedAsset, MaterialCookEr…</div>
+</section>
+<section class="symbol-entry" id="s-cookraymaterial">
+<div class="symbol-head"><span class="symbol-name">cookRayMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: RayMaterialCookRequest, compile?: typeof compileShader) =&gt; Promise&lt;Result&lt;CookedRayMaterial, RayCookError&gt;&gt;</div>
+<p>Build-time derivative of the same resolved MaterialAsset.</p>
+</section>
+<section class="symbol-entry" id="s-creatematerialartifactdigest">
+<div class="symbol-head"><span class="symbol-name">createMaterialArtifactDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-creatematerialpackcooker">
+<div class="symbol-head"><span class="symbol-name">createMaterialPackCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots?: readonly string[], options?: { readonly profile?: MaterialPackCookProfile; readonly sourceSnapshot?: MaterialSourceSnapshot; readonly rasterSourceDigests?: readonly string[]; }) =&gt; NativeCoo…</div>
+<p>Build a Pack NativeCooker for authored WGSL material rows.</p>
+</section>
+<section class="symbol-entry" id="s-creatematerialspecializationkey">
+<div class="symbol-head"><span class="symbol-name">createMaterialSpecializationKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialSpecializationKeyInput) =&gt; MaterialSpecializationKey</div>
+</section>
+<section class="symbol-entry" id="s-createshaderprogramcompiler">
+<div class="symbol-head"><span class="symbol-name">createShaderProgramCompiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; typeof compileShader</div>
+<p>Scoped reuse, accounting for each immutable WGSL body only once.</p>
+</section>
+<section class="symbol-entry" id="s-createtexturegeneratorpackcooker">
+<div class="symbol-head"><span class="symbol-name">createTextureGeneratorPackCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots?: readonly string[], options?: { readonly sourceSnapshot?: MaterialSourceSnapshot; }) =&gt; NativeCooker</div>
+<p>Prepare finite GPU programs only.</p>
+</section>
+<section class="symbol-entry" id="s-digestmaterialsourceclosure">
+<div class="symbol-head"><span class="symbol-name">digestMaterialSourceClosure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(imports: Readonly&lt;Record&lt;string, string&gt;&gt;) =&gt; string</div>
+<p>Hash a material&#39;s resolved source closure with the same canonical ordering used by Surface composition.</p>
+</section>
+<section class="symbol-entry" id="s-enginematerialartifactreceipt">
+<div class="symbol-head"><span class="symbol-name">engineMaterialArtifactReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, compiled: CompileResult, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Result&lt;MaterialProgramAbi | undefined, ShaderError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-enginematerialforwardfog">
+<div class="symbol-head"><span class="symbol-name">engineMaterialForwardFog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: { readonly reservedIdentifier?: string | undefined; readonly program?: Pick&lt;MaterialProgram, &quot;forwardFog&quot;&gt; | undefined; }) =&gt; &quot;height-vertex/1&quot; | undefined</div>
+<p>Engine source ownership certifies stock writers; raw programs declare their own contract.</p>
+</section>
+<section class="symbol-entry" id="s-enginematerialparamschema">
+<div class="symbol-head"><span class="symbol-name">engineMaterialParamSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">(identifier: string) =&gt; readonly ParamSchemaEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-engineshaderdefines">
+<div class="symbol-head"><span class="symbol-name">engineShaderDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(identifier: string, authored?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, selection?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, pointShadows?: boolean, schema?: readonly ParamSchemaEntry[]) =&gt; Record&lt;string, boole…</div>
+<p>One feature projection for build validation and runtime selection.</p>
+</section>
+<section class="symbol-entry" id="s-engineshadersource">
+<div class="symbol-head"><span class="symbol-name">EngineShaderSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineShaderSource { id; source; reservedIdentifier?; surfaceModule?; surfaceModel?; deformation?; program?; paramSchema? }</div>
+<p>Data required for Engine source lowering; independent of files, plugins and workers.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>reservedIdentifier</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>否</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>deformation</code></td><td>否</td><td><code>MaterialDeformationDeclaration</code></td></tr>
+<tr><td><code>program</code></td><td>否</td><td><code>MaterialProgram</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>否</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineshadersourceimports">
+<div class="symbol-head"><span class="symbol-name">engineShaderSourceImports</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, imports: Readonly&lt;Record&lt;string, string&gt;&gt;) =&gt; Record&lt;string, string&gt;</div>
+<p>Capture a program&#39;s semantic source dependencies, rather than the whole Engine catalog.</p>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-filterimportsbydefines">
+<div class="symbol-head"><span class="symbol-name">filterImportsByDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(allImports: Record&lt;string, string&gt;, source: string, defines: Record&lt;string, boolean&gt;, axes: readonly string[], readImports?: (source: string, defines: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Set&lt;strin…</div>
+</section>
+<section class="symbol-entry" id="s-generatedmaterialparameterprojection">
+<div class="symbol-head"><span class="symbol-name">GeneratedMaterialParameterProjection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GeneratedMaterialParameterProjection = MaterialParameterProjection</div>
+</section>
+<section class="symbol-entry" id="s-generatematerialdynamicinputaccessor">
+<div class="symbol-head"><span class="symbol-name">generateMaterialDynamicInputAccessor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: MaterialDynamicInputLayout) =&gt; string</div>
+<p>Generate the shared storage record and accessor for a declared page.</p>
+</section>
+<section class="symbol-entry" id="s-generateparametermodule">
+<div class="symbol-head"><span class="symbol-name">generateParameterModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">(schema: readonly ParamSchemaEntry[], options?: GenerateParameterModuleOptions) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-getshadercompilerfingerprint">
+<div class="symbol-head"><span class="symbol-name">getShaderCompilerFingerprint</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;ResultOk&lt;string&gt; | ResultErr&lt;ShaderError&gt;&gt;</div>
+<p>Build-time identity of the public compiler, its native adapter and verified payload.</p>
+</section>
+<section class="symbol-entry" id="s-initfailed">
+<div class="symbol-head"><span class="symbol-name">initFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly reason?: string | undefined; }) =&gt; ShaderError</div>
+<p>`compiler-init-failed`: wasm loading or init() failure (cold start / missing wasm artifact).</p>
+</section>
+<section class="symbol-entry" id="s-light-function-abi-module">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_ABI_MODULE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_material::light_function_v1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-light-function-bake-format-defines">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_BAKE_FORMAT_DEFINES</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;&quot;r8unorm&quot; | &quot;rgba16float&quot; | &quot;rgba8unorm&quot;, Readonly&lt;Record&lt;string, boolean&gt;&gt;&gt;&gt;</div>
+<p>Compiler defines selecting the output encoding for each of the 3 Atlas bake variants.</p>
+</section>
+<section class="symbol-entry" id="s-light-function-bake-pass-prefix">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_BAKE_PASS_PREFIX</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;light-function-bake:&quot;</div>
+<p>Prefix for cooked Light Function Atlas bake pass names (`light-function-bake:&lt;format&gt;`).</p>
+</section>
+<section class="symbol-entry" id="s-light-function-fragment-entry">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_FRAGMENT_ENTRY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;fs_main&quot;</div>
+</section>
+<section class="symbol-entry" id="s-light-function-input-fields">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_INPUT_FIELDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [readonly [&quot;uv&quot;, &quot;vec2&lt;f32&gt;&quot;], readonly [&quot;lightVector&quot;, &quot;vec3&lt;f32&gt;&quot;], readonly [&quot;frameTime&quot;, &quot;f32&quot;], readonly [&quot;texelSize&quot;, &quot;vec2&lt;f32&gt;&quot;]]</div>
+</section>
+<section class="symbol-entry" id="s-light-function-slot">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_SLOT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;light_function&quot;</div>
+</section>
+<section class="symbol-entry" id="s-light-function-template-module">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_TEMPLATE_MODULE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_material::light_function_atlas_bake&quot;</div>
+</section>
+<section class="symbol-entry" id="s-light-function-vertex-entry">
+<div class="symbol-head"><span class="symbol-name">LIGHT_FUNCTION_VERTEX_ENTRY</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;vs_main&quot;</div>
+</section>
+<section class="symbol-entry" id="s-lightfunctionabisource">
+<div class="symbol-head"><span class="symbol-name">lightFunctionAbiSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; string</div>
+<p>Canonical WGSL ABI source injected for `forgeax_material::light_function_v1`.</p>
+</section>
+<section class="symbol-entry" id="s-lightfunctionbakepassname">
+<div class="symbol-head"><span class="symbol-name">lightFunctionBakePassName</span><span class="badge">function</span></div>
+<div class="symbol-sig">(format: LightFunctionAtlasFormat) =&gt; `${typeof LIGHT_FUNCTION_BAKE_PASS_PREFIX}${LightFunctionAtlasFormat}`</div>
+<p>Canonical cooked MaterialPass name for one Light Function Atlas format variant.</p>
+</section>
+<section class="symbol-entry" id="s-lightfunctionbakevariant">
+<div class="symbol-head"><span class="symbol-name">LightFunctionBakeVariant</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightFunctionBakeVariant { format; vertexEntry; fragmentEntry; compile; sourceClosure; sourceClosureDigest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>LightFunctionAtlasFormat</code></td></tr>
+<tr><td><code>vertexEntry</code></td><td>是</td><td><code>typeof LIGHT_FUNCTION_VERTEX_ENTRY</code></td></tr>
+<tr><td><code>fragmentEntry</code></td><td>是</td><td><code>typeof LIGHT_FUNCTION_FRAGMENT_ENTRY</code></td></tr>
+<tr><td><code>compile</code></td><td>是</td><td><code>CompileResult</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightfunctioncontract">
+<div class="symbol-head"><span class="symbol-name">LightFunctionContract</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightFunctionContract { module; sourcePath; exportName; readsFrameTime }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>module</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>exportName</code></td><td>是</td><td><code>typeof LIGHT_FUNCTION_EXPORT</code></td></tr>
+<tr><td><code>readsFrameTime</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightfunctioncontracterror">
+<div class="symbol-head"><span class="symbol-name">LightFunctionContractError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LightFunctionContractError = | MaterialErrorFor&lt;&#39;material-light-function-abi-mismatch&#39;&gt; | MaterialErrorFor&lt;&#39;material-light-function-forbidden-interface&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-lightfunctioncontractrequest">
+<div class="symbol-head"><span class="symbol-name">LightFunctionContractRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightFunctionContractRequest { material; pass; source; sourcePath }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightfunctioncookrequest">
+<div class="symbol-head"><span class="symbol-name">LightFunctionCookRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightFunctionCookRequest { material; table; sources; templateModule? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>table</code></td><td>是</td><td><code>MaterialTable</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>templateModule</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightfunctiondynamicreflection">
+<div class="symbol-head"><span class="symbol-name">LightFunctionDynamicReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LightFunctionDynamicReflection { isDynamic; readsFrameTime; usesExternalTexture }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>isDynamic</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>readsFrameTime</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>usesExternalTexture</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lightfunctionsourcereadsframetime">
+<div class="symbol-head"><span class="symbol-name">lightFunctionSourceReadsFrameTime</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; boolean</div>
+<p>Static check for `LightFunctionInput.frameTime` references in WGSL source.</p>
+</section>
+<section class="symbol-entry" id="s-listmaterialsourcepaths">
+<div class="symbol-head"><span class="symbol-name">listMaterialSourcePaths</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[]) =&gt; Promise&lt;readonly string[]&gt;</div>
+<p>Discover the exact WGSL file namespace used by the material producer.</p>
+</section>
+<section class="symbol-entry" id="s-loweredstandardcontract">
+<div class="symbol-head"><span class="symbol-name">LoweredStandardContract</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LoweredStandardContract { layerPlan; paramSchema; defines; layoutIdentity }</div>
+<p>The one build-time projection consumed by both Pack cooking and Vite.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>layerPlan</code></td><td>是</td><td><code>StandardLayerPlan</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>是</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+<tr><td><code>defines</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lowermaterialvariantcontext">
+<div class="symbol-head"><span class="symbol-name">lowerMaterialVariantContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: MaterialVariantContext) =&gt; Readonly&lt;Record&lt;string, boolean&gt;&gt;</div>
+<p>Lower a validated domain snapshot to the compiler&#39;s private boolean selectors.</p>
+</section>
+<section class="symbol-entry" id="s-lowerscenematerialaddresses">
+<div class="symbol-head"><span class="symbol-name">lowerSceneMaterialAddresses</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, rowStride: number) =&gt; string</div>
+<p>Lower a 16-byte GPU Scene address to the selected program&#39;s typed row.</p>
+</section>
+<section class="symbol-entry" id="s-lowerstandardcontract">
+<div class="symbol-head"><span class="symbol-name">lowerStandardContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameters: readonly MaterialParameter[], passes?: readonly MaterialPass[], material?: string, staticSwitches?: MaterialStaticSwitches) =&gt; Result&lt;LoweredStandardContract, MaterialError&gt;</div>
+<p>Lower one Standard root contract exactly once.</p>
+</section>
+<section class="symbol-entry" id="s-lowerstandardphysicalbindings">
+<div class="symbol-head"><span class="symbol-name">lowerStandardPhysicalBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, schema: readonly ParamSchemaEntry[], specializeTextures?: boolean, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, cookedProjection?: number) =&gt; string</div>
+<p>Lower the pass resources, texture aliases, and Standard texture-use policy.</p>
+</section>
+<section class="symbol-entry" id="s-manifestmalformed">
+<div class="symbol-head"><span class="symbol-name">manifestMalformed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly reason?: string | undefined; }) =&gt; ShaderError</div>
+<p>`manifest-malformed`: manifest.json schema validation failed (4 fields missing or JSON unparseable).</p>
+</section>
+<section class="symbol-entry" id="s-material-wgsl-profile">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_WGSL_PROFILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly id: &quot;forgeax-material-wgsl-v1&quot;; readonly language: &quot;wgsl&quot;; readonly profileVersion: &quot;1.0.0&quot;; readonly adapterVersion: &quot;1.0.0&quot;; readonly compilerVersion: &quot;0.23.0&quot;; readonly nagaVersion: &quot;30…</div>
+</section>
+<section class="symbol-entry" id="s-material-wgsl-profile-capabilities">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_WGSL_PROFILE_CAPABILITIES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [{ readonly feature: &quot;bool-define&quot;; readonly supported: true; readonly evidence: &quot;naga_oil 0.23 boolean defines&quot;; }, { readonly feature: &quot;int-define&quot;; readonly supported: true; readonly evid…</div>
+</section>
+<section class="symbol-entry" id="s-materialcomposecompiler">
+<div class="symbol-head"><span class="symbol-name">MaterialComposeCompiler</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialComposeCompiler = ( request: MaterialComposeRequest, ) =&gt; Promise&lt;MaterialComposedSource | CompileResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-materialcomposedsource">
+<div class="symbol-head"><span class="symbol-name">MaterialComposedSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialComposedSource { wgsl; bindings; deps; vertexInputs }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>是</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>deps</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>vertexInputs</code></td><td>是</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookartifact">
+<div class="symbol-head"><span class="symbol-name">MaterialCookArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookArtifact { bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookedasset">
+<div class="symbol-head"><span class="symbol-name">MaterialCookedAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookedAsset { resolved; passes; layerPlan }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resolved</code></td><td>是</td><td><code>ResolvedMaterial</code></td></tr>
+<tr><td><code>passes</code></td><td>是</td><td><code>readonly MaterialCookedPass[]</code></td></tr>
+<tr><td><code>layerPlan</code></td><td>是</td><td><code>StandardLayerPlan</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookedpass">
+<div class="symbol-head"><span class="symbol-name">MaterialCookedPass</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookedPass { pass; module; context; vertexColorAvailable?; parameters; paramSchema; generatedModule; sourceClosure, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>context</code></td><td>是</td><td><code>MaterialVariantContext</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly MaterialParameter[]</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>是</td><td><code>readonly ParamSchemaEntry[]</code></td></tr>
+<tr><td><code>generatedModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>compile</code></td><td>是</td><td><code>CompileResult</code></td></tr>
+<tr><td><code>sceneCompile</code></td><td>否</td><td><code>CompileResult</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>abi</code></td><td>是</td><td><code>MaterialProgramAbi</code></td></tr>
+<tr><td><code>readsVertexColor</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookerror">
+<div class="symbol-head"><span class="symbol-name">MaterialCookError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialCookError = MaterialError | ShaderError</div>
+</section>
+<section class="symbol-entry" id="s-materialcookreceipt">
+<div class="symbol-head"><span class="symbol-name">MaterialCookReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookReceipt { schemaVersion; sourceClosure; profile; compilerVersion; identity; derivedInterface }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;material-cook/5&#39;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>profile</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>compilerVersion</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>identity</code></td><td>是</td><td><code>MaterialCookIdentity</code></td></tr>
+<tr><td><code>derivedInterface</code></td><td>是</td><td><code>{ readonly layoutIdentity: string; readonly layerPlanIdentity?: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookrefs">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRefs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRefs { parent; textures; samplers; modules }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parent</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>textures</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>samplers</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>modules</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookrequest">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRequest { material; table; sources; context?; vertexColorAvailable? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>table</code></td><td>是</td><td><code>MaterialTable</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>context</code></td><td>否</td><td><code>MaterialVariantContext</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialdefinevalue">
+<div class="symbol-head"><span class="symbol-name">MaterialDefineValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialDefineValue = | { readonly type: &#39;undefined&#39; } | { readonly type: &#39;bool&#39;; readonly value: boolean } | { readonly type: &#39;int&#39;; readonly value: number } | { readonly type: &#39;uint&#39;; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-materialdynamicinputmoduleid">
+<div class="symbol-head"><span class="symbol-name">materialDynamicInputModuleId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: MaterialDynamicInputLayout) =&gt; string</div>
+<p>Stable module identity for a generated read-only Surface input page.</p>
+</section>
+<section class="symbol-entry" id="s-materialpackcookprofile">
+<div class="symbol-head"><span class="symbol-name">MaterialPackCookProfile</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialPackCookProfile = &#39;webgpu-storage&#39; | &#39;webgpu-storage-ray&#39;</div>
+<p>Explicit build targets; the default remains the complete portable publication.</p>
+</section>
+<section class="symbol-entry" id="s-materialprofileerror">
+<div class="symbol-head"><span class="symbol-name">MaterialProfileError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialProfileError { code; expected; hint; message; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>MaterialProfileErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly code: MaterialProfileErrorCode; readonly feature: string; readonly line: number; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialshadersourceroots">
+<div class="symbol-head"><span class="symbol-name">materialShaderSourceRoots</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-materialsourcecatalog">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceCatalog</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MaterialSourceCatalog { build(), withGeneratedSource(), lookup(), get(), resolve(), resolveSlot(), resolveSurfaceSlot(), entries() }</div>
+</section>
+<section class="symbol-entry" id="s-materialsourcecataloginput">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceCatalogInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceCatalogInput { roots?; engine; project }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>roots</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>engine</code></td><td>是</td><td><code>readonly MaterialSourceInput[]</code></td></tr>
+<tr><td><code>project</code></td><td>是</td><td><code>readonly MaterialSourceInput[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialsourceinput">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceInput { source; path; virtual? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>virtual</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialsourcerecord">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceRecord { moduleId; provenance; slots }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>moduleId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>provenance</code></td><td>是</td><td><code>&#39;engine&#39; | &#39;project&#39;</code></td></tr>
+<tr><td><code>slots</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialsourcesnapshot">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceSnapshot { roots; engine; project; identity }</div>
+<p>Detached build-generation inputs.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>roots</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>engine</code></td><td>是</td><td><code>readonly MaterialSourceFile[]</code></td></tr>
+<tr><td><code>project</code></td><td>是</td><td><code>readonly MaterialSourceFile[]</code></td></tr>
+<tr><td><code>identity</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialspecializationkey">
+<div class="symbol-head"><span class="symbol-name">MaterialSpecializationKey</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSpecializationKey { preimage; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>preimage</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialspecializationkeyinput">
+<div class="symbol-head"><span class="symbol-name">MaterialSpecializationKeyInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSpecializationKeyInput { contractHash; passes; vertexInputs; versions; path?; generation?; variantContext? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>contractHash</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>passes</code></td><td>是</td><td><code>readonly MaterialSpecializationPassInput[]</code></td></tr>
+<tr><td><code>vertexInputs</code></td><td>是</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>versions</code></td><td>是</td><td><code>{ readonly profile: string; readonly adapter: string; readonly compiler: string; }</code></td></tr>
+<tr><td><code>path</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>variantContext</code></td><td>否</td><td><code>MaterialVariantContext</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialspecializationpassinput">
+<div class="symbol-head"><span class="symbol-name">MaterialSpecializationPassInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSpecializationPassInput { name; module; entries?; sourceClosure?; defs?; moduleSlots?; renderState? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>entries</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>defs</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, MaterialDefineValue&gt;&gt;</code></td></tr>
+<tr><td><code>moduleSlots</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>renderState</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialvariantcontext">
+<div class="symbol-head"><span class="symbol-name">MaterialVariantContext</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialVariantContext = MaterialCookRasterContext</div>
+</section>
+<section class="symbol-entry" id="s-materialvertexinputs">
+<div class="symbol-head"><span class="symbol-name">materialVertexInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, entry: string, canonicalMesh?: boolean) =&gt; readonly { readonly semantic: string; readonly location: number; readonly format: string; }[]</div>
+<p>Project geometry input facts from one selected, compiler-validated entry.</p>
+</section>
+<section class="symbol-entry" id="s-materialwgslprofilecapability">
+<div class="symbol-head"><span class="symbol-name">MaterialWgslProfileCapability</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialWgslProfileCapability { feature; supported; evidence }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>feature</code></td><td>是</td><td><code>MaterialWgslProfileFeature</code></td></tr>
+<tr><td><code>supported</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>evidence</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialwgslprofilefeature">
+<div class="symbol-head"><span class="symbol-name">MaterialWgslProfileFeature</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialWgslProfileFeature = (typeof MATERIAL_WGSL_PROFILE_CAPABILITIES)[number][&#39;feature&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-paramschemaentry">
+<div class="symbol-head"><span class="symbol-name">ParamSchemaEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParamSchemaEntry = | NumericParamSchemaEntry | TextureBindingParamSchemaEntry | StorageBindingParamSchemaEntry</div>
+</section>
+<section class="symbol-entry" id="s-parsedreflection">
+<div class="symbol-head"><span class="symbol-name">ParsedReflection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParsedReflection { bindings; uvSetCount; boundGlobals; wire }</div>
+<p>Parse the BGL JSON string emitted by naga emit_reflection.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bindings</code></td><td>是</td><td><code>readonly BindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>uvSetCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boundGlobals</code></td><td>是</td><td><code>readonly ShaderReflectionBoundGlobal[]</code></td></tr>
+<tr><td><code>wire</code></td><td>是</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsereflection">
+<div class="symbol-head"><span class="symbol-name">parseReflection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: string) =&gt; ParsedReflection</div>
+</section>
+<section class="symbol-entry" id="s-preparedengineshadersource">
+<div class="symbol-head"><span class="symbol-name">PreparedEngineShaderSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedEngineShaderSource { source; imports }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparedstandardsource">
+<div class="symbol-head"><span class="symbol-name">PreparedStandardSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedStandardSource { source; imports; sourceClosure; sourceClosureDigest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareengineshadersource">
+<div class="symbol-head"><span class="symbol-name">prepareEngineShaderSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(file: EngineShaderSource, imports: Readonly&lt;Record&lt;string, string&gt;&gt;, fallbackImports?: Readonly&lt;Record&lt;string, string&gt;&gt;, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, readImports?: (source: string, d…</div>
+<p>Lower the built-in Standard Surface slot before the standalone manifest compiler sees the source.</p>
+</section>
+<section class="symbol-entry" id="s-prepareshaderprogramcompiler">
+<div class="symbol-head"><span class="symbol-name">prepareShaderProgramCompiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Result&lt;ShaderProgramCompiler, ShaderError&gt;&gt;</div>
+<p>One initialized compiler service; source/reflection cache and GPU lifetime remain Registry-owned.</p>
+</section>
+<section class="symbol-entry" id="s-preparestandardsource">
+<div class="symbol-head"><span class="symbol-name">prepareStandardSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: StandardSourcePreparationRequest) =&gt; Result&lt;PreparedStandardSource, MaterialError&gt;</div>
+<p>Prepare a Standard template through the same catalog and Surface lowering used by Pack cooking.</p>
+</section>
+<section class="symbol-entry" id="s-projectshaderconditionals">
+<div class="symbol-head"><span class="symbol-name">projectShaderConditionals</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;, flattenTrueAxes?: FlattenedAxes, onlyDefined?: boolean) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-raymaterialcookrequest">
+<div class="symbol-head"><span class="symbol-name">RayMaterialCookRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayMaterialCookRequest { material; table; sources; context? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>table</code></td><td>是</td><td><code>MaterialTable</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>context</code></td><td>否</td><td><code>RaySurfaceProgram[&#39;context&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-reachableshaderimportids">
+<div class="symbol-head"><span class="symbol-name">reachableShaderImportIds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, imports: Readonly&lt;Record&lt;string, string&gt;&gt;, defines?: Readonly&lt;Record&lt;string, boolean&gt;&gt;) =&gt; Set&lt;string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-reflectlightfunctiondynamic">
+<div class="symbol-head"><span class="symbol-name">reflectLightFunctionDynamic</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reflection: ShaderReflection, options?: { readonly fragmentEntry?: string; readonly sourceReadsFrameTime?: boolean; }) =&gt; LightFunctionDynamicReflection</div>
+<p>Reflect whether a compiled Light Function bake program is time/video dynamic.</p>
+</section>
+<section class="symbol-entry" id="s-resolvedmaterial">
+<div class="symbol-head"><span class="symbol-name">ResolvedMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedMaterial { leaf; chain; asset }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>leaf</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>chain</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>asset</code></td><td>是</td><td><code>MaterialAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolveimportmoduleid">
+<div class="symbol-head"><span class="symbol-name">resolveImportModuleId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawId: string, allImports: Readonly&lt;Record&lt;string, string&gt;&gt;) =&gt; string | undefined</div>
+</section>
+<section class="symbol-entry" id="s-resolvematerialasset">
+<div class="symbol-head"><span class="symbol-name">resolveMaterialAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(leaf: string, table: MaterialSource) =&gt; Result&lt;ResolvedMaterial, MaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>是</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadererror">
+<div class="symbol-head"><span class="symbol-name">ShaderError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ShaderError</div>
+<p>Structured shader error, shared by runtime lookup and build-time compilation.</p>
+</section>
+<section class="symbol-entry" id="s-shadererrorcode">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorCode = | &#39;shader-compile-failed&#39; | &#39;compiler-init-failed&#39; | &#39;manifest-malformed&#39; | &#39;shader-not-found&#39; | &#39;shader-import-not-found&#39; | &#39;shader-circular-import&#39; | &#39;shader-define-conflict&#39;…</div>
+<p>Shader compile-time error-code closed union — 7 members.</p>
+</section>
+<section class="symbol-entry" id="s-shadererrordetail">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorDetail = | ShaderImportNotFoundDetail | ShaderCircularImportDetail | ShaderDefineConflictDetail | ShaderCompileFailedDetail | ShaderInitFailedDetail | ShaderManifestMalformedDetail | …</div>
+<p>Discriminated union of the 6 typed `.detail` variants keyed on `code`.</p>
+</section>
+<section class="symbol-entry" id="s-shadernotfound">
+<div class="symbol-head"><span class="symbol-name">shaderNotFound</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly hash: string; readonly hint: string; }) =&gt; ShaderError</div>
+<p>`shader-not-found`: ShaderRegistry.get(hash) hash miss.</p>
+</section>
+<section class="symbol-entry" id="s-single-layer-medium-surface-module">
+<div class="symbol-head"><span class="symbol-name">SINGLE_LAYER_MEDIUM_SURFACE_MODULE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_material::single_layer_medium_surface_v1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-standardmaterialdefines">
+<div class="symbol-head"><span class="symbol-name">standardMaterialDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(schema: readonly ParamSchemaEntry[]) =&gt; Record&lt;string, boolean&gt;</div>
+<p>Shared by exact-root cooking and the engine&#39;s fixed-layout shader producer.</p>
+</section>
+<section class="symbol-entry" id="s-stockshadervariants">
+<div class="symbol-head"><span class="symbol-name">stockShaderVariants</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fileName: string, source: string) =&gt; readonly StockShaderVariant[] | undefined</div>
+<p>Logical files published by the stock source tree and by the Vite manifest.</p>
+</section>
+<section class="symbol-entry" id="s-surface-slot-module">
+<div class="symbol-head"><span class="symbol-name">SURFACE_SLOT_MODULE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax_material::slot::surface&quot;</div>
+</section>
+<section class="symbol-entry" id="s-surfacecomposition">
+<div class="symbol-head"><span class="symbol-name">SurfaceComposition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceComposition { engineTemplateInputs; source; templateModule; surfaceModule; imports; sourceClosure; sourceClosureDigest; stages, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>engineTemplateInputs</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>templateModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>stages</code></td><td>是</td><td><code>readonly SurfaceCompositionStage[]</code></td></tr>
+<tr><td><code>readsVertexColor</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacecompositionrequest">
+<div class="symbol-head"><span class="symbol-name">SurfaceCompositionRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceCompositionRequest { sceneDepth?; material; pass; templateModule; surfaceModule?; sources; generatedParameters?; surfaceModel?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sceneDepth</code></td><td>否</td><td><code>&#39;before-pass&#39;</code></td></tr>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>templateModule</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModule</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>MaterialSourceCatalog</code></td></tr>
+<tr><td><code>generatedParameters</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>surfaceModel</code></td><td>否</td><td><code>MaterialSurfaceModel</code></td></tr>
+<tr><td><code>surfaceAbiVersion</code></td><td>否</td><td><code>1 | 2</code></td></tr>
+<tr><td><code>dynamicInput</code></td><td>否</td><td><code>MaterialDynamicInputLayout</code></td></tr>
+<tr><td><code>deformation</code></td><td>否</td><td><code>MaterialDeformationDeclaration</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacecompositionstage">
+<div class="symbol-head"><span class="symbol-name">SurfaceCompositionStage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceCompositionStage = | &#39;slot-resolution&#39; | &#39;source-closure&#39; | &#39;surface-validation&#39; | &#39;parameter-generation&#39;</div>
+</section>
+<section class="symbol-entry" id="s-surfacecontract">
+<div class="symbol-head"><span class="symbol-name">SurfaceContract</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceContract { module; sourcePath; exportName; finish; vertex }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>module</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>exportName</code></td><td>是</td><td><code>typeof SURFACE_EXPORT</code></td></tr>
+<tr><td><code>finish</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>vertex</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacecontractrequest">
+<div class="symbol-head"><span class="symbol-name">SurfaceContractRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceContractRequest { material; pass; source; sourcePath; model? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>material</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>model</code></td><td>否</td><td><code>MaterialSurfaceModel</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainprogramsource">
+<div class="symbol-head"><span class="symbol-name">terrainProgramSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(identifier: string) =&gt; { module: string; surface: string; defines: { readonly TERRAIN_GEOMETRY_AVAILABLE: true; readonly GPU_DRIVEN_SCENE_INDEX_AVAILABLE: false; readonly GPU_DRIVEN_SCENE_INDEX_EXPL…</div>
+<p>Both built-in manifests and Pack cooking derive the fixed Terrain composition here.</p>
+</section>
+<section class="symbol-entry" id="s-validatelightfunctiondependency">
+<div class="symbol-head"><span class="symbol-name">validateLightFunctionDependency</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: LightFunctionContractRequest) =&gt; Result&lt;true, LightFunctionContractError&gt;</div>
+<p>Validate a helper module imported by a Light Function implementation.</p>
+</section>
+<section class="symbol-entry" id="s-validatelightfunctionsource">
+<div class="symbol-head"><span class="symbol-name">validateLightFunctionSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: LightFunctionContractRequest) =&gt; Result&lt;LightFunctionContract, LightFunctionContractError&gt;</div>
+<p>Validate the narrow author-facing Light Function ABI before invoking the compiler.</p>
+</section>
+<section class="symbol-entry" id="s-validatematerialprogrambindings">
+<div class="symbol-head"><span class="symbol-name">validateMaterialProgramBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(program: MaterialProgram, groups: readonly BindGroupLayoutDescriptor[], systemInputs?: MaterialProgramSystemInputs) =&gt; ShaderError | undefined</div>
+<p>Reflection checks declarations; it never chooses a resource&#39;s meaning.</p>
+</section>
+<section class="symbol-entry" id="s-validatematerialwgslsource">
+<div class="symbol-head"><span class="symbol-name">validateMaterialWgslSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Result&lt;true, MaterialProfileError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatesurfacesource">
+<div class="symbol-head"><span class="symbol-name">validateSurfaceSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: SurfaceContractRequest) =&gt; Result&lt;SurfaceContract, SurfaceContractError&gt;</div>
+<p>Validate the narrow author-facing Surface ABI before invoking the compiler.</p>
+</section>
+<section class="symbol-entry" id="s-waterdeformationabisource">
+<div class="symbol-head"><span class="symbol-name">waterDeformationAbiSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; string</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/shader-compiler.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

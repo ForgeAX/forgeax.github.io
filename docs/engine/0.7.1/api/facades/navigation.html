@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/navigation — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/navigation.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/navigation.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>navigation</span></nav>
+      <h1>@forgeax/engine/navigation</h1>
+      <p class="summary">30 public exports (game tier) — Bounded graph/grid and static NavMesh queries, local avoidance and ECS physical character following.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="navigation.md">Copy Markdown</button>
+  <a class="pill-btn" href="navigation.md">View .md</a>
+</div>
+      <div class="body">
+<p>Bounded graph/grid and static NavMesh queries, local avoidance and ECS physical character following.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/navigation';</code></pre>
+<h2 id="exports">Exports (30)</h2>
+<section class="symbol-entry" id="s-avoidanceagent">
+<div class="symbol-head"><span class="symbol-name">AvoidanceAgent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AvoidanceAgent { id; x; y; z; radius; height; vx; vz, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>z</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>radius</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>vx</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>vz</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>desiredX</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>desiredZ</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxSpeed</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-avoidanceoptions">
+<div class="symbol-head"><span class="symbol-name">AvoidanceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AvoidanceOptions { neighborDistance; maxNeighbors; horizon; maxCandidates }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>neighborDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxNeighbors</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>horizon</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxCandidates</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-avoidancevelocity">
+<div class="symbol-head"><span class="symbol-name">AvoidanceVelocity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AvoidanceVelocity { id; x; z; neighbors; saturated }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>z</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>neighbors</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>saturated</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createnavigationgraph">
+<div class="symbol-head"><span class="symbol-name">createNavigationGraph</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: NavigationGraphSource) =&gt; Result&lt;NavigationGraph, NavigationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnavigationgrid">
+<div class="symbol-head"><span class="symbol-name">createNavigationGrid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: NavigationGridSource) =&gt; Result&lt;NavigationGraph, NavigationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createnavigationmesh">
+<div class="symbol-head"><span class="symbol-name">createNavigationMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: NavigationMeshAsset) =&gt; Result&lt;NavigationMesh, NavigationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-navigation-max-edges">
+<div class="symbol-head"><span class="symbol-name">NAVIGATION_MAX_EDGES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-navigation-max-nodes">
+<div class="symbol-head"><span class="symbol-name">NAVIGATION_MAX_NODES</span><span class="badge">const</span></div>
+<div class="symbol-sig">1048576</div>
+<p>Allocation bound for graph construction and reusable query workspace.</p>
+</section>
+<section class="symbol-entry" id="s-navigationagent">
+<div class="symbol-head"><span class="symbol-name">NavigationAgent</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;NavigationAgent&quot;, { readonly path: &quot;array&lt;f32&gt;&quot;; readonly waypoint: &quot;u32&quot;; readonly speed: &quot;f32&quot;; readonly status: &quot;enum&quot;; }&gt;</div>
+<p>Path points and Transform.pos share the entity&#39;s local coordinate space.</p>
+</section>
+<section class="symbol-entry" id="s-navigationagentstatus">
+<div class="symbol-head"><span class="symbol-name">NavigationAgentStatus</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly idle: 0; readonly following: 1; readonly arrived: 2; readonly blocked: 3; }</div>
+</section>
+<section class="symbol-entry" id="s-navigationcharacter">
+<div class="symbol-head"><span class="symbol-name">NavigationCharacter</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;NavigationCharacter&quot;, { readonly surfaceVersion: &quot;string&quot;; readonly arrivalDistance: &quot;f32&quot;; readonly stuckSeconds: &quot;f32&quot;; readonly stalledFor: &quot;f32&quot;; readonly bestDistance: &quot;f32&quot;; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-navigationcharacterplugin">
+<div class="symbol-head"><span class="symbol-name">navigationCharacterPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: AssetHandle&lt;&quot;navigation-mesh&quot;&gt;, options?: AvoidanceOptions) =&gt; Plugin</div>
+<p>Physics owns position; this companion owns only bounded steering and displacement feedback.</p>
+</section>
+<section class="symbol-entry" id="s-navigationedge">
+<div class="symbol-head"><span class="symbol-name">NavigationEdge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationEdge { from; to; cost? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>to</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cost</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationerror">
+<div class="symbol-head"><span class="symbol-name">NavigationError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationError = | NavigationFailure&lt; &#39;navigation-projection-miss&#39;, { readonly position: readonly [number, number, number]; readonly maxDistance: number; } &gt; | NavigationFailure&lt; &#39;navigation-pr…</div>
+</section>
+<section class="symbol-entry" id="s-navigationerrorcode">
+<div class="symbol-head"><span class="symbol-name">NavigationErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationErrorCode = NavigationError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-navigationfollowsystem">
+<div class="symbol-head"><span class="symbol-name">navigationFollowSystem</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly [{ readonly write: readonly [Component&lt;&quot;NavigationAgent&quot;, { readonly path: &quot;array&lt;f32&gt;&quot;; readonly waypoint: &quot;u32&quot;; readonly speed: &quot;f32&quot;; readonly status: &quot;enum&quot;; }&gt;, Component&lt;&quot;Trans…</div>
+<p>Kinematic integration, not collision or avoidance.</p>
+</section>
+<section class="symbol-entry" id="s-navigationgraph">
+<div class="symbol-head"><span class="symbol-name">NavigationGraph</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NavigationGraph { create(), findPath(), #unreachable(), #heuristic(), #less(), #swap(), #up(), #push() }</div>
+</section>
+<section class="symbol-entry" id="s-navigationgraphsource">
+<div class="symbol-head"><span class="symbol-name">NavigationGraphSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationGraphSource { positions; edges; blocked? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>yes</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>edges</code></td><td>yes</td><td><code>readonly NavigationEdge[]</code></td></tr>
+<tr><td><code>blocked</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationgridsource">
+<div class="symbol-head"><span class="symbol-name">NavigationGridSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationGridSource { width; height; cellSize?; origin?; plane?; blocked?; weights?; diagonal? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cellSize</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>origin</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>plane</code></td><td>no</td><td><code>&#39;xy&#39; | &#39;xz&#39;</code></td></tr>
+<tr><td><code>blocked</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>weights</code></td><td>no</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>diagonal</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationmesh">
+<div class="symbol-head"><span class="symbol-name">NavigationMesh</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NavigationMesh { project(), ground(), #project(), findPath() }</div>
+<p>Immutable, realm-local query workspace; no compiler or native handles.</p>
+</section>
+<section class="symbol-entry" id="s-navigationmeshcontribution">
+<div class="symbol-head"><span class="symbol-name">navigationMeshContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;NavigationMeshAsset, &quot;navigation-mesh&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-navigationmeshpath">
+<div class="symbol-head"><span class="symbol-name">NavigationMeshPath</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationMeshPath { points; polygons; visited; sourceDigest }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>points</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>polygons</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>visited</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationpath">
+<div class="symbol-head"><span class="symbol-name">NavigationPath</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationPath { nodes; points; cost; visited }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>points</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>cost</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>visited</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationplugin">
+<div class="symbol-head"><span class="symbol-name">navigationPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+<p>Native Cordis lifetime; no graph registry or parallel agent state.</p>
+</section>
+<section class="symbol-entry" id="s-navigationpoint">
+<div class="symbol-head"><span class="symbol-name">NavigationPoint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationPoint = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-navigationprojection">
+<div class="symbol-head"><span class="symbol-name">NavigationProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationProjection { polygon; point; distance }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>polygon</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>yes</td><td><code>NavigationPoint</code></td></tr>
+<tr><td><code>distance</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-setnavigationmesh">
+<div class="symbol-head"><span class="symbol-name">setNavigationMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, mesh: AssetHandle&lt;&quot;navigation-mesh&quot;&gt;) =&gt; Result&lt;void, NavigationError | AssetError&gt;</div>
+<p>Replace one World&#39;s active surface.</p>
+</section>
+<section class="symbol-entry" id="s-setnavigationpath">
+<div class="symbol-head"><span class="symbol-name">setNavigationPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, points: ArrayLike&lt;number&gt;) =&gt; Result&lt;void, NavigationError | EcsError&gt;</div>
+<p>Validate the complete route once and atomically restart following.</p>
+</section>
+<section class="symbol-entry" id="s-setnavigationtarget">
+<div class="symbol-head"><span class="symbol-name">setNavigationTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, target: NavigationPoint, options: { readonly maxProjection: number; readonly maxVisited?: number; }) =&gt; Result&lt;void, NavigationError | EcsError | AssetError&gt;</div>
+<p>Synchronous query/assignment: no late callback can revive an old entity or route.</p>
+</section>
+<section class="symbol-entry" id="s-solvenavigationavoidance">
+<div class="symbol-head"><span class="symbol-name">solveNavigationAvoidance</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: readonly AvoidanceAgent[], options: AvoidanceOptions, acceptVelocity?: (agent: AvoidanceAgent, x: number, z: number) =&gt; boolean) =&gt; Result&lt;readonly AvoidanceVelocity[], NavigationError&gt;</div>
+<p>Spatial hash and bounded velocity-obstacle sampling.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/navigation.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

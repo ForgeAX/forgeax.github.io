@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX VFX — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-vfx.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-vfx.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>ForgeAX VFX</span></nav>
+      <h1>ForgeAX VFX</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-vfx.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-vfx.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。代码、标识符和错误码保持原样。</p></div>
+<h2 id="section">先选择实现路径</h2>
+<div class="table-wrap"><table><thead><tr><th>效果</th><th>路径</th></tr></thead><tbody><tr><td>雨雪、火花、气泡、尘土或沙尘暴、火焰、烟雾、魔法光点；每个场数千个粒子以内，行为用游戏 TypeScript 编写</td><td>在 <code>point-list</code> 网格上使用 <code>Points</code> 精灵，每帧通过 <code>writeRange</code> 更新，见 particles-core。不需要着色器或 cook。</td></tr><tr><td>数万个粒子、GPU 场景碰撞、力场、条带、轨迹、光束、网格粒子、事件子发射器</td><td>使用下文的 cooked GPU VFX。</td></tr></tbody></table></div>
+<p><code>Points</code> 支持世界尺寸（<code>sizeUnits: world</code>）或像素尺寸，正方形、圆形或 <code>soft</code> 径向光晕精灵，每点 <code>color</code>（含透明度衰减）和 <code>uv1.x</code> 尺寸流，以及覆盖每个精灵的材质纹理、材质混合和深度写入状态。这些能力覆盖 Three.js <code>Points</code>/<code>PointsMaterial</code> 的效果；不要用小网格池模拟粒子。当分析结果显示 CPU 循环或逐帧上传成为成本，或者行为需要 GPU 数据时，再切换到 GPU 路径。</p>
+<h2 id="section-2">标准渲染路径</h2>
+<p>VFX 在唯一的 <code>RenderScene -&gt; Standard Pipeline -&gt; DeviceScope -&gt; FrameReceipt</code> 路径中生成封闭的 <code>RenderFeaturePlan</code>。宿主负责 <code>attach</code> 和 <code>draw</code>；诊断使用绑定到 receipt 的 <code>inspect</code>、<code>observe</code>、<code>recover</code>。VFX 不拥有 device、queue、encoder、finish 或 submit。</p>
+<p>使用同一条路径：</p>
+<ol><li>编写 schema-v3 发射器元数据：<code>program: { module }</code>、必需的固定包围盒、调度和渲染器 GUID。</li><li>在 WGSL 中编写 <code>vfx_spawn</code> 和 <code>vfx_update</code>，通过 <code>#import</code> 导入 <code>forgeax_vfx::prelude</code> 及共享着色器模块。</li><li>使用 <code>createParticleCodeNativeCooker(modules)</code> cook；以原子方式发布 payload，以及位于 <code>particle-effect/program.json</code> 的唯一 cooked GPU ABI <code>forgeax-vfx-program-5</code>。</li><li>普通 DevKit 游戏已经为每个执行域安装一个 VFX 装配，直接使用。显式独立装配时，创建一个 <code>createVfxRuntimeHost({ camera })</code>，附加各个 <code>{ world, assets }</code>，并通过负责的 App/Renderer 装配注册 <code>host.feature</code>。SDK 游戏中不要再增加第二个宿主。</li><li>用 <code>loadVfxGpuEffect</code> 按 GUID 加载，分配共享的 <code>ParticleEffectAsset</code> 引用，再生成 <code>ParticleEffectPlayer</code>。</li></ol>
+<p>作者 ABI 与生命周期见 `<code>packages/vfx/README.md</code><code>，反射和 cook 错误见 </code><code>packages/vfx-compiler/README.md</code><code>，GPU/渲染所有权见 </code><code>packages/vfx/src/render/README.md</code>`。</p>
+<p>一次性爆发（火花、命中闪光、敌人消散；Three.js 加法混合 <code>Points</code>/<code>Sprite</code>，Godot <code>GPUParticles3D.one_shot</code>）不需要额外 API：设置发射器 <code>schedule: { rate: 0, bursts: [{ time: 0, count }] }</code> 和 <code>blend: &#39;additive&#39;</code> 的 billboard 渲染器，每次爆发生成一个 <code>ParticleEffectPlayer</code>（不同 <code>seed</code> 可产生变化），在最后一次调度出生及其粒子拖尾结束后销毁。复用效果保留其创作时的爆发时刻、循环和局部变换约定；资产名称不意味着只有短闪光。适配前检查时间线，游戏命中反馈仍须同步。经授权的源码或参数适配可以改变调度并重新 cook，但必须保留稳定身份和来源信息。完整文件见效果配方的配方 5。</p>
+<p>Player 每个 World 帧只推进一次：<code>vfx-gpu-runtime</code> 的 Update 系统在 <code>FixedUpdate</code> 之后运行，以 <code>Time.delta * timeScale</code> 推进每个正在模拟的 Player，因此粒子按渲染帧率移动。使用 <code>TimePolicy.maxDeltaSeconds</code> 限制卡顿影响，不要为 VFX 另设时钟。每个 intent 记录 <code>delta</code>、<code>initialDelta</code> 和周期 <code>elapsed</code>；设备恢复在均匀步长上重放相同 dispatch 次数和周期时间。呈现退役必须使用与播放相同的帧时间和 <code>timeScale</code>；固定步工作被丢弃时，固定 tick 计数不能衡量 VFX 进度。</p>
+<p>所有粒子拓扑通过共享的 <code>translucent_fog</code> 在自身深度应用雾：alpha 混合添加内散射，加法混合仅衰减。不需要效果侧雾项。</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>行为属于 WGSL 代码，不属于节点或算子图。不要增加 CPU 镜像、运行时编译、后端名称判断、直接 RHI 访问、粒子回读或演示侧渲染绕过方案。</p></div>
+<p>按结构化错误码分支，使用 <code>detail</code> 和 <code>hint</code>。未知源码字段必须拒绝。Batch B 支持可执行的 billboard 高级字段，以及独立的 ribbon、trail、beam 拓扑；不增加 CPU 回退、运行时编译、原始作者 bindings、CPU 粒子镜像、游戏回读、图创作或 VFX RPC。</p>
+<p>静态场景碰撞：导入 <code>forgeax_vfx::data::scene_sdf</code>，给 <code>createVfxRuntimeHost({ camera, sceneSdf: { read(world) } })</code> 提供固定 World 范围和明确预算。通过 Import 在普通 Mesh GUID 上 cook 几何场；采样可见性数据不能作为碰撞依据。Renderer 拥有保留的场景投影、共享、图生产及 fence 退役。受限响应、近似误差与结构化不可用结果遵循<code>宿主契约</code>。修改碰撞着色器前先用 RHI Debug 检查真实的生产者与消费者工作；单独重放成功不能证明碰撞质量。</p>
+<p>编辑器或工具检查：用 <code>isVfxGpuEffectAsset</code> 缩窄 registry payload，再通过 <code>describeVfxGpuEffect</code> 投影。不可变描述符拥有发射器树、时间线、依赖及 executable/partial/unavailable 的真实能力状态，不暴露编译器对象或原始 WGSL 字节。</p>
+<p>水驱动 GPU 粒子：声明 <code>waterGridEmission</code> 并导入 <code>forgeax_vfx::data::water_surface</code>。<code>scanCellCapacity</code> 限制检查的网格数量，<code>maximumEmissionPerCell</code> 和 <code>maxParticlesPerFrame</code> 限制网格追加路径；<code>maxParticlesPerFrame</code> 为零仍保留显式 schedule bursts。源码、WGSL 模块、材质、纹理应放在普通 Pack 中，参考 R8 `<code>coast.pack.ts</code><code>。Render 绑定匹配且经过 generation 校验的 grid/solver-normal 对，拥有图和 fence 生命周期，见 </code><code>water-surface</code> 契约`。</p>
+<p>R8 半透明水球 billboard：使用 <code>shading: { kind: &#39;translucent-water-sphere&#39; }</code>，并匹配当前四个 <code>materialInputs</code>：<code>subsurfaceGainOpacity</code>、<code>waterSphereShading</code>、<code>waterSphereFlattenSphere</code>、<code>waterSphereProjection</code>。噪声偏移 SphereMask 坐标；alpha 为 <code>Mask * 0.25 * ParticleAlpha</code>，法线细节共享 TexCoord4 噪声 UV。Engine UV 投影和稳定 id/seed 随机性属于适配，不保证与 Niagara 映射或序列一致。选中材质实例没有覆盖，继承 scale 1、strength 0.5。上述四个自定义通道的 <code>.x/.y/.z/.w</code> 编码共享随机偏移、padding、hardness 50 和 radius 0.5。UE 的 128x128 repeat 是 VF PseudoRandom 数学周期，不是伪随机纹理。见<code>完整作者契约</code>；单有源码声明不能证明材质 cook 或运行时输出。</p>
+<p>Engine Worker 请求 Feature 纹理回读时必须显式配置 <code>featureTextureReadbackBudgetBytes</code>；非空回读清单缺少总量上限会在预检失败。这一预算不限制 VFX 出生数量。</p>
+<p>风、吸引力、涡旋运动：声明发射器 <code>forceFields</code>，导入 <code>forgeax_vfx::data::force_fields</code>，在创作的积分前调用 <code>vfx_apply_force_fields</code>。构建期使用 <code>@forgeax/engine/vfx-compiler</code> 的 <code>createVfxVectorFieldTexture</code> 生成保存的 constant/radial/vortex 纹理，发布普通纹理 GUID，并加载效果 GUID。变换、单位、采样、限制见<code>场契约</code>。通过结构化 plan cause 和普通资产生产者诊断场失败。运行 <code>smoke:fields</code> 执行有界的独立轨迹/捕获探测；对准备好的 DEV/build 服务运行 <code>scripts/smoke-fields-browser.mjs</code> 验证传输和配对像素，使用维护中的各 owner GPU lease 入口。</p>
+<p>用 <code>host.inspect(world)</code> 检查运行时。聚合以 host generation、player handle、asset GUID、emitter ID 为键；不要压缩成一个 latest intent，也不要把执行域局部句柄当作跨 World 身份。通过负责的 generation/LKG 路径恢复。资产变更运行 <code>node scripts/asset-cook-contract.mjs</code>；包内 scripts 路径无效。同 generation 的实时预览控制通过 <code>host.acquireControl(world)</code> 获取，使用类型化的 <code>patchPlayerParameters</code> 或 <code>submitChannel</code>。generation 和结构化错误是证据边界，不能越过 <code>VFX_GPU_RUNTIME_RESOURCE_KEY</code> 直接改实例。</p>
+<p>验证命令：</p>
+<pre><code class="language-sh">pnpm --filter @forgeax/hello-boss-lightning smoke:browser
+pnpm --filter @forgeax/hello-boss-lightning smoke
+pnpm --filter @forgeax/hello-boss-lightning smoke:falsify
+node apps/hello/boss-lightning/scripts/smoke-public-only.mjs
+pnpm metrics:check
+pnpm metrics:run</code></pre>
+<p>Browser 与 Dawn 都必须通过：Null 结构成功不能证明 compute 验证、拓扑绘制或像素。视觉证据为 <code>advanced-renderers-visible</code>、<code>live-patch-continuity</code>、<code>event-sub-emitter-visible</code>、<code>hmr-last-known-good-visible</code>，每项包含 PNG 和证伪结果。Program v3 自定义 billboard 排序仅在源码声明一个类型化 <code>VfxCustom</code> 排序字段时可执行；编译器和托管 GPU pass 拒绝歧义，不会静默退回发射器顺序。</p>
+<h2 id="billboard">时间、参数与带纹理的自定义 billboard</h2>
+<ul><li>时间：<code>ctx.time</code> 为 Player 已运行时间，遵守 <code>timeScale</code>/暂停；<code>ctx.time_whole</code> + <code>ctx.time_fract</code> 提供精确拆分；<code>ctx.world_time*</code> 为世界时钟，另有 <code>ctx.delta</code>。循环使用 <code>vfx_loop_phase(ctx.time_whole, ctx.time_fract, rate, offset)</code>；永久粒子使用 <code>lifetime = vfx_forever()</code>。不要只爆发一次后设 <code>lifetime = 1e9</code> 并从 <code>particle.age</code> 推导生命进度：f32 age 长时间运行会失去精度。</li><li>参数：在效果源码声明 <code>parameters: { name: { type: &#39;vec4&lt;f32&gt;&#39;, default: [...] } }</code>，任何发射器通过 <code>vfx_parameters().name</code> 读取；每个 Player 使用 <code>parameters: vfxPlayerParameters({ name: [...] })</code> 覆盖（JSON 字符串字段，也适用于 scene 和 pack）。同一效果可用于多个位置，不要通过 <code>Player.seed</code> 偷传位置或缩放。错误为 <code>vfx-parameters-invalid</code>；<code>validateVfxPlayerParameters(json, fields)</code> 可离线检查，<code>fields</code> 是声明的 <code>{ name, type }[]</code>。参数类型接受 <code>vec4&lt;f32&gt;</code> 或 <code>vec4</code>，最多 32 个。诊断读取 <code>world.getResource(VFX_GPU_RUNTIME_RESOURCE_KEY).diagnostics()</code>；辅助函数包括 <code>vfx_loop_phase</code> 和 <code>vfx_loop_angle</code>（弧度）。</li><li><code>loadVfxGpuEffect(assets, guid)</code> 接受 GUID 字符串或 <code>AssetGuid</code>。</li></ul>
+<p>带纹理的自定义 <code>particle-billboard</code> 材质（烟雾精灵）需要三个文件：</p>
+<ol><li><code>smoke.wgsl</code>：声明 <code>#define_import_path game::smoke</code>，导入 <code>forgeax_view::common::{View, view}</code>、<code>forgeax_view::fog::{translucent_fog, ndc_world}</code>、<code>forgeax_material::parameters::{material, smokeTexture, smokeTexture_sampler}</code>；<code>vs_main</code>/<code>fs_main</code> 读取粒子顶点输入 <code>position</code>、<code>right</code>、<code>up</code>、<code>color</code>。</li><li><code>smoke.wgsl.meta.json</code>：importer 为 <code>shader</code>，<code>importSettings.materialShaderIdentifier</code> 为 <code>game::smoke</code>，<code>paramSchema</code> 包含 <code>{ &quot;name&quot;: &quot;smokeTexture&quot;, &quot;type&quot;: &quot;texture&quot; }</code>。</li><li>Pack 中 kind 为 <code>material</code>，pass 为 <code>name: &quot;particle-billboard&quot;</code>；<code>program: { module: &quot;game::smoke&quot;, vertexEntry: &quot;vs_main&quot;, fragmentEntry: &quot;fs_main&quot;, bindings: &quot;render-material&quot; }</code>；<code>renderState</code> 设置 <code>cullMode: &quot;none&quot;</code>、<code>depthWriteEnabled: false</code>、预乘混合（<code>one</code> / <code>one-minus-src-alpha</code>）；设置 <code>parameters: [{ name: &quot;baseColor&quot;, type: &quot;color&quot; }, { name: &quot;smokeTexture&quot;, type: &quot;texture&quot; }]</code> 和 <code>values: { baseColor: [1,1,1,1], smokeTexture: &quot;&lt;texture guid&gt;&quot; }</code>，纹理 GUID 也列入资产 <code>refs</code>。</li></ol>
+<p>材质参数类型为 <code>bool</code>、<code>f32</code>、<code>i32</code>、<code>u32</code>、<code>vec2</code>、<code>vec3</code>、<code>vec4</code>、<code>color</code>、<code>texture</code>、<code>texture_2d_array</code>、<code>texture_3d</code>、<code>texture_cube</code>、<code>texture_external</code>。类型拼写是 <code>texture</code>，不是 <code>texture2d</code>；纹理值是裸 GUID 字符串或纹理描述对象；向量和颜色为数字数组。<code>material-value-type-mismatch</code> 的 hint 列出这些形式。</p>
+<h2 id="section-3">捕获视面</h2>
+<p>哪些 Feature 录入捕获视面（目前为平面镜；probe/cube 后续支持）由每个 Feature 的 <code>RenderFeature.capture</code> 指定：<code>&#39;display-only&#39;</code>（默认）、<code>&#39;all&#39;</code>，或 <code>{ faces: [&#39;planar&#39; | &#39;probe&#39; | &#39;cube&#39;] }</code>。GPU 粒子声明 <code>&#39;all&#39;</code>，会在每个录制视面再绘制一次，成本为每个视面按其分辨率增加一次粒子 draw。可通过 <code>createGpuParticleFeature({ capture: &#39;display-only&#39; })</code> 退出。后处理保持 display-only。见 <code>packages/vfx/src/render/README.md</code>。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-vfx.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

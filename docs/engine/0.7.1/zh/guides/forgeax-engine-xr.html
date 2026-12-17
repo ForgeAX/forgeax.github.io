@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-xr — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-xr.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-xr.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-xr</span></nav>
+      <h1>forgeax-engine-xr</h1>
+      <p class="summary">ForgeAX 厂商中立原生 OpenXR 1.1 Full-Space ECS、Vulkan2 接管、单通道 Multiview、 合成器 Quad UI 图层、手柄/手势输入与四层真机前置验收。用于在桌面 GPU、Android OpenXR 模拟器及零售头显上构建、移植、排障或验收 VR/MR 特性。</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-xr.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-xr.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><code>English</code></p>
+<p>ForgeAX 原生 OpenXR 1.1 Full-Space 路线。核心包保持零头显厂商分支，并通过按失效域拆分的四层验收阶梯，在接触物理头显之前提前锁死数学、渲染、ABI 与生命周期正确性。</p>
+<h2 id="section">归属与厂商中立边界</h2>
+<ul><li><strong>引擎核心（零厂商分支）</strong>：<code>@forgeax/engine-xr</code>（<code>packages/xr</code>）、非对称 FOV Reverse-Z 投影（<code>packages/render</code>）、按 <code>viewKey</code> 隔离的时域历史与 <code>OpenXrPresentationState</code>（<code>packages/render-kernel</code>）、Khronos OpenXR 1.1 C-ABI + <code>XR_KHR_vulkan_enable2 → wgpu_hal::vulkan</code> 接管 + <code>NativeOpenXrFrameDriver</code> + 原生 HRTF 混音器（<code>packages/native-runtime</code>）、<code>InputSnapshot.xr</code>（<code>packages/input</code>）、<code>AudioSource.spatialModel</code>（<code>packages/audio</code>）以及参考实验场（<code>apps/xr-lab</code>）。</li><li><strong>仅在外层发行 flavor 隔离厂商差异</strong>：头显专属 manifest 标记、打包 <code>libopenxr_loader.so</code> 与商业 SDK 桥接严格放在 <code>packages/platform-native/hosts/android/xr-flavors/</code>（<code>openxr-generic/</code>、<code>openxr-pico/</code> 等）。</li><li><strong>动态能力协商</strong>：运行时通过 <code>xrEnumerateInstanceExtensionProperties</code> 探测扩展、<code>xrEnumerateSwapchainFormats</code> 协商格式、<code>xrEnumerateViewConfigurationViews</code> 获取推荐分辨率、按适配器能力自动开启 <code>wgpu::Features::MULTIVIEW</code>，并采用 <code>LOCAL_FLOOR → LOCAL</code> 回退。核心代码不得写死单眼分辨率或厂商名。</li></ul>
+<h2 id="section-2">四层按失效域验收阶梯</h2>
+<p>每一层只负责消灭对应失效域的问题；严禁用低层通过替代高层结论，也严禁对着模拟器的翻译层噪声做性能优化。</p>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>环境</th><th>能证实什么（进下一层前必须在此锁死）</th><th>不能证实什么</th></tr></thead><tbody><tr><td><strong>Tier 1</strong></td><td>桌面真 GPU + 单测/集成</td><td>非对称 FOV Reverse-Z 数学与符号（<code>m[2][2] = +near/(far-near)</code>）、立体视差与深度遮挡（光学标定室 / Virtual Pit SBS + Anaglyph 实图）、单通道 Multiview 与双通道像素等价（<code>max_diff == 0</code>）、静态 UI 零重绘、严格 Swapchain 析构序、<code>frame_token</code> 围栏、ECS/物理/输入/音频契约</td><td>真实 OpenXR Loader 发现、真实运行时 ABI 校验、Android 包可见性、真机 GPU 性能</td></tr><tr><td><strong>Tier 2</strong></td><td>ARM64 OpenXR 模拟器 + 官方 Khronos Loader</td><td><code>libopenxr_loader.so</code> 加载、Android 11+ <code>&lt;queries&gt;</code> broker 可见性、<code>xrInitializeLoaderKHR</code>、Khronos <code>openxr.h</code>/<code>openxr_platform.h</code> 枚举与结构体布局、<code>XR_KHR_vulkan_enable2 → wgpu_hal::vulkan</code> 接管、会话状态切换（<code>Ready</code>/<code>Stopping</code>/<code>Focused</code>）、6-DOF 世界锁定旋转（<code>R^T * T(-p)</code>）、Action Sets、<code>XR_EXT_hand_tracking</code>、多图层 <code>xrEndFrame</code>（<code>Projection + Quad</code>）、冷启无崩溃</td><td>零售芯片吞吐、72/90Hz 帧节奏、热节流或佩戴舒适度（QEMU/ANGLE/MoltenVK 帧时抖动与鼠标位姿流回弹属模拟器噪声，绝不据此微调引擎热点）</td></tr><tr><td><strong>Tier 3</strong></td><td>零售真机 ADB 遥测</td><td>真实硬件 Vulkan 适配器（如 Adreno）、动态高分 Swapchain、稳帧 <code>72/90Hz</code>、硬件 <code>FrmCpu</code>/<code>FrmGpu</code>/<code>MTP</code>/<code>ATWGPU</code>/频率与温升余量、<code>Stuck/Skip=0</code>、真实瞳距与物理手势/手柄追踪、<code>--spatial</code> 空间合成实图</td><td>主观佩戴舒适度、眩晕、HUD 观感与交互手感</td></tr><tr><td><strong>Tier 4</strong></td><td>真人佩戴核查</td><td>双眼自然融合（无重影/无 Y 翻转）、真实 IMU 6-DOF 延迟与流畅度、Quad HUD 锐度与位置、抓取/捏合手感</td><td>自动化 CI 回归覆盖</td></tr></tbody></table></div>
+<h2 id="section-3">无真机前应前置的结构性护栏</h2>
+<p>在拿到真机实测数据前，不要盲目微调 Shader、注视点渲染（FFR）或分辨率缩放；优先落地与芯片无关、确定有益的结构性护栏：</p>
+<ol><li><strong>按适配器能力自动开启 <code>wgpu::Features::MULTIVIEW</code> 与 <code>MULTISAMPLE_ARRAY</code></strong>：在 <code>xrCreateVulkanDeviceKHR</code> / <code>device_from_raw</code> 阶段自动请求 <code>MULTIVIEW</code> 和 <code>MULTISAMPLE_ARRAY</code>，支持单 pass 双眼 MSAA 4x（<code>D2Array</code> 瞬态 resolve）；不支持 <code>MULTISAMPLE_ARRAY</code> 时平滑回退 1x，不支持 <code>MULTIVIEW</code> 时自动回退双通道。</li><li><strong>静态 UI 走真实合成器 <code>XrCompositionLayerQuad</code></strong>：仅脏帧上传 RGBA 像素；静态帧跳过 acquire/upload/draw（保持 <code>quad_rerasters</code> 不变、<code>quad_skips</code> 递增），并随 <code>XrCompositionLayerProjection</code> 一同提交。</li><li><strong>零分配逐帧探针与机读 <code>FORGEAX_XR_TELEMETRY</code> JSON</strong>：在 <code>OpenXrFrameTelemetry</code> 记录 <code>wait_us</code>、<code>locate_input_us</code>、<code>cpu_record_us</code>、<code>end_frame_us</code>、<code>frame_interval_us</code>、<code>missed_period_count</code>、<code>quad_rerasters</code>/<code>quad_skips</code>、<code>depth_layer_submitted</code>、<code>passthrough_active</code>、<code>active_blend_mode</code>、<code>layers</code>、<code>end_rc</code>，并输出单行 JSON 供 <code>verify-openxr-device.mjs</code> 自动判定门禁。</li></ol>
+<h2 id="openxr-1-1-vulkan2-android-16">实战踩坑红线清单（OpenXR 1.1 + Vulkan2 + Android 16）</h2>
+<p>以下每条均为 Tier 1/Tier 2 实测提前拦截的真实缺陷：</p>
+<ul><li><strong>对照官方 Khronos 头文件审计全部 C-ABI 枚举与结构体</strong>：不能只靠手写常量自测；必须逐项核对 <code>openxr.h</code> / <code>openxr_platform.h</code>（如 <code>XR_TYPE_VULKAN_INSTANCE_CREATE_INFO_KHR = 1000090000</code>、<code>DEVICE = 1000090001</code>、<code>GRAPHICS_DEVICE_GET_INFO = 1000090003</code>）。</li><li><strong>Android 11+ 必须声明 OpenXR <code>&lt;queries&gt;</code> 包可见性</strong>：在 manifest 声明 <code>org.khronos.openxr.runtime_broker</code>、<code>system_runtime_broker</code>、<code>OpenXRRuntimeService</code>、<code>OpenXRApiLayerService</code>，动态加载 <code>libopenxr_loader.so</code> 时配合 <code>android:extractNativeLibs=&quot;true&quot;</code>。</li><li><strong>帧接口必须按 <code>rc &lt; 0</code>（<code>XR_FAILED</code>）判错，绝不能用 <code>rc != XR_SUCCESS</code></strong>：如 <code>xrBeginFrame</code> 返回正值 <code>XR_FRAME_DISCARDED (9)</code> 属于非致命成功态，误判为错误会直接锁死帧循环。</li><li><strong><code>xrLocateViews</code> 必须防过渡帧零四元数</strong>：先读入临时缓冲，仅在 <code>rc &gt;= 0</code>、<code>out_count &gt;= 2</code>、<code>XR_VIEW_STATE_ORIENTATION_VALID_BIT</code> 置位且四元数模长有效时覆盖 <code>last_views</code>；<code>xrEndFrame</code> 提交前强制归一化/回退单位四元数，防止焦点切换触发 <code>-39 (XR_ERROR_POSE_INVALID)</code>。</li><li><strong>严守 Vulkan2 Swapchain 布局与析构序</strong>：<code>xrReleaseSwapchainImage</code> 前 color/quad 图像必须回到 <code>VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL</code>（对 Quad 图像执行 <code>queue.write_texture</code> 后需补一个 <code>LoadOp::Load</code> 空 pass 完成布局转换）；所有包装外部 <code>VkImage</code> 的 <code>wgpu::Texture</code> 必须在 <code>xrDestroySwapchain</code> 之前释放，且先销毁 Swapchain/Space/Session 再销毁 <code>XrInstance</code>。</li><li><strong>抓取速度历史重置与手柄/手势跟踪器隔离</strong>：抓取开始时清空抛掷速度环形缓冲；手柄握持与手势捏合使用独立 tracker，避免手柄归零立即松开手势捏住的物体。</li><li><strong>Reverse-Z 深度层必须满足 <code>near_z &gt; far_z</code></strong>：按 OpenXR 1.1 <code>XR_KHR_composition_layer_depth</code> 规范，<code>min_depth (0.0)</code> 对应 <code>near_z</code>、<code>max_depth (1.0)</code> 对应 <code>far_z</code>。Reverse-Z（<code>1.0 = near_m</code>、<code>0.0 = far_m</code>）必须传 <code>near_z = far_m</code>（如 <code>100.0</code>）、<code>far_z = near_m</code>（如 <code>0.05</code>），统一经 <code>reverse_z_depth_layer_info()</code> 构造。</li><li><strong>双层 Multiview MSAA 4x 必须启用 <code>wgpu::Features::MULTISAMPLE_ARRAY</code></strong>：未启用时 <code>wgpu-core</code> 会在创建 <code>D2Array</code> + <code>sample_count=4</code> 纹理时 panic；必须动态协商并安装 Android Rust panic hook，确保线程 panic 直出 <code>logcat</code>。</li><li><strong>ADB 命令必须显式指定 <code>-s &lt;serial&gt;</code> / <code>--device</code>（或 <code>--auto-emulator</code>）</strong>：先查 <code>adb devices -l</code>，严禁误触旁路连接的其他手机或模拟器。</li></ul>
+<h2 id="section-4">快速验收入口</h2>
+<ul><li>桌面真 GPU 立体标定 / Multiview / Virtual Pit / 析构序测试： <code>cargo test --manifest-path packages/render-kernel/rust/Cargo.toml -p forgeax-render-kernel-wgpu xr_</code></li><li>Native Runtime C-ABI、OpenXR 常量、捏合算法、HRTF 与遥测测试： <code>cargo test --manifest-path packages/native-runtime/rust/Cargo.toml --no-default-features --features io</code></li><li>Android ARM64 NDK OpenXR Vulkan <code>.so</code> 交叉编译检查： <code>cargo build --manifest-path packages/native-runtime/rust/Cargo.toml --target aarch64-linux-android --no-default-features --features &quot;io,openxr-vulkan&quot;</code></li><li>统一 CLI 入口（<code>packages/devkit</code>）：</li><li><code>forgeax xr doctor</code> — 核查 Android SDK/NDK/JDK、Rust <code>aarch64-linux-android</code> target、XR flavor 清单、脚本与在线 ADB 设备。</li><li><code>forgeax xr build-apk --flavor openxr-generic|openxr-pico --out /tmp/forgeax-openxr.apk</code> — 一键交叉编译并签名 OpenXR Android ARM64 APK。</li><li><code>forgeax xr verify --auto-emulator --scene kernel</code>（真机用 <code>--device &lt;HMD_SERIAL&gt; --flavor openxr-pico --build --scene smoke|kernel [--passthrough]</code>）— 自动装包、拉起采样、执行 Tier 2/3 门禁并在仓库外产出 JSON + HTML 验收报告。</li><li>等效直接脚本：<code>node packages/native-runtime/scripts/build-openxr-android-apk.mjs</code> 与 <code>node packages/native-runtime/scripts/verify-openxr-device.mjs</code>。</li><li>TypeScript 套件：<code>packages/xr</code>、<code>apps/xr-lab</code>、<code>packages/render</code>（<code>asymmetric-fov</code>）、<code>packages/render-kernel</code>（<code>temporal-history-views</code>）、<code>packages/input</code>（<code>xr-input-snapshot</code>）。</li><li>权威契约入口：</li><li><code>packages/xr/README.md</code></li><li><code>packages/native-runtime/rust/src/xr_openxr_abi.rs</code></li><li><code>packages/native-runtime/rust/src/xr_openxr_session.rs</code></li><li><code>packages/render-kernel/rust/crates/kernel-wgpu/src/xr_presentation.rs</code></li><li><code>packages/platform-native/hosts/android/xr-flavors/README.md</code></li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-xr.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

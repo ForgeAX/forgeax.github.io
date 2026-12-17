@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-3a — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-3a.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../zh/guides/forgeax-engine-3a.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../guides/index.html">Guides</a><span class="sep">/</span><span>forgeax-engine-3a</span></nav>
+      <h1>forgeax-engine-3a</h1>
+      <p class="summary">Practical tips for high-end visuals and performance on ForgeAX: lighting, procedural surfaces, foliage, interiors, clouds, hero assets, and rendering traps. Use when a scene looks flat, empty, stretched, noisy, or slow.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-3a.md">Copy Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-3a.md">View .md</a>
+</div>
+      <div class="body">
+<p><code>Simplified Chinese</code></p>
+<p>Practical recipes and common pitfalls for pushing visual quality and frame rate on ForgeAX. Use only the sections that fit your scene. For API details, see <code>forgeax-engine-render-pipeline</code> (camera, light, post), <code>forgeax-engine-material</code> / <code>forgeax-engine-shader</code> (surfaces), <code>forgeax-engine-modeling</code> (hero meshes), <code>forgeax-engine-assets</code> (Packs), and <code>forgeax-engine-rhi-debug</code> (frame capture).</p>
+<h2 id="recommended-order-of-work">Recommended order of work</h2>
+<p>When building or polishing a high-detail scene, working roughly in this order avoids wasted tuning:</p>
+<ol><li><strong>Scale and shared layout.</strong> Fix play-space scale in metres and derive terrain, scatter and gameplay spawns from one pure module (<code>heightAt(x, z)</code>, <code>surfaceAt(x, z)</code>).</li><li><strong>Lighting first.</strong> One shadow-casting key light at a deliberate angle, sky, and exposure. Fix readability in neutral/grey materials before spending time on textures.</li><li><strong>Large surfaces.</strong> Ground, walls and horizons fill most of the frame.</li><li><strong>Population.</strong> Scatter props with <code>Instances</code> and LODs.</li><li><strong>Atmosphere and lens.</strong> Fog, anti-aliasing, bloom, grading.</li><li><strong>Hero assets.</strong> Spend modelling/baking budget on what the camera dwells on.</li></ol>
+<p>Tips for iterating efficiently:</p>
+<ul><li>Keep 2–3 fixed camera viewpoints (hero shot, 1–2 m close-up, far sight line) when using <code>forgeax dev look --hide-ui true --cameras &#39;[...]&#39; --json</code> (requires a running <code>dev start --headless true</code>), so you can compare edits reliably.</li><li>Wait briefly after reload before capturing if per-frame shader variants are still compiling.</li><li><strong>Don&#39;t benchmark FPS in headless mode.</strong> Headless Chrome self-paces frames (often ~20 FPS where headed runs 80+ FPS). Measure headed with <a href="scripts/frame-intervals.mjs"><code>scripts/frame-intervals.mjs</code></a> and read p50/p95/max rather than mean alone.</li><li>When diagnosing a slow frame, check phases (<code>profile capture</code> / <code>profile summary</code>), JS hot functions (<a href="scripts/cpu-profile.mjs"><code>scripts/cpu-profile.mjs</code></a>), or GPU passes (<code>rhi capture</code> + <code>rhi summary --passes</code> / <code>rhi timing</code> on an idle GPU).</li></ul>
+<h2 id="diagnosing-wrong-pixels">Diagnosing wrong pixels</h2>
+<p>Capture the failing frame before guessing at shaders: <code>rhi summary --passes</code> shows which pass draws an object; <code>rhi inspect --work-index &lt;n&gt; --fields &#39;[&quot;pipeline&quot;,&quot;bindings&quot;]&#39;</code> shows its depth, blend, shader source and bindings. Compare a broken draw against a working draw in the same pass:</p>
+<ul><li><strong>Fallback textures in bindings:</strong> a slot holding <code>fallback-*</code> or <code>*-neutral-*</code> in one pass and a real texture in another means that pass never received the input.</li><li><strong>Direct vs. indirect draws across passes:</strong> if a color pass has depth writes off, an earlier pass must draw the same geometry/LOD selection.</li><li><strong>Ablate one switch at a time:</strong> toggling fog, shadows or bloom off often isolates the owning stage in seconds.</li><li><strong>Sky-colored holes:</strong> sky above the horizon and near-black below, split cleanly across objects, means fragments were rejected or never drawn (not a lighting fault).</li><li><strong>Soft white discs or washed-out bloom</strong> that vanish when <code>bloomIntensity = 0</code> are non-finite (<code>NaN</code>/<code>Inf</code>) pixels spread by bloom: use <code>rhi read</code> to check <code>stats.nonFinite</code> per pass, find the offending draw, and check its mesh for zero-length normals/tangents (common at parametric poles).</li></ul>
+<h2 id="one-layout-authority">One layout authority</h2>
+<p>Express world terrain/layout as pure deterministic functions of <code>(x, z)</code> and a seed — such as <code>heightAt(x, z): number</code> (metres) and <code>surfaceAt(x, z): { height, slope, ... }</code> — so terrain Packs, prop scatter and gameplay spawns always agree (avoid <code>Math.random</code>, clocks or I/O inside <code>.pack.ts</code> builds).</p>
+<h2 id="procedural-content">Procedural content</h2>
+<h3 id="noise-textures">Noise &amp; textures</h3>
+<ul><li>Engine ships tileable <code>valueNoise</code> and <code>fractalNoise</code> (<code>@forgeax/engine/modeling</code>) and 1D Perlin (<code>@forgeax/engine/math</code>). For world-space terrain/masks, domain-warped ridged/cellular noise with an optional <code>period</code> serves both seamless textures and open terrain.</li><li>Derive albedo and normal maps (<code>normalFromHeight</code>) from one shared tileable height field so shading and color align.</li><li><code>textureFrom</code> expects linear color and encodes sRGB itself; data maps (normal/roughness/AO) stay linear.</li><li>Keep natural albedo dark and restrained: sunlit grass near <code>0.05–0.15</code> linear reads as grass; <code>0.4</code> looks like plastic.</li><li>Value-noise fBm clusters tightly near <code>0.47</code>, so mask thresholds around <code>0.5</code> (nudged in steps of <code>0.03</code>) work much better than <code>0.3</code> (which turns almost solid).</li></ul>
+<h3 id="meshes-population">Meshes &amp; population</h3>
+<ul><li>For organic props, sample parametric surfaces <code>p(u, v)</code> and compute normals from partial derivatives (step slightly off poles to avoid zero-length normals).</li><li>Bake cheap vertex-color occlusion (darker undersides/roots, lighter tips); Standard materials multiply <code>baseColor</code> by vertex color.</li><li>Generate LODs for solid props with <code>generatePackMeshLods</code> (<code>maxError</code> in <code>[0, 1]</code>, <code>levels: [{ triangleRatio, screenSize }]</code>).</li><li>Thin two-sided cards need <code>renderState: { cullMode: &#39;none&#39; }</code> and front-face winding aligned with their authored normals.</li><li>For manufactured props/architecture, <code>model()</code> sessions (<code>@forgeax/engine/modeling</code>) give bevels, weighted normals and named slots quickly; bevel small parts in sub-sessions before merging.</li><li>Scatter static props at build time into <code>Instances: { transforms }</code> (one entity per mesh variant, identity <code>Transform</code>, jittered grid + slope/height/cluster noise).</li><li>You can dry-run a <code>.pack.ts</code> directly in Node (<code>pack.build({ packageId: pack.packageId })</code>) to check output counts and build time without starting the browser.</li></ul>
+<h3 id="foliage">Foliage</h3>
+<ul><li>Build crowns from alpha-masked branch cards rather than smooth cone/blob primitives.</li><li>Pass <code>alphaCutoff</code> to both <code>textureFrom</code> (preserves mip coverage at distance) and <code>Materials.standard({ baseColorTexture, alphaCutoff, alphaMode: &#39;opaque&#39;, roughness: 0.9, specular: 0.25, renderState: { cullMode: &#39;none&#39; } })</code>. Note: without <code>alphaMode: &#39;opaque&#39;</code>, texture alpha leaks into the canvas alpha and shows the page background through.</li><li>Point card vertex normals outward/upward from the crown center so foliage shades as a cohesive volume.</li><li>Author foliage LODs explicitly with fewer, wider cards (automatic simplifiers delete whole cards into poles); compute switch thresholds with <code>lodScreenSize({ radius, distance, fovY })</code>.</li><li><strong>Shadow stand-ins:</strong> alpha-tested crowns are expensive in shadow cascades. Use a narrower opaque low-poly cone (<code>Instances</code> with the same transforms) on <code>MeshRenderer.renderLayers: 2</code> with <code>Camera.cullMask: 1</code> (casts shadows, hidden from main camera) and set <code>ShadowParticipation: { cast: false }</code> on the crowns.</li></ul>
+<h2 id="rendering-recipes">Rendering recipes</h2>
+<h3 id="outdoor-lighting-terrain">Outdoor lighting &amp; terrain</h3>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Typical values</th><th>Notes</th></tr></thead><tbody><tr><td>Key sun</td><td><code>DirectionalLight { direction, color, intensity, castShadow: true }</code> at 20–40° elevation</td><td><code>castShadow</code> defaults to <code>false</code></td></tr><tr><td>Shadows</td><td><code>cascadeCount: 3–4</code>, <code>shadowDistance</code>, <code>shadowFilter: DirectionalShadowFilterValue.pcssMedium</code>, <code>contactShadowLength: 0.3</code></td><td>Set <code>ShadowParticipation: { cast: false }</code> on dense grass/pebbles</td></tr><tr><td>Sky &amp; ambient</td><td><code>Atmosphere {}</code> + asset-less <code>Skylight {}</code></td><td>Ambient is the visible sky. Measure sunlit:shaded ground with <code>dev look --samples</code>: the defaults give about 4:1 under a 50° sun. Lower <code>Skylight.intensity</code> for harder shadows (0.5 gives about 6:1; sky reflections dim with it)</td></tr><tr><td>Camera</td><td><code>tonemap: TONEMAP_ACES_FILMIC</code>, <code>antialias: ANTIALIAS_TAA</code> (or <code>FXAA</code>/<code>SMAA</code> for lighter cost)</td><td>Set <code>far</code> beyond distant horizon meshes</td></tr><tr><td>Bloom</td><td><code>bloom: BLOOM_ENABLED, bloomThreshold: 1, bloomIntensity: 0.2–0.3</code></td><td>Default threshold blooms too broadly</td></tr><tr><td>Atmosphere fog</td><td>Keep <code>Fog.color</code> near black under <code>Atmosphere</code></td><td>Under <code>Atmosphere</code>, <code>Fog.color</code> adds light; bright fog color washes out the distance</td></tr><tr><td>Terrain</td><td><code>TerrainLayer.period</code>: 4–8 m for grass/soil, 10–20 m for rock</td><td><code>columns - 1</code> and <code>rows - 1</code> must be multiples of <code>subsectionVertices - 1</code>; plain Standard materials with bare GUID textures; static <code>RigidBody</code> + translation-only <code>Transform</code></td></tr></tbody></table></div>
+<p>For distant mountain ranges beyond the playable terrain, use a separate low-poly far mesh kilometres out with vertex-colored bands and a matching <code>Camera.far</code>.</p>
+<h3 id="water">Water</h3>
+<p>For full lakes/rivers/oceans/foam/buoyancy, see <a href="./forgeax-engine-water.html"><code>forgeax-engine-water</code></a>. For a quick custom water surface, use <code>surface: { model: &#39;single-layer-medium&#39;, module }</code> with red-first absorption (e.g. <code>[0.4, 0.1, 0.06]</code> per metre), scattering near <code>[0.003, 0.011, 0.012]</code>, 8+ golden-angle waves, and <code>fwidth</code>-based sub-pixel wave roughness fade.</p>
+<h3 id="interiors-and-local-lights">Interiors and local lights</h3>
+<ul><li><strong>No sky means no default <code>Skylight {}</code>:</strong> an asset-less <code>Skylight</code> without <code>Atmosphere</code> acts as a bright white environment. Use <code>Skylight: { intensity: 0, ambientIrradiance: [0.05, 0.05, 0.05] }</code> (tuned to mood) so local lights shape the space.</li><li><strong>Triplanar materials on real-size meshes:</strong> build walls/columns at true dimensions (<code>createBoxGeometry(w, h, d)</code>) with <code>triplanar: { space: &#39;object&#39;, scale: 1 / tileMetres }</code> instead of non-uniformly scaling a unit box. On triplanar side faces, V is vertical on both X-facing and Z-facing faces.</li><li><strong>Local lights &amp; shadows:</strong> pair emissive fixtures (<code>emissiveIntensity: 15–30</code>) with <code>SpotLight</code> / <code>PointLight</code> (start with low candela and raise; e.g. ~90 cd, range 16 m for a 7 m bay). Enable <code>castShadow</code> selectively on key fixtures.</li><li><strong>Reflective floors (SSR):</strong> add <code>ScreenSpaceReflection: { maxDistance, thickness: 0.35, maxRoughness: 0.4 }</code> on the camera and author low-roughness puddles (~0.015) vs damp stone (~0.17) over dark albedo (<code>0.02–0.05</code>). Surfaces rougher than <code>maxRoughness</code> get no SSR.</li><li><strong>Volumetric fog cones:</strong> at most 11 <code>VolumetricFog</code> volumes render (above 11 none render). Bound each box tightly to its light cone rather than room-wide, and start <code>extinction</code> low (<code>0.0004–0.0009</code> for bright spots over a 60 m hall; <code>0.014</code> washes out the room).</li></ul>
+<h3 id="clouds">Clouds</h3>
+<p>Use <code>VolumetricCloudLayer</code> with a <code>cloud-material</code> (see <a href="./forgeax-engine-render-pipeline.html#volumetric-clouds">Render Pipeline: Volumetric clouds</a>). For cumulus density in WGSL: threshold low-frequency 2D weather noise around <code>~0.5</code>, shape a sharp base rise + rounded top scaled by weather strength, and erode edges with 3D noise through a narrow ramp (<code>extinction</code> ~<code>0.01 / m</code>).</p>
+<h2 id="hero-assets">Hero assets</h2>
+<p>For close-up hero props, use the modeling kernel (<code>forgeax-engine-modeling</code>) with real bevels, ribs and flanges:</p>
+<ul><li>Drive wear/grime from baked geometry maps (<code>composeSurface</code> with curvature, occlusion, position, normals) rather than hand-written per-texel loops. Keep one <code>composeSurface</code> call per atlas and bake AO at half resolution.</li><li>Call <code>initModelingKernel()</code> from <code>@forgeax/engine/modeling/tools</code> in the project&#39;s build plugin before running cooked modeling jobs.</li><li>Pass <code>fingerprint: moduleDigest(import.meta.url)</code> on cooked jobs whose <code>build</code> calls helper modules so edits invalidate the cook cache.</li><li>Inspect standalone first (<code>forgeax model render</code>), then under the scene&#39;s actual lights.</li></ul>
+<h2 id="common-traps">Common traps</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>import ... is not a pure generation dependency</code></td><td>Pack with a live <code>apply</code> parameter hits the pure-generation import allow-list</td><td>Keep live <code>apply</code> parameters out of Packs using Terrain, shadow filters, or post components</td></tr><tr><td>Scene nearly black after removing template parameters</td><td>Starter sun color/intensity came from those parameters</td><td>Author <code>color</code> and <code>intensity</code> directly on <code>DirectionalLight</code></td></tr><tr><td>Frame rate looks capped near 20 FPS</td><td>Headless browser pacing</td><td>Measure in a headed browser</td></tr><tr><td>Alpha-tested cards render white on a light page</td><td>Texture alpha passes into canvas alpha (<code>alphaMode</code> default)</td><td>Set <code>alphaMode: &#39;opaque&#39;</code> on the material</td></tr><tr><td>Trees collapse into poles at distance</td><td>Automatic LOD deleted cards, or mipmaps lost alpha coverage</td><td>Author foliage LODs and pass <code>alphaCutoff</code> to <code>textureFrom</code></td></tr><tr><td>Interior looks uniformly pale and flat</td><td>Asset-less <code>Skylight {}</code> without <code>Atmosphere</code> is a white environment</td><td>Use <code>Skylight: { intensity: 0, ambientIrradiance }</code></td></tr><tr><td>Fine stripes on walls under a downward <code>SpotLight</code></td><td>Grazing shadow acne</td><td>Raise <code>normalBias</code> (~0.25), <code>depthBias</code> (~0.0006), <code>mapSize: 2048</code></td></tr><tr><td>Noise wear/moss/cloud mask is all-or-nothing</td><td>Value-noise fBm sits tightly near <code>0.47</code></td><td>Start thresholds at <code>0.5</code> and adjust in steps of <code>0.03</code></td></tr><tr><td>Whole interior veiled in haze</td><td>Room-wide stacked <code>VolumetricFog</code> volumes or high extinction</td><td>Bound one volume per featured cone; keep extinction near <code>0.0004–0.001</code></td></tr></tbody></table></div>
+<h2 id="visual-sanity-checklist-optional">Visual sanity checklist (optional)</h2>
+<p>Useful points to check when reviewing a hero screenshot:</p>
+<ul><li><strong>Silhouette &amp; depth:</strong> readable foreground, midground and background; no unintended empty void.</li><li><strong>Close-up &amp; repetition:</strong> sharp textures at 1–2 m; tiling or repeated props broken up.</li><li><strong>Light &amp; material range:</strong> distinct lit/shadowed/bounce areas; rough, glossy, wet and metallic surfaces read differently.</li><li><strong>Motion stability:</strong> holds up under camera movement without shimmer, popping or frame stalls.</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">Copy for AI</a> · <a href="../whats-changed/index.html">What changed</a> · <a href="../zh/guides/forgeax-engine-3a.html">中文</a></span>
+</footer>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

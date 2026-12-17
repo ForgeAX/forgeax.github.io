@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/font/cli-font — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/font--cli-font.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/font--cli-font.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>font/cli-font</span></nav>
+      <h1>@forgeax/engine/font/cli-font</h1>
+      <p class="summary">共 12 个公开导出（game 层级） — Build-time MSDF font atlas baking and runtime font asset loading for the ForgeAX engine. The unified ForgeAX asset command owns the public producer entry.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="font--cli-font.md">复制 Markdown</button>
+  <a class="pill-btn" href="font--cli-font.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Build-time MSDF font atlas baking and runtime font asset loading for the ForgeAX engine. The unified ForgeAX asset command owns the public producer entry.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/font/cli-font';</code></pre>
+<h2 id="exports">导出符号 (12)</h2>
+<section class="symbol-entry" id="s-atlastosidecar">
+<div class="symbol-head"><span class="symbol-name">atlasToSidecar</span><span class="badge">const</span></div>
+<div class="symbol-sig">(atlas: BakeAtlas, sourcePng: string) =&gt; BakeSidecar</div>
+</section>
+<section class="symbol-entry" id="s-bakeatlas">
+<div class="symbol-head"><span class="symbol-name">BakeAtlas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeAtlas { texture; glyphs; metrics; textureSize; fieldRange }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>是</td><td><code>{ readonly width: number; readonly height: number; readonly data: Uint8Array }</code></td></tr>
+<tr><td><code>glyphs</code></td><td>是</td><td><code>readonly BakeGlyph[]</code></td></tr>
+<tr><td><code>metrics</code></td><td>是</td><td><code>Readonly&lt;Pick&lt;MSDFAtlas[&#39;metrics&#39;], &#39;lineHeight&#39; | &#39;ascender&#39;&gt;&gt;</code></td></tr>
+<tr><td><code>textureSize</code></td><td>是</td><td><code>Readonly&lt;MSDFAtlas[&#39;textureSize&#39;]&gt;</code></td></tr>
+<tr><td><code>fieldRange</code></td><td>是</td><td><code>MSDFAtlas[&#39;fieldRange&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakefont">
+<div class="symbol-head"><span class="symbol-name">bakeFont</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, outDir: string, generatorFactory?: () =&gt; Promise&lt;MsdfGenerator&gt;) =&gt; Promise&lt;BakeResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-bakeglyph">
+<div class="symbol-head"><span class="symbol-name">BakeGlyph</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeGlyph { atlasPosition; atlasSize }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>atlasPosition</code></td><td>是</td><td><code>Readonly&lt;GlyphInfo[&#39;atlasPosition&#39;]&gt;</code></td></tr>
+<tr><td><code>atlasSize</code></td><td>是</td><td><code>Readonly&lt;GlyphInfo[&#39;atlasSize&#39;]&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeresult">
+<div class="symbol-head"><span class="symbol-name">BakeResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeResult { atlasPath; sidecarPath }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>atlasPath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sidecarPath</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakesidecar">
+<div class="symbol-head"><span class="symbol-name">BakeSidecar</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSidecar { schemaVersion; kind; importer; source; importSettings }</div>
+<p>Bake-time sidecar JSON shape (importer: &#39;font&#39;).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;external-asset-package&#39;</code></td></tr>
+<tr><td><code>importer</code></td><td>是</td><td><code>&#39;font&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>importSettings</code></td><td>是</td><td><code>{ readonly colorSpace: &#39;linear&#39;; readonly mipmap: &#39;none&#39; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fontatlasoptions">
+<div class="symbol-head"><span class="symbol-name">FontAtlasOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FontAtlasOptions { charset?; fieldRange? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>charset</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>fieldRange</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-msdfgenerator">
+<div class="symbol-head"><span class="symbol-name">MsdfGenerator</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MsdfGenerator { generateAtlas; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>generateAtlas</code></td><td>是</td><td><code>(ttf: Uint8Array, options?: FontAtlasOptions) =&gt; Promise&lt;BakeAtlas&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvedefaultsystemfont">
+<div class="symbol-head"><span class="symbol-name">resolveDefaultSystemFont</span><span class="badge">function</span></div>
+<div class="symbol-sig">(platform?: NodeJS.Platform) =&gt; Promise&lt;string | undefined&gt;</div>
+</section>
+<section class="symbol-entry" id="s-resolvefontsource">
+<div class="symbol-head"><span class="symbol-name">resolveFontSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Promise&lt;string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-resolvesystemfont">
+<div class="symbol-head"><span class="symbol-name">resolveSystemFont</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: string, dirs?: readonly string[]) =&gt; Promise&lt;string | undefined&gt;</div>
+</section>
+<section class="symbol-entry" id="s-systemfontdirs">
+<div class="symbol-head"><span class="symbol-name">systemFontDirs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(platform?: NodeJS.Platform) =&gt; readonly string[]</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/font--cli-font.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

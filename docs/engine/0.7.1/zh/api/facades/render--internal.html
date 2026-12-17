@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/internal — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/render--internal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/render--internal.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>render/internal</span></nav>
+      <h1>@forgeax/engine/render/internal</h1>
+      <p class="summary">共 109 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--internal.md">复制 Markdown</button>
+  <a class="pill-btn" href="render--internal.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/internal';</code></pre>
+<h2 id="exports">导出符号 (109)</h2>
+<section class="symbol-entry" id="s-adoptworkerpublicationmaterials">
+<div class="symbol-head"><span class="symbol-name">adoptWorkerPublicationMaterials</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; RenderPublicationMessage</div>
+<p>A Worker message already owns its cloned values.</p>
+</section>
+<section class="symbol-entry" id="s-applyreceivedscene">
+<div class="symbol-head"><span class="symbol-name">applyReceivedScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, replica: WorldReplica, packet: RenderPublication, referencesChanged: () =&gt; boolean) =&gt; Result&lt;void, RenderPublicationError&gt;</div>
+<p>Apply a packet&#39;s render World delta and the World settings it carries.</p>
+</section>
+<section class="symbol-entry" id="s-assertcameraprojectionoffset">
+<div class="symbol-head"><span class="symbol-name">assertCameraProjectionOffset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: ArrayLike&lt;number&gt;) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-asserttexturemipskip">
+<div class="symbol-head"><span class="symbol-name">assertTextureMipSkip</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; void</div>
+<p>Validate `RendererOptions.textureMipSkip`; zero keeps every authored level.</p>
+</section>
+<section class="symbol-entry" id="s-bindreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">bindReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targets: ReceivedCameraTargets, packet: RenderPublication, local: (published: RenderTarget) =&gt; RenderTarget | undefined) =&gt; void</div>
+<p>A camera, planar reflection, or cube camera names its output by the publisher&#39;s target; `local` gives this side&#39;s copy of it.</p>
+</section>
+<section class="symbol-entry" id="s-buildrectareaworldframe">
+<div class="symbol-head"><span class="symbol-name">buildRectAreaWorldFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly center: ArrayLike&lt;number&gt;; readonly axisX: ArrayLike&lt;number&gt;; readonly axisY: ArrayLike&lt;number&gt;; readonly width: number; readonly height: number; }) =&gt; RectAreaWorldFrame</div>
+<p>Build the single normalized Rect frame shared by direct and cluster paths.</p>
+</section>
+<section class="symbol-entry" id="s-cameranearplanecornerdistancem">
+<div class="symbol-head"><span class="symbol-name">cameraNearPlaneCornerDistanceM</span><span class="badge">function</span></div>
+<div class="symbol-sig">(camera: CameraSnapshot) =&gt; number</div>
+<p>The view-space distance from the view axis to a near-plane corner, in metres.</p>
+</section>
+<section class="symbol-entry" id="s-capturefeaturesourceassetversion">
+<div class="symbol-head"><span class="symbol-name">captureFeatureSourceAssetVersion</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: RenderFeatureExtractContext, handle: number, captured?: Readonly&lt;{ revision: number; value: Asset; }&gt;) =&gt; Result&lt;Readonly&lt;{ handle: number; revision: number; value: Asset; contentRevision?:…</div>
+<p>Read through the source asset owner and register the exact version with its flight.</p>
+</section>
+<section class="symbol-entry" id="s-capturelevelmaterialprograms">
+<div class="symbol-head"><span class="symbol-name">captureLevelMaterialPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, rows: readonly RenderableSnapshot[], acknowledged: (key: string) =&gt; boolean) =&gt; RenderPublication[&quot;programs&quot;]</div>
+<p>Collect the immutable producer closure for candidate rows before sending them.</p>
+</section>
+<section class="symbol-entry" id="s-capturematerialsource">
+<div class="symbol-head"><span class="symbol-name">captureMaterialSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(scope: RenderResourceScope, root: number) =&gt; MaterialSourceSnapshot | undefined</div>
+<p>Capture only at material version admission; an unchanged material reuses this whole fact.</p>
+</section>
+<section class="symbol-entry" id="s-capturemeshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">captureMeshPipelinePreparation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly world: World; readonly entity: number; readonly meshHandle: AssetHandle&lt;&quot;mesh&quot;&gt;; readonly mesh: MeshAsset; readonly assets: AssetRegistry; readonly capabilities: RhiCaps; readonly …</div>
+<p>Extract one real candidate through the ordinary material owner, without rebinding ECS.</p>
+</section>
+<section class="symbol-entry" id="s-clearreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">clearReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targets: ReceivedCameraTargets) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassethold">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetHold</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClosedLevelAssetHold { value; isCurrent; release }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>是</td><td><code>Asset</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>release</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpayload">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPayload</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPayload = PublishedAssetVersion &amp; { readonly guid?: string }</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpublication">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPublication</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPublication = | ClosedLevelAssetPayload | Pick&lt;PublishedAssetVersion, &#39;handle&#39; | &#39;revision&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-collectpublicationdependencies">
+<div class="symbol-head"><span class="symbol-name">collectPublicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: DependencyRow, handles: Set&lt;number&gt;, exactVersionAvailable?: (handle: number, revision: number) =&gt; boolean) =&gt; void</div>
+<p>Append to the receiver&#39;s or stream&#39;s own set across all contributing rows.</p>
+</section>
+<section class="symbol-entry" id="s-createdynamicgeometrysourcehost">
+<div class="symbol-head"><span class="symbol-name">createDynamicGeometrySourceHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: Omit&lt;DynamicGeometryHostOptions, &quot;currentGeneration&quot;&gt; &amp; { readonly currentGeneration: () =&gt; number | undefined; readonly residency: DynamicGeometryResidencyPort; }) =&gt; AsyncDynamicGeometryH…</div>
+<p>Use the same candidate/World owner with an asynchronous physical residency port.</p>
+</section>
+<section class="symbol-entry" id="s-createlightresourceunavailable">
+<div class="symbol-head"><span class="symbol-name">createLightResourceUnavailable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly entity: number; readonly feature: LightResourceUnavailableDetail[&quot;feature&quot;]; readonly generation: number; readonly sourceKey: string; readonly reason: LightResourceFailureReason; r…</div>
+</section>
+<section class="symbol-entry" id="s-createreceivedassettable">
+<div class="symbol-head"><span class="symbol-name">createReceivedAssetTable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ReceivedAssetTableOptions) =&gt; ReceivedAssetTable</div>
+</section>
+<section class="symbol-entry" id="s-createreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">createReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; ReceivedCameraTargets</div>
+</section>
+<section class="symbol-entry" id="s-createreceivedreplica">
+<div class="symbol-head"><span class="symbol-name">createReceivedReplica</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, targets: ReceivedCameraTargets, localAsset: (sourceHandle: number) =&gt; number | undefined) =&gt; WorldReplica</div>
+<p>The replica of the source World&#39;s render components in a receiver World.</p>
+</section>
+<section class="symbol-entry" id="s-createviewporthitcapture">
+<div class="symbol-head"><span class="symbol-name">createViewportHitCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(camera: CameraSnapshot, warmup?: boolean) =&gt; { camera: CameraSnapshot; draws: ViewportHitDraw[]; warmup: boolean; recipes: HitPipeline[]; readonly failure: PickFailure | undefined; readonly detail: …</div>
+</section>
+<section class="symbol-entry" id="s-createviewporthitrequests">
+<div class="symbol-head"><span class="symbol-name">createViewportHitRequests</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly warmup?: boolean; device(): GPUDevice | undefined; generation(): number; shader(device: GPUDevice, code: string): Promise&lt;GPUShaderModule&gt;; trackMeshes(completion: Promise&lt;unknow…</div>
+<p>Shared only by the renderer and its view recorders.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">decodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(chunk: RenderPublicationRows) =&gt; Result&lt;readonly RenderableSnapshot[], RenderPublicationError&gt;</div>
+<p>Decode static rows whose payload ownership moved to this realm.</p>
+</section>
+<section class="symbol-entry" id="s-decoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">decodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, accepted: RenderPublicationMetadata | undefined) =&gt; Result&lt;RenderPublication, RenderPublicationError&gt;</div>
+<p>The single decoder: the in-realm publication over the received record, completing omitted metadata from the receiver&#39;s last accepted publication.</p>
+</section>
+<section class="symbol-entry" id="s-deviceoptionsforadapter">
+<div class="symbol-head"><span class="symbol-name">deviceOptionsForAdapter</span><span class="badge">function</span></div>
+<div class="symbol-sig">(adapter: AdapterFeatureProbe) =&gt; DeviceFeatureAdmission | undefined</div>
+</section>
+<section class="symbol-entry" id="s-directionalshadowinspectionsource">
+<div class="symbol-head"><span class="symbol-name">DirectionalShadowInspectionSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectionalShadowInspectionSource { requested; candidate; lastKnownGood?; shadowReady }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requested</code></td><td>是</td><td><code>DirectionalShadowProfile</code></td></tr>
+<tr><td><code>candidate</code></td><td>是</td><td><code>&#39;accepted&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>lastKnownGood</code></td><td>否</td><td><code>DirectionalShadowProfile | undefined</code></td></tr>
+<tr><td><code>shadowReady</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-dynamicgeometryresidencyport">
+<div class="symbol-head"><span class="symbol-name">DynamicGeometryResidencyPort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DynamicGeometryResidencyPort { maxConcurrentPreparations; currentnessToken?; prepare }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxConcurrentPreparations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>currentnessToken</code></td><td>否</td><td><code>() =&gt; object | undefined</code></td></tr>
+<tr><td><code>prepare</code></td><td>是</td><td><code>(input: { readonly world: World; readonly entity?: number; readonly meshHandle: …) =&gt; Promise&lt;Result&lt;DynamicGeometryResidency &amp; { isCurrent(): bo…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">encodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Pick&lt;PreparedMeshSource, &quot;renderables&quot; | &quot;dispatch&quot; | &quot;isCurrent&quot;&gt;, rowsPerChunk: number) =&gt; Generator&lt;{ upserts: Uint32Array&lt;ArrayBuffer&gt;; transformEntities: Uint32Array&lt;ArrayBuffer&gt;; transf…</div>
+<p>Pack the inactive extraction in bounded row batches.</p>
+</section>
+<section class="symbol-entry" id="s-encoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">encodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packet: RenderPublication, accepted?: RenderPublicationMetadata) =&gt; RenderPublicationMessage</div>
+<p>The single encoder.</p>
+</section>
+<section class="symbol-entry" id="s-fullscreenrenderfeaturedeclaration">
+<div class="symbol-head"><span class="symbol-name">fullscreenRenderFeatureDeclaration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(feature: RenderFeature&lt;unknown&gt;) =&gt; FullscreenRenderFeatureDeclaration | undefined</div>
+<p>Engine-owned projection; producer callbacks never cross the Worker boundary.</p>
+</section>
+<section class="symbol-entry" id="s-fullscreenrenderfeaturedeclaration">
+<div class="symbol-head"><span class="symbol-name">FullscreenRenderFeatureDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FullscreenRenderFeatureDeclaration { identity; source; stage?; reads?; params? }</div>
+<p>Host-owned fullscreen effect declaration carried by one RenderFeature.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>stage</code></td><td>否</td><td><code>FullscreenRenderFeatureStage</code></td></tr>
+<tr><td><code>reads</code></td><td>否</td><td><code>readonly RenderFeatureFullscreenRead[]</code></td></tr>
+<tr><td><code>params</code></td><td>否</td><td><code>{ readonly byteSize: number; readonly defaultValue: Uint8Array; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gettransparentsortconfig">
+<div class="symbol-head"><span class="symbol-name">getTransparentSortConfig</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; TransparentSortConfig</div>
+<p>Read the world&#39;s `TransparentSortConfig` resource.</p>
+</section>
+<section class="symbol-entry" id="s-gpu-texture-usage-copy-src">
+<div class="symbol-head"><span class="symbol-name">GPU_TEXTURE_USAGE_COPY_SRC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-gpu-texture-usage-storage-binding">
+<div class="symbol-head"><span class="symbol-name">GPU_TEXTURE_USAGE_STORAGE_BINDING</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+</section>
+<section class="symbol-entry" id="s-gpu-texture-usage-texture-binding">
+<div class="symbol-head"><span class="symbol-name">GPU_TEXTURE_USAGE_TEXTURE_BINDING</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+</section>
+<section class="symbol-entry" id="s-gpupasstimingintervalsummary">
+<div class="symbol-head"><span class="symbol-name">GpuPassTimingIntervalSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GpuPassTimingIntervalSummary { measuredPassCount; unmeasuredPassCount; sumNanoseconds; unionNanoseconds; envelopeNanoseconds; overlapNanoseconds }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>measuredPassCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unmeasuredPassCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sumNanoseconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unionNanoseconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>envelopeNanoseconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>overlapNanoseconds</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-graphtargetcapturereadbackvalidation">
+<div class="symbol-head"><span class="symbol-name">GraphTargetCaptureReadbackValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GraphTargetCaptureReadbackValidation = | { readonly ok: true } | { readonly ok: false; readonly code: | &#39;capture-readback-length&#39; | &#39;capture-readback-untouched-sentinel&#39; | &#39;capture-readback-empt…</div>
+</section>
+<section class="symbol-entry" id="s-installpublicationprograms">
+<div class="symbol-head"><span class="symbol-name">installPublicationPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, programs: RenderPublication[&quot;programs&quot;]) =&gt; void</div>
+<p>Admit immutable producer artifacts before the full Renderer prepares their pipelines.</p>
+</section>
+<section class="symbol-entry" id="s-isobsoletesourceviewfailure">
+<div class="symbol-head"><span class="symbol-name">isObsoleteSourceViewFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: SourceViewPreparation, cause: unknown) =&gt; boolean</div>
+<p>Only an obsolete View can retry its native admission after an ordinary frame changes demand.</p>
+</section>
+<section class="symbol-entry" id="s-isownedrenderfeatureprogramdata">
+<div class="symbol-head"><span class="symbol-name">isOwnedRenderFeatureProgramData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-ispackedrowsmesh">
+<div class="symbol-head"><span class="symbol-name">isPackedRowsMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; mesh is PackedRowsMesh</div>
+</section>
+<section class="symbol-entry" id="s-localmeshsource">
+<div class="symbol-head"><span class="symbol-name">LocalMeshSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class LocalMeshSource { assertCurrent(), isCurrent(), extract(), advance(), stopped(), dispose() }</div>
+<p>Source-realm ECS capture.</p>
+</section>
+<section class="symbol-entry" id="s-materialprograminputs">
+<div class="symbol-head"><span class="symbol-name">materialProgramInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(artifact: { readonly program: { readonly entryPoints?: readonly ShaderEntryPointReads[] | undefined; readonly forwardFog?: &quot;height-vertex/1&quot; | undefined; }; readonly receipt?: MaterialProgramAbi | u…</div>
+<p>Keep actual compiled reads paired with certification from that same artifact.</p>
+</section>
+<section class="symbol-entry" id="s-materialprogramselectionsformaterial">
+<div class="symbol-head"><span class="symbol-name">materialProgramSelectionsForMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: MaterialAsset, assets: AssetRegistry, context: MaterialCookRasterContext | undefined, address?: &quot;direct&quot; | &quot;scene-index&quot;, vertexColorAvailable?: boolean) =&gt; readonly MaterialProgramSelecti…</div>
+</section>
+<section class="symbol-entry" id="s-materialsourcematchescurrent">
+<div class="symbol-head"><span class="symbol-name">materialSourceMatchesCurrent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(scope: RenderResourceScope, source: MaterialSourceSnapshot) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-materialsourcereferences">
+<div class="symbol-head"><span class="symbol-name">materialSourceReferences</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: MaterialSourceSnapshot) =&gt; MaterialSourceReferences</div>
+</section>
+<section class="symbol-entry" id="s-materialsourcereferences">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceReferences</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialSourceReferences = Readonly&lt;{ root: number; revision: number; assets: readonly Readonly&lt;{ handle: number; revision: number; source?: Readonly&lt;{ guid: string; sourceKey?: string }&gt;; }&gt;[];…</div>
+<p>Clone-safe version references; CPU payloads travel through the exact-version owner.</p>
+</section>
+<section class="symbol-entry" id="s-materialsourcesnapshot">
+<div class="symbol-head"><span class="symbol-name">MaterialSourceSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialSourceSnapshot { root; revision; assets }</div>
+<p>Exact CPU source closure of an accepted material, shared by all of its consumers.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>readonly Readonly&lt;{ handle: number; revision: number; value?: Asset; source?: Readonly&lt;{ guid: stri…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshattributechannels">
+<div class="symbol-head"><span class="symbol-name">meshAttributeChannels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; VertexAttributeMap</div>
+<p>Authoring/cold conversion only; raster uploads and runtime edits use rows.</p>
+</section>
+<section class="symbol-entry" id="s-meshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">MeshPipelinePreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPipelinePreparation { materials; entity; transform; template; programs }</div>
+<p>Same producer snapshot/program vocabulary as a scene publication, without scene admission.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materials</code></td><td>是</td><td><code>RenderPublication[&#39;materials&#39;]</code></td></tr>
+<tr><td><code>entity</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>transform</code></td><td>是</td><td><code>RenderableSnapshot[&#39;transform&#39;]</code></td></tr>
+<tr><td><code>template</code></td><td>是</td><td><code>RenderPublicationTemplate</code></td></tr>
+<tr><td><code>programs</code></td><td>是</td><td><code>RenderPublication[&#39;programs&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsourcecomponents">
+<div class="symbol-head"><span class="symbol-name">meshSourceComponents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; (Component&lt;&quot;Transform&quot;, { readonly pos: &quot;array&lt;f32, 3&gt;&quot;; readonly quat: &quot;array&lt;f32, 4&gt;&quot;; readonly scale: &quot;array&lt;f32, 3&gt;&quot;; }&gt; | Component&lt;&quot;MeshFilter&quot;, { readonly assetHandle: &quot;asset…</div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparation">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshSourcePreparation { members; authorDisabled; isCurrent; roster? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>是</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>authorDisabled</code></td><td>是</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>roster</code></td><td>否</td><td><code>SceneRosterObservation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparationerror">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparationError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MeshSourcePreparationError</div>
+</section>
+<section class="symbol-entry" id="s-meshsourcepreparationreason">
+<div class="symbol-head"><span class="symbol-name">MeshSourcePreparationReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshSourcePreparationReason = | &#39;stale-input&#39; | &#39;duplicate-member&#39; | &#39;missing-member&#39; | &#39;enabled-member&#39; | &#39;missing-transform&#39; | &#39;source-rejected&#39; | &#39;roster-mismatch&#39; | &#39;unsupported-component&#39; |…</div>
+</section>
+<section class="symbol-entry" id="s-meshtransfers">
+<div class="symbol-head"><span class="symbol-name">meshTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; ArrayBuffer[]</div>
+<p>Only detached snapshot storage is transferred; retained version data stays with assets.</p>
+</section>
+<section class="symbol-entry" id="s-ownreceivedpublicationmaterials">
+<div class="symbol-head"><span class="symbol-name">ownReceivedPublicationMaterials</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; RenderPublicationMessage</div>
+<p>Detach admitted material values and program facts at native receive; templates carry IDs.</p>
+</section>
+<section class="symbol-entry" id="s-ownrenderfeatureprogramdata">
+<div class="symbol-head"><span class="symbol-name">ownRenderFeatureProgramData</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; T</div>
+<p>Detach cooked program data once; mutable declarations still use exact checks.</p>
+</section>
+<section class="symbol-entry" id="s-packedrowseligible">
+<div class="symbol-head"><span class="symbol-name">packedRowsEligible</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; boolean</div>
+<p>Pure mesh-derived eligibility: a static raster-only triangle mesh whose Render consumers need only its packed rows, indices, bounds and key set.</p>
+</section>
+<section class="symbol-entry" id="s-packedrowsmesh">
+<div class="symbol-head"><span class="symbol-name">PackedRowsMesh</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackedRowsMesh = MeshAsset &amp; { readonly attributeStorage: &#39;interleaved&#39; }</div>
+<p>The renderer consumes the same single-row representation as managed assets.</p>
+</section>
+<section class="symbol-entry" id="s-prepareassetpatch">
+<div class="symbol-head"><span class="symbol-name">prepareAssetPatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(current: Asset, patch: PublishedAssetPatch, retained: boolean) =&gt; PreparedAssetPatch</div>
+<p>Validate and capture every operation before the receiver commits any bytes.</p>
+</section>
+<section class="symbol-entry" id="s-preparedmeshsource">
+<div class="symbol-head"><span class="symbol-name">PreparedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedMeshSource { world; renderables; dispatch; hiddenEntities; materialSnapshots; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>world</code></td><td>是</td><td><code>World</code></td></tr>
+<tr><td><code>renderables</code></td><td>是</td><td><code>readonly RenderableSnapshot[]</code></td></tr>
+<tr><td><code>dispatch</code></td><td>是</td><td><code>readonly DispatchEntry[]</code></td></tr>
+<tr><td><code>hiddenEntities</code></td><td>是</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>materialSnapshots</code></td><td>是</td><td><code>MaterialSnapshotContexts</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareextractcontext">
+<div class="symbol-head"><span class="symbol-name">prepareExtractContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: ExtractContextOptions) =&gt; PreparedExtractContext</div>
+</section>
+<section class="symbol-entry" id="s-preparemeshsourcesteps">
+<div class="symbol-head"><span class="symbol-name">prepareMeshSourceSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, context: PreparedExtractContext, input: MeshSourcePreparation) =&gt; Generator&lt;void, Result&lt;PreparedMeshSource, Error&gt;&gt;</div>
+<p>Read the eligible Scene roster without making it query-visible.</p>
+</section>
+<section class="symbol-entry" id="s-preparerenderpublicationtransfer">
+<div class="symbol-head"><span class="symbol-name">prepareRenderPublicationTransfer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, budget: number) =&gt; { message: RenderPublicationMessage; transfers: ArrayBuffer[]; bytes: number; }</div>
+<p>A registry artifact may be one view into a whole shader library.</p>
+</section>
+<section class="symbol-entry" id="s-preparesourcemeshprograms">
+<div class="symbol-head"><span class="symbol-name">prepareSourceMeshPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: Pick&lt;NonNullable&lt;Parameters&lt;typeof prepareExtractContext&gt;[1]&gt;, &quot;assets&quot; | &quot;materialContext&quot; | &quot;materialProgramDemand&quot;&gt;) =&gt; void</div>
+<p>Select initial mesh programs without publishing a frame or routing scene errors.</p>
+</section>
+<section class="symbol-entry" id="s-projectdirectionalshadowinspectionsource">
+<div class="symbol-head"><span class="symbol-name">projectDirectionalShadowInspectionSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: DirectionalShadowInspectionSource) =&gt; DirectionalShadowInspection</div>
+</section>
+<section class="symbol-entry" id="s-publicationassetpayloadtransfers">
+<div class="symbol-head"><span class="symbol-name">publicationAssetPayloadTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: Asset) =&gt; ArrayBuffer[]</div>
+<p>Caller owns the copied payload.</p>
+</section>
+<section class="symbol-entry" id="s-publicationdependencies">
+<div class="symbol-head"><span class="symbol-name">publicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: DependencyRow, exactVersionAvailable?: (handle: number, revision: number) =&gt; boolean) =&gt; number[]</div>
+<p>Detached roots for one row at the admission boundary.</p>
+</section>
+<section class="symbol-entry" id="s-publishedassetversion">
+<div class="symbol-head"><span class="symbol-name">PublishedAssetVersion</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PublishedAssetVersion = Extract&lt; NonNullable&lt;RenderPublication[&#39;assetVersions&#39;]&gt;[number], { readonly value: Asset } &gt;</div>
+<p>Exact CPU content in a publication namespace, independent of participation.</p>
+</section>
+<section class="symbol-entry" id="s-publishedlevelmeshinput">
+<div class="symbol-head"><span class="symbol-name">PublishedLevelMeshInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishedLevelMeshInput { members; chunks; content; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>chunks</code></td><td>是</td><td><code>readonly (readonly RenderableSnapshot[])[]</code></td></tr>
+<tr><td><code>content</code></td><td>是</td><td><code>MeshSourceContent</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-publishedlevelpreparation">
+<div class="symbol-head"><span class="symbol-name">PublishedLevelPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishedLevelPreparation { step; isCurrent; select; retireStep }</div>
+<p>Device work owned by a published Level until its rows retire.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>step</code></td><td>是</td><td><code>() =&gt; boolean | Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>select</code></td><td>是</td><td><code>(active: boolean) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>retireStep</code></td><td>是</td><td><code>() =&gt; boolean | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-receivedassetrank">
+<div class="symbol-head"><span class="symbol-name">receivedAssetRank</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: Asset) =&gt; number</div>
+<p>Registration order of received rows, dependencies first: textures and texture generators, then other leaves (samplers; a generated texture names its generator), then materials, tilesets, and fonts (th</p>
+</section>
+<section class="symbol-entry" id="s-receivedassettable">
+<div class="symbol-head"><span class="symbol-name">ReceivedAssetTable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReceivedAssetTable { handles; sourceOf; sourceRevisionOf; value; version; mesh; refused; awaited, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>handles</code></td><td>是</td><td><code>ReadonlyMap&lt;number, AssetHandle&gt;</code></td></tr>
+<tr><td><code>sourceOf</code></td><td>是</td><td><code>(local: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>sourceRevisionOf</code></td><td>是</td><td><code>(local: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>(sourceHandle: number) =&gt; Asset | undefined</code></td></tr>
+<tr><td><code>version</code></td><td>是</td><td><code>(handle: number, revision: number) =&gt; Asset | undefined</code></td></tr>
+<tr><td><code>mesh</code></td><td>是</td><td><code>(handle: number, revision?: number) =&gt; MeshAsset | undefined</code></td></tr>
+<tr><td><code>refused</code></td><td>是</td><td><code>() =&gt; readonly ReceivedAssetRefusal[]</code></td></tr>
+<tr><td><code>awaited</code></td><td>是</td><td><code>(sourceHandle: number) =&gt; boolean</code></td></tr>
+<tr><td><code>upsert</code></td><td>是</td><td><code>(sourceHandle: number, value: Asset, guid?: string) =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>是</td><td><code>(sourceHandle: number) =&gt; void</code></td></tr>
+<tr><td><code>accept</code></td><td>是</td><td><code>(packet: RenderPublication, patchHandles?: { get(sourceHandle: number): AssetHan…) =&gt; Result&lt;void, RenderPublicationError&gt;</code></td></tr>
+<tr><td><code>rebindTargetMaterials</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>takeMappingChange</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rectareafacespoint">
+<div class="symbol-head"><span class="symbol-name">rectAreaFacesPoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(frame: RectAreaWorldFrame, point: ArrayLike&lt;number&gt;) =&gt; boolean</div>
+<p>Return true only on the authored front side of a one-sided Rect.</p>
+</section>
+<section class="symbol-entry" id="s-render-world-components">
+<div class="symbol-head"><span class="symbol-name">RENDER_WORLD_COMPONENTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly Component&lt;string, ComponentSchema&gt;[]</div>
+<p>Order is part of the replica contract: both sides declare this exact list.</p>
+</section>
+<section class="symbol-entry" id="s-renderfeaturecapabilitymissingerror">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureCapabilityMissingError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderFeatureCapabilityMissingError</div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturedrawdeclaration">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureDrawDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureDrawDeclaration { enabled?; program; bindings; vertexData; vertexLayout?; indexData?; draw }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>否</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>program</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bindings</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>vertexData</code></td><td>是</td><td><code>readonly { readonly slot: number; readonly resource: string }[]</code></td></tr>
+<tr><td><code>vertexLayout</code></td><td>否</td><td><code>&#39;none&#39;</code></td></tr>
+<tr><td><code>indexData</code></td><td>否</td><td><code>{ readonly resource: string; readonly format: &#39;uint16&#39; | &#39;uint32&#39;; }</code></td></tr>
+<tr><td><code>draw</code></td><td>是</td><td><code>RenderFeatureDraw</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturenativeplanbuilder">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureNativePlanBuilder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureNativePlanBuilder { scope; resourceAdmission?; finish }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>scope</code></td><td>是</td><td><code>(scope: RenderFeatureWorkScope) =&gt; RenderFeatureNativeScopeWork</code></td></tr>
+<tr><td><code>resourceAdmission</code></td><td>否</td><td><code>RenderFeatureNativeResourceAdmission | undefined</code></td></tr>
+<tr><td><code>finish</code></td><td>是</td><td><code>(finalWork: readonly RenderFeatureWork[], sourceFeedback?: unknown, options?: { …) =&gt; RenderFeaturePlan</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturenativeplantoken">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureNativePlanToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureNativePlanToken { [RenderFeatureNativePlanBrand] }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RenderFeatureNativePlanBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturepreparationfailederror">
+<div class="symbol-head"><span class="symbol-name">RenderFeaturePreparationFailedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderFeaturePreparationFailedError</div>
+</section>
+<section class="symbol-entry" id="s-renderfeatureregistrationconflicterror">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureRegistrationConflictError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderFeatureRegistrationConflictError</div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturestagefailederror">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureStageFailedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RenderFeatureStageFailedError</div>
+</section>
+<section class="symbol-entry" id="s-renderfeaturewatermaterialinput">
+<div class="symbol-head"><span class="symbol-name">RenderFeatureWaterMaterialInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderFeatureWaterMaterialInput { bodyKey; viewIdentity; bodyGeneration; zoneGeneration; programInputs; surfaceSource? }</div>
+<p>Declarative request for values bound through a prepared pipeline.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bodyKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>zoneGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>programInputs</code></td><td>是</td><td><code>MaterialProgramInputs</code></td></tr>
+<tr><td><code>surfaceSource</code></td><td>否</td><td><code>{ readonly model: &#39;gerstner-fixed/1&#39;; readonly waveSetDigest: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rendergraphcompilecount">
+<div class="symbol-head"><span class="symbol-name">renderGraphCompileCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-rendermaterialcontext">
+<div class="symbol-head"><span class="symbol-name">renderMaterialContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: Pick&lt;RhiCaps, &quot;backendKind&quot; | &quot;storageBuffer&quot;&gt;, limits?: Readonly&lt;{ maxSampledTexturesPerShaderStage?: number; }&gt;, visibleSurface?: boolean) =&gt; { readonly materialContext?: MaterialCookRasterC…</div>
+<p>The receiving device selects the immutable material program domain.</p>
+</section>
+<section class="symbol-entry" id="s-renderorderedviewbindcount">
+<div class="symbol-head"><span class="symbol-name">renderOrderedViewBindCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-renderpublication">
+<div class="symbol-head"><span class="symbol-name">RenderPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderPublication { materials; retiredMaterials; revision; base; baseline; time; sampleTimeSeconds; temporalReset, … (+23) }</div>
+<p>One publication as its source prepared it and its receiver decoded it.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materials</code></td><td>是</td><td><code>readonly { readonly id: number; readonly value: MaterialSnapshot; }[]</code></td></tr>
+<tr><td><code>retiredMaterials</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>revision</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>base</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>baseline</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>time</code></td><td>是</td><td><code>TimeResource</code></td></tr>
+<tr><td><code>sampleTimeSeconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>temporalReset</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>transparentSort</code></td><td>是</td><td><code>TransparentSortConfig</code></td></tr>
+<tr><td><code>metadata</code></td><td>是</td><td><code>RenderPublicationMetadata</code></td></tr>
+<tr><td><code>templates</code></td><td>是</td><td><code>readonly RenderPublicationTemplate[]</code></td></tr>
+<tr><td><code>canvasFrames</code></td><td>否</td><td><code>readonly PublishedCanvasFrame[]</code></td></tr>
+<tr><td><code>videoFrames</code></td><td>是</td><td><code>readonly { readonly entity: number; readonly clip: number; readonly frame: VideoFrame; }[]</code></td></tr>
+<tr><td><code>targets</code></td><td>是</td><td><code>readonly PublishedRenderTarget[]</code></td></tr>
+<tr><td><code>targetSources</code></td><td>是</td><td><code>readonly PublishedRenderTargetSource[]</code></td></tr>
+<tr><td><code>features</code></td><td>是</td><td><code>readonly { readonly identity: string; readonly data: unknown; readonly failure?: RenderFeatureSourc…</code></td></tr>
+<tr><td><code>surfaceDynamicInputs</code></td><td>否</td><td><code>readonly PublishedSurfaceDynamicInput[]</code></td></tr>
+<tr><td><code>drawParameters</code></td><td>否</td><td><code>PublishedDrawParameters | undefined</code></td></tr>
+<tr><td><code>replica</code></td><td>否</td><td><code>WorldReplicaDelta | undefined</code></td></tr>
+<tr><td><code>programs</code></td><td>是</td><td><code>readonly ( | { readonly key: string; readonly shader: MaterialShaderEntry; readonly artifact?: Mate…</code></td></tr>
+<tr><td><code>upserts</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>removed</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>retiredJoints</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>transformEntities</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>transforms</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>readonly { readonly handle: number; readonly revision: number; readonly guid?: string; readonly sou…</code></td></tr>
+<tr><td><code>preparedAssets</code></td><td>否</td><td><code>readonly { readonly handle: number; readonly revision: number; readonly guid?: string; readonly sou…</code></td></tr>
+<tr><td><code>assetVersions</code></td><td>否</td><td><code>readonly ({ readonly handle: number; readonly revision: number; } &amp; ( | { readonly value: Asset; re…</code></td></tr>
+<tr><td><code>retiredAssetVersions</code></td><td>否</td><td><code>readonly { readonly handle: number; readonly revision: number }[]</code></td></tr>
+<tr><td><code>assetPatches</code></td><td>是</td><td><code>readonly PublishedAssetPatch[]</code></td></tr>
+<tr><td><code>retiredAssets</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderpublicationrows">
+<div class="symbol-head"><span class="symbol-name">RenderPublicationRows</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPublicationRows = Pick&lt; RenderPublication, &#39;materials&#39; | &#39;templates&#39; | &#39;upserts&#39; | &#39;transformEntities&#39; | &#39;transforms&#39; &gt;</div>
+<p>One owned static row chunk.</p>
+</section>
+<section class="symbol-entry" id="s-renderpublicationtiming">
+<div class="symbol-head"><span class="symbol-name">renderPublicationTiming</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; { readonly sampleTimeSeconds: number; readonly temporalReset: boolean; }</div>
+<p>Transported sample time and temporal reset, read before the publication is adopted.</p>
+</section>
+<section class="symbol-entry" id="s-requirewaterbodybakedsources">
+<div class="symbol-head"><span class="symbol-name">requireWaterBodyBakedSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(water: Pick&lt;WaterRenderSource, &quot;hasBakedQueryGrid&quot;&gt;, sources: readonly Readonly&lt;{ guid: string; generation: number; }&gt;[], inputs: readonly MaterialProgramInputs[]) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-resolvemeshmaterialbindings">
+<div class="symbol-head"><span class="symbol-name">resolveMeshMaterialBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: Pick&lt;MeshAsset, &quot;materialSlots&quot;&gt;, rendererOverrides: ArrayLike&lt;number&gt;, deps: { readonly isValidOverride: (handle: number) =&gt; boolean; readonly resolveMeshDefault: (reference: AssetGuid | Asse…</div>
+<p>Single owner of the instance override -&gt; mesh default -&gt; engine default inheritance rule.</p>
+</section>
+<section class="symbol-entry" id="s-sameclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">sameClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: RenderPublicationRows, right: RenderPublicationRows) =&gt; boolean</div>
+<p>A repeated receipt still represents the exact immutable received chunk.</p>
+</section>
+<section class="symbol-entry" id="s-sourcematerialprogramdemand">
+<div class="symbol-head"><span class="symbol-name">sourceMaterialProgramDemand</span><span class="badge">function</span></div>
+<div class="symbol-sig">(profile: RenderProfile | undefined) =&gt; SourceMaterialProgramDemand | undefined</div>
+<p>Unmanaged sources have no profile and retain the available program closure.</p>
+</section>
+<section class="symbol-entry" id="s-sourceviewpreparation">
+<div class="symbol-head"><span class="symbol-name">SourceViewPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SourceViewPreparation { isCurrent; isObsolete; retire }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>isObsolete</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retire</code></td><td>是</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsource">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedMeshSource { group; hasRasterRows; step; acceptSource; setActive; isCurrent; retireStep; inspect }</div>
+<p>Internal CPU source admission only.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>是</td><td><code>unknown</code></td></tr>
+<tr><td><code>hasRasterRows</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>step</code></td><td>是</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>acceptSource</code></td><td>是</td><td><code>(next: SceneRosterObservation) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>setActive</code></td><td>是</td><td><code>(active: boolean) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retireStep</code></td><td>是</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; StagedMeshSourceStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourceerror">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StagedMeshSourceError</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourcefailure">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StagedMeshSourceFailure = | &#39;source&#39; | &#39;session&#39; | &#39;collision&#39; | &#39;material&#39; | &#39;instances&#39; | &#39;successor&#39; | &#39;busy&#39; | &#39;closed&#39; | &#39;native-bridge-unavailable&#39; | &#39;view-obsolete&#39;</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourcestatus">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedMeshSourceStatus { phase; resources?; pending?; members; admitted; reserved }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>是</td><td><code>| &#39;extracting&#39; | &#39;reserving-rows&#39; | &#39;preparing-resources&#39; | &#39;admitting&#39; | &#39;resident-input&#39; | &#39;faile…</code></td></tr>
+<tr><td><code>resources</code></td><td>否</td><td><code>Readonly&lt;{ readonly phase?: string | undefined; readonly [key: string]: unknown; }&gt;</code></td></tr>
+<tr><td><code>pending</code></td><td>否</td><td><code>Promise&lt;void&gt; | undefined</code></td></tr>
+<tr><td><code>members</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>admitted</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reserved</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-streamingmaterialrejection">
+<div class="symbol-head"><span class="symbol-name">streamingMaterialRejection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: MaterialAsset) =&gt; StreamingMaterialRejection | undefined</div>
+<p>Content eligibility only; actual device, graph, bindings and pipelines still need staging.</p>
+</section>
+<section class="symbol-entry" id="s-streamingmaterialrejection">
+<div class="symbol-head"><span class="symbol-name">StreamingMaterialRejection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StreamingMaterialRejection = | &#39;blended-material&#39; | &#39;transmission-material&#39; | &#39;medium-material&#39; | &#39;sprite-material&#39;</div>
+</section>
+<section class="symbol-entry" id="s-summarizegpupasstimingintervals">
+<div class="symbol-head"><span class="symbol-name">summarizeGpuPassTimingIntervals</span><span class="badge">function</span></div>
+<div class="symbol-sig">(passes: readonly GpuPassTimingEntry[], timestampPeriodNanoseconds: number) =&gt; Result&lt;GpuPassTimingIntervalSummary, GpuPassTimingError&gt;</div>
+<p>Derive coverage from raw ticks; neither coverage nor a pass is exclusive cost.</p>
+</section>
+<section class="symbol-entry" id="s-validatecameraperspectivefov">
+<div class="symbol-head"><span class="symbol-name">validateCameraPerspectiveFov</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; number</div>
+<p>Reject invalid Float32 lens angles before they invert or degenerate projection.</p>
+</section>
+<section class="symbol-entry" id="s-validategraphtargetcapturereadback">
+<div class="symbol-head"><span class="symbol-name">validateGraphTargetCaptureReadback</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly format: &quot;rgba8unorm&quot; | &quot;rgba16float&quot;; readonly bytes: Uint8Array; readonly expectedByteLength: number; readonly sentinel?: Uint8Array; readonly allowZero?: boolean; }) =&gt; GraphTarg…</div>
+<p>Validate a mapped color capture in its storage format before decoding.</p>
+</section>
+<section class="symbol-entry" id="s-viewporthitcapture">
+<div class="symbol-head"><span class="symbol-name">ViewportHitCapture</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ViewportHitCapture = ReturnType&lt;typeof createViewportHitCapture&gt;</div>
+</section>
+<section class="symbol-entry" id="s-viewporthitframestate">
+<div class="symbol-head"><span class="symbol-name">ViewportHitFrameState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ViewportHitFrameState = object</div>
+<p>Opaque frame-state identity token matching the primary submitted display view.</p>
+</section>
+<section class="symbol-entry" id="s-watermaterialentrypointreferences">
+<div class="symbol-head"><span class="symbol-name">waterMaterialEntryPointReferences</span><span class="badge">function</span></div>
+<div class="symbol-sig">(points: readonly ShaderEntryPointReads[]) =&gt; readonly Readonly&lt;{ name: string; stage: &quot;compute&quot; | &quot;vertex&quot; | &quot;fragment&quot;; bindings: readonly Readonly&lt;{ fields?: readonly string[] | undefined; group: …</div>
+<p>Project admitted reflection once into the closed feature binding value domain.</p>
+</section>
+<section class="symbol-entry" id="s-waterprogramentrypoints">
+<div class="symbol-head"><span class="symbol-name">waterProgramEntryPoints</span><span class="badge">function</span></div>
+<div class="symbol-sig">(inputs: MaterialProgramInputs | undefined) =&gt; readonly ShaderEntryPointReads[] | undefined</div>
+</section>
+<section class="symbol-entry" id="s-worldrenderresources">
+<div class="symbol-head"><span class="symbol-name">worldRenderResources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; RenderResourceScope</div>
+<p>Compose once per World; this view owns no assets, payload cache, subscriptions or resources.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · 提交 <code>1f699500a8e1</code> · 由源码直接生成于 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/render--internal.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

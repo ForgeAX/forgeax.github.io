@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/vfx-compiler — ForgeAX Engine 0.7.1</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.1" data-version="0.7.1" data-channel="stable" data-area="facades" data-path="api/facades/vfx-compiler.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.1</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.1" selected>0.7.1</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/vfx-compiler.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.1</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>vfx-compiler</span></nav>
+      <h1>@forgeax/engine/vfx-compiler</h1>
+      <p class="summary">35 public exports (game tier) — Build-time composition, validation, reflection, and deterministic cooking for authored VFX WGSL hooks.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.1 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="vfx-compiler.md">Copy Markdown</button>
+  <a class="pill-btn" href="vfx-compiler.md">View .md</a>
+</div>
+      <div class="body">
+<p>Build-time composition, validation, reflection, and deterministic cooking for authored VFX WGSL hooks.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/vfx-compiler';</code></pre>
+<h2 id="exports">Exports (35)</h2>
+<section class="symbol-entry" id="s-buildparticlestageplan">
+<div class="symbol-head"><span class="symbol-name">buildParticleStagePlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Result&lt;ParticleManagedStagePlan, ParticleStagePlanError | ParticleCodeSourceError&gt;</div>
+<p>Validate and normalize compiler-owned particle stage declarations.</p>
+</section>
+<section class="symbol-entry" id="s-cookparticlecodeeffect">
+<div class="symbol-head"><span class="symbol-name">cookParticleCodeEffect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceValue: unknown, modules: Readonly&lt;Record&lt;string, ParticleCodeModuleSet&gt;&gt;, materials?: ParticleMaterialInputCatalog) =&gt; Promise&lt;Result&lt;ParticleCodeCookProduct, ParticleCodeCookError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cookparticlecodeprogram">
+<div class="symbol-head"><span class="symbol-name">cookParticleCodeProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceValue: unknown, modules: Readonly&lt;Record&lt;string, ParticleCodeModuleSet&gt;&gt;, materials?: ParticleMaterialInputCatalog) =&gt; Promise&lt;Result&lt;ParticleCodeProgramArtifact, ParticleCodeCookError&gt;&gt;</div>
+<p>Deterministic Program v3 cook path.</p>
+</section>
+<section class="symbol-entry" id="s-createparticlecodenativecooker">
+<div class="symbol-head"><span class="symbol-name">createParticleCodeNativeCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(modules: Readonly&lt;Record&lt;string, ParticleCodeModuleSet&gt;&gt;, materials?: ParticleMaterialInputCatalog) =&gt; NativeCooker&lt;ParticleCodeEffectPayload, ParticleCodeNativeCookInput&gt;</div>
+<p>Native cooker adapter for the executable Program v3 payload.</p>
+</section>
+<section class="symbol-entry" id="s-createparticlecodenativecookerfromroots">
+<div class="symbol-head"><span class="symbol-name">createParticleCodeNativeCookerFromRoots</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], materials?: ParticleMaterialInputCatalog) =&gt; NativeCooker&lt;ParticleCodeEffectPayload, ParticleCodeNativeCookInput&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createparticlestagemanagedruntime">
+<div class="symbol-head"><span class="symbol-name">createParticleStageManagedRuntime</span><span class="badge">function</span></div>
+<div class="symbol-sig">(plan: ParticleManagedStagePlan) =&gt; string</div>
+<p>Generate a managed compute wrapper for every validated author stage.</p>
+</section>
+<section class="symbol-entry" id="s-createvfxvectorfieldtexture">
+<div class="symbol-head"><span class="symbol-name">createVfxVectorFieldTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly resolution: readonly [number, number, number]; readonly field: { readonly kind: &quot;constant&quot;; readonly value: readonly [number, number, number]; } | { readonly kind: &quot;radial&quot; | &quot;vort…</div>
+<p>Build-time ordinary texture producer.</p>
+</section>
+<section class="symbol-entry" id="s-particle-event-managed-runtime">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_EVENT_MANAGED_RUNTIME</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;\nstruct ForgeaxVfxEvent {\n position: vec4&lt;f32&gt;,\n strength: f32,\n sequence: u32,\n channel: u32,\n reserved: u32,\n}\n\n@group(0) @binding(8) var&lt;storage, read_write&gt; forgeax_vfx_event_buffer: ar…</div>
+</section>
+<section class="symbol-entry" id="s-particle-managed-runtime-v3">
+<div class="symbol-head"><span class="symbol-name">PARTICLE_MANAGED_RUNTIME_V3</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Single executable Program v3 GPU shell; no legacy-ABI rewrite step.</p>
+</section>
+<section class="symbol-entry" id="s-particleattributeref">
+<div class="symbol-head"><span class="symbol-name">ParticleAttributeRef</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleAttributeRef = | { readonly source: &#39;core&#39;; readonly name: VfxParticleCoreAttribute } | { readonly source: &#39;custom&#39;; readonly name: string }</div>
+</section>
+<section class="symbol-entry" id="s-particlecodecompileerror">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeCompileError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeCompileError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-hook-missing&#39; | &#39;vfx-hook-invalid&#39; | &#39;vfx-reserved-surface-conflict&#39; | &#39;vfx-module-missing&#39; …</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly emitterId: string; readonly module?: string; readonly hook?: &#39;vfx_spawn&#39; | &#39;vfx_update&#39;;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodecookerror">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeCookError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleCodeCookError = | ParticleCodeSourceError | ParticleCodeCompileError | VfxReflectionError | ParticleStagePlanError</div>
+</section>
+<section class="symbol-entry" id="s-particlecodecookproduct">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeCookProduct</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeCookProduct { asset; artifact; refs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>yes</td><td><code>ParticleCodeEffectPayload</code></td></tr>
+<tr><td><code>artifact</code></td><td>yes</td><td><code>ParticleCodeProgramArtifact</code></td></tr>
+<tr><td><code>refs</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodecooksource">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeCookSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeCookSource { effect; modules; materials? }</div>
+<p>Serializable Pack Cook source; shader compilation belongs to Native Cook.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>effect</code></td><td>yes</td><td><code>ParticleEffectSourceV3</code></td></tr>
+<tr><td><code>modules</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, ParticleCodeModuleSet&gt;&gt;</code></td></tr>
+<tr><td><code>materials</code></td><td>no</td><td><code>ParticleMaterialInputCatalog</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodeeffectpayload">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeEffectPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeEffectPayload {  }</div>
+</section>
+<section class="symbol-entry" id="s-particlecodemoduleset">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeModuleSet</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeModuleSet { entry; imports? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entry</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodenativecookinput">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeNativeCookInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeNativeCookInput { guid; source }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlecodeprogram">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeProgram</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleCodeProgram = Omit&lt;VfxGpuProgram, &#39;fingerprint&#39;&gt;</div>
+<p>The runtime GPU program before its canonical bytes are fingerprinted.</p>
+</section>
+<section class="symbol-entry" id="s-particlecodeprogramartifact">
+<div class="symbol-head"><span class="symbol-name">ParticleCodeProgramArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleCodeProgramArtifact { artifactKey; mimeType; bytes; fingerprint; program }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>artifactKey</code></td><td>yes</td><td><code>typeof PARTICLE_CODE_PROGRAM_ARTIFACT_KEY</code></td></tr>
+<tr><td><code>mimeType</code></td><td>yes</td><td><code>&#39;application/vnd.forgeax.vfx-program+json&#39;</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>ParticleCodeProgram</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleeffectsourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectSourceV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectSourceV3 { schemaVersion; parameters?; emitters }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>parameters</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, ParticleEffectParameterSourceV3&gt;&gt;</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly ParticleEmitterSourceV3[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particleemittersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleEmitterSourceV3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEmitterSourceV3 { pool?; renderers; waterGridEmission?; forceFields? }</div>
+<p>The structural emitter with its renderers refined to the v3 renderer vocabulary.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pool</code></td><td>no</td><td><code>GpuSlotAllocatorSource</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>readonly ParticleRendererSourceV3[]</code></td></tr>
+<tr><td><code>waterGridEmission</code></td><td>no</td><td><code>ParticleWaterGridEmissionSource</code></td></tr>
+<tr><td><code>forceFields</code></td><td>no</td><td><code>readonly VfxForceField[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlemanagedstageplan">
+<div class="symbol-head"><span class="symbol-name">ParticleManagedStagePlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleManagedStagePlan { stages; fingerprint }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stages</code></td><td>yes</td><td><code>readonly VfxGpuStageReflection[]</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-particlematerialinputcatalog">
+<div class="symbol-head"><span class="symbol-name">ParticleMaterialInputCatalog</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleMaterialInputCatalog = Readonly&lt; Record&lt;string, readonly MaterialParticleInput[]&gt; &gt;</div>
+<p>Material artifact metadata supplied to the VFX cook boundary.</p>
+</section>
+<section class="symbol-entry" id="s-particlerendererreflection">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererReflection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererReflection = Omit&lt; VfxGpuRendererReflection, | &#39;attributes&#39; | &#39;materialInputs&#39; | &#39;materialInputDefinitions&#39; | &#39;lighting&#39; | &#39;castShadows&#39; | &#39;receiveShadows&#39; &gt;</div>
+<p>Kind-derived renderer facts, before material inputs, attributes and lighting are reflected.</p>
+</section>
+<section class="symbol-entry" id="s-particlerenderersemantic">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSemantic</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSemantic = | &#39;position&#39; | &#39;color&#39; | &#39;size&#39; | &#39;rotation&#39; | &#39;subImage&#39; | &#39;age&#39; | &#39;sort&#39; | &#39;orientation&#39; | &#39;scale&#39; | &#39;visibility&#39; | &#39;width&#39; | &#39;taper&#39; | &#39;endpoint&#39;</div>
+<p>Renderer fields with a concrete Program v3 projection.</p>
+</section>
+<section class="symbol-entry" id="s-particlerenderersemanticmap">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSemanticMap</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSemanticMap = Readonly&lt; Partial&lt;Record&lt;ParticleRendererSemantic, ParticleAttributeRef&gt;&gt; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-particlerenderersortingv3">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSortingV3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSortingV3 = (typeof PARTICLE_RENDERER_SORTING_MODES_V3)[number]</div>
+</section>
+<section class="symbol-entry" id="s-particlerenderersourcev3">
+<div class="symbol-head"><span class="symbol-name">ParticleRendererSourceV3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParticleRendererSourceV3 = | (ParticleRendererSourceV3Base &amp; { readonly kind: &#39;billboard&#39;; readonly blend?: &#39;additive&#39; | &#39;alpha&#39; | &#39;opaque-cutout&#39;; readonly textureSheet?: ParticleTextureSheetSo…</div>
+</section>
+<section class="symbol-entry" id="s-particlestageplanerror">
+<div class="symbol-head"><span class="symbol-name">ParticleStagePlanError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleStagePlanError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-stage-entry-missing&#39; | &#39;vfx-stage-entry-invalid&#39; | &#39;vfx-stage-resource-unknown&#39; | &#39;vfx-stage…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly stageId?: string; readonly dependency?: string; readonly resource?: string; readonly con…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-reflectvfxlayout">
+<div class="symbol-head"><span class="symbol-name">reflectVfxLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: VfxReflectionInput) =&gt; Result&lt;VfxEffectReflection, VfxReflectionError&gt;</div>
+<p>Reflect the canonical Program v3 scope.</p>
+</section>
+<section class="symbol-entry" id="s-reflectvfxrenderer">
+<div class="symbol-head"><span class="symbol-name">reflectVfxRenderer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderers: readonly unknown[]) =&gt; Result&lt;readonly ParticleRendererReflection[], VfxReflectionError&gt;</div>
+<p>Derive executable renderer resources and shader inputs from the authored renderer union.</p>
+</section>
+<section class="symbol-entry" id="s-reflectvfxrendererv3">
+<div class="symbol-head"><span class="symbol-name">reflectVfxRendererV3</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderers: readonly ParticleRendererSourceV3[], materials?: Readonly&lt;Record&lt;string, readonly MaterialParticleInput[]&gt;&gt;, layout?: VfxEffectReflection) =&gt; Result&lt;readonly VfxGpuRendererReflection[], V…</div>
+<p>Reflection projection for Program v3 renderer semantics and Standard Mesh flags.</p>
+</section>
+<section class="symbol-entry" id="s-vfxreflectionerror">
+<div class="symbol-head"><span class="symbol-name">VfxReflectionError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReflectionError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>| &#39;vfx-reflection-empty-struct&#39; | &#39;vfx-reflection-unknown-type&#39; | &#39;vfx-reflection-invalid-dimension…</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>VfxReflectionErrorDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxreflectionerrordetail">
+<div class="symbol-head"><span class="symbol-name">VfxReflectionErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReflectionErrorDetail { path; struct?; field?; module?; type? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>struct</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>field</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vfxreflectioninput">
+<div class="symbol-head"><span class="symbol-name">VfxReflectionInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VfxReflectionInput { root; imports? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.1 · commit <code>1f699500a8e1</code> · generated from source on 2026-12-17</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/vfx-compiler.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
