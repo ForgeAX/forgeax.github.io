@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-audio — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-audio.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-audio.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-audio</span></nav>
+      <h1>forgeax-engine-audio</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-audio.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-audio.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 跨 realm 的 ECS 音频，播放由 Host 所有。适用于 BGM/SFX、空间监听器与总线、Worker 音频传输，以及解码和清理诊断。</p>
+<blockquote><p><strong>玩法拥有 <code>AudioSource</code>；Host 拥有 <code>AudioContext</code>。</strong> <code>@forgeax/engine-audio</code> 在所有执行层级产生相同的封闭音频意图；<code>@forgeax/engine-audio-webaudio</code> 在 Host realm 消费它们。</p></blockquote>
+<h2 id="section">起步</h2>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine-app/browser&#39;;
+import { createHostAudioConsumer } from &#39;@forgeax/engine-audio-webaudio&#39;;
+import {
+  AUDIO_ENGINE_RESOURCE_KEY,
+  AudioListener,
+  AudioSource,
+  audioPlugin,
+  type AudioBackend,
+  type AudioClipAsset,
+} from &#39;@forgeax/engine-audio&#39;;
+
+const created = await createApp(canvas, { plugins: [audioPlugin()] }, {
+  createHostAudio: options =&gt; createHostAudioConsumer(undefined, options),
+});
+if (!created.ok) throw created.error;
+const app = created.value;
+
+const loaded = await app.renderer.assets.load(clipGuid, &#39;audio&#39;);
+if (!loaded.ok) throw loaded.error;
+const clip = loaded.value;
+
+app.world.spawn({
+  component: AudioSource,
+  data: {
+    clip,
+    playing: true,
+    loop: true,
+    volume: 0.8,
+    spatialBlend: 0,
+    bus: &#39;music&#39;,
+  },
+}).unwrap();
+
+const backend = app.world.getResource(AUDIO_ENGINE_RESOURCE_KEY);
+backend.setBusVolume(&#39;music&#39;, 0.3);
+app.start().unwrap();</code></pre>
+<p>为空间 <code>AudioSource</code> 实体附加 <code>Transform</code>，为相机实体附加 <code>AudioListener</code>。场景传播提供发声位置及归一化的本地 -Z 方向；姿态变化通过相同 POD 路径到达待解码任务和暂停的 panner。通过源上的 <code>coneInnerAngle</code>、<code>coneOuterAngle</code>、<code>coneOuterGain</code> 设置方向性增益。源无 Transform 时，空间播放使用原点和 -Z。插件在 Transform 传播后同步监听器，以九个数字标量发送位置、前方及上方。</p>
+<h2 id="realm">Realm 契约</h2>
+<div class="table-wrap"><table><thead><tr><th>所属方</th><th>数据</th><th>规则</th></tr></thead><tbody><tr><td>ECS World</td><td><code>AudioSource</code>、<code>AudioListener</code>、playing 边沿、源与监听器姿态</td><td>跨 realm 的玩法权威</td></tr><tr><td>Engine Worker</td><td><code>createAudioIntentBackend()</code> 和逐帧意图批次</td><td>不持有 Web Audio 对象；首次播放携带有界字节或流索引，后续播放复用 owner/handle/revision 发布</td></tr><tr><td>Host</td><td><code>createHostAudioConsumer()</code> 和 <code>WebAudioEngine</code></td><td>拥有解码缓存、<code>AudioBuffer</code>、节点、总线、手势恢复和 <code>AudioContext</code></td></tr><tr><td>Kernel Worker</td><td>无</td><td>音频不属于 Shared Kernel</td></tr></tbody></table></div>
+<p><code>main-serial</code>、<code>engine-worker</code> 和 <code>shared</code> 使用同一 <code>audioPlugin()</code> 及意图词汇。App 报告在 <code>app.execution.report().audio</code> 投影 Host 状态。Worker 查询观察最后获准的 Host 快照；收到反馈前返回 <code>unavailable</code>，活动数量为 null。不要根据不可用观察诊断自动播放。Host 音频在延迟创建 Context 前监听首次手势；借用的 Context 仍由调用方所有。使用可信浏览器输入验证手势顺序；验证自动播放策略时，不传入放宽自动播放限制的启动参数。</p>
+<h2 id="section-2">组件与控制</h2>
+<div class="table-wrap"><table><thead><tr><th>接口</th><th>用途</th></tr></thead><tbody><tr><td><code>AudioSource.playing</code></td><td>false → true 播放，true → false 停止；重播一次性声音前先切为 false</td></tr><tr><td><code>AudioSource.paused</code> / <code>playbackRate</code></td><td>暂停保留位置；正速度倍数也改变音高</td></tr><tr><td><code>AudioSource.fromPosition</code> / <code>AudioBackend.seek(entityId, seconds)</code></td><td>从已解码片段的指定秒数开始；编辑只 seek 一次；显式 backend seek 支持重复相同请求和待解码状态</td></tr><tr><td><code>AudioSource.loop</code> / <code>volume</code> / <code>bus</code></td><td>源播放和已接受的总线 ID 路由</td></tr><tr><td><code>AudioSource.coneInnerAngle</code> / <code>coneOuterAngle</code> / <code>coneOuterGain</code></td><td>完整锥角，单位度，以及外部增益；播放时采样，默认全向</td></tr><tr><td><code>AudioSource.spatialBlend</code></td><td><code>0</code> 直接路由总线；大于 <code>0</code> 创建 panner</td></tr><tr><td><code>AudioListener</code></td><td>首个监听器实体上的标记，其世界 Transform 驱动姿态</td></tr><tr><td><code>AcousticRegion</code></td><td>保存的盒或球区域：最高优先级归一化源路由，加独立的首监听器 wet/send 覆盖；先配置现有总线和效果引用。本地混合单位、容量及恢复见 Audio 契约</td></tr><tr><td><code>AudioBackend</code></td><td>源音量、总线音量与静音、状态、活动数量及销毁</td></tr></tbody></table></div>
+<h2 id="section-3">片段与异步安全</h2>
+<p><code>AudioClipAsset</code> 是 POD：缓冲字节或经过验证的 PCM16 流描述。播放接受资产所属方与 handle；所属方提供 revision。Host 按 owner/handle/revision 缓存，<code>sourceKey</code> 保留为来源信息。每次播放和音乐准备使用固定内容；编辑影响后续播放，不使已有声部失效。停止、实体替换和释放会隔离待完成解码。实现自定义传输时，保留 Host 发布拒绝反馈，使重播可以重新发布被拒绝的字节。</p>
+<p>默认预算不适合工程时，通过 <code>createHostAudioConsumer(engine, options)</code> 设置 Host 缓存预算；单位及拒绝行为由 <code>packages/audio-webaudio/README.md</code> 定义。总线设置在首次 Context 创建之前也生效。</p>
+<p>通过 <code>backend.getState().lastError</code> 或 <code>app.execution.report().audio.lastError</code> 检查解码或 Context 恢复失败。消费 <code>.code</code>、<code>.expected</code>、<code>.hint</code>、<code>.detail</code>，不解析 message。</p>
+<p>声音不可闻时，先证明预期角色确实触发了 playing 边沿，且拥有有效片段。再检查 Host Context 与错误状态、源生命周期、总线、静音、音量、发声者与监听器姿态及距离衰减。叠加枪声前先测试独立源；保持同一源位置对比监听器朝向。资产已加载、活动源数量或控制台零错误，都不证明实际可闻。</p>
+<h2 id="section-4">清理</h2>
+<p><code>app.stop()</code> 只停止帧调度。<code>app.dispose()</code> 排空 Cordis realm，并恰好释放一次 Host consumer：停止源、断开节点、清除源和待播放映射、移除手势监听器、关闭 Context。中毒 World 不再持续产生意图。显式 Worker 重建创建全新 Host consumer，旧异步解码任务无法影响新 World 身份。</p>
+<h2 id="section-5">权威来源</h2>
+<div class="table-wrap"><table><thead><tr><th>契约</th><th>所属模块</th></tr></thead><tbody><tr><td>组件、插件、意图联合、tick、backend 协议</td><td>`<code>packages/audio/README.md</code>`</td></tr><tr><td>Host 解码、缓存、节点实现</td><td>`<code>packages/audio-webaudio/README.md</code>`</td></tr><tr><td>App 执行选择及报告</td><td><a href="./forgeax-engine-app.html"><code>forgeax-engine-app</code></a></td></tr><tr><td>资产 GUID 加载</td><td><a href="./forgeax-engine-assets.html"><code>forgeax-engine-assets</code></a></td></tr></tbody></table></div>
+<h2 id="section-6">模拟参与者</h2>
+<p>使用跨 realm 的音频参与者提供可移植的意图和状态证据。ECS 拥有 <code>record</code>、<code>restore</code>、固定 tick 的 <code>trace</code>、语义 <code>report</code>、数字 <code>tolerance</code> 和封闭 <code>error</code> 值。Host consumer 仍拥有 <code>AudioContext</code>、<code>AudioBuffer</code>、源节点和清理。</p>
+<p>仅通过 App、Preview 或 Remote 暴露检查摘要。按 <code>code</code> / <code>expected</code> / <code>hint</code> / <code>detail</code> 诊断，再用全新目标重试。这不是 RHI tape 或游戏重放接口。</p>
+<h2 id="host">Host 滤波与频谱控制</h2>
+<p>使用 <code>webAudioPlugin(engine)</code> 和一个 Host <code>WebAudioEngine</code>，提供原生用户滤波及显式选择的频率分析。解码后，<code>setFilters</code> 拥有有序链；<code>createAnalyser</code> 准入 FFT 大小，<code>readFrequencyData</code> 将 dB 写入调用方复用的缓冲，暂停时也写入静音数据。这些原生控制保留在 Host。所有权、边界、失败和借用 Context 规则见<code>包契约</code>。</p>
+<h2 id="section-7">配置总线与长音频</h2>
+<p>通过 <code>AudioBackend.configureBuses</code> 声明一个无环 parent/send 图，再将源 <code>bus</code> ID 路由进去。使用 Host 的 <code>WebAudioEngine.setBusEffects</code> 安装共享原生链；接受图之前读取其 Result 和 backend 状态。支持的 PCM16 WAV 在源 Meta 中设置 <code>importSettings.playback: &#39;stream&#39;</code>，通过普通 GUID 加载。验证 Range 服务、<code>getStreamState</code> 和 <code>AudioState.streaming</code>；播放请求或活动源数量本身不是输出证据。边界、格式及恢复见 <code>Host 契约</code>。</p>
+<p>通过 <code>AppHostAdapter.createHostAudio</code> 安装共享 Host 图，包括没有 bootstrap 的本地 App。将解析后的 options 转给 <code>createHostAudioConsumer(engine, options)</code>，每次重建返回全新 consumer。玩法保留 <code>audioPlugin()</code>；生成的 <code>GameHost.audio</code> 指向同一 consumer 的 engine。旧 execution 字段在 0.7 失效；同时提供两字段会被拒绝。遵循<code>组装契约</code>。</p>
+<h2 id="section-8">量化分层音乐</h2>
+<p>保存有界 <code>MusicScore</code>，包含 BPM、拍号、循环拍数和普通缓冲片段 GUID。通过公开 <code>loadMusicScore</code> 解析，再在 Host 音频工厂调用 <code>consumer.prepareMusic(requestId, preparedScore)</code>。每次重建为全新 consumer 准备。玩法通过 <code>AudioBackend.music</code> 在拍或小节边界发送完整 stem 增益向量，并消费 <code>AudioState.music.receipts</code>；scheduled 回执表示原生准入，applied 回执观察共同 Context 目标。Worker 命令只携带 POD 控制，不能准备编码字节或原生缓冲。</p>
+<p>后续 mix、cancel、pause、resume、tempo 控制使用返回的 epoch。迟到请求显式拒绝或移至下一边界。速度变化保留节拍相位并改变音高；不支持流式 stem 和时间拉伸。边界、目标回执、生命周期及普通公开示例见 <code>Audio 音乐契约</code>和 <code>Host 传输契约</code>。不要创建第二个 Context、时钟或逐 stem 游戏定时器。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-audio.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

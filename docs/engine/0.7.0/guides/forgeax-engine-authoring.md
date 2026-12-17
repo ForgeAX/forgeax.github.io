@@ -1,6 +1,6 @@
 # ForgeAX Engine authoring
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-authoring`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-authoring`
 
 
 `Simplified Chinese`

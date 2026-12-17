@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/scene/internal — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/scene--internal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/scene--internal.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>scene/internal</span></nav>
+      <h1>@forgeax/engine/scene/internal</h1>
+      <p class="summary">共 31 个公开导出（game 层级） — Scene identity, hierarchy, and world transform propagation.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="scene--internal.md">复制 Markdown</button>
+  <a class="pill-btn" href="scene--internal.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Scene identity, hierarchy, and world transform propagation.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/scene/internal';</code></pre>
+<h2 id="exports">导出符号 (31)</h2>
+<section class="symbol-entry" id="s-assertscenerosterobservation">
+<div class="symbol-head"><span class="symbol-name">assertSceneRosterObservation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: SceneRosterObservation, components?: readonly Component[]) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-capturescenesourceguard">
+<div class="symbol-head"><span class="symbol-name">captureSceneSourceGuard</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, members: readonly EntityHandle[], sourceComponents: readonly Component[]) =&gt; Result&lt;SceneSourceGuard, ScenePreparationError&gt;</div>
+<p>Capture after materialization/overrides finish, at an exclusive source boundary.</p>
+</section>
+<section class="symbol-entry" id="s-collectpresentationtransformspans">
+<div class="symbol-head"><span class="symbol-name">collectPresentationTransformSpans</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, query: Query&lt;readonly [typeof GlobalTransform]&gt;, out: PresentationSpan[], changedEntities?: (entities: Readonly&lt;Uint32Array&gt;, firstMatrix: number | undefined) =&gt; void) =&gt; void</div>
+<p>Append borrowed runs in query order.</p>
+</section>
+<section class="symbol-entry" id="s-compilekeyedsceneassetsteps">
+<div class="symbol-head"><span class="symbol-name">compileKeyedSceneAssetSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, handle: AssetHandle&lt;&quot;scene&quot;&gt;, asset: SceneAsset, context: KeyedSceneCompileContext, incremental?: boolean) =&gt; Generator&lt;void, Result&lt;CompiledSceneResult, unknown&gt;, void&gt;</div>
+<p>The same compiler with explicit continuation boundaries.</p>
+</section>
+<section class="symbol-entry" id="s-createlocalposewriter">
+<div class="symbol-head"><span class="symbol-name">createLocalPoseWriter</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; (entity: EntityHandle, lanes: ArrayLike&lt;number&gt;, offset: number) =&gt; void</div>
+<p>Transfer a published local TRS to its actual component columns.</p>
+</section>
+<section class="symbol-entry" id="s-createpresentationmatrixreader">
+<div class="symbol-head"><span class="symbol-name">createPresentationMatrixReader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; { values: Float32Array; offset: number; locate(entity: EntityHandle): boolean; visit(entities: Iterable&lt;number&gt;, accepts: (entity: number) =&gt; boolean, write: (entity: number, values…</div>
+<p>Borrow the selected F32 column and offset until the next lookup or World mutation.</p>
+</section>
+<section class="symbol-entry" id="s-createsceneretirement">
+<div class="symbol-head"><span class="symbol-name">createSceneRetirement</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, members: readonly EntityHandle[], isSafe: () =&gt; boolean) =&gt; SceneRetirement</div>
+<p>Caller first stops domain participation and transfers source-reference custody.</p>
+</section>
+<section class="symbol-entry" id="s-isscenerosterobservation">
+<div class="symbol-head"><span class="symbol-name">isSceneRosterObservation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is SceneRosterObservation</div>
+<p>Issuance only; no foreign properties or external guard are read.</p>
+</section>
+<section class="symbol-entry" id="s-mobilityfromrow">
+<div class="symbol-head"><span class="symbol-name">mobilityFromRow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, kind: number | undefined, parent: number | undefined) =&gt; MobilityKind</div>
+<p>Continue the same bounded hierarchy walk from a row whose columns are already located.</p>
+</section>
+<section class="symbol-entry" id="s-preparescenerosterparticipation">
+<div class="symbol-head"><span class="symbol-name">prepareSceneRosterParticipation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, input: SceneRosterPreparation) =&gt; Result&lt;SceneRosterParticipation, SceneRosterError&gt;</div>
+<p>Qualify one existing, wholly Disabled Scene roster; creates no ECS membership or resource registry.</p>
+</section>
+<section class="symbol-entry" id="s-preparescenetransformssteps">
+<div class="symbol-head"><span class="symbol-name">prepareSceneTransformsSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, input: SceneTransformPreparation) =&gt; Generator&lt;void, PreparationResult&lt;number&gt;, void&gt;</div>
+<p>No ordinary propagation query, arena view or numeric borrow spans a yield.</p>
+</section>
+<section class="symbol-entry" id="s-presentationspan">
+<div class="symbol-head"><span class="symbol-name">PresentationSpan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PresentationSpan { entities; worlds }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entities</code></td><td>是</td><td><code>Readonly&lt;Uint32Array&gt;</code></td></tr>
+<tr><td><code>worlds</code></td><td>是</td><td><code>Readonly&lt;Float32Array&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readinheritedmobility">
+<div class="symbol-head"><span class="symbol-name">readInheritedMobility</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle) =&gt; MobilityKind</div>
+<p>Nearest current declaration, including the entity itself and up to 64 ancestors.</p>
+</section>
+<section class="symbol-entry" id="s-retainscenesourcereferences">
+<div class="symbol-head"><span class="symbol-name">retainSceneSourceReferences</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, asset: SceneAsset, custody?: SceneSourceReferenceCustody) =&gt; Result&lt;() =&gt; void, EcsError&gt;</div>
+<p>Hold the instance&#39;s captured source values independently of later template edits.</p>
+</section>
+<section class="symbol-entry" id="s-sceneinstantiationcontext">
+<div class="symbol-head"><span class="symbol-name">SceneInstantiationContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneInstantiationContext { incremental; fixedSource?; resolveAsset; resolveSource; materialize; retainSource; applyOverride }</div>
+<p>Explicit owner capabilities for fixed-content, suspended instance construction.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>incremental</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>fixedSource</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>resolveAsset</code></td><td>是</td><td><code>(handle: AssetHandle&lt;&#39;scene&#39;&gt;) =&gt; Result&lt;SceneAsset, EcsError&gt;</code></td></tr>
+<tr><td><code>resolveSource</code></td><td>是</td><td><code>( source: number | string, parent: AssetHandle&lt;&#39;scene&#39;&gt;, ) =&gt; Result&lt;AssetHandle&lt;&#39;scene&#39;&gt;, EcsError&gt;</code></td></tr>
+<tr><td><code>materialize</code></td><td>是</td><td><code>(components: readonly ComponentData[]) =&gt; Result&lt;EntityHandle, EcsError&gt;</code></td></tr>
+<tr><td><code>retainSource</code></td><td>是</td><td><code>(asset: SceneAsset) =&gt; Result&lt;() =&gt; void, EcsError&gt;</code></td></tr>
+<tr><td><code>applyOverride</code></td><td>是</td><td><code>(entity: EntityHandle, override: MountOverride) =&gt; Result&lt;void, EcsError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenepreparationerror">
+<div class="symbol-head"><span class="symbol-name">ScenePreparationError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ScenePreparationError</div>
+<p>Engine-internal preparation failure, before this instance may participate.</p>
+</section>
+<section class="symbol-entry" id="s-scenepreparationreason">
+<div class="symbol-head"><span class="symbol-name">ScenePreparationReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScenePreparationReason = | &#39;duplicate-member&#39; | &#39;missing-member&#39; | &#39;enabled-member&#39; | &#39;incomplete-transform&#39; | &#39;parent-outside-instance&#39; | &#39;disabled-ancestor&#39; | &#39;hierarchy-cycle&#39; | &#39;nonfinite-tr…</div>
+</section>
+<section class="symbol-entry" id="s-sceneretirement">
+<div class="symbol-head"><span class="symbol-name">SceneRetirement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneRetirement { inspect; step }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; SceneRetirementStatus</code></td></tr>
+<tr><td><code>step</code></td><td>是</td><td><code>( maxWork: number, canContinue?: () =&gt; boolean, ) =&gt; Result&lt;SceneRetirementStatus, SceneRetirementE…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sceneretirementerror">
+<div class="symbol-head"><span class="symbol-name">SceneRetirementError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneRetirementError</div>
+</section>
+<section class="symbol-entry" id="s-sceneretirementreason">
+<div class="symbol-head"><span class="symbol-name">SceneRetirementReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneRetirementReason = | &#39;invalid-budget&#39; | &#39;duplicate-member&#39; | &#39;participating-member&#39; | &#39;foreign-child&#39; | &#39;hierarchy-cycle&#39; | &#39;stale-ownership&#39; | &#39;changed-hierarchy&#39;</div>
+</section>
+<section class="symbol-entry" id="s-sceneretirementstatus">
+<div class="symbol-head"><span class="symbol-name">SceneRetirementStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneRetirementStatus { done; planned; retiredMembers; pendingMembers }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>done</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>planned</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>retiredMembers</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pendingMembers</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenerostererror">
+<div class="symbol-head"><span class="symbol-name">SceneRosterError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneRosterError</div>
+</section>
+<section class="symbol-entry" id="s-scenerosterfailure">
+<div class="symbol-head"><span class="symbol-name">SceneRosterFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneRosterFailure = | &#39;closed&#39; | &#39;stale-input&#39; | &#39;duplicate-member&#39; | &#39;missing-member&#39; | &#39;foreign-author-disabled&#39; | &#39;unexpected-participation&#39; | &#39;foreign-observation&#39; | &#39;source-vocabulary&#39; | &#39;…</div>
+</section>
+<section class="symbol-entry" id="s-scenerosterobservation">
+<div class="symbol-head"><span class="symbol-name">SceneRosterObservation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneRosterObservation { world; members; generation; active; isAuthorDisabled; observes; isCurrent }</div>
+<p>A Scene-owned source observation, not Render or Physics acceptance.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>world</code></td><td>是</td><td><code>World</code></td></tr>
+<tr><td><code>members</code></td><td>是</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>active</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>isAuthorDisabled</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; boolean</code></td></tr>
+<tr><td><code>observes</code></td><td>是</td><td><code>(components: readonly Component[]) =&gt; boolean</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenerosterparticipation">
+<div class="symbol-head"><span class="symbol-name">SceneRosterParticipation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneRosterParticipation { capture; setActive; inspect; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>capture</code></td><td>是</td><td><code>() =&gt; Result&lt;SceneRosterObservation, SceneRosterError&gt;</code></td></tr>
+<tr><td><code>setActive</code></td><td>是</td><td><code>(active: boolean, expected: SceneRosterObservation) =&gt; Result&lt;SceneRosterObservation, SceneRosterError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; { readonly phase: &#39;inactive&#39; | &#39;active&#39; | &#39;failed&#39; | &#39;close…</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenerosterpreparation">
+<div class="symbol-head"><span class="symbol-name">SceneRosterPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneRosterPreparation { members; authorDisabled; sourceComponents; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>是</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>authorDisabled</code></td><td>是</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>sourceComponents</code></td><td>是</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenesourceguard">
+<div class="symbol-head"><span class="symbol-name">SceneSourceGuard</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneSourceGuard { isCurrent; acceptDisabledTransition; inspect; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>acceptDisabledTransition</code></td><td>是</td><td><code>(expectedStructure: number) =&gt; boolean</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; { readonly checks: number; readonly scannedRows: number; readonly checkedIndexEntries: number…</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenesourcereferencecustody">
+<div class="symbol-head"><span class="symbol-name">SceneSourceReferenceCustody</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneSourceReferenceCustody { take }</div>
+<p>Transfer all existing source holds atomically before any Scene member is materialized.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>take</code></td><td>是</td><td><code>( assets: readonly number[], shared: readonly number[], ) =&gt; Result&lt;() =&gt; void, EcsError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenetransformpreparation">
+<div class="symbol-head"><span class="symbol-name">SceneTransformPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneTransformPreparation { members; authorDisabled; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>是</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>authorDisabled</code></td><td>是</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-synchronoustransform">
+<div class="symbol-head"><span class="symbol-name">SynchronousTransform</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SynchronousTransform { invalidateLocal(), replaceWorld(), resolveLocal(), resolve() }</div>
+<p>Validity of an immediately readable local/world transform pair.</p>
+</section>
+<section class="symbol-entry" id="s-worldinstantiatescenesteps">
+<div class="symbol-head"><span class="symbol-name">worldInstantiateSceneSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, handle: AssetHandle&lt;&quot;scene&quot;&gt;, context: SceneInstantiationContext, parent?: EntityHandle, stack?: Set&lt;number&gt;, instanceKey?: string, sceneSourceKey?: string) =&gt; Generator&lt;void, Result&lt;E…</div>
+<p>Resume only at an exclusive legal World boundary, after the owner guard.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/scene--internal.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

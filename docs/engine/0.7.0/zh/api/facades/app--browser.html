@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/app/browser — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/app--browser.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/app--browser.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>app/browser</span></nav>
+      <h1>@forgeax/engine/app/browser</h1>
+      <p class="summary">共 16 个公开导出（game 层级） — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="app--browser.md">复制 Markdown</button>
+  <a class="pill-btn" href="app--browser.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/app/browser';</code></pre>
+<h2 id="exports">导出符号 (16)</h2>
+<section class="symbol-entry" id="s-activateexecutionroot">
+<div class="symbol-head"><span class="symbol-name">activateExecutionRoot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: Context, root: NonNullable&lt;PreparedExecutionBootstrap[&quot;root&quot;]&gt;, options?: { readonly signal?: AbortSignal; readonly timeoutMs?: number | null; }) =&gt; Promise&lt;{ readonly fiber: Fiber; }&gt;</div>
+<p>Start outside apply so children may inject services provided by their parent.</p>
+</section>
+<section class="symbol-entry" id="s-apphostadapter">
+<div class="symbol-head"><span class="symbol-name">AppHostAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AppHostAdapter { workerScriptDelivery?; configurationHost?; createHostAudio?; attachRhiRecorder?; browserRemoteBridge?; remoteServe? }</div>
+<p>Host facts and optional tooling capabilities accepted by browser createApp.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>workerScriptDelivery</code></td><td>否</td><td><code>&#39;embedded&#39;</code></td></tr>
+<tr><td><code>configurationHost</code></td><td>否</td><td><code>EngineConfigurationHost</code></td></tr>
+<tr><td><code>createHostAudio</code></td><td>否</td><td><code>( options?: HostAudioConsumerOptions, ) =&gt; HostAudioConsumer</code></td></tr>
+<tr><td><code>attachRhiRecorder</code></td><td>否</td><td><code>(rendererOptions: RendererOptions) =&gt; Promise&lt;RecorderAttachment&gt;</code></td></tr>
+<tr><td><code>browserRemoteBridge</code></td><td>否</td><td><code>BrowserRemoteBridgeAdapter</code></td></tr>
+<tr><td><code>remoteServe</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assembleassetruntime">
+<div class="symbol-head"><span class="symbol-name">assembleAssetRuntime</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, contributions: readonly AssetDecoderContributionRef[], options?: AssetRuntimeAssemblyInstallOptions) =&gt; Result&lt;AssetRuntimeAssembly, AssetRuntimeAssemblyError&gt;</div>
+<p>Install decoder contributions and make the CatalogSource part of the same lease.</p>
+</section>
+<section class="symbol-entry" id="s-assembleruntimepacks">
+<div class="symbol-head"><span class="symbol-name">assembleRuntimePacks</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: Context, assembly: AssetRuntimeAssembly, requestedOptions: RuntimePackOptions) =&gt; RuntimePackAssembly</div>
+<p>Attach production to the existing asset and program providers in this Cordis realm.</p>
+</section>
+<section class="symbol-entry" id="s-browserexecutioncontext">
+<div class="symbol-head"><span class="symbol-name">BrowserExecutionContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserExecutionContext { capabilities; selection }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>capabilities</code></td><td>是</td><td><code>ExecutionCapabilities</code></td></tr>
+<tr><td><code>selection</code></td><td>是</td><td><code>ExecutionSelection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-browserframeprogress">
+<div class="symbol-head"><span class="symbol-name">BrowserFrameProgress</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BrowserFrameProgress { submitted?; completed? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>submitted</code></td><td>否</td><td><code>BrowserFrameSubmitted</code></td></tr>
+<tr><td><code>completed</code></td><td>否</td><td><code>BrowserFrameCompleted</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createapp">
+<div class="symbol-head"><span class="symbol-name">createApp</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (canvas: HTMLCanvasElement, opts: CreateAppOptions &amp; { readonly execution: NonNullable&lt;CreateAppOptions[&quot;execution&quot;]&gt;; }, bundler?: AppHostAdapter): Promise&lt;Result&lt;ExecutionApp, CanvasAppError&gt;&gt;; (…</div>
+<p>createApp(canvas, opts?, bundler?) -- canvas thin wrapper SSOT (per plan-strategy D-5).</p>
+</section>
+<section class="symbol-entry" id="s-createbrowserconfigurationhost">
+<div class="symbol-head"><span class="symbol-name">createBrowserConfigurationHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectId: string) =&gt; EngineConfigurationHost</div>
+<p>An explicit stable project identity prevents saved choices leaking between generated projects.</p>
+</section>
+<section class="symbol-entry" id="s-createbrowsergamesaves">
+<div class="symbol-head"><span class="symbol-name">createBrowserGameSaves</span><span class="badge">function</span></div>
+<div class="symbol-sig">(readFactory: () =&gt; IDBFactory | undefined, projectId: string) =&gt; GameSaves</div>
+<p>Browser pages and Engine Workers share the same project slots on the current origin.</p>
+</section>
+<section class="symbol-entry" id="s-createrecordgamesaves">
+<div class="symbol-head"><span class="symbol-name">createRecordGameSaves</span><span class="badge">function</span></div>
+<div class="symbol-sig">(records: RecordStore) =&gt; GameSaves</div>
+</section>
+<section class="symbol-entry" id="s-createrendererinspectionerror">
+<div class="symbol-head"><span class="symbol-name">createRendererInspectionError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reason: RendererInspectionFailureReason, cause?: unknown) =&gt; Extract&lt;AppError, { readonly code: &quot;app-renderer-inspection-unavailable&quot;; }&gt;</div>
+<p>One policy owner shared by public execution inspection and ordinary consumers.</p>
+</section>
+<section class="symbol-entry" id="s-engineconfigurationerror">
+<div class="symbol-head"><span class="symbol-name">EngineConfigurationError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineConfigurationError</div>
+<p>Configuration failures are data; producer failures retain their original cause.</p>
+</section>
+<section class="symbol-entry" id="s-gamehostplugin">
+<div class="symbol-head"><span class="symbol-name">gameHostPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: GameHost) =&gt; Plugin</div>
+<p>Provide the Host boundary to a native Cordis game plugin.</p>
+</section>
+<section class="symbol-entry" id="s-measurecanvasdrawingbuffer">
+<div class="symbol-head"><span class="symbol-name">measureCanvasDrawingBuffer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: CanvasSurface, maxCanvasPixelRatio?: number, display?: { readonly width: number; readonly height: number; }) =&gt; { readonly width: number; readonly height: number; }</div>
+<p>Measure the same bounded size without allocating or changing the canvas.</p>
+</section>
+<section class="symbol-entry" id="s-synccanvasdrawingbuffer">
+<div class="symbol-head"><span class="symbol-name">syncCanvasDrawingBuffer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: CanvasSurface, requestedSize?: { readonly width: number; readonly height: number; }, pixelRatio?: number) =&gt; void</div>
+<p>Synchronize layout or explicit physical pixels within the same size budgets.</p>
+</section>
+<section class="symbol-entry" id="s-withenginesettings">
+<div class="symbol-head"><span class="symbol-name">withEngineSettings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: EngineConfigurationDefinition, settings: EngineSettings) =&gt; EngineConfigurationDefinition</div>
+<p>Compose explicit Host overrides into project defaults before device resolution.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/app--browser.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

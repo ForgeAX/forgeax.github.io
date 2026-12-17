@@ -3,6 +3,7 @@
   const results = document.getElementById('search-results');
   if (!input || !results) return;
   const root = document.body.dataset.root || '';
+  const emptyLabel = input.dataset.empty || 'No matching pages or symbols.';
 
   let indexPromise = null;
   const loadIndex = () => {
@@ -37,7 +38,7 @@
     if (items.length === 0) {
       const div = document.createElement('div');
       div.className = 'sr-empty';
-      div.textContent = 'No matching pages or symbols.';
+      div.textContent = emptyLabel;
       results.appendChild(div);
       results.hidden = false;
       return;

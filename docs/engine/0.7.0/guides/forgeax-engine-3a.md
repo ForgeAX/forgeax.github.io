@@ -1,6 +1,6 @@
 # forgeax-engine-3a
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-3a`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-3a`
 
 
 `Simplified Chinese`

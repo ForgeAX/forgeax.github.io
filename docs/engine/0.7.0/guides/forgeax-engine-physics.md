@@ -1,6 +1,6 @@
 # forgeax-engine-physics
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-physics`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-physics`
 
 
 `Simplified Chinese`

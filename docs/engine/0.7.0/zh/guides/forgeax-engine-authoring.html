@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAX Engine 创作 — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-authoring.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-authoring.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>ForgeAX Engine 创作</span></nav>
+      <h1>ForgeAX Engine 创作</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-authoring.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-authoring.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。代码示例保持原文。</p></div>
+<h2 id="section">游戏工作从这里开始</h2>
+<p>游戏根目录 <code>AGENTS.md</code> 已提供硬规则、默认命令与路由。先用短路径完成第一次正确编辑，不必预读大技能：</p>
+<ol><li>能力与边界：先看 <code>Engine 概览</code>，把游戏需求映射到 Engine 能力，识别 Engine 不负责的部分。</li><li>签名和导入：先查 <code>API 索引</code>，再搜 node_modules README 或 .d.ts。</li><li>命令见 <a href="./forgeax-engine-cli.html"><code>forgeax-engine-cli</code></a>，相机和灯光见 <a href="./forgeax-engine-render-pipeline.html"><code>forgeax-engine-render-pipeline</code></a>。</li><li>交付以游戏根目录 <code>AGENTS.md</code> 为准。视觉改动先运行 <code>forgeax dev look</code> 查看画面，再运行 playthrough。</li></ol>
+<h3 id="engine-hud">一个 Engine 插件与一个 HUD 的完整路径</h3>
+<p>Engine root 构建场景、拥有游戏状态，frontend root 拥有 DOM。二者经 <code>gameHost.port</code> 通信，<code>project play</code> 读取注册的 projection。每个插件从 <code>*.pack.ts</code> 导出为 <code>kind: &#39;plugin&#39;</code> output，再由 <code>forge.json#roots</code> 选择，和模板一致。</p>
+<pre><code class="language-ts">import type {} from &#39;@forgeax/engine/app&#39;;
+import type {} from &#39;@forgeax/engine/assets-runtime&#39;;
+import { Update, defineSystem } from &#39;@forgeax/engine/ecs&#39;;
+import { createBoxGeometry } from &#39;@forgeax/engine/geometry&#39;;
+import type { Plugin } from &#39;@forgeax/engine/plugin&#39;;
+import { Materials, MeshFilter, MeshRenderer } from &#39;@forgeax/engine/render&#39;;
+import { Transform } from &#39;@forgeax/engine/scene&#39;;
+
+// Engine root: builds the scene, pushes HUD state and exposes a read projection.
+export const game: Plugin.Object&lt;{}&gt; = {
+  name: &#39;my-game/engine&#39;,
+  inject: [&#39;world&#39;, &#39;assets&#39;, &#39;gameHost&#39;],
+  apply(ctx) {
+    const { world, assets, gameHost: host } = ctx;
+    ctx.effect(function* () {
+      host!.setPointerLockAllowed?.(false); // cursor-aimed game: no mouse-look lock
+      const mesh = assets!.create(createBoxGeometry(1, 1, 1).unwrap()).unwrap();
+      yield () =&gt; assets!.release(mesh).unwrap();
+      const material = assets!.create(Materials.standard({ baseColor: [0.8, 0.3, 0.2, 1] })).unwrap();
+      yield () =&gt; assets!.release(material).unwrap();
+      const box = world.spawn(
+        { component: Transform, data: { pos: [0, 0.5, 0] } },
+        { component: MeshFilter, data: { assetHandle: mesh } },
+        { component: MeshRenderer, data: { materials: [material] } },
+      ).unwrap();
+      yield () =&gt; world.despawn(box).unwrap();
+      let score = 0;
+      const updateHud = defineSystem({
+        name: &#39;my-game/hud&#39;, queries: [],
+        fn: () =&gt; host!.port?.postMessage({ channel: &#39;hud&#39;, state: { score: ++score } }),
+      });
+      world.addSystem(Update, updateHud).unwrap();
+      yield () =&gt; world.removeSystem(Update, updateHud).unwrap();
+      const unregister = host!.gameProjection?.registerRead({ id: &#39;my-game.state&#39;, title: &#39;Score&#39;, read: () =&gt; ({ score }) });
+      if (unregister) yield unregister;
+    });
+  },
+};
+
+// Frontend root: owns the DOM and listens on the same channel.
+export const hud: Plugin.Object&lt;{}&gt; = {
+  name: &#39;my-game/hud&#39;,
+  inject: [&#39;gameHost&#39;],
+  apply(ctx) {
+    const host = ctx.gameHost!;
+    ctx.effect(function* () {
+      const port = host.presentationPort ?? host.port;
+      const label = host.uiRoot?.appendChild(document.createElement(&#39;div&#39;));
+      const receive = (event: MessageEvent) =&gt; {
+        if (event.data?.channel === &#39;hud&#39; &amp;&amp; label) label.textContent = `Score ${event.data.state.score}`;
+      };
+      port?.addEventListener(&#39;message&#39;, receive);
+      port?.start();
+      yield () =&gt; { port?.removeEventListener(&#39;message&#39;, receive); label?.remove(); };
+    });
+  },
+};</code></pre>
+<p><code>forgeax-engine-cli</code>、<code>forgeax-engine-render-pipeline</code>、<code>forgeax-engine-debug</code>、<code>forgeax-engine-material</code>、<code>forgeax-engine-app</code> 是大型参考：搜索所需标题，不要整篇预读；上下文中已有文件直接复用。</p>
+<p>&lt;a id=&quot;visual-self-review&quot;&gt;&lt;/a&gt;</p>
+<h2 id="section-2">视觉自查</h2>
+<p>每次 light/material/fog/camera 编辑后，用 <code>forgeax dev look --hide-ui true --json</code> 做 look-dev：对正在运行的 <code>dev start --headless true</code> 耗时数秒，等待编辑，仅标记 renderer error 或 flat frame，PNG 由你判断。<code>project play</code> 只用于玩法验收。无运行 owner、仅看场景时用 <code>forgeax asset preview --kind scene --guid &lt;guid&gt; --json</code>，通过创作相机渲染 SceneAsset。首次查看及交付前打开 PNG，对每项用一句话作答，任何“否”均修复再看：</p>
+<ol><li>亮度：是否符合目标时段，白天明亮、夜晚暗而有受光区域，没有爆白或死黑？使用 <code>--hide-ui true</code> 判断，菜单遮罩会压暗并掩盖问题。</li><li>饱和度：是否达到目标鲜艳程度？发灰发白常来自主体前的雾、冷色 <code>Skylight</code> fill 或 AgX。</li><li>对比：主体是否突出？平板或空洞背景应添加创作 sky asset 的 <code>SkyboxBackground</code> 或场景陈设。</li><li>氛围：调色与光照是否匹配温暖、诡异、霓虹、舒适等目标？</li><li>构图：主体是否约占半幅，没有近裁剪或遮挡，相机/HUD 不挡主体？跟随相机还要从树、石、墙处于相机与玩家之间的位置观察。</li><li>主体：玩家与关键道具是否体现游戏主题？模板角色只是占位机器人，其他英雄应在 <code>character.pack.ts</code> 重建网格、材质。</li></ol>
+<h2 id="section-3">前五分钟：先理解，再创作</h2>
+<p>先看 <code>Engine 概览</code>，了解能做与不能做什么。<code>forgeax project init</code>、<code>forgeax project new</code> 在 <code>onboarding.read</code> 返回本地 <code>AGENTS.md</code> 和本技能；阅读入口、在游戏指南选交付范围，仅加载当前所需专题技能/包契约。按需查<code>能力目录</code>，历史审计快照不等于当前 HEAD 证明或启用清单。</p>
+<p>新建或恢复游戏任务，编辑前先读游戏本地 AGENTS，其运行、测试、构建、发布章节选择本地可玩、游戏发布或专门任务。遵循所选范围和停止条件，Engine 包验证不能替代游戏验收。</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>可用不等于启用。Engine 中的能力可供选择；游戏经 <code>forge.json</code>、插件组合、ECS 组件、资产、renderer features 或 build 配置才启用它。只安装注册实际使用的能力。</p></div>
+<p>首次编辑前，把需求转成能力采用计划，存入 <code>docs/engine-plan.md</code>；每项功能一个块，总计约一页：</p>
+<pre><code class="language-text">Need: &lt;玩家可见或生产需求&gt;
+Use: &lt;一项 ForgeAX 能力及其 owner&gt;
+Entry: &lt;专题技能、CLI 操作或包 README&gt;
+Proof: &lt;测试、资产验证、浏览器证据或包输出&gt;
+Defer: &lt;目前不需要的可用能力&gt;
+Gap: &lt;Engine 未覆盖的部分及最小手写内容&gt;</code></pre>
+<p>按各块指定能力构建。对于目录/API 索引已列出的 mesh、camera rig、input、particle、collision、UI、post effect，只有先查无匹配后才可自行实现，标记 <code>Gap</code>，保持最小，并在 <code>docs/feedback.md</code> 记录。省略计划通常导致重复实现和能力闲置。</p>
+<div class="table-wrap"><table><thead><tr><th>需求</th><th>从哪里开始</th><th>声称可用前的证据</th></tr></thead><tbody><tr><td>帧循环、执行层级、输入、插件装配</td><td>App，再 ECS 或 State 技能</td><td>真实浏览器交互；只有游玩无法触及才加单元测试。</td></tr><tr><td>Scene、导入文件、代码 Pack、GUID 加载</td><td>Assets；通过 CLI 发现操作</td><td><code>asset verify</code>、构建 catalog、运行时 GUID 加载。</td></tr><tr><td>代码道具、硬表面、套件网格</td><td>Modeling</td><td><code>m.validate()</code> closed/volume 事实、导出 MeshAsset、浏览器像素。</td></tr><tr><td>PBR、纹理、自定义 WGSL</td><td>Material，再 Shader</td><td>Shader check、material readiness、浏览器像素。</td></tr><tr><td>湖、河、海、波浪、泡沫、水下、水查询、浮力、流体、焦散、GPU WaterMesh（显式 opt-in）</td><td><a href="./forgeax-engine-water.html">水体指南</a></td><td>在真实浏览器帧中核验水面、岸线与多水体衔接、泡沫、水下及 GPU/CPU 双模式。</td></tr><tr><td>光照、阴影、天空、雾、AA、后处理、自定义 pass</td><td>Render Pipeline</td><td>请求管线生效与真实 GPU/浏览器证据。</td></tr><tr><td>可编程体积云、云材质实例、移动云影</td><td><a href="./forgeax-engine-render-pipeline.html#volumetric-clouds">体积云</a></td><td>材质 adoption 完成、云与阴影可见、时间运动及回退。</td></tr><tr><td>按参考重做云形或烘焙新云纹理组</td><td><a href="./forgeax-engine-cloud-authoring.html">云纹理制作</a></td><td>核对四个槽位的硬件烘焙与 Cook 哈希，确认实际生效，并在相同运行设置下对比完成的硬件帧。</td></tr><tr><td>雨雪火花尘火（<code>Points</code>、effects/particles-core.md）、GPU 粒子/轨迹/条带/光束</td><td>VFX</td><td>路径选择、cooked effect、运行时播放、浏览器像素。</td></tr><tr><td>Body、Collider、角色运动</td><td>Physics</td><td>fixed-step/碰撞测试及可玩行为。</td></tr><tr><td>BGM、SFX、空间音频</td><td>Audio</td><td>Host 播放、intent/cleanup 证据、用户手势处理。</td></tr><tr><td>黑帧、错误 binding、GPU 分歧</td><td>RHI Debug；Debug 路由症状</td><td>一个 capture artifact、inspect/replay 或配对差分。</td></tr><tr><td>创建、检查、开发；按需 build/preview/package</td><td>CLI</td><td>所选游戏交付范围通过。</td></tr></tbody></table></div>
+<p>创建前明确模板：所有 3D 游戏用 <code>forgeax project new &lt;dir&gt; --template game-3d</code>，其余用 <code>--template empty</code>。缺选择返回 <code>sdk-template-required</code>。</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>game-3d</code> 是可运行、有内容的第三人称参考，不是空白 3D 场景。复制到新项目的 scene/physics、character/animation、material/mesh、UI 示例会影响构图、碰撞空间和资产闭包。创建后读生成项目 README，按目标保留、调整、替换或删除初始内容；删除时同步 scene、runtime、Pack 引用。</p></div>
+<p>动画/蒙皮、UI/字体/视频、picking、networking、intelligence、profiler、Remote、自定义 RenderGraph/RHI、源码模式 Engine 开发等少见领域查<code>完整能力目录</code>，再只读专题技能与 owner README。目录是发现索引，不能替代精确契约。</p>
+<p>浏览器截图和本地 Engine 绑定见 CLI 技能对应章节。</p>
+<p>默认游戏消费者路径：</p>
+<pre><code class="language-mermaid">flowchart LR
+  A[&quot;安装 @forgeax/engine&quot;]
+  B[&quot;阅读 onboarding 路径&quot;]
+  C[&quot;创建外部游戏&quot;]
+  D[&quot;选择最小能力集合&quot;]
+  E[&quot;创作代码与资产&quot;]
+  F[&quot;测试与资产验证&quot;]
+  G[&quot;浏览器开发与视觉证据&quot;]
+  H[&quot;本地可玩交付&quot;]
+  I[&quot;游戏发布路线&quot;]
+  A --&gt; B
+  B --&gt; C
+  C --&gt; D
+  D --&gt; E
+  E --&gt; F
+  F --&gt; G
+  G --&gt; H
+  H -. &quot;用户请求发布&quot; .-&gt; I</code></pre>
+<p>猜测创作操作输入前先运行 <code>forgeax help --tree --json</code>，再 <code>forgeax help &lt;command-path&gt; --json</code>。命令边界用 CLI 技能。仅用户明确授权当前任务时才启动七阶段 ForgeAX 闭环。</p>
+<p>创建项目会检查 <code>@forgeax/engine</code> 对应的发布渠道，并返回 <code>engineUpdate</code>。每个项目固定自己的引擎版本，升级前先阅读发布说明，再显式升级和验证。</p>
+<p>修改引擎时，获取匹配的源码版本并通过 <code>forgeax project engine use-local</code> 绑定。打包见<code>引擎发布流程</code>。</p>
+<h2 id="pluginasset">PluginAsset 创作</h2>
+<p>创建按功能组织的 Pack：小型原生行为可从同文件导出，复杂实现拆到普通 TypeScript module。遵循 <code>Plugin 契约</code>：持久定义在 Pack，schema-v3 项目 <code>roots</code> 选择 GUID。用 <code>asset plugin inspect</code> 检查 sourceKey/definitions，再检查 native Fiber state 确认激活。代码或配置变化后验证新会话；engine/frontend effects 分别拥有 scene/DOM cleanup。源码复用先读 <code>help asset source import</code> 或 <code>help asset source clone</code>，转移作者闭包。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-authoring.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-wechat — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-wechat.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-wechat.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-wechat</span></nav>
+      <h1>forgeax-engine-wechat</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-wechat.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-wechat.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 微信小游戏开发与诊断。适用于通过官方 AI DevTools 构建或运行普通游戏、验证模拟器和真机行为，以及调查原生 UI、渲染、性能与内存。</p>
+<p>准确的官方 CLI 契约以腾讯已安装的 <code>wechatide-skill</code> 为准。本技能提供 Engine 集成、可复用工具和经过实测的诊断方法。从相关行开始；Sources 中的历史观察是限定范围的结果，不要求重复所有既往实验。</p>
+<h2 id="section">选择下一步</h2>
+<div class="table-wrap"><table><thead><tr><th>任务</th><th>阅读</th></tr></thead><tbody><tr><td>新会话或不熟悉的症状</td><td>现场指南</td></tr><tr><td>安装、查找官方工具，连接远程主机</td><td>设置</td></tr><tr><td>登录二维码、客户端授权、待处理任务和工具结果</td><td>工具使用</td></tr><tr><td>构建、压缩、验证和传输普通发行产物</td><td>构建</td></tr><tr><td>管理一个模拟器，找到实际游戏 realm，检查 UI 并操作控件</td><td>模拟器</td></tr><tr><td>发现手机、使用官方预览、捕获原始失败和编辑表单</td><td>Android 设备</td></tr><tr><td>启动卡住、原生错误字段缺失、包读取或插件等待</td><td>结构化启动流程</td></tr><tr><td>在 Android 准备独立的原生触点</td><td>多点触控</td></tr><tr><td>WASM 增长、原生完成或资源未释放</td><td>内存诊断</td></tr><tr><td>帧慢、Host 争用、UI 与场景 CPU/GPU 归因</td><td>性能</td></tr><tr><td>可复用的 Engine 优化技术，离线 CPU/GPU 或 A/B 分析</td><td><code>Engine 性能</code></td></tr><tr><td>使用已完成帧计时，重复行走、跑步、跳跃及相机旋转</td><td>玩法基准</td></tr><tr><td>HTML/CSS 布局、字形、控件和 GPU UI 一致性</td><td>Blitz</td></tr><tr><td>摇杆、奔跑、跳跃、相机及输入取消</td><td>移动游戏</td></tr><tr><td>像素被裁切、缺失或后端差异原因不明</td><td>先做画布正向对照，再做 RHI 捕获并检查着色器源码</td></tr><tr><td>原生时钟与显示、全局对象缺失、资源启动或 Host 生命周期</td><td>Engine 集成</td></tr><tr><td>本地执行、经典 Worker、V2 准入及集成</td><td>Worker 执行</td></tr><tr><td>原生 socket、音频、远程资源或磁盘缓存</td><td>原生服务</td></tr><tr><td>选择可复用脚本或回归测试</td><td>工具箱</td></tr><tr><td>判断结果证明了什么，并发布证据</td><td>验证</td></tr><tr><td>核对官方权威或带日期的资格记录</td><td>来源</td></tr></tbody></table></div>
+<h2 id="section-2">以实际游戏为权威</h2>
+<p>确认 <code>compileType: &quot;game&quot;</code>、DevTools 主机上的工程路径、AppID 和预期目标。复用已提供的值。阅读已安装官方技能的版本，检查状态，并通过其 UI 完成实际登录及客户端设置。二维码需要用户处理时，显示真实图片并发送明确的输入通知；只有进度图片可能被忽略。</p>
+<p>通过负责该功能的 Engine 或 DevKit 生产器构建。保留完整匹配的 WASM、glue、来源信息及产物清单。导入成功、预览上传、夹具或独立 GL fence，都不能替代普通 App/World/Catalog 路径及 Renderer 完成的场景帧。</p>
+<p>选择能复现失败且成本最低的环境。使用硬件 WebGL 的 Mac 浏览器可加速所属模块修复；官方模拟器验证其原生 Host，手机验证自身运行时与驱动。仅手机发生的失败需要直接手机证据，不绕行未变化的模拟器。每项结果记录实际目标和后端，并遵循用户当前优先级。</p>
+<p>默认迭代顺序：所属模块回归测试 → 官方模拟器中的完整普通游戏 → 手机。共享 CPU 工作、Bundle 验证和启动逻辑，应先本地复现，再开始另一轮漫长的手机周期。模拟器路径正常后，用手机验证原生下载与网络、设备 GPU、触控、生命周期和最终 FPS；模拟器吞吐不能证明手机预算达标。若已证实仅手机失败，保留模拟器对照，直接诊断失败目标。</p>
+<p>没有明确启动或资产原因的渲染失败，遵循 <a href="./forgeax-engine-rhi-debug.html">forgeax-engine-rhi-debug</a>：先捕获失败帧，检查工作和资源，再进行推测性着色器修改。性能问题先建立 Host 资源余量和可重复负载；分别开展正确性捕获、侵入式分析和无插桩验收。</p>
+<p>只保留一个本任务拥有的活动模拟器，不使用时关闭。保留其他会话的工程和手机活动。原生输入前观察前台，目标变化时停止。输入坐标必须对应已审阅的当前截图。</p>
+<p>将已复现的所属模块失败转为小范围回归测试；复用未变化的构建与资产。将命令、源码身份、实际交互、已完成帧、原始失败和已审阅截图一起保存。只发布脱敏结果，图片链接必须可访问。账号状态、AppID、设备身份、二维码图片和原始日志保留在跟踪源码之外。</p>
+<p>证据缺失时扩展所属诊断入口。收集、有界传输、清理、测试和解释在本目录中一并维护；临时探针成功后，先归入该路径再重复依赖。日常调查不要依赖修改生成代码块或私有全局对象。明确展示不可用能力和未完成报告。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-wechat.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # forgeax-engine-shader
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-shader`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-shader`
 
 
 `Simplified Chinese`

@@ -1,6 +1,6 @@
 # ForgeAX cloud texture authoring
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-cloud-authoring`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-cloud-authoring`
 
 
 `Simplified Chinese`

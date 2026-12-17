@@ -1,6 +1,6 @@
 # forgeax-engine-math
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-math`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-math`
 
 
 `Simplified Chinese`

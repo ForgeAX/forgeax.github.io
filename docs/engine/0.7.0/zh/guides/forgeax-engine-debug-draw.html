@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-debug-draw — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-debug-draw.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-debug-draw.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-debug-draw</span></nav>
+      <h1>forgeax-engine-debug-draw</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-debug-draw.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-debug-draw.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 即时模式调试几何。适用于不创建 ECS 实体就可视化位置、碰撞体、视锥、坐标轴或半径。</p>
+<blockquote><p>debug-draw 可视化玩法事实：<code>app.debugDraw.line(a, b, RED)</code> 在最终帧绘制线框几何，不需要 ECS 实体、组件或系统。GPU 录制和帧分析使用 <a href="./forgeax-engine-rhi-debug.html"><code>forgeax-engine-rhi-debug</code></a>。演示、物理调参、相机和音频半径使用 debug-draw。</p></blockquote>
+<h2 id="section">理解模型</h2>
+<p><code>@forgeax/engine-debug-draw</code> 是即时模式的 RHI 便捷层：</p>
+<ul><li>形状调用 <code>line</code> / <code>sphere</code> / <code>aabb</code> / <code>frustum</code> / <code>arrow</code> / <code>axes</code> 在 CPU 暂存区累积顶点。<code>arrow</code> 由主体和四条箭头线构成，默认 <code>tipLength = |end-start|/10</code>；<code>axes(worldMat,length)</code> 沿本地 XYZ 绘制 RGB 箭头，类似 Bevy <code>gizmos.axes</code>。</li><li>帧结束时，<code>flush(encoder, view, viewProj)</code> 上传暂存区、提交一次绘制，并清空暂存区以供下一帧使用。</li><li>不持久保留任何形状：下一帧不再调用，该形状就不再出现。</li><li>不依赖 ECS、render-graph 或 shader-registry；包自行编译 WGSL 并创建 PSO。</li></ul>
+<p>运行时用户使用自动处理的 <code>app.debugDraw.*</code>；低层 RHI 脚本使用 <code>createDebugDraw(...)</code> 并显式 <code>flush(...)</code>。</p>
+<h3 id="engine-math">与 engine-math 并列的依赖层级</h3>
+<div class="table-wrap"><table><thead><tr><th>包</th><th>依赖</th><th>用途</th></tr></thead><tbody><tr><td><code>engine-math</code></td><td>无 ForgeAX 依赖</td><td>Vec、Mat、Quat、Color 和视锥重建</td></tr><tr><td><code>engine-debug-draw</code></td><td>rhi、math、types</td><td>收集线框覆盖层并向 GPU flush</td></tr><tr><td><code>engine-runtime</code></td><td>debug-draw（轻量连接）</td><td>createApp 时挂载 <code>app.debugDraw</code></td></tr></tbody></table></div>
+<p>运行时连接位于 <code>packages/render/src/debug-draw-glue.ts</code>；debug-draw 本身不依赖 runtime、ECS、render-graph 或 shader。</p>
+<h2 id="section-2">集成路径</h2>
+<h3 id="section-3">运行时路径（自动，推荐）</h3>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine-runtime&#39;;
+
+const app = await createApp({ canvas });
+
+// In any update system or hook:
+app.debugDraw.line([0, 0, 0], [1, 1, 1], [1, 0, 0, 1]);   // red line
+app.debugDraw.sphere([0, 0, 0], 1, [0, 1, 0, 1]);          // green sphere
+app.debugDraw.aabb([-1, -1, -1], [1, 1, 1], [0, 0, 1, 1]); // blue box
+app.debugDraw.frustum(cameraViewProj, [1, 1, 0, 1]);        // yellow frustum
+app.debugDraw.arrow([0, 0, 0], [0, 2, 0], [1, 1, 1, 1]);    // arrow (body + head); tipLength optional
+app.debugDraw.axes(transform.world, 1);                     // local frame: X=red / Y=green / Z=blue arrows
+
+// No manual flush -- runtime appends a DebugOverlay pass to the render graph
+// and draws the staged vertices every frame.</code></pre>
+<ul><li><code>createApp</code> 通过 <code>debug-draw-glue.ts</code> hook 挂载 <code>app.debugDraw</code>。</li><li>在 update 系统或其他代码中调用形状；顶点自动累积，并在帧结束时清空。</li><li>GPU 覆盖层归运行时所有：<code>app.debugDraw</code> 是 CPU 数据源，Renderer 每帧读取一次，在每个 view 中绘制；仅 update 或不绘制的帧丢弃其几何。</li><li>覆盖层失败时跳过该层，每个原因触发一次 <code>debug-overlay-failed</code> 错误，原因为 <code>overlay-source-failed</code>、<code>overlay-upload-failed</code>、<code>overlay-pipeline-failed</code>；场景帧继续。读取 <code>renderer.inspect().debugOverlay</code> 获取最新结果。</li></ul>
+<h3 id="rhi">低层路径（自定义 RHI 和图）</h3>
+<pre><code class="language-ts">import { createDebugDraw } from &#39;@forgeax/engine-debug-draw&#39;;
+import { createShaderModule } from &#39;@forgeax/engine-rhi-webgpu&#39;;
+
+const r = await createDebugDraw({ device, queue, createShaderModule });
+if (!r.ok) {
+  switch (r.error.code) {
+    case &#39;pipeline-create-failed&#39;:  /* ... */
+    case &#39;buffer-allocation-failed&#39;: /* ... */
+  }
+}
+const dd = r.value;
+
+// Per-frame:
+dd.line([0, 0, 0], [1, 1, 1], [1, 0, 0, 1]);
+// ... more shape calls ...
+dd.flush(encoder, swapChainView, cameraViewProj);
+
+// When done:
+dd.destroy();</code></pre>
+<ul><li>提供 <code>device</code>、<code>queue</code>，并从 <code>@forgeax/engine-rhi-webgpu</code> 注入 WGSL 编译工厂 <code>createShaderModule</code>。</li><li>在自定义渲染图或捕获脚本末尾调用 <code>flush(encoder, view, viewProj)</code>。</li><li><code>destroy()</code> 释放 GPU 资源；之后的形状调用为空操作且只发出一次控制台警告，flush 返回 <code>Result.err</code>。</li></ul>
+<h2 id="api">核心 API 速查</h2>
+<div class="table-wrap"><table><thead><tr><th>API</th><th>形式</th><th>顶点数</th></tr></thead><tbody><tr><td><code>dd.line(a, b, color)</code></td><td><code>a: Vec3, b: Vec3, color: ColorLike =&gt; void</code></td><td>2</td></tr><tr><td><code>dd.sphere(center, radius, color, segments?)</code></td><td><code>center: Vec3, radius: number, color: ColorLike, segments?: number =&gt; void</code></td><td>$3 \times 2 \times \text{segments}$，默认 <code>segments=16</code> 时为 96</td></tr><tr><td><code>dd.aabb(min, max, color)</code></td><td><code>min: Vec3, max: Vec3, color: ColorLike =&gt; void</code></td><td>24（12 条边）</td></tr><tr><td><code>dd.frustum(viewProj, color)</code></td><td><code>viewProj: Mat4, color: ColorLike =&gt; void</code></td><td>24（12 条边）</td></tr><tr><td><code>dd.flush(encoder, view, viewProj)</code></td><td><code>encoder: RhiCommandEncoder, view: TextureView, viewProj: Mat4 =&gt; Result&lt;void, DebugDrawError&gt;</code></td><td>无</td></tr><tr><td><code>dd.destroy()</code></td><td><code>() =&gt; void</code></td><td>无</td></tr></tbody></table></div>
+<blockquote><p><code>ColorLike</code> 接受普通 <code>[r, g, b, a?]</code> 元组、<code>Float32Array</code> 或 <code>@forgeax/engine-math</code> 的品牌类型 <code>Color</code>，无需 <code>as Vec4</code> 断言。</p></blockquote>
+<h3 id="section-4">深度模式</h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>行为</th></tr></thead><tbody><tr><td><code>&#39;always&#39;</code>（默认）</td><td>忽略深度，在场景上方绘制覆盖层</td></tr><tr><td><code>&#39;less-equal&#39;</code></td><td>使用场景深度，让前景几何遮挡覆盖层</td></tr></tbody></table></div>
+<p><code>createDebugDraw({ depthMode: &#39;less-equal&#39;, depthFormat: &#39;depth24plus&#39; })</code> 必须提供 <code>depthFormat</code>。每个实例为固定深度模式编译一个 PSO。同一帧需要两种模式时，创建两个实例，参见 AC-06 演示。</p>
+<h3 id="section-5">容量扩展与截断</h3>
+<div class="table-wrap"><table><thead><tr><th>触发条件</th><th>行为</th></tr></thead><tbody><tr><td>顶点超过容量，但未达到 <code>MAX_VERTEX_CAPACITY</code>（一百万）</td><td>容量翻倍，仅记录一次旧、新大小</td></tr><tr><td>顶点超过 <code>MAX_VERTEX_CAPACITY</code></td><td>在上限内 flush，丢弃溢出部分，每帧最多警告一次</td></tr></tbody></table></div>
+<p>导出常量：<code>INITIAL_VERTEX_CAPACITY</code>（1024）、<code>MAX_VERTEX_CAPACITY</code>（1_000_000）、<code>VERTEX_STRIDE_BYTES</code>（16）。</p>
+<h2 id="section-6">错误模型</h2>
+<p><code>DebugDrawErrorCode</code> 是封闭联合。各成员按 AGENTS 约定携带 <code>.code</code>、<code>.expected</code>、<code>.hint</code>、<code>.detail</code>。下表保留真实 <code>.hint</code> 文案，方便与诊断对应：</p>
+<div class="table-wrap"><table><thead><tr><th><code>err.code</code></th><th>触发条件</th><th>可执行的 <code>.hint</code></th></tr></thead><tbody><tr><td><code>&#39;pipeline-create-failed&#39;</code></td><td>PSO 或着色器编译失败</td><td><code>Pipeline creation failed: &lt;rhiError&gt;. Check WGSL syntax, vertex layout, and depth-stencil state.</code></td></tr><tr><td><code>&#39;buffer-allocation-failed&#39;</code></td><td>GPU 缓冲分配失败</td><td><code>Buffer allocation failed: &lt;rhiError&gt;. Check available device memory and buffer usage flags.</code></td></tr><tr><td><code>&#39;flushed-after-destroy&#39;</code></td><td>销毁后 flush</td><td><code>DebugDraw was destroyed; create a new instance via createDebugDraw().</code></td></tr><tr><td><code>&#39;viewProj-required&#39;</code></td><td>flush 缺少 viewProj</td><td><code>Pass a viewProj Mat4 to flush(encoder, view, viewProj).</code></td></tr></tbody></table></div>
+<p>穷尽处理 <code>err.code</code>，不使用 default。完整错误契约由 <code>packages/debug-draw/src/errors.ts</code> 所有。</p>
+<h2 id="section-7">常见问题</h2>
+<ul><li><strong>用 ECS 网格实体替代 <code>dd.line()</code>：</strong> debug-draw 是即时模式，无需注册组件。网格实体可能跨帧存活，留下过时调试几何，并将引擎缺口固化到演示中。</li><li><strong>缺少 <code>createShaderModule</code> 注入：</strong> 从 <code>@forgeax/engine-rhi-webgpu</code> 导入 WGSL 工厂；没有它就无法创建 PSO。</li><li><strong><code>less-equal</code> 缺少 <code>depthFormat</code>：</strong> PSO 需要 <code>depthStencil.format</code>；提供 <code>depthFormat: &#39;depth24plus&#39;</code>，避免 <code>pipeline-create-failed</code>。</li><li><strong>混淆 debug-draw 与 rhi-debug：</strong> 前者绘制玩法线框覆盖层；后者记录 GPU 调用用于帧分析。参见包 README 的区别表。</li><li><strong>期待销毁后的形状调用抛错：</strong> 它们为空操作，不写暂存区，只警告一次；下一次 flush 报告 <code>Result.err({ code: &#39;flushed-after-destroy&#39; })</code>。</li><li><strong>忘记 flush 幂等：</strong> 暂存区为空时返回 <code>ok(undefined)</code>，不调用 <code>beginRenderPass</code>，不产生 GPU 副作用。同一帧第二次 flush 不会重复绘制。</li><li><strong>球体分段过多：</strong> 10,000 段产生 60,000 顶点，可能触发容量警告，但不会使帧崩溃。默认 16 段产生 96 顶点。</li></ul>
+<h2 id="section-8">延伸阅读</h2>
+<ul><li>形状签名、深度模式、容量行为和错误：<code>packages/debug-draw/README.md</code>。</li><li>封闭错误联合及可辨识详情：<code>packages/debug-draw/src/errors.ts</code>。</li><li><code>DebugDraw</code> 类、<code>createDebugDraw</code> 工厂和 GPU 资源生命周期：<code>packages/debug-draw/src/debug-draw.ts</code>。</li><li>运行时挂载和最终图 pass：<code>packages/render/src/debug-draw-glue.ts</code>。</li><li>Hello 演示，五种模式为 runtime / low / depth / hdrp-tonemap / empty：<code>apps/hello/debug-draw/src/main.ts</code>。</li><li>与 rhi-debug 比较：<code>packages/debug-draw/README.md</code>。</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-debug-draw.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

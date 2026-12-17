@@ -1,6 +1,6 @@
 # forgeax-engine-ui
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-ui`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-ui`
 
 
 `Simplified Chinese`

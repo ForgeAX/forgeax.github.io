@@ -1,6 +1,6 @@
 # forgeax-engine-material
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-material`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-material`
 
 
 `Simplified Chinese`

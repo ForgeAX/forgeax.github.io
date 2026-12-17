@@ -1,4 +1,4 @@
-# ForgeAX CLI Reference
+# ForgeAX Command Line
 
 > ForgeAX Engine 0.7.0 · 45 commands extracted from DevKit tool definitions
 

@@ -1,6 +1,6 @@
 # forgeax-engine-navigation
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-navigation`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-navigation`
 
 
 `Simplified Chinese`

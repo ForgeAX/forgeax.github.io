@@ -1,6 +1,6 @@
 # forgeax-engine-debug-draw
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-debug-draw`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-debug-draw`
 
 
 `Simplified Chinese`

@@ -1,6 +1,6 @@
 # forgeax-engine-audio
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-audio`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-audio`
 
 
 `Simplified Chinese`

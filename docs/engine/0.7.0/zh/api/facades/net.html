@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/net — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/net.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/net.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>net</span></nav>
+      <h1>@forgeax/engine/net</h1>
+      <p class="summary">共 71 个公开导出（game 层级） — Memory network transport, replication session, and profile-driven ECS sync for forgeax Engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="net.md">复制 Markdown</button>
+  <a class="pill-btn" href="net.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Memory network transport, replication session, and profile-driven ECS sync for forgeax Engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/net';</code></pre>
+<h2 id="exports">导出符号 (71)</h2>
+<section class="symbol-entry" id="s-applyreplicationpacket">
+<div class="symbol-head"><span class="symbol-name">applyReplicationPacket</span><span class="badge">function</span></div>
+<div class="symbol-sig">(replica: ReplicaCoordinator, packet: ReplicationDataPacket) =&gt; Result&lt;ReplicaPacketOutcome, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-authoritycoordinator">
+<div class="symbol-head"><span class="symbol-name">AuthorityCoordinator</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AuthorityCoordinator { idFor(), rebindSession(), resumeSession(), forgetSession(), publish(), publishFull(), nextPublicationEpoch(), #publish() }</div>
+</section>
+<section class="symbol-entry" id="s-createauthoritycoordinator">
+<div class="symbol-head"><span class="symbol-name">createAuthorityCoordinator</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, profile: ReplicationProfile) =&gt; AuthorityCoordinator</div>
+</section>
+<section class="symbol-entry" id="s-creatememoryendpointconnector">
+<div class="symbol-head"><span class="symbol-name">createMemoryEndpointConnector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(createEndpoint: () =&gt; NetEndpoint) =&gt; NetEndpointConnector</div>
+<p>Create a replaceable, realm-neutral connector over a deterministic endpoint factory.</p>
+</section>
+<section class="symbol-entry" id="s-creatememoryendpointpair">
+<div class="symbol-head"><span class="symbol-name">createMemoryEndpointPair</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; [NetEndpoint, NetEndpoint]</div>
+</section>
+<section class="symbol-entry" id="s-creatememoryendpointpairwithcontroller">
+<div class="symbol-head"><span class="symbol-name">createMemoryEndpointPairWithController</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; { readonly endpoints: [NetEndpoint, NetEndpoint]; readonly controller: MemoryFaultController; }</div>
+</section>
+<section class="symbol-entry" id="s-createreplicacoordinator">
+<div class="symbol-head"><span class="symbol-name">createReplicaCoordinator</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, profile: ReplicationProfile) =&gt; ReplicaCoordinator</div>
+</section>
+<section class="symbol-entry" id="s-createsessionid">
+<div class="symbol-head"><span class="symbol-name">createSessionId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; Result&lt;SessionId, NetError&gt;</div>
+<p>Create a positive application identity without allowing plain numbers to cross the seam.</p>
+</section>
+<section class="symbol-entry" id="s-decodeandapplyreplicationpacket">
+<div class="symbol-head"><span class="symbol-name">decodeAndApplyReplicationPacket</span><span class="badge">function</span></div>
+<div class="symbol-sig">(replica: ReplicaCoordinator, bytes: Uint8Array, limits: ReplicationLimits) =&gt; Result&lt;ReplicaPacketOutcome, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodereplicationpacket">
+<div class="symbol-head"><span class="symbol-name">decodeReplicationPacket</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, limits: ReplicationLimits) =&gt; Result&lt;ReplicationPacket, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-default-net-recovery-policy">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_NET_RECOVERY_POLICY</span><span class="badge">const</span></div>
+<div class="symbol-sig">NetRecoveryPolicy</div>
+<p>Finite, deterministic recovery bounds shared by every transport adapter.</p>
+</section>
+<section class="symbol-entry" id="s-default-replication-limits">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_REPLICATION_LIMITS</span><span class="badge">const</span></div>
+<div class="symbol-sig">ReplicationLimits</div>
+</section>
+<section class="symbol-entry" id="s-definereplication">
+<div class="symbol-head"><span class="symbol-name">defineReplication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DefineReplicationOptions) =&gt; Result&lt;ReplicationProfile, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-definereplicationoptions">
+<div class="symbol-head"><span class="symbol-name">DefineReplicationOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DefineReplicationOptions { name; entities; components; limits? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>entities</code></td><td>是</td><td><code>ReplicationEntityFilter</code></td></tr>
+<tr><td><code>components</code></td><td>是</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>limits</code></td><td>否</td><td><code>Partial&lt;ReplicationLimits&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodereplicationpacket">
+<div class="symbol-head"><span class="symbol-name">encodeReplicationPacket</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packet: ReplicationPacket, limits: ReplicationLimits) =&gt; Result&lt;Uint8Array, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-endpointerror">
+<div class="symbol-head"><span class="symbol-name">EndpointError</span><span class="badge">const</span></div>
+<div class="symbol-sig">EndpointErrorConstructor</div>
+</section>
+<section class="symbol-entry" id="s-endpointerrorcode">
+<div class="symbol-head"><span class="symbol-name">EndpointErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EndpointErrorCode = keyof EndpointErrorDetailByCode</div>
+<p>Transport-level endpoint error codes (requirements AC-02, AC-13).</p>
+</section>
+<section class="symbol-entry" id="s-endpointerrordetail">
+<div class="symbol-head"><span class="symbol-name">EndpointErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EndpointErrorDetail = EndpointErrorDetailFor&lt;EndpointErrorCode&gt;</div>
+<p>Tagged union of all endpoint error detail variants.</p>
+</section>
+<section class="symbol-entry" id="s-endpointevent">
+<div class="symbol-head"><span class="symbol-name">EndpointEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EndpointEvent = | { readonly kind: &#39;peer-connected&#39;; readonly peerId: PeerId } | { readonly kind: &#39;peer-disconnected&#39;; readonly peerId: PeerId } | { readonly kind: &#39;message&#39;; readonly peerId: Pe…</div>
+<p>Transport-level event emitted by NetEndpoint.poll().</p>
+</section>
+<section class="symbol-entry" id="s-isendpointerror">
+<div class="symbol-head"><span class="symbol-name">isEndpointError</span><span class="badge">function</span></div>
+<div class="symbol-sig">(err: unknown) =&gt; err is EndpointError</div>
+<p>Type guard for narrowing unknown to EndpointError.</p>
+</section>
+<section class="symbol-entry" id="s-islegalnetsessiontransition">
+<div class="symbol-head"><span class="symbol-name">isLegalNetSessionTransition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(from: NetSessionStateKind, to: NetSessionStateKind) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-isterminalnetsessionstate">
+<div class="symbol-head"><span class="symbol-name">isTerminalNetSessionState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: Pick&lt;NetSessionState, &quot;kind&quot;&gt;) =&gt; boolean</div>
+<p>`failed` and `retired` own no further transport work; only retirement may follow.</p>
+</section>
+<section class="symbol-entry" id="s-memoryfaultcontroller">
+<div class="symbol-head"><span class="symbol-name">MemoryFaultController</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MemoryFaultController { delayNextDelivery; duplicateNextDelivery; malformNextDelivery; disconnectPeer }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>delayNextDelivery</code></td><td>是</td><td><code>(ms: number) =&gt; void</code></td></tr>
+<tr><td><code>duplicateNextDelivery</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>malformNextDelivery</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>disconnectPeer</code></td><td>是</td><td><code>(endpoint: NetEndpoint) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-netendpoint">
+<div class="symbol-head"><span class="symbol-name">NetEndpoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetEndpoint { poll; send; disconnect; close }</div>
+<p>Transport-only endpoint contract.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>poll</code></td><td>是</td><td><code>() =&gt; EndpointEvent[]</code></td></tr>
+<tr><td><code>send</code></td><td>是</td><td><code>(peerId: PeerId, data: Uint8Array) =&gt; Result&lt;void, EndpointError&gt;</code></td></tr>
+<tr><td><code>disconnect</code></td><td>是</td><td><code>(peerId: PeerId) =&gt; Result&lt;void, EndpointError&gt;</code></td></tr>
+<tr><td><code>close</code></td><td>是</td><td><code>() =&gt; Result&lt;void, EndpointError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-netendpointconnector">
+<div class="symbol-head"><span class="symbol-name">NetEndpointConnector</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetEndpointConnector { connect }</div>
+<p>Realm-neutral capability for creating a replacement endpoint.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>connect</code></td><td>是</td><td><code>(signal: AbortSignal) =&gt; Promise&lt;Result&lt;NetEndpoint, EndpointError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-neterror">
+<div class="symbol-head"><span class="symbol-name">NetError</span><span class="badge">const</span></div>
+<div class="symbol-sig">NetErrorConstructor</div>
+</section>
+<section class="symbol-entry" id="s-neterrorcode">
+<div class="symbol-head"><span class="symbol-name">NetErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetErrorCode = keyof NetErrorDetailByCode</div>
+</section>
+<section class="symbol-entry" id="s-neterrordetail">
+<div class="symbol-head"><span class="symbol-name">NetErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetErrorDetail = NetErrorDetailFor&lt;NetErrorCode&gt;</div>
+</section>
+<section class="symbol-entry" id="s-neterrordetailbycode">
+<div class="symbol-head"><span class="symbol-name">NetErrorDetailByCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetErrorDetailByCode = { &#39;handshake-profile-mismatch&#39;: { readonly localFingerprint: string; readonly remoteFingerprint: string; }; &#39;decode-invalid-payload&#39;: { readonly reason: string }; &#39;decode-…</div>
+</section>
+<section class="symbol-entry" id="s-neterrordetailfor">
+<div class="symbol-head"><span class="symbol-name">NetErrorDetailFor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetErrorDetailFor = NetErrorDetailByCode[C]</div>
+</section>
+<section class="symbol-entry" id="s-netplugin">
+<div class="symbol-head"><span class="symbol-name">netPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(config: NetPluginConfig) =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-netpluginconfig">
+<div class="symbol-head"><span class="symbol-name">NetPluginConfig</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetPluginConfig = Omit&lt;NetSessionConfig, &#39;maxRawMessages&#39;&gt; &amp; { readonly maxRawMessages?: NetSessionConfig[&#39;maxRawMessages&#39;]; }</div>
+</section>
+<section class="symbol-entry" id="s-netrecoveryoutcome">
+<div class="symbol-head"><span class="symbol-name">NetRecoveryOutcome</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetRecoveryOutcome = | { readonly kind: &#39;started&#39;; readonly sessionId: SessionId } | { readonly kind: &#39;already-recovering&#39;; readonly sessionId: SessionId } | { readonly kind: &#39;already-active&#39;; r…</div>
+<p>Stable result kinds for repeated recovery requests.</p>
+</section>
+<section class="symbol-entry" id="s-netrecoverypolicy">
+<div class="symbol-head"><span class="symbol-name">NetRecoveryPolicy</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetRecoveryPolicy { maxSessions; maxPendingPackets; ackTimeoutMs; maxPacketRetries; maxReconnectAttempts; reconnectDeadlineMs; reconnectDelaysMs }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxSessions</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxPendingPackets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ackTimeoutMs</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxPacketRetries</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxReconnectAttempts</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reconnectDeadlineMs</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reconnectDelaysMs</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-netrecoverysnapshot">
+<div class="symbol-head"><span class="symbol-name">NetRecoverySnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetRecoverySnapshot { sessionId; state; pendingPackets; maxPendingPackets; acknowledgedSequence; reconnectAttempts; epoch; sequence, … (+2) }</div>
+<p>Observable bounded accounting for one logical recovery session.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>state</code></td><td>是</td><td><code>NetSessionState</code></td></tr>
+<tr><td><code>pendingPackets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxPendingPackets</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>acknowledgedSequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reconnectAttempts</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ownedResources</code></td><td>是</td><td><code>{ readonly pendingConnects: number; readonly timers: number; readonly ledgers: number; readonly cal…</code></td></tr>
+<tr><td><code>lastError</code></td><td>否</td><td><code>NetSessionFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-netsession">
+<div class="symbol-head"><span class="symbol-name">NetSession</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NetSession { #dropRawFor(), #closeEndpoint(), #failPeer(), #failSession(), #attachReplicaPeer(), #setRecovering(), #canPublishAuthority(), #clearTransportState() }</div>
+</section>
+<section class="symbol-entry" id="s-netsessionconfig">
+<div class="symbol-head"><span class="symbol-name">NetSessionConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetSessionConfig { endpoint?; connector?; sessionId?; recovery?; clock?; maxRawMessages }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>endpoint</code></td><td>否</td><td><code>NetEndpoint</code></td></tr>
+<tr><td><code>connector</code></td><td>否</td><td><code>NetEndpointConnector</code></td></tr>
+<tr><td><code>sessionId</code></td><td>否</td><td><code>SessionId | number</code></td></tr>
+<tr><td><code>recovery</code></td><td>否</td><td><code>Partial&lt;NetRecoveryPolicy&gt;</code></td></tr>
+<tr><td><code>clock</code></td><td>否</td><td><code>NetSessionClock</code></td></tr>
+<tr><td><code>maxRawMessages</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-netsessionfailure">
+<div class="symbol-head"><span class="symbol-name">NetSessionFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetSessionFailure = NetError | EndpointError</div>
+</section>
+<section class="symbol-entry" id="s-netsessionresource">
+<div class="symbol-head"><span class="symbol-name">NetSessionResource</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;NetSession&gt;</div>
+</section>
+<section class="symbol-entry" id="s-netsessionstate">
+<div class="symbol-head"><span class="symbol-name">NetSessionState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetSessionState = | { readonly kind: &#39;connecting&#39;; readonly sessionId: SessionId } | { readonly kind: &#39;resyncing&#39;; readonly sessionId: SessionId; readonly epoch: number } | { readonly kind: &#39;act…</div>
+<p>Public lifecycle state owned by one logical session.</p>
+</section>
+<section class="symbol-entry" id="s-netsessionstatekind">
+<div class="symbol-head"><span class="symbol-name">NetSessionStateKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NetSessionStateKind = NetSessionState[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-peerid">
+<div class="symbol-head"><span class="symbol-name">PeerId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PeerId = number &amp; { readonly [__peerIdBrand]: true }</div>
+<p>Opaque transport-level peer identity.</p>
+</section>
+<section class="symbol-entry" id="s-peersnapshot">
+<div class="symbol-head"><span class="symbol-name">PeerSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PeerSnapshot { peerIds; connected }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>peerIds</code></td><td>是</td><td><code>ReadonlyArray&lt;PeerId&gt;</code></td></tr>
+<tr><td><code>connected</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rawmessage">
+<div class="symbol-head"><span class="symbol-name">RawMessage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawMessage { peerId; sessionId; data }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>peerId</code></td><td>是</td><td><code>PeerId</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicacoordinator">
+<div class="symbol-head"><span class="symbol-name">ReplicaCoordinator</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ReplicaCoordinator { entityFor(), readComponent(), snapshot(), clear(), #entityReferences(), #validate(), #resolveRef(), apply() }</div>
+</section>
+<section class="symbol-entry" id="s-replicapacketoutcome">
+<div class="symbol-head"><span class="symbol-name">ReplicaPacketOutcome</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicaPacketOutcome = &#39;accepted&#39; | &#39;duplicate&#39; | &#39;ignored-old-epoch&#39;</div>
+</section>
+<section class="symbol-entry" id="s-replication-protocol-prefix">
+<div class="symbol-head"><span class="symbol-name">REPLICATION_PROTOCOL_PREFIX</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;FXRP2&quot;</div>
+<p>Fixed wire prefix used to reject non-v2 replication bytes before dispatch.</p>
+</section>
+<section class="symbol-entry" id="s-replication-protocol-version">
+<div class="symbol-head"><span class="symbol-name">REPLICATION_PROTOCOL_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+<p>The sole application replication protocol version published by net.</p>
+</section>
+<section class="symbol-entry" id="s-replicationackpacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationAckPacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationAckPacket { version; kind; sessionId; epoch; acknowledgedSequence }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>2</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;ack&#39;</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>acknowledgedSequence</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationapplicationpacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationApplicationPacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationApplicationPacket { version; kind; sessionId; epoch; payload }</div>
+<p>Opaque application bytes for an accepted logical-session epoch; never ECS data or ACK work.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>2</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;application&#39;</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>payload</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationbaselinepacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationBaselinePacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationBaselinePacket { kind; sequence }</div>
+<p>Complete authoritative baseline; sequence one is required for every epoch.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;baseline&#39;</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>1</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationcomponentrecord">
+<div class="symbol-head"><span class="symbol-name">ReplicationComponentRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationComponentRecord { name; operation?; data }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>operation</code></td><td>否</td><td><code>&#39;replace&#39; | &#39;remove&#39;</code></td></tr>
+<tr><td><code>data</code></td><td>是</td><td><code>Record&lt;string, unknown&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationdatapacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationDataPacket</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicationDataPacket = ReplicationBaselinePacket | ReplicationDeltaPacket</div>
+</section>
+<section class="symbol-entry" id="s-replicationdatapacketbase">
+<div class="symbol-head"><span class="symbol-name">ReplicationDataPacketBase</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationDataPacketBase { version; kind; sessionId; epoch; sequence; tick; fingerprint; entities }</div>
+<p>Shared fields for baseline and delta data packets.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>2</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;baseline&#39; | &#39;delta&#39;</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tick</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>entities</code></td><td>是</td><td><code>readonly ReplicationEntityRecord[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationdeltapacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationDeltaPacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationDeltaPacket { kind; sequence }</div>
+<p>Ordered authoritative delta after the accepted baseline.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;delta&#39;</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationentitykind">
+<div class="symbol-head"><span class="symbol-name">ReplicationEntityKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicationEntityKind = &#39;upsert&#39; | &#39;despawn&#39;</div>
+<p>Replicated ECS entity operations owned by the protocol manifest.</p>
+</section>
+<section class="symbol-entry" id="s-replicationentityrecord">
+<div class="symbol-head"><span class="symbol-name">ReplicationEntityRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationEntityRecord { id; kind; components }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>ReplicationEntityKind</code></td></tr>
+<tr><td><code>components</code></td><td>是</td><td><code>readonly ReplicationComponentRecord[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationlimits">
+<div class="symbol-head"><span class="symbol-name">ReplicationLimits</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationLimits { maxMessageBytes; maxEntities; maxComponentOperations; maxStringBytes; maxBufferBytes; maxArrayElements }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxMessageBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxEntities</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxComponentOperations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxStringBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxBufferBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxArrayElements</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationpacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationPacket</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicationPacket = | ReplicationSessionPacket | ReplicationBaselinePacket | ReplicationDeltaPacket | ReplicationAckPacket | ReplicationApplicationPacket | ReplicationRejectionPacket</div>
+</section>
+<section class="symbol-entry" id="s-replicationpacketkind">
+<div class="symbol-head"><span class="symbol-name">ReplicationPacketKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicationPacketKind = ReplicationPacket[&#39;kind&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-replicationpeersnapshot">
+<div class="symbol-head"><span class="symbol-name">ReplicationPeerSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationPeerSnapshot { peerId; sessionId; epoch; sequence; acknowledgedSequence; pendingPackets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>peerId</code></td><td>是</td><td><code>PeerId</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>acknowledgedSequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pendingPackets</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationprofile">
+<div class="symbol-head"><span class="symbol-name">ReplicationProfile</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationProfile { name; entities; components; limits; fingerprint }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>entities</code></td><td>是</td><td><code>ReplicationEntityFilter</code></td></tr>
+<tr><td><code>components</code></td><td>是</td><td><code>readonly Component[]</code></td></tr>
+<tr><td><code>limits</code></td><td>是</td><td><code>ReplicationLimits</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationrejectionpacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationRejectionPacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationRejectionPacket { version; kind; sessionId; epoch; sequence; rejectedKind; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>2</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;rejection&#39;</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rejectedKind</code></td><td>是</td><td><code>ReplicationPacketKind</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationsessionpacket">
+<div class="symbol-head"><span class="symbol-name">ReplicationSessionPacket</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplicationSessionPacket { version; kind; sessionId; epoch; sequence }</div>
+<p>Control packet that opens or resumes one application session.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>2</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;session-open&#39; | &#39;session-resume&#39;</code></td></tr>
+<tr><td><code>sessionId</code></td><td>是</td><td><code>SessionId</code></td></tr>
+<tr><td><code>epoch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sequence</code></td><td>是</td><td><code>0</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replicationvisibility">
+<div class="symbol-head"><span class="symbol-name">ReplicationVisibility</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReplicationVisibility = (entity: EntityHandle, sessionId: SessionId) =&gt; boolean</div>
+<p>Synchronous, pure receiver policy; it can only narrow the Profile query.</p>
+</section>
+<section class="symbol-entry" id="s-resolvenetrecoverypolicy">
+<div class="symbol-head"><span class="symbol-name">resolveNetRecoveryPolicy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(overrides?: Partial&lt;NetRecoveryPolicy&gt;) =&gt; Result&lt;NetRecoveryPolicy, NetError&gt;</div>
+<p>Merge caller overrides with the bounded defaults and validate the result.</p>
+</section>
+<section class="symbol-entry" id="s-sessionid">
+<div class="symbol-head"><span class="symbol-name">SessionId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SessionId = number &amp; { readonly [sessionIdBrand]: true }</div>
+<p>Authority-issued application identity; it is distinct from transport PeerId.</p>
+</section>
+<section class="symbol-entry" id="s-sessionsnapshot">
+<div class="symbol-head"><span class="symbol-name">SessionSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SessionSnapshot { sessionIds; connected }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sessionIds</code></td><td>是</td><td><code>ReadonlyArray&lt;SessionId&gt;</code></td></tr>
+<tr><td><code>connected</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-transitionnetsessionstate">
+<div class="symbol-head"><span class="symbol-name">transitionNetSessionState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(from: NetSessionState, to: NetSessionState) =&gt; Result&lt;NetSessionState, NetError&gt;</div>
+<p>Validate an immutable state replacement before a session publishes it.</p>
+</section>
+<section class="symbol-entry" id="s-validatehandshake">
+<div class="symbol-head"><span class="symbol-name">validateHandshake</span><span class="badge">function</span></div>
+<div class="symbol-sig">(local: ReplicationProfile, remote: ReplicationProfile) =&gt; Result&lt;void, NetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatenetrecoverypolicy">
+<div class="symbol-head"><span class="symbol-name">validateNetRecoveryPolicy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(policy: NetRecoveryPolicy) =&gt; Result&lt;void, NetError&gt;</div>
+<p>Validate a complete policy without mutating it.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/net.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

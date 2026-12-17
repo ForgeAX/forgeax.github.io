@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render-kernel/hot-path — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/render-kernel--hot-path.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/render-kernel--hot-path.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>render-kernel/hot-path</span></nav>
+      <h1>@forgeax/engine/render-kernel/hot-path</h1>
+      <p class="summary">共 7 个公开导出（game 层级） — Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render-kernel--hot-path.md">复制 Markdown</button>
+  <a class="pill-btn" href="render-kernel--hot-path.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render-kernel/hot-path';</code></pre>
+<h2 id="exports">导出符号 (7)</h2>
+<section class="symbol-entry" id="s-createrenderkernelhotpath">
+<div class="symbol-head"><span class="symbol-name">createRenderKernelHotPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(initialCapacity?: number, wasmBytes?: BufferSource) =&gt; Promise&lt;Result&lt;RenderKernelHotPath, KernelError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-hotpathcullbuffers">
+<div class="symbol-head"><span class="symbol-name">HotPathCullBuffers</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HotPathCullBuffers { localAabbs; worldMatrices; flags; layerMasks; cameraVp }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>localAabbs</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>worldMatrices</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>flags</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>layerMasks</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>cameraVp</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hotpathsortbuffers">
+<div class="symbol-head"><span class="symbol-name">HotPathSortBuffers</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HotPathSortBuffers { positions; layers; ties }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>layers</code></td><td>是</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>ties</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hotpathworldaabbcullbuffers">
+<div class="symbol-head"><span class="symbol-name">HotPathWorldAabbCullBuffers</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HotPathWorldAabbCullBuffers { worldAabbs; frustumPlanes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>worldAabbs</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>frustumPlanes</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelbackendmode">
+<div class="symbol-head"><span class="symbol-name">KernelBackendMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelBackendMode = &#39;wasm&#39;</div>
+</section>
+<section class="symbol-entry" id="s-renderkernelhotpath">
+<div class="symbol-head"><span class="symbol-name">RenderKernelHotPath</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderKernelHotPath { mode; ensureCapacity; borrowCullBuffers; runTransformAndCull; getComputedWorldAabbs; borrowWorldAabbCullBuffers; runCullWorldAabbs; borrowSortBuffers, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>是</td><td><code>KernelBackendMode</code></td></tr>
+<tr><td><code>ensureCapacity</code></td><td>是</td><td><code>(count: number) =&gt; void</code></td></tr>
+<tr><td><code>borrowCullBuffers</code></td><td>是</td><td><code>(count: number) =&gt; HotPathCullBuffers</code></td></tr>
+<tr><td><code>runTransformAndCull</code></td><td>是</td><td><code>(count: number, cameraLayerMask: number, shadowCasterOnly: boolean, writeWorldAa…) =&gt; Uint32Array</code></td></tr>
+<tr><td><code>getComputedWorldAabbs</code></td><td>是</td><td><code>(count: number) =&gt; Float32Array</code></td></tr>
+<tr><td><code>borrowWorldAabbCullBuffers</code></td><td>是</td><td><code>(count: number, cameraCount: number) =&gt; HotPathWorldAabbCullBuffers</code></td></tr>
+<tr><td><code>runCullWorldAabbs</code></td><td>是</td><td><code>(count: number, cameraCount: number) =&gt; { readonly bits: Uint32Array; readonly visibleCount: number…</code></td></tr>
+<tr><td><code>borrowSortBuffers</code></td><td>是</td><td><code>(count: number) =&gt; HotPathSortBuffers</code></td></tr>
+<tr><td><code>runSortTransparent</code></td><td>是</td><td><code>(count: number, eyeX: number, eyeY: number, eyeZ: number) =&gt; Uint32Array</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wasmhotpathaccel">
+<div class="symbol-head"><span class="symbol-name">WasmHotPathAccel</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WasmHotPathAccel { mem(), syncViews(), ensureCapacity(), borrowCullBuffers(), borrowWorldAabbCullBuffers(), runCullWorldAabbs(), runTransformAndCull(), getComputedWorldAabbs() }</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/render-kernel--hot-path.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

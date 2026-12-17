@@ -1,6 +1,6 @@
 # forgeax-engine-render-pipeline
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-render-pipeline`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-render-pipeline`
 
 
 `Simplified Chinese`

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-state — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-state.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-state.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-state</span></nav>
+      <h1>forgeax-engine-state</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-state.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-state.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 类型化状态转换与状态范围的 ECS 生命周期。适用于定义游戏模式、切换关卡、按状态控制系统，以及创建和移除状态所属实体。</p>
+<blockquote><p>单 World 类型化状态机：<code>defineState</code> + <code>setNextState</code> + 状态范围实体生命周期 <code>despawnOnExit</code> / <code>despawnOnEnter</code> + 用户调度标签 <code>OnEnter</code> / <code>OnExit</code>。复用已有组件、资源、Query 和 despawn 原语，聚合 <code>@forgeax/engine-state</code>。</p></blockquote>
+<h2 id="section">理解模型</h2>
+<p>状态机由模块级 <code>StateToken</code>（<code>defineState</code> 创建的品牌类型）和 ECS <code>World</code> 中逐 token 的 Resource 构成。在模块级用 <code>as const</code> 变体元组定义状态，通过 <code>setNextState(world, token, variant)</code> 请求转换，用 <code>getState</code> / <code>getPreviousState</code> 读取当前与前一状态。实体通过 <code>despawnOnExit</code> / <code>despawnOnEnter</code> 归属某一状态变体，在离开或进入该变体时自动 despawn。<code>OnEnter</code> / <code>OnExit</code> 返回用于注册转换回调的分发标签。</p>
+<p><code>transitionStatesSystem</code> 每帧运行，由 <code>registerStatesPlugin</code> 注册，<code>createApp</code> 自动调用注册。它读取 <code>NextState</code> Resource、切换 <code>State</code>、despawn 范围实体、分发回调，最后清空 <code>NextState</code>。</p>
+<h2 id="api">核心 API 速查</h2>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>形式</th><th>用途</th></tr></thead><tbody><tr><td><code>defineState(name, variants as const)</code></td><td><code>=&gt; StateToken&lt;N, V&gt;</code></td><td>在模块级定义类型化状态机；<code>as const</code> 支持编译期变体收窄</td></tr><tr><td><code>StateToken</code></td><td>品牌接口</td><td>持有 <code>name</code>、<code>variants</code>、<code>nameToIdx</code>（Map）、<code>defaultValue</code>（<code>variants[0]</code>）</td></tr><tr><td><code>setNextState(world, token, variant)</code></td><td><code>=&gt; Result&lt;void, StateError&gt;</code></td><td>请求下一帧转换</td></tr><tr><td><code>setNextStateForce(world, token, variant)</code></td><td><code>=&gt; Result&lt;void, StateError&gt;</code></td><td>相当于 <code>setNextState</code> 加 <code>force=true</code>，相同状态也重新触发</td></tr><tr><td><code>getState(world, token)</code></td><td><code>=&gt; Result&lt;string, StateError&gt;</code></td><td>读取当前状态变体字符串</td></tr><tr><td><code>getPreviousState(world, token)</code></td><td><code>=&gt; Result&lt;string, StateError&gt;</code></td><td>读取前一帧状态变体字符串</td></tr><tr><td><code>inState(token, variant)</code></td><td><code>=&gt; (world: World) =&gt; boolean</code></td><td>运行条件工厂；当前状态匹配给定变体时为 true</td></tr><tr><td><code>registerStatesPlugin(world)</code></td><td><code>=&gt; () =&gt; void</code></td><td>幂等地插入逐 token Resource 并注册 <code>transitionStates</code>；<code>createApp</code> 自动调用</td></tr><tr><td><code>despawnOnExit(world, entity, token, variant)</code></td><td><code>=&gt; void</code>，重复会抛错</td><td>标记实体，在 token 离开 variant 时 despawn</td></tr><tr><td><code>despawnOnEnter(world, entity, token, variant)</code></td><td><code>=&gt; void</code>，重复会抛错</td><td>标记实体，在 token 进入 variant 时 despawn</td></tr><tr><td><code>OnEnter(token, variant)</code></td><td><code>=&gt; string</code></td><td>返回进入回调的分发标签</td></tr><tr><td><code>OnExit(token, variant)</code></td><td><code>=&gt; string</code></td><td>返回退出回调的分发标签</td></tr><tr><td><code>addOnEnter(token, variant, fn)</code></td><td><code>=&gt; UnsubscribeHandle</code></td><td>注册进入 variant 的回调</td></tr><tr><td><code>addOnExit(token, variant, fn)</code></td><td><code>=&gt; UnsubscribeHandle</code></td><td>注册离开 variant 的回调</td></tr><tr><td><code>StateError</code></td><td>结构化错误</td><td><code>.code</code>（四成员封闭联合）、<code>.expected</code>、<code>.hint</code>、<code>.detail</code></td></tr><tr><td><code>forgeax dev eval</code></td><td>统一实时命令</td><td>查询当前 World 的状态 token</td></tr></tbody></table></div>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>StateErrorCode</code> 是四成员封闭联合：<code>&#39;state-already-defined&#39;</code>、<code>&#39;state-not-registered&#39;</code>、<code>&#39;invalid-variant&#39;</code>、<code>&#39;state-default-required&#39;</code>。唯一权威为 <code>packages/state/src/errors.ts</code>，请阅读源码。</p></div>
+<h2 id="token">转换流水线（逐 token、逐帧）</h2>
+<pre><code class="language-mermaid">flowchart TD
+    NS[&quot;读取 NextState Resource&quot;]
+    SKIP[&quot;继续：零成本跳过&quot;]
+    SAME{&quot;prev === next &amp;&amp; !force?&quot;}
+    CLEAR[&quot;清空 NextState，继续&quot;]
+    FLIP[&quot;写 PreviousState = prev&lt;br/&gt;写 State = next&quot;]
+    EXIT[&quot;Despawn 退出范围实体&lt;br/&gt;mode=0, value=prev&quot;]
+    ONEXIT[&quot;分发 OnExit 回调&lt;br/&gt;错误冒泡至调度器&quot;]
+    ENTER[&quot;Despawn 进入范围实体&lt;br/&gt;mode=1, value=next&quot;]
+    ONENTER[&quot;分发 OnEnter 回调&lt;br/&gt;错误冒泡至调度器&quot;]
+    CLEAR2[&quot;清空 NextState = undefined&quot;]
+    NS --&gt;|undefined| SKIP
+    NS --&gt;|defined| SAME
+    SAME --&gt;|yes| CLEAR
+    SAME --&gt;|no| FLIP
+    FLIP --&gt; EXIT
+    EXIT --&gt; ONEXIT
+    ONEXIT --&gt; ENTER
+    ENTER --&gt; ONENTER
+    ONENTER --&gt; CLEAR2</code></pre>
+<h2 id="section-2">常用代码骨架</h2>
+<pre><code class="language-ts">import { createApp } from &#39;@forgeax/engine-app/browser&#39;;
+import { Update } from &#39;@forgeax/engine-ecs&#39;;
+import { defineState, setNextState, getState, despawnOnExit, OnEnter, addOnEnter, inState } from &#39;@forgeax/engine-state&#39;;
+import { createPrimitiveMesh } from &#39;@forgeax/engine-geometry&#39;;
+import { defineSystem, Transform, MeshFilter, MeshRenderer, Camera, DirectionalLight } from &#39;@forgeax/engine-runtime&#39;;
+
+// 1) Define state machines at module level
+export const LevelId = defineState(&#39;LevelId&#39;, [&#39;main-menu&#39;, &#39;tutorial&#39;, &#39;street-a&#39;] as const);
+export const GamePhase = defineState(&#39;GamePhase&#39;, [&#39;loading&#39;, &#39;playing&#39;, &#39;paused&#39;] as const);
+// LevelId.variants           -&gt; readonly [&#39;main-menu&#39;, &#39;tutorial&#39;, &#39;street-a&#39;]
+// LevelId.defaultValue       -&gt; &#39;main-menu&#39;
+// LevelId.nameToIdx.get(&#39;tutorial&#39;) -&gt; 1
+
+const res = await createApp(canvas);
+// registerStatesPlugin is called automatically by createApp
+const { world, assets } = res.unwrap();
+const cube = assets.create(createPrimitiveMesh(&#39;cube&#39;).unwrap()).unwrap();
+
+// 2) Spawn level-scoped entities
+function spawnTutorial(world: World): void {
+  const e = world.spawn(
+    { component: Transform, data: { pos: [0, 0, 0] } },
+    { component: MeshFilter, data: { assetHandle: cube } },
+  ).unwrap();
+  despawnOnExit(world, e, LevelId, &#39;tutorial&#39;);
+}
+
+// 3) Request transitions
+setNextState(world, LevelId, &#39;tutorial&#39;);
+// Next frame: transitionStatesSystem flips LevelId -&gt; &#39;tutorial&#39;
+
+// 4) Read current state
+const current = getState(world, LevelId);
+if (current.ok) console.log(&#39;Current level:&#39;, current.value);
+
+// 5) Register transition callbacks
+addOnEnter(LevelId, &#39;tutorial&#39;, (w) =&gt; {
+  spawnTutorial(w);
+  console.log(&#39;Entered tutorial level&#39;);
+});
+
+// 6) Force re-trigger (e.g. restart level)
+setNextStateForce(world, LevelId, &#39;tutorial&#39;);
+// Even though already &#39;tutorial&#39;, force=true re-fires OnExit/OnEnter + scoped despawn
+
+// 7) Gate a system to run only in &#39;Playing&#39; state
+const GameplaySystem = defineSystem({
+  name: &#39;gameplay&#39;,
+  queries: [{ with: [Transform] }],
+  runIf: inState(GamePhase, &#39;Playing&#39;),
+  fn: (world, queryResults, commands) =&gt; {
+    // Only runs when GamePhase === &#39;Playing&#39;
+  },
+});
+world.addSystem(Update, GameplaySystem);</code></pre>
+<h2 id="instate">inState 条件工厂：按游戏状态控制系统</h2>
+<p><code>inState(token, variant)</code> 返回适用于 <code>SystemDescriptor.runIf</code> 的 <code>(world: World) =&gt; boolean</code>。每帧从 World Resource 存储读取 token 当前值，与给定变体一致时返回 <code>true</code>。</p>
+<pre><code class="language-ts">import { defineSystem } from &#39;@forgeax/engine-ecs&#39;;
+import { inState, defineState } from &#39;@forgeax/engine-state&#39;;
+
+const GameState = defineState(&#39;GameState&#39;, [&#39;Menu&#39;, &#39;Playing&#39;, &#39;Paused&#39;] as const);
+
+// System runs only when GameState === &#39;Playing&#39;
+const Gameplay = defineSystem({
+  name: &#39;gameplay&#39;,
+  queries: [{ with: [Transform] }],
+  runIf: inState(GameState, &#39;Playing&#39;),
+  fn: (world, queryResults, commands) =&gt; {
+    // frame logic -- runs only in Playing state
+  },
+});</code></pre>
+<p>行为如下：</p>
+<ul><li>状态匹配：返回 <code>true</code>，系统正常执行。</li><li>状态不匹配：返回 <code>false</code>，静默跳过系统，不执行查询或 fn。</li><li>状态未激活，即 Resource 尚未插入：返回 <code>false</code>，可以在 <code>registerStatesPlugin</code> 前安全使用。</li></ul>
+<p>实现复用 <code>packages/state/src/resources.ts</code> 的 <code>stateResourceKey(token)</code> 派生逐 token Resource key，再通过 <code>world.getResource(key)</code> 读取当前索引，与 <code>token.nameToIdx.get(variant)</code> 比较。不增加原语，只消费 ECS Resource CRUD。</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p><code>inState</code> 是条件工厂。附加条件在调用方系统组合；state 包不提供布尔组合器。</p></div>
+<h2 id="section-3">常见问题</h2>
+<ul><li><strong>存在范围实体时释放插件：</strong> disposer 先移除调度和资源，再释放组件 lease。存活实体或系统可能以 <code>component-in-use</code> 拒绝释放。移除报告的使用者，再重试同一个 disposer，然后才重新安装；被拒绝的 lease 仍有所属方。</li><li><strong>在 <code>registerStatesPlugin</code> 前调用 <code>setNextState</code>：</strong> 返回 <code>StateError { code: &#39;state-not-registered&#39; }</code>。<code>createApp</code> 自动注册；手动 <code>createRenderer</code> 用户必须先调用 <code>registerStatesPlugin(world)</code>，再执行状态操作。</li><li><strong>同实体与 token 重复 <code>despawnOnExit</code>：</strong> 抛出 <code>ComponentAlreadyPresentError</code>，遵循 ECS 默认 exclusive=false 的快速失败。一个实体只能携带一个 <code>__scopedTo__&lt;tokenName&gt;</code> 组件。</li><li><strong>force 标志：</strong> <code>setNextStateForce</code> 跳过同状态空操作检查，用于重启语义，即相同变体也重新触发 <code>OnExit</code>、<code>OnEnter</code> 和范围 despawn。</li><li><strong>下一帧才转换：</strong> <code>setNextState</code> 写入 <code>NextState</code> Resource；转换发生在 <code>transitionStatesSystem</code> 执行时，位于 <code>input-frame-start-scan</code> 之后、<code>propagateTransforms</code> 之前。下一帧之前，<code>getState</code> 看不到新值。</li><li><strong>回调顺序：</strong> <code>OnEnter</code> / <code>OnExit</code> 在 <code>transitionStatesSystem</code> 内执行。转换先 despawn 旧状态退出实体，调用 OnExit，再 despawn 新状态进入实体，调用 OnEnter。回调接收 <code>World</code>，可以自由 spawn 和查询。</li><li><strong>回调错误冒泡：</strong> 回调没有 try-catch 包装。抛错会中止转换系统并传播到 ECS 调度器；<code>State</code> 切换已提交，不回滚，后续 token 跳过该帧。回调内部应验证并返回，不抛错。</li><li><strong>在 <code>registerStatesPlugin</code> 前使用 <code>inState</code>：</strong> 安全；返回 <code>false</code>，直到 Resource 插入前系统静默跳过，不抛错或返回错误。</li></ul>
+<h2 id="section-4">深入阅读</h2>
+<ul><li><code>StateToken</code> 品牌类型和 <code>as const</code> 编译期收窄：<code>packages/state/src/define-state.ts</code>。</li><li><code>StateErrorCode</code> 四成员封闭联合及可辨识详情：<code>packages/state/src/errors.ts</code>，唯一权威。</li><li><code>transitionStatesSystem</code> 八步流水线：<code>packages/state/src/transition-system.ts</code>。</li><li><code>inState</code> 条件工厂、谓词闭包与 Resource key 派生：<code>packages/state/src/conditions.ts</code>。</li><li><code>createApp</code> 中自动连接 <code>registerStatesPlugin</code>：<code>packages/app/src/create-app.ts</code>。</li><li>实时状态检查：<code>forgeax dev eval</code>，命令在当前 World realm 执行。</li><li>仅消费 ECS 原语的零侵入设计：<a href="./forgeax-engine-ecs.html"><code>forgeax-engine-ecs</code></a>。</li><li>App bootstrap 和 <code>createApp</code> 自动注册：<a href="./forgeax-engine-app.html"><code>forgeax-engine-app</code></a>。</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-state.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

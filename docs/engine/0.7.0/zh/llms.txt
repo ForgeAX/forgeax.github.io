@@ -1,0 +1,283 @@
+# ForgeAX Engine 0.7.0 文档
+
+> ForgeAX 是面向 AI Agent 与开发者的 TypeScript 3D 游戏引擎。本文档所有页面均由引擎源码直接生成，每个 HTML 页面旁都提供纯 Markdown（`.md`）伴生文件。
+
+版本：0.7.0（stable, commit 147df10b8c32）。建议先读取“复制给 AI”单文件快速建立上下文，再按需获取下方单个 `.md` 页面。所有链接均相对于本文件。
+
+## 复制给 AI
+
+- [ForgeAX Engine 0.7.0 — 复制给 AI](for-ai/forgeax-0.7.0-for-ai.md): 汇总核心 API 签名、避坑要点、CLI 命令、公开模块目录、能力清单与错误码的单文件（约 25548 tokens）
+- [版本变更](whats-changed/index.md): 与上一版本自动比对的结构化变更清单
+- [英文文档索引](../llms.txt)
+
+## 开发指南
+
+- [forgeax-engine-3a](guides/forgeax-engine-3a.md): 在 ForgeAX 上做出 3A 级效果：先保证帧率，再追求渲染质量和丰富的程序化内容。 当游戏需要达到高端作品的画面与性能，或画面显得平、空、拉伸、噪或慢时使用。
+- [forgeax-engine-app](guides/forgeax-engine-app.md): **语言**：English · **简体中文**
+- [forgeax-engine-assets](guides/forgeax-engine-assets.md): **语言**：English · **简体中文**
+- [forgeax-engine-audio](guides/forgeax-engine-audio.md): **语言**：English · **简体中文**
+- [ForgeAX Engine 创作](guides/forgeax-engine-authoring.md): **语言**：English · **简体中文**
+- [forgeax-engine-cli 中文参考](guides/forgeax-engine-cli.md): English tool entry
+- [ForgeAX 体积云纹理制作](guides/forgeax-engine-cloud-authoring.md): **语言**：English · **简体中文**
+- [forgeax-engine-debug-draw](guides/forgeax-engine-debug-draw.md): **语言**：English · **简体中文**
+- [forgeax-engine-ecs](guides/forgeax-engine-ecs.md): **语言**：English · **简体中文**
+- [forgeax-engine-material](guides/forgeax-engine-material.md): **语言**：English · **简体中文**
+- [forgeax-engine-math](guides/forgeax-engine-math.md): **语言**：English · **简体中文**
+- [forgeax-engine-modeling](guides/forgeax-engine-modeling.md): **语言**：English · **简体中文**
+- [forgeax-engine-navigation](guides/forgeax-engine-navigation.md): **语言**：English · **简体中文**
+- [forgeax-engine-physics](guides/forgeax-engine-physics.md): **语言**：English · **简体中文**
+- [forgeax-engine-render-pipeline 中文参考](guides/forgeax-engine-render-pipeline.md): English tool entry
+- [forgeax-engine-rhi](guides/forgeax-engine-rhi.md): **语言**：English · **简体中文**
+- [forgeax-engine-rhi-debug](guides/forgeax-engine-rhi-debug.md): **语言**：English · **简体中文**
+- [forgeax-engine-shader](guides/forgeax-engine-shader.md): **语言**：English · **简体中文**
+- [forgeax-engine-state](guides/forgeax-engine-state.md): **语言**：English · **简体中文**
+- [forgeax-engine-ui](guides/forgeax-engine-ui.md): **语言**：English · **简体中文**
+- [ForgeAX VFX](guides/forgeax-engine-vfx.md): **语言**：English · **简体中文**
+- [ForgeAX 水体创作指南](guides/forgeax-engine-water.md): **语言**：English · **简体中文**
+- [forgeax-engine-wechat](guides/forgeax-engine-wechat.md): **语言**：English · **简体中文**
+
+## 命令行
+
+- [命令行 (45)](api/cli/index.md): 全部 `forgeax` 命令行指令、参数与说明
+
+## 引擎能力 / 数据 Schema / 错误码
+
+- [引擎能力清单 (293)](api/capabilities/index.md): 内置与可选引擎能力清单
+- [ForgeAX asset authority audit manifest](api/schemas/asset-authority.md): Machine-readable audit input and output contract for asset authoring authority.
+- [ForgeAX static game distribution](api/schemas/forgeax-dist.md): forgeax-dist.schema.json
+- [forgeax.metrics](api/schemas/forgeax-metrics.md): Schema for package.json#forgeax.metrics declarations. Closed MetricKind union (5 members, declaration order locked): bundle-size / fps / bench / gate / spike-report. Each member must declare enabled (boolean). When enabled=false, reason (non-empty string) is required. Members may declare an optional baseline { source, threshold }. See AGENTS.md ## Metric registry for evolution contract (minor: add member only; major: rename / delete / reorder).
+- [ForgeAX SDK sealed candidate](api/schemas/sdk-candidate.md): sdk-candidate.schema.json
+- [ForgeAX SDK archive manifest](api/schemas/sdk-manifest.md): sdk-manifest.schema.json
+- [封闭错误码清单 (1199)](codes/index.md): 从源码联合类型提取的结构化 Result 错误码
+
+## 公开 API 模块 (229)
+
+- [@forgeax/engine/animation](api/facades/animation.md): 73 (game) — Animation graph and playback domain.
+- [@forgeax/engine/animation/animated-bounds](api/facades/animation--animated-bounds.md): 6 (game) — Animation graph and playback domain.
+- [@forgeax/engine/animation/skeletal-motion](api/facades/animation--skeletal-motion.md): 17 (game) — Animation graph and playback domain.
+- [@forgeax/engine/animation/spline-ik](api/facades/animation--spline-ik.md): 11 (game) — Animation graph and playback domain.
+- [@forgeax/engine/animation/target-id](api/facades/animation--target-id.md): 2 (game) — Animation graph and playback domain.
+- [@forgeax/engine/app](api/facades/app.md): 340 (game) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.
+- [@forgeax/engine/app/browser](api/facades/app--browser.md): 16 (game) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.
+- [@forgeax/engine/app/configuration](api/facades/app--configuration.md): 17 (game) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.
+- [@forgeax/engine/app/host-adapter](api/facades/app--host-adapter.md): 3 (game) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.
+- [@forgeax/engine/app/internal](api/facades/app--internal.md): 7 (game) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.
+- [@forgeax/engine/assets-runtime](api/facades/assets-runtime.md): 126 (game) — Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).
+- [@forgeax/engine/assets-runtime/internal](api/facades/assets-runtime--internal.md): 44 (game) — Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).
+- [@forgeax/engine/audio](api/facades/audio.md): 57 (game) — Realm-neutral ForgeAX audio: ECS components, tick/plugin, backend protocol, POD clips, and closed Host intent transport.
+- [@forgeax/engine/audio-webaudio](api/facades/audio-webaudio.md): 12 (game) — Host-owned ForgeAX Web Audio consumer: decode cache, pending playback, AudioContext, buses, source nodes, and cleanup.
+- [@forgeax/engine/audio-webaudio/audio-importer](api/facades/audio-webaudio--audio-importer.md): 1 (game) — Host-owned ForgeAX Web Audio consumer: decode cache, pending playback, AudioContext, buses, source nodes, and cleanup.
+- [@forgeax/engine/audio/internal](api/facades/audio--internal.md): 2 (game) — Realm-neutral ForgeAX audio: ECS components, tick/plugin, backend protocol, POD clips, and closed Host intent transport.
+- [@forgeax/engine/codec](api/facades/codec.md): 57 (game) — Runtime-safe zstd decode + KTX2 container parse + build-time zstd encode for the forgeax asset pipeline.
+- [@forgeax/engine/codec/basis-factory](api/facades/codec--basis-factory.md): 1 (game) — Runtime-safe zstd decode + KTX2 container parse + build-time zstd encode for the forgeax asset pipeline.
+- [@forgeax/engine/codec/encode](api/facades/codec--encode.md): 9 (game) — Runtime-safe zstd decode + KTX2 container parse + build-time zstd encode for the forgeax asset pipeline.
+- [@forgeax/engine/content](api/facades/content.md): 11 (game) — Engine Content asset library: authored meshes, textures and materials mounted by projects through forge.json assetLibraries.
+- [@forgeax/engine/ddc](api/facades/ddc.md): 41 (game) — Node-only v2 immutable derived data cache with project-local lifecycle evidence.
+- [@forgeax/engine/ddc/entry-store](api/facades/ddc--entry-store.md): 9 (game) — Node-only v2 immutable derived data cache with project-local lifecycle evidence.
+- [@forgeax/engine/ddc/errors](api/facades/ddc--errors.md): 11 (game) — Node-only v2 immutable derived data cache with project-local lifecycle evidence.
+- [@forgeax/engine/ddc/key](api/facades/ddc--key.md): 3 (game) — Node-only v2 immutable derived data cache with project-local lifecycle evidence.
+- [@forgeax/engine/debug-draw](api/facades/debug-draw.md): 17 (game) — Immediate-mode debug-draw convenience layer on top of RHI — line / sphere / aabb / frustum shape API with per-frame CPU staging and single-PSO line-list rendering.
+- [@forgeax/engine/devkit](api/facades/devkit.md): 291 (game) — English · **简体中文**
+- [@forgeax/engine/devkit/cli](api/facades/devkit--cli.md): 0 (game) — English · **简体中文**
+- [@forgeax/engine/devkit/plugin-build](api/facades/devkit--plugin-build.md): 18 (game) — English · **简体中文**
+- [@forgeax/engine/ecs](api/facades/ecs.md): 83 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/ecs/externalization](api/facades/ecs--externalization.md): 6 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/ecs/internal](api/facades/ecs--internal.md): 18 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/ecs/projection](api/facades/ecs--projection.md): 27 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/ecs/shared](api/facades/ecs--shared.md): 19 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/ecs/world-read](api/facades/ecs--world-read.md): 3 (game) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.
+- [@forgeax/engine/fbx](api/facades/fbx.md): 40 (game) — FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).
+- [@forgeax/engine/fbx/cli-fbx](api/facades/fbx--cli-fbx.md): 1 (game) — FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).
+- [@forgeax/engine/font](api/facades/font.md): 1 (game) — Build-time MSDF font atlas baking and runtime font asset loading for the ForgeAX engine. The unified ForgeAX asset command owns the public producer entry.
+- [@forgeax/engine/font/cli-font](api/facades/font--cli-font.md): 12 (game) — Build-time MSDF font atlas baking and runtime font asset loading for the ForgeAX engine. The unified ForgeAX asset command owns the public producer entry.
+- [@forgeax/engine/font/font-importer](api/facades/font--font-importer.md): 1 (game) — Build-time MSDF font atlas baking and runtime font asset loading for the ForgeAX engine. The unified ForgeAX asset command owns the public producer entry.
+- [@forgeax/engine/geometry](api/facades/geometry.md): 156 (game) — Procedural mesh geometry factories + vertex attribute layout SSOT for forgeax-engine.
+- [@forgeax/engine/gltf](api/facades/gltf.md): 116 (game) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes <source>.meta.json for runtime loadByGuid<SceneAsset>.
+- [@forgeax/engine/gltf/cli-gltf](api/facades/gltf--cli-gltf.md): 1 (game) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes <source>.meta.json for runtime loadByGuid<SceneAsset>.
+- [@forgeax/engine/gltf/importer](api/facades/gltf--importer.md): 3 (game) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes <source>.meta.json for runtime loadByGuid<SceneAsset>.
+- [@forgeax/engine/gltf/node](api/facades/gltf--node.md): 2 (game) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes <source>.meta.json for runtime loadByGuid<SceneAsset>.
+- [@forgeax/engine/gltf/node-importer](api/facades/gltf--node-importer.md): 3 (game) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes <source>.meta.json for runtime loadByGuid<SceneAsset>.
+- [@forgeax/engine/graphics-extras](api/facades/graphics-extras.md): 42 (game) — Pure-logic graphics-adjacent modules -- text glyph layout + mesh bake, tilemap bit encoding, and video playback -- for forgeax-engine (Tier 2.3 -- extracted from @forgeax/engine-runtime).
+- [@forgeax/engine/graphics-extras/video-importer](api/facades/graphics-extras--video-importer.md): 2 (game) — Pure-logic graphics-adjacent modules -- text glyph layout + mesh bake, tilemap bit encoding, and video playback -- for forgeax-engine (Tier 2.3 -- extracted from @forgeax/engine-runtime).
+- [@forgeax/engine/host](api/facades/host.md): 50 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/host/backend](api/facades/host--backend.md): 7 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/host/frontend](api/facades/host--frontend.md): 7 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/host/platform](api/facades/host--platform.md): 8 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/host/protocol](api/facades/host--protocol.md): 18 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/host/transport](api/facades/host--transport.md): 17 (game) — Engine-owned thin frontend/backend plugin hosts and backend-derived assembly protocol.
+- [@forgeax/engine/image](api/facades/image.md): 29 (game) — English · **简体中文**
+- [@forgeax/engine/image/decode-image-from-file](api/facades/image--decode-image-from-file.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/image/encode-pool](api/facades/image--encode-pool.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/image/hdr-decoder](api/facades/image--hdr-decoder.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/image/image-importer](api/facades/image--image-importer.md): 7 (game) — English · **简体中文**
+- [@forgeax/engine/image/ktx2-encode](api/facades/image--ktx2-encode.md): 10 (game) — English · **简体中文**
+- [@forgeax/engine/image/parse-image](api/facades/image--parse-image.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/image/png](api/facades/image--png.md): 1 (game) — English · **简体中文**
+- [@forgeax/engine/import](api/facades/import.md): 208 (game) — English · **简体中文**
+- [@forgeax/engine/import/mesh-lod-generator](api/facades/import--mesh-lod-generator.md): 8 (game) — English · **简体中文**
+- [@forgeax/engine/import/navigation-bake](api/facades/import--navigation-bake.md): 3 (game) — English · **简体中文**
+- [@forgeax/engine/input](api/facades/input.md): 63 (game) — English · **简体中文**
+- [@forgeax/engine/input/controller-db](api/facades/input--controller-db.md): 10 (game) — English · **简体中文**
+- [@forgeax/engine/input/controller-db-data](api/facades/input--controller-db-data.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/math](api/facades/math.md): 37 (game) — English · **简体中文**
+- [@forgeax/engine/mesh-io](api/facades/mesh-io.md): 17 (game) — Build-time OBJ/STL/SVG import and static mesh scene export through canonical MeshAsset values.
+- [@forgeax/engine/modeling](api/facades/modeling.md): 1089 (game) — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.
+- [@forgeax/engine/modeling/brep](api/facades/modeling--brep.md): 223 (game) — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.
+- [@forgeax/engine/modeling/quad](api/facades/modeling--quad.md): 22 (game) — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.
+- [@forgeax/engine/modeling/tools](api/facades/modeling--tools.md): 130 (game) — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.
+- [@forgeax/engine/naga](api/facades/naga.md): 36 (game) — <!-- LANG-SWITCH --> **语言**：English · **简体中文**
+- [@forgeax/engine/navigation](api/facades/navigation.md): 30 (game) — Bounded graph/grid and static NavMesh queries, local avoidance and ECS physical character following.
+- [@forgeax/engine/net](api/facades/net.md): 71 (game) — Memory network transport, replication session, and profile-driven ECS sync for forgeax Engine.
+- [@forgeax/engine/net-websocket/browser](api/facades/net-websocket--browser.md): 3 (game) — WebSocket transport adapters for the forgeax NetEndpoint contract.
+- [@forgeax/engine/net-websocket/node](api/facades/net-websocket--node.md): 5 (game) — WebSocket transport adapters for the forgeax NetEndpoint contract.
+- [@forgeax/engine/pack](api/facades/pack.md): 148 (game) — English · **简体中文**
+- [@forgeax/engine/pack/artifact-path](api/facades/pack--artifact-path.md): 3 (game) — English · **简体中文**
+- [@forgeax/engine/pack/build](api/facades/pack--build.md): 225 (game) — English · **简体中文**
+- [@forgeax/engine/pack/bundle](api/facades/pack--bundle.md): 9 (game) — English · **简体中文**
+- [@forgeax/engine/pack/cli-asset](api/facades/pack--cli-asset.md): 4 (game) — English · **简体中文**
+- [@forgeax/engine/pack/errors](api/facades/pack--errors.md): 3 (game) — English · **简体中文**
+- [@forgeax/engine/pack/guid](api/facades/pack--guid.md): 10 (game) — English · **简体中文**
+- [@forgeax/engine/pack/material-cook](api/facades/pack--material-cook.md): 43 (game) — English · **简体中文**
+- [@forgeax/engine/pack/mesh-bin-contract](api/facades/pack--mesh-bin-contract.md): 13 (game) — English · **简体中文**
+- [@forgeax/engine/pack/name](api/facades/pack--name.md): 1 (game) — English · **简体中文**
+- [@forgeax/engine/pack/native-cooker](api/facades/pack--native-cooker.md): 9 (game) — English · **简体中文**
+- [@forgeax/engine/pack/resolve](api/facades/pack--resolve.md): 1 (game) — English · **简体中文**
+- [@forgeax/engine/pack/runtime](api/facades/pack--runtime.md): 57 (game) — English · **简体中文**
+- [@forgeax/engine/pack/runtime-browser](api/facades/pack--runtime-browser.md): 5 (game) — English · **简体中文**
+- [@forgeax/engine/pack/scanner](api/facades/pack--scanner.md): 21 (game) — English · **简体中文**
+- [@forgeax/engine/pack/schema](api/facades/pack--schema.md): 3 (game) — English · **简体中文**
+- [@forgeax/engine/pack/schema-build](api/facades/pack--schema-build.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/pack/source](api/facades/pack--source.md): 101 (game) — English · **简体中文**
+- [@forgeax/engine/pack/source-node](api/facades/pack--source-node.md): 18 (game) — English · **简体中文**
+- [@forgeax/engine/path](api/facades/path.md): 18 (game) — Saved Scene paths and world-distance ECS following.
+- [@forgeax/engine/physics](api/facades/physics.md): 151 (game) — English · **简体中文**
+- [@forgeax/engine/physics-rapier2d](api/facades/physics-rapier2d.md): 10 (game) — Rapier 2D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics-rapier2d/native](api/facades/physics-rapier2d--native.md): 2 (game) — Rapier 2D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics-rapier2d/wasm-runtime](api/facades/physics-rapier2d--wasm-runtime.md): 2 (game) — Rapier 2D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics-rapier3d](api/facades/physics-rapier3d.md): 12 (game) — Rapier 3D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics-rapier3d/native](api/facades/physics-rapier3d--native.md): 2 (game) — Rapier 3D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics-rapier3d/wasm-runtime](api/facades/physics-rapier3d--wasm-runtime.md): 2 (game) — Rapier 3D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.
+- [@forgeax/engine/physics/rapier](api/facades/physics--rapier.md): 10 (game) — English · **简体中文**
+- [@forgeax/engine/picking](api/facades/picking.md): 22 (game) — Screen-to-entity + vertex-level + tile-cell picking free functions for forgeax-engine (Tier 2.2 -- extracted from @forgeax/engine-runtime).
+- [@forgeax/engine/platform](api/facades/platform.md): 47 (game) — Realm-neutral host clock, native frame, display and lifecycle contracts.
+- [@forgeax/engine/platform-browser](api/facades/platform-browser.md): 11 (game) — Browser host facts and native lifecycle implementation.
+- [@forgeax/engine/platform-wechat](api/facades/platform-wechat.md): 35 (game) — WeChat Mini Game host facts and native domain adapters.
+- [@forgeax/engine/platform-wechat/standards](api/facades/platform-wechat--standards.md): 2 (game) — WeChat Mini Game host facts and native domain adapters.
+- [@forgeax/engine/plugin](api/facades/plugin.md): 24 (game) — ForgeAX entry point for the DeepSeek Cordis plugin runtime.
+- [@forgeax/engine/preview](api/facades/preview.md): 93 (game) — Focused Engine preview host capability and typed binding primitives.
+- [@forgeax/engine/preview/material](api/facades/preview--material.md): 7 (game) — Focused Engine preview host capability and typed binding primitives.
+- [@forgeax/engine/preview/mesh](api/facades/preview--mesh.md): 9 (game) — Focused Engine preview host capability and typed binding primitives.
+- [@forgeax/engine/preview/texture](api/facades/preview--texture.md): 8 (game) — Focused Engine preview host capability and typed binding primitives.
+- [@forgeax/engine/preview/vfx](api/facades/preview--vfx.md): 9 (game) — Focused Engine preview host capability and typed binding primitives.
+- [@forgeax/engine/profiler](api/facades/profiler.md): 37 (game) — CPU profile capture, bounded recording, and deterministic offline analysis for forgeax-engine.
+- [@forgeax/engine/profiler/cli](api/facades/profiler--cli.md): 6 (game) — CPU profile capture, bounded recording, and deterministic offline analysis for forgeax-engine.
+- [@forgeax/engine/profiler/schedule](api/facades/profiler--schedule.md): 5 (game) — CPU profile capture, bounded recording, and deterministic offline analysis for forgeax-engine.
+- [@forgeax/engine/project](api/facades/project.md): 18 (game) — Game-project SSOT — zod schema + injectable loader + resolve layer for forge.json, the authoritative game manifest contract.
+- [@forgeax/engine/remote](api/facades/remote.md): 2 (game) — ForgeAX live eval/introspection transport with structural World, renderer, assets, profiler, and execution roots. DevKit owns the public dev command surface.
+- [@forgeax/engine/remote/errors](api/facades/remote--errors.md): 4 (game) — ForgeAX live eval/introspection transport with structural World, renderer, assets, profiler, and execution roots. DevKit owns the public dev command surface.
+- [@forgeax/engine/remote/execute](api/facades/remote--execute.md): 3 (game) — ForgeAX live eval/introspection transport with structural World, renderer, assets, profiler, and execution roots. DevKit owns the public dev command surface.
+- [@forgeax/engine/remote/introspect](api/facades/remote--introspect.md): 5 (game) — ForgeAX live eval/introspection transport with structural World, renderer, assets, profiler, and execution roots. DevKit owns the public dev command surface.
+- [@forgeax/engine/remote/server](api/facades/remote--server.md): 5 (game) — ForgeAX live eval/introspection transport with structural World, renderer, assets, profiler, and execution roots. DevKit owns the public dev command surface.
+- [@forgeax/engine/render](api/facades/render.md): 961 (game) — English · **简体中文**
+- [@forgeax/engine/render-graph](api/facades/render-graph.md): 110 (game) — RHI-pure typed GPU work graph: resource access declaration, immutable compilation, execution, and retirement.
+- [@forgeax/engine/render-kernel](api/facades/render-kernel.md): 475 (game) — Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.
+- [@forgeax/engine/render-kernel/hot-path](api/facades/render-kernel--hot-path.md): 7 (game) — Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.
+- [@forgeax/engine/render-kernel/native](api/facades/render-kernel--native.md): 56 (game) — Unified Rust (WASM/native) rendering kernel with binary SceneDelta, fixed 4-BGL PSO table, FrameRecorder bytecode, transient RT pooling, and RHI/RHI-Debug execution.
+- [@forgeax/engine/render/authoring](api/facades/render--authoring.md): 38 (game) — English · **简体中文**
+- [@forgeax/engine/render/debug-view](api/facades/render--debug-view.md): 1 (game) — English · **简体中文**
+- [@forgeax/engine/render/internal](api/facades/render--internal.md): 208 (game) — English · **简体中文**
+- [@forgeax/engine/render/internal/backend-contract](api/facades/render--internal--backend-contract.md): 5 (game) — English · **简体中文**
+- [@forgeax/engine/render/internal/construct-renderer](api/facades/render--internal--construct-renderer.md): 11 (game) — English · **简体中文**
+- [@forgeax/engine/render/internal/host-data](api/facades/render--internal--host-data.md): 14 (game) — English · **简体中文**
+- [@forgeax/engine/render/internal/temporal](api/facades/render--internal--temporal.md): 72 (game) — English · **简体中文**
+- [@forgeax/engine/render/kernel](api/facades/render--kernel.md): 19 (game) — English · **简体中文**
+- [@forgeax/engine/render/tasks](api/facades/render--tasks.md): 2 (game) — English · **简体中文**
+- [@forgeax/engine/rhi](api/facades/rhi.md): 171 (game) — English · **简体中文**
+- [@forgeax/engine/rhi-debug](api/facades/rhi-debug.md): 151 (game) — Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.
+- [@forgeax/engine/rhi-debug/browser](api/facades/rhi-debug--browser.md): 5 (game) — Single-file v7 RHI tape capture, FrameModel projection, deterministic fresh-backend replay, and structured AI-readable inspection for forgeax-engine.
+- [@forgeax/engine/rhi-null](api/facades/rhi-null.md): 12 (game) — Headless no-op RHI backend for structural unit tests — implements @forgeax/engine-rhi with zero GPU/DOM dependency.
+- [@forgeax/engine/rhi-webgpu](api/facades/rhi-webgpu.md): 82 (game) — WebGPU thin shim implementation of @forgeax/engine-rhi — shape-aligned with @webgpu/types, opaque handle, math-free.
+- [@forgeax/engine/rhi-wgpu](api/facades/rhi-wgpu.md): 65 (game) — TS-only thin shell implementation of @forgeax/engine-rhi — depends on @forgeax/engine-wgpu-wasm for the merged wgpu 30 + naga 30 wasm bindings; spec-aligned wasm-bindgen surface, math-free.
+- [@forgeax/engine/rhi-wgpu-native](api/facades/rhi-wgpu-native.md): 18 (game) — Node RHI over native wgpu with hardware Ray Query — a WebGPU-shaped GPU from an opt-in napi addon, consumed through @forgeax/engine-rhi-webgpu.
+- [@forgeax/engine/rhi-wgpu/wasm-runtime](api/facades/rhi-wgpu--wasm-runtime.md): 1 (game) — TS-only thin shell implementation of @forgeax/engine-rhi — depends on @forgeax/engine-wgpu-wasm for the merged wgpu 30 + naga 30 wasm bindings; spec-aligned wasm-bindgen surface, math-free.
+- [@forgeax/engine/rhi/errors](api/facades/rhi--errors.md): 23 (game) — English · **简体中文**
+- [@forgeax/engine/rhi/float-texture-capabilities](api/facades/rhi--float-texture-capabilities.md): 5 (game) — English · **简体中文**
+- [@forgeax/engine/rhi/webgpu-dictionaries](api/facades/rhi--webgpu-dictionaries.md): 7 (game) — English · **简体中文**
+- [@forgeax/engine/runtime](api/facades/runtime.md): 59 (game) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.
+- [@forgeax/engine/runtime/internal/dev-import-transport](api/facades/runtime--internal--dev-import-transport.md): 2 (game) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.
+- [@forgeax/engine/runtime/internal/renderer-host](api/facades/runtime--internal--renderer-host.md): 8 (game) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.
+- [@forgeax/engine/runtime/internal/shader-publication](api/facades/runtime--internal--shader-publication.md): 2 (game) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.
+- [@forgeax/engine/runtime/internal/tasks](api/facades/runtime--internal--tasks.md): 4 (game) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.
+- [@forgeax/engine/scene](api/facades/scene.md): 103 (game) — Scene identity, hierarchy, and world transform propagation.
+- [@forgeax/engine/scene/internal](api/facades/scene--internal.md): 31 (game) — Scene identity, hierarchy, and world transform propagation.
+- [@forgeax/engine/shader](api/facades/shader.md): 272 (game) — English · **简体中文**
+- [@forgeax/engine/shader-compiler](api/facades/shader-compiler.md): 124 (game) — English · **简体中文**
+- [@forgeax/engine/shader-compiler/program](api/facades/shader-compiler--program.md): 38 (game) — English · **简体中文**
+- [@forgeax/engine/skinning](api/facades/skinning.md): 16 (game) — Optional skin and joint binding domain.
+- [@forgeax/engine/state](api/facades/state.md): 28 (game) — Single-world typed-state machine with state-scoped entity lifecycle.
+- [@forgeax/engine/terrain](api/facades/terrain.md): 31 (game) — Landscape heightfield authoring, queries and deterministic section kernels.
+- [@forgeax/engine/terrain/cook](api/facades/terrain--cook.md): 4 (game) — Landscape heightfield authoring, queries and deterministic section kernels.
+- [@forgeax/engine/three](api/facades/three.md): 266 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/controls/FirstPersonControls.js](api/facades/three--addons--controls--FirstPersonControls.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/controls/FlyControls.js](api/facades/three--addons--controls--FlyControls.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/controls/OrbitControls.js](api/facades/three--addons--controls--OrbitControls.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/exporters/PLYExporter.js](api/facades/three--addons--exporters--PLYExporter.js.md): 5 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/helpers/AnimationPathHelper.js](api/facades/three--addons--helpers--AnimationPathHelper.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/interactive/InteractiveGroup.js](api/facades/three--addons--interactive--InteractiveGroup.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/interactive/SelectionHelper.js](api/facades/three--addons--interactive--SelectionHelper.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/GLTFLoader.js](api/facades/three--addons--loaders--GLTFLoader.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/KTX2Loader.js](api/facades/three--addons--loaders--KTX2Loader.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/LUTImageLoader.js](api/facades/three--addons--loaders--LUTImageLoader.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/MD2Loader.js](api/facades/three--addons--loaders--MD2Loader.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/NRRDLoader.js](api/facades/three--addons--loaders--NRRDLoader.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/PVRLoader.js](api/facades/three--addons--loaders--PVRLoader.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/VOXLoader.js](api/facades/three--addons--loaders--VOXLoader.js.md): 7 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/VTKLoader.js](api/facades/three--addons--loaders--VTKLoader.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/loaders/XYZLoader.js](api/facades/three--addons--loaders--XYZLoader.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/math/ColorConverter.js](api/facades/three--addons--math--ColorConverter.js.md): 4 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/math/MeshSurfaceSampler.js](api/facades/three--addons--math--MeshSurfaceSampler.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/ConvexObjectBreaker.js](api/facades/three--addons--misc--ConvexObjectBreaker.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/MD2CharacterComplex.js](api/facades/three--addons--misc--MD2CharacterComplex.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/MorphAnimMesh.js](api/facades/three--addons--misc--MorphAnimMesh.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/MorphBlendMesh.js](api/facades/three--addons--misc--MorphBlendMesh.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/TubePainter.js](api/facades/three--addons--misc--TubePainter.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/Volume.js](api/facades/three--addons--misc--Volume.js.md): 2 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/misc/VolumeSlice.js](api/facades/three--addons--misc--VolumeSlice.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/modifiers/EdgeSplitModifier.js](api/facades/three--addons--modifiers--EdgeSplitModifier.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/objects/MarchingCubes.js](api/facades/three--addons--objects--MarchingCubes.js.md): 3 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/BokehPass.js](api/facades/three--addons--postprocessing--BokehPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/EffectComposer.js](api/facades/three--addons--postprocessing--EffectComposer.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/HalftonePass.js](api/facades/three--addons--postprocessing--HalftonePass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/LUTPass.js](api/facades/three--addons--postprocessing--LUTPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/RenderPixelatedPass.js](api/facades/three--addons--postprocessing--RenderPixelatedPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/SAOPass.js](api/facades/three--addons--postprocessing--SAOPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/SSAOPass.js](api/facades/three--addons--postprocessing--SSAOPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/postprocessing/SSRPass.js](api/facades/three--addons--postprocessing--SSRPass.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/utils/SortUtils.js](api/facades/three--addons--utils--SortUtils.js.md): 3 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/addons/utils/WorkerPool.js](api/facades/three--addons--utils--WorkerPool.js.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/host](api/facades/three--host.md): 4 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/host/three](api/facades/three--host--three.md): 1 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/three/tsl](api/facades/three--tsl.md): 7 (compat) — Three.js r187 object compatibility on the Forgeax renderer.
+- [@forgeax/engine/tool-runtime](api/facades/tool-runtime.md): 157 (game) — Realm-neutral typed tool contributions and terminal contracts for AI authoring.
+- [@forgeax/engine/types](api/facades/types.md): 814 (game) — English · **简体中文**
+- [@forgeax/engine/types/inspector-client](api/facades/types--inspector-client.md): 5 (game) — English · **简体中文**
+- [@forgeax/engine/ui](api/facades/ui.md): 27 (game)
+- [@forgeax/engine/ui-blitz](api/facades/ui-blitz.md): 40 (game) — Persistent Blitz HTML/CSS binding and standard DOM facade for native hosts.
+- [@forgeax/engine/ui/authoring](api/facades/ui--authoring.md): 15 (game)
+- [@forgeax/engine/ui/importer](api/facades/ui--importer.md): 3 (game)
+- [@forgeax/engine/ui/localization](api/facades/ui--localization.md): 4 (game)
+- [@forgeax/engine/ui/native-bundle](api/facades/ui--native-bundle.md): 4 (game)
+- [@forgeax/engine/ui/preview](api/facades/ui--preview.md): 21 (game)
+- [@forgeax/engine/vfx](api/facades/vfx.md): 152 (game) — Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.
+- [@forgeax/engine/vfx-compiler](api/facades/vfx-compiler.md): 40 (game) — Build-time composition, validation, reflection, and deterministic cooking for authored VFX WGSL hooks.
+- [@forgeax/engine/vfx-render](api/facades/vfx-render.md): 43 (game) — Downstream persistent GPU simulation and indirect renderer for cooked code-first particle effects.
+- [@forgeax/engine/vfx/internal](api/facades/vfx--internal.md): 1 (game) — Runtime-safe code-first GPU VFX source, asset loading, player intent, and per-frame GPU work contracts.
+- [@forgeax/engine/vite-plugin-pack](api/facades/vite-plugin-pack.md): 8 (game) — Vite plugin: dev HMR, build-time Pack output, and explicit project/build DDC lifecycle roots for the forgeax engine asset package system.
+- [@forgeax/engine/vite-plugin-pack/http-artifact](api/facades/vite-plugin-pack--http-artifact.md): 5 (game) — Vite plugin: dev HMR, build-time Pack output, and explicit project/build DDC lifecycle roots for the forgeax engine asset package system.
+- [@forgeax/engine/vite-plugin-rhi-debug](api/facades/vite-plugin-rhi-debug.md): 20 (game) — Vite serve-only raw .rhitape capture provider with strict validation and atomic persistence.
+- [@forgeax/engine/vite-plugin-shader](api/facades/vite-plugin-shader.md): 36 (game) — English · **简体中文**
+- [@forgeax/engine/water](api/facades/water.md): 349 (game)
+- [@forgeax/engine/water/caustics](api/facades/water--caustics.md): 13 (game)
+- [@forgeax/engine/water/internal](api/facades/water--internal.md): 18 (game)
+- [@forgeax/engine/wgpu-wasm](api/facades/wgpu-wasm.md): 3 (game) — English · **简体中文**
+- [@forgeax/engine/wgpu-wasm/native-host](api/facades/wgpu-wasm--native-host.md): 6 (game) — English · **简体中文**

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-math — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-math.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-math.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-math</span></nav>
+      <h1>forgeax-engine-math</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-math.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-math.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 显式分配的向量、矩阵、四元数、颜色和拾取数学。用于计算变换、读取世界姿态、颜色转换、投影或射线。</p>
+<blockquote><p>纯函数、out 参数优先、适合 SoA 的数学库。写入输出存储的函数必须显式提供 <code>out</code>，以复用调用方缓冲；允许返回同一个 <code>out</code>，禁止可选或默认输出分配。覆盖 <code>@forgeax/engine-math</code>。</p></blockquote>
+<h2 id="section">理解模型</h2>
+<p>命名空间 <code>vec3</code> / <code>mat4</code> / <code>quat</code> / <code>color</code> 等按功能组织纯函数，<code>out</code> 位于首参数：<code>vec3.add(out, a, b)</code> 写入并返回 <code>out</code>，通过复用缓冲避免 GC。常见任务是读取实体世界姿态：<code>GlobalTransform.world</code> 是派生的列主序 16 浮点 mat4，每帧更新。创作本地 TRS，让引擎派生世界变换。使用 <code>mat4.getTranslation/getForward/getUp/getRight</code> 读取位置和基向量，不自行拆矩阵。反方向的 <code>screenToRay</code> 从屏幕坐标及 view/projection 矩阵构造世界射线。</p>
+<h2 id="api">核心 API 速查</h2>
+<div class="table-wrap"><table><thead><tr><th>命名空间或函数</th><th>形式</th><th>用途</th></tr></thead><tbody><tr><td><code>vec3.add/sub/scale/cross/normalize/lerp(out, ...)</code></td><td>out 参数</td><td>向量操作；<code>vec2</code> / <code>vec4</code> 遵循相同模式</td></tr><tr><td><code>vec3.smoothDamp(out, current, target, decayRate, dt)</code></td><td><code>=&gt; Vec3</code></td><td>与帧率无关的指数平滑：<code>lerp(current, target, 1−exp(−decayRate·dt))</code>，等价于 Bevy <code>Vec3::smooth_nudge</code> / Three.js <code>MathUtils.damp</code>；也提供 vec2/vec4。跟随时不要使用 <code>lerp(p, target, rate·dt)</code>，它在 30/60 fps 下不同，<code>rate·dt&gt;1</code> 时过冲</td></tr><tr><td><code>vec3.catmullRom(out, p0, p1, p2, p3, t)</code></td><td><code>=&gt; Vec3</code></td><td>穿过控制点、张力 0.5 的 Catmull-Rom 采样；t=0 取 p1，t=1 取 p2，p0/p3 决定端点切线。uniform 模式，等价于 Bevy <code>CubicCardinalSpline::new_catmull_rom</code> / Three.js 显式 <code>catmullrom</code>；Three.js 默认 centripetal。也提供 vec2。用于相机、动画路径和程序化曲线，避免手写三次矩阵；沿折线滑动四点窗口 <code>[pts[i-1..i+2]]</code></td></tr><tr><td><code>mat4.multiply/invert/lookAt/perspective/compose(out, ...)</code></td><td>out 参数</td><td>矩阵操作</td></tr><tr><td><code>mat4.getTranslation(out, m)</code></td><td><code>=&gt; Vec3</code></td><td>从世界 mat4 第 3 列读取位置</td></tr><tr><td><code>mat4.getForward/getUp/getRight(out, m)</code></td><td><code>=&gt; Vec3</code></td><td>读取基向量；forward 为 -Z</td></tr><tr><td><code>mat4.unproject(out, ndcPoint, invVP)</code></td><td><code>=&gt; Vec3</code></td><td>NDC 转世界坐标</td></tr><tr><td><code>quat.fromEuler/slerp/multiply/transformVec3(out, ...)</code></td><td>out 参数</td><td>旋转</td></tr><tr><td><code>quat.fromLookAt(out, eye, target, up)</code></td><td><code>=&gt; Quat</code></td><td>本地 -Z 朝向 target 的姿态四元数，替代手动 <code>lookAt→invert→mat3→fromRotationMatrix</code></td></tr><tr><td><code>quat.rotateAxis(out, q, axis, angleRadians)</code></td><td><code>=&gt; Quat</code></td><td>绕世界 axis 按弧度增量旋转 q 并重新归一化；用于逐帧自转或动画，类似 Bevy <code>Transform::rotate_y</code> / <code>rotate_axis</code>。左乘增量使用世界轴顺序；反复手动 multiply 而不归一化会偏离单位四元数</td></tr><tr><td><code>quat.right/up/forward(out, q)</code></td><td><code>=&gt; Vec3</code></td><td>以世界空间表示本地基向量：right=q·+X、up=q·+Y、forward=q·−Z。匹配 mat4 的对应方法及 Bevy <code>Transform::local_x</code> / <code>local_y</code> / <code>forward</code>。用于沿本地朝向移动或瞄准，替代手动 <code>transformVec3(out, q, [0,0,-1])</code>；单位四元数输入得到单位向量</td></tr><tr><td><code>color.srgbToLinear/linearToSrgb/fromHex/toHex</code></td><td>out 参数或值</td><td>色彩空间转换</td></tr><tr><td><code>easing.cubicInOut / smoothstep / smootherstep / elasticInOut(t)</code></td><td><code>=&gt; number</code></td><td>标量时间重映射，输入钳制到 [0,1]；前三者缓入缓出，elasticInOut 保留弹性过冲，类似 Bevy <code>EaseFunction</code>。用于动画、UI、相机过渡，避免手写多项式；easing 为可扩展命名空间</td></tr><tr><td><code>screenToRay(out, sx, sy, vpW, vpH, view, proj)</code></td><td><code>=&gt; Ray</code></td><td>屏幕坐标转世界射线</td></tr><tr><td><code>worldToScreen(out, worldPos, viewProj, canvasW, canvasH)</code></td><td><code>=&gt; { onScreen, behind }</code></td><td>世界坐标转屏幕像素，与 screenToRay 对偶</td></tr><tr><td><code>rayAabbIntersects(ray, aabb)</code></td><td><code>=&gt; RayAabbResult</code></td><td>射线与包围盒求交</td></tr><tr><td><code>rayTriangleIntersects(r, a, b, c)</code></td><td><code>=&gt; RayTriResult</code></td><td>双面 Moller-Trumbore 射线三角形求交</td></tr><tr><td><code>mat4.computeViewProj(out, eye, target, up, fov, aspect, near, far)</code></td><td><code>=&gt; Mat4</code></td><td>便捷组合 perspective * lookAt，普通数字参数，无依赖</td></tr></tbody></table></div>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>Transform</code> 只存储创作的本地 TRS；瞬态 <code>GlobalTransform.world</code> 存储解析后的世界矩阵，由 <code>propagateTransforms</code> 逐帧写入。原始 <code>world.spawn</code> 必须附加这两个组件；SceneAsset 和挂载辅助方法自动提供这一对。</p></div>
+<h2 id="section-2">按距离采样路径</h2>
+<p>使用默认 <code>curve3.catmullRom(out, controls, t, { parameterization: &#39;centripetal&#39; })</code>，或显式选择 <code>uniform</code> / <code>chordal</code>。<code>closed: true</code> 在不重复端点的情况下环绕控制点。<code>curve3.catmullRomTangent</code> 提供解析方向。先构建一次 <code>curve3.arcLengths(new Float32Array(subdivisions + 1), sample)</code>，再使用 <code>curve3.parameterAtDistance(lengths, travelledDistance)</code> 采样。控制点编辑后重建；增加 subdivisions，直到应用误差预算收敛。表归调用方所有，不增加 Scene 或动画缓存。</p>
+<h2 id="section-3">读取实体姿态</h2>
+<pre><code class="language-mermaid">flowchart LR
+  T[&quot;world.get(e, GlobalTransform).unwrap().world&lt;br/&gt;16 浮点、列主序 mat4&quot;]
+  G[&quot;mat4.getTranslation / getForward / getUp / getRight&quot;]
+  P[&quot;在游戏逻辑使用位置和基向量&quot;]
+  S[&quot;screenX、screenY 与 view/proj&quot;]
+  R[&quot;screenToRay → Ray&quot;]
+  H[&quot;rayAabbIntersects → 命中测试&quot;]
+  T --&gt; G
+  G --&gt; P
+  S --&gt; R
+  R --&gt; H</code></pre>
+<h2 id="section-4">使用骨架</h2>
+<pre><code class="language-ts">import { mat4, vec3 } from &#39;@forgeax/engine-math&#39;;
+import { GlobalTransform } from &#39;@forgeax/engine-scene&#39;;
+
+// read world-space pose off GlobalTransform.world (a live 16-float column-major Float32Array)
+const worldMat = world.get(entity, GlobalTransform).unwrap().world;
+const pos = mat4.getTranslation(vec3.create(), worldMat); // m[12..14]
+const fwd = mat4.getForward(vec3.create(), worldMat);     // -Z basis
+const up = mat4.getUp(vec3.create(), worldMat);           // +Y basis
+
+// out-param idiom: allocate once, reuse across frames
+const tmp = vec3.create();
+vec3.scale(tmp, fwd, 5);          // tmp = fwd * 5
+vec3.add(pos, pos, tmp);          // pos = pos + tmp (writes into pos, returns it)</code></pre>
+<pre><code class="language-ts">import { screenToRay, rayAabbIntersects, ray as rayNs } from &#39;@forgeax/engine-math&#39;;
+
+const r = screenToRay(rayNs.create(new Float32Array(6)), mouseX, mouseY, vpW, vpH, viewMat, projMat);
+const hit = rayAabbIntersects(r, entityAabb); // hit.hit -&gt; boolean</code></pre>
+<pre><code class="language-ts">import { ray, mat4, vec2 } from &#39;@forgeax/engine-math&#39;;
+
+// world -&gt; screen: project a 3D point to pixels, y-down from top-left.
+const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, 0.1, 100);
+const out = vec2.create();
+const r = ray.worldToScreen(out, worldPos, vp, canvasW, canvasH);
+if (r.onScreen &amp;&amp; !r.behind) {
+  // out[0], out[1] are valid pixels for DOM overlays or HUD anchors.
+}</code></pre>
+<pre><code class="language-ts">import { pickVertexOnEntity, pickVertex } from &#39;@forgeax/engine-picking&#39;;
+
+// propagateTransforms must have run for this frame (D-9 precondition).
+propagateTransforms(world);
+
+// Nearest vertex on one entity; omitted limit -&gt; VertexHit|undefined.
+const hit = pickVertexOnEntity(world, cameraEntity, sx, sy, w, h, entity);
+if (hit) {
+  // hit.worldPos / vertexIndex / screenDist / worldDist / deformed
+}
+
+// Whole-scene query with limit -&gt; VertexHit[], ascending screenDist.
+const candidates = pickVertex(world, cameraEntity, sx, sy, w, h, { limit: 5 });</code></pre>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p><code>pickTriangle</code> 与 <code>pickVertex*</code> 依赖 CPU 网格几何。若场景以 <code>{ usage: &#39;render&#39; }</code> 加载（<code>game-3d</code> 模板默认），上传后会剥离 CPU 顶点/索引缓冲并导致 <code>pickTriangle</code> 永久返回 <code>{ status: &#39;unavailable&#39;, reason: &#39;cpu-geometry-unavailable&#39; }</code>；需要精确拾取时去掉 <code>{ usage: &#39;render&#39; }</code> 或以默认 usage 加载目标网格。</p></div>
+<h2 id="worldtoscreen">worldToScreen：世界坐标转屏幕像素</h2>
+<p><code>ray.worldToScreen</code> 与 <code>screenToRay</code> 对偶，将世界空间 3D 点投影回屏幕像素。内部计算 <code>mat4 * vec4</code> 保留透视除法前的 w；<code>projectPoint</code> 丢弃 w，因此不能复用。</p>
+<pre><code class="language-ts">import { ray, mat4 } from &#39;@forgeax/engine-math&#39;;
+
+const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, near, far);
+const out = vec2.create();
+const result = ray.worldToScreen(out, worldPos, vp, canvas.width, canvas.height);
+// result.onScreen -- NDC xyz are all inside clip space.
+// result.behind -- behind the camera (w &lt; 0); out is meaningless.
+// !onScreen &amp;&amp; !behind: outside the frustum but in front; out remains valid for screen-edge clamping.</code></pre>
+<ul><li><strong>输出参数：</strong> 首参数 Vec2，写入 Y 向下、左上原点的像素坐标：<code>px = (ndc.x * 0.5 + 0.5) * w</code>，<code>py = (1 - (ndc.y * 0.5 + 0.5)) * h</code>。</li><li><strong>普通数据标志：</strong> 返回 <code>{ onScreen: boolean, behind: boolean }</code>。</li><li><strong>退化画布：</strong> <code>canvasW &lt;= 0 || canvasH &lt;= 0</code> 返回 <code>{ onScreen: false, behind: false }</code>，不修改 out。</li><li><strong>聚合导入：</strong> <code>import { ray } from &#39;@forgeax/engine-math&#39;; ray.worldToScreen(...)</code>，与 screenToRay 命名空间对称。</li></ul>
+<h2 id="computeviewproj">computeViewProj：透视与视图组合</h2>
+<p><code>mat4.computeViewProj</code> 使用普通数字和 Vec3Like 参数组合 <code>mat4.perspective * mat4.lookAt</code>。无运行时 POD 依赖，遵循 lookAt / perspective 的抽象，参见约定 P4。</p>
+<pre><code class="language-ts">const vp = mat4.computeViewProj(mat4.create(), eye, target, up, fovY, aspect, near, far);
+// Equivalent to:
+// const view = mat4.lookAt(mat4.create(), eye, target, up);
+// const proj = mat4.perspective(mat4.create(), fovY, aspect, near, far);
+// const vp = mat4.multiply(mat4.create(), proj, view);</code></pre>
+<ul><li><strong>签名：</strong> <code>computeViewProj(out, eye, target, up, fovYRadians, aspect, near, far): Mat4</code>。</li><li><strong>out 参数风格：</strong> 写入并返回首参数。</li><li><strong>组合：</strong> JSDoc 标注的便捷操作，内部先 lookAt 和 perspective，再 multiply。</li><li><strong>典型用途：</strong> 为 worldToScreen 提供 3D 到 2D 投影，不与引擎组件耦合。</li></ul>
+<h2 id="pickvertex-pickvertexonentity">屏幕拾取：顶点查询 pickVertex / pickVertexOnEntity</h2>
+<blockquote><p>顶点拾取只查询，不编辑。从 <code>@forgeax/engine-runtime</code> 导入；组合 <code>rayTriangleIntersects</code> 和 <code>screenToRay</code>。</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th>函数或类型</th><th>形式</th><th>用途</th></tr></thead><tbody><tr><td><code>pickVertexOnEntity(w, cam, sx, sy, vpW, vpH, e)</code></td><td><code>=&gt; VertexHit | undefined</code></td><td>单实体最近顶点；省略 options 返回一个命中或 undefined</td></tr><tr><td><code>pickVertexOnEntity(w, cam, sx, sy, vpW, vpH, e, { limit })</code></td><td><code>=&gt; VertexHit[]</code></td><td>limit=N 返回最多 N 个候选，screenDist 升序</td></tr><tr><td><code>pickVertex(w, cam, sx, sy, vpW, vpH)</code></td><td><code>=&gt; VertexHit | undefined</code></td><td>全场景：先粗略 AABB 过滤，再逐实体查询；返回全局最近命中</td></tr><tr><td><code>pickVertex(w, cam, sx, sy, vpW, vpH, { limit })</code></td><td><code>=&gt; VertexHit[]</code></td><td>全场景多候选模式</td></tr><tr><td><code>VertexHit</code></td><td><code>{ entity: EntityHandle; vertexIndex: number; worldPos: Vec3Like; screenDist: number; worldDist: number; deformed: boolean }</code></td><td>screenDist 为像素距离；worldDist 为到射线的垂直 3D 距离；worldPos 使用 Vec3Like，避免品牌类型转换</td></tr></tbody></table></div>
+<p><strong>返回契约：</strong> 省略 limit 返回 <code>VertexHit | undefined</code>，支持安全 if-hit 收窄，直接访问 <code>hit.worldPos</code> 无需断言。提供 limit 返回数组；空数组表示未命中，limit 超出命中数则返回全部候选。TypeScript 区分这两种形式；省略 limit 时不要访问 <code>hit[0]</code> 或 <code>.length</code>。</p>
+<p><strong>排序：</strong> 按 screenDist 升序，最近屏幕投影优先。世界空间排序或加权使用 worldDist。相机后方顶点 behind=true 会排除；相机前方但屏幕外的顶点仍可作边缘吸附候选。</p>
+<p><strong>退化输入：</strong> 跳过 triangle-strip、line 和 point 子网格，只处理 triangle-list。无索引时使用连续三顶点。与 computeAABB 一致，跳过 Uint16Array positions；排除 NaN/Inf 顶点。空网格返回 undefined 或空数组。</p>
+<p><strong>错误：</strong> 复用 PickError；唯一抛出错误为 <code>camera-component-missing</code>。缺失、空或退化顶点作为可恢复的未命中返回 undefined 或空数组，不中断批量查询。</p>
+<pre><code class="language-ts">import { pickVertexOnEntity, pickVertex, type VertexHit } from &#39;@forgeax/engine-picking&#39;;
+
+const hit = pickVertexOnEntity(world, cameraEntity, sx, sy, w, h, entity);
+if (hit) {
+  const { entity, vertexIndex, worldPos, screenDist, worldDist, deformed } = hit;
+  // worldPos: Vec3Like (Float32Array-like), world-space coords
+  // deformed: true when mesh is Morph/Skin evaluated -&gt; worldPos is current pose
+}</code></pre>
+<h2 id="section-5">常见问题</h2>
+<ul><li><strong>out 参数覆盖缓冲：</strong> <code>vec3.add(out, a, b)</code> 写入并返回 out。<code>const c = vec3.add(a, a, b)</code> 会覆盖 a；要保留 a 就使用独立缓冲。</li><li><strong>列主序：</strong> GlobalTransform.world 匹配 GPU/WGSL <code>mat4x4&lt;f32&gt;</code>；平移在第 3 列，即 world[12..14]。以 <code>data: {}</code> 新建的 GlobalTransform 首次传播前是单位矩阵，不是未初始化数据。</li><li><strong>静默退化回退：</strong> 零长度归一化、w&#39;=0 透视除法等无效输入，回退到 (0,0,0) 等安全值，不抛错。调用方负责防护；这层轻量数学库优先性能而非约定 P3。参见 README 退化输入表。</li><li><strong>屏幕边缘钳制前检查 worldToScreen.behind：</strong> 为 true 时 out 无意义，可能把相机后方点投到相反象限。</li><li><strong>顶点拾取前执行 propagateTransforms：</strong> 与 pick 一样，查询直接读取 GlobalTransform.world，不自行传播；否则新实体仍是单位矩阵，worldPos 错误但不崩溃。</li><li><strong>仅使用当前 CPU 姿态：</strong> 顶点与三角形查询共享先 Morph 后 Skin 投影。顶点姿态不可用时无候选；用 pickTriangle 获取结构化不可用结果。先传播关节。不重建自定义着色器、位移或 alpha 覆盖。</li><li>更高层渲染或拾取症状见 `<code>forgeax-engine-debug</code>`。</li></ul>
+<h2 id="section-6">延伸阅读</h2>
+<ul><li>命名空间与函数速查、命名、退化输入策略和三种 NDC 投影模式：<code>packages/math/README.md</code>；导出数量由 README 和 <code>count-math-exports.mjs</code> 负责。</li><li>姿态辅助 getTranslation/getForward/getUp/getRight：<code>packages/math/src/mat4.ts</code>。</li><li>screenToRay、rayAabbIntersects、rayTriangleIntersects、mat4.unproject、worldToScreen：<code>packages/math/src/ray.ts</code> 及 <code>mat4.ts</code>；运行时 pick(...) 见 <code>packages/runtime/README.md</code> 的 Picking，顶点辅助见 Vertex Picking。</li><li>派生 GlobalTransform.world 契约：<code>packages/runtime/README.md</code>，Transform 的本地 TRS 与世界 mat4。</li></ul>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-math.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

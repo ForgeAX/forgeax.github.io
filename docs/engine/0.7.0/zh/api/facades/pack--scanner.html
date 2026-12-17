@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/scanner — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/pack--scanner.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/pack--scanner.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>pack/scanner</span></nav>
+      <h1>@forgeax/engine/pack/scanner</h1>
+      <p class="summary">共 21 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--scanner.md">复制 Markdown</button>
+  <a class="pill-btn" href="pack--scanner.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/scanner';</code></pre>
+<h2 id="exports">导出符号 (21)</h2>
+<section class="symbol-entry" id="s-declarationpackageid">
+<div class="symbol-head"><span class="symbol-name">declarationPackageId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declaration: ScanSourceDeclaration | undefined) =&gt; string | undefined</div>
+<p>Canonical package-id text of any declaration; parsed v3 sources carry `PackageId` bytes.</p>
+</section>
+<section class="symbol-entry" id="s-declaredpackassets">
+<div class="symbol-head"><span class="symbol-name">declaredPackAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(document: ParsedPackJson) =&gt; readonly DirectPackAssetProjection[]</div>
+<p>Asset rows a pack.json document declares itself.</p>
+</section>
+<section class="symbol-entry" id="s-declaredruntimepackguids">
+<div class="symbol-head"><span class="symbol-name">declaredRuntimePackGuids</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declarations: Iterable&lt;ScanSourceDeclaration&gt;) =&gt; readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-declaredsourceguids">
+<div class="symbol-head"><span class="symbol-name">declaredSourceGuids</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declaration: ScanSourceDeclaration) =&gt; readonly string[]</div>
+<p>Asset GUIDs a source declaration declares before any build.</p>
+</section>
+<section class="symbol-entry" id="s-enumeratepacksourcepaths">
+<div class="symbol-head"><span class="symbol-name">enumeratePackSourcePaths</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], options?: Pick&lt;ScanOptions, &quot;ignorePath&quot;&gt; &amp; { readonly sourceLimit?: number; readonly skipUnreadable?: boolean; }) =&gt; Promise&lt;{ paths: string[]; hasMore: boolean; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-inventorydeclaration">
+<div class="symbol-head"><span class="symbol-name">InventoryDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InventoryDeclaration { sourceRevision }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-listpacksourcepaths">
+<div class="symbol-head"><span class="symbol-name">listPackSourcePaths</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], opts?: Pick&lt;ScanOptions, &quot;ignorePath&quot;&gt;) =&gt; Promise&lt;readonly string[]&gt;</div>
+<p>Enumerate declaration membership without loading or evaluating authored modules.</p>
+</section>
+<section class="symbol-entry" id="s-metainventorydocument">
+<div class="symbol-head"><span class="symbol-name">MetaInventoryDocument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MetaInventoryDocument { kind; name?; importer; source?; importSettings; paramSchema?; subAssets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;external-asset-package&#39;</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>importer</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>importSettings</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>paramSchema</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>subAssets</code></td><td>是</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packinstanceresolution">
+<div class="symbol-head"><span class="symbol-name">PackInstanceResolution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackInstanceResolution { sourceRevision; root }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>是</td><td><code>ScriptablePackSourceDeclaration</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-readauthorjson">
+<div class="symbol-head"><span class="symbol-name">readAuthorJson</span><span class="badge">function</span></div>
+<div class="symbol-sig">(path: string, code: MalformedFileCode, snapshot?: Pick&lt;ScriptablePackSourceSnapshot, &quot;readText&quot;&gt;) =&gt; Promise&lt;ScanResult&lt;{ readonly raw: string; readonly parsed: unknown; }, PackError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-scan">
+<div class="symbol-head"><span class="symbol-name">scan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], opts?: ScanOptions) =&gt; Promise&lt;ScanResult&lt;string[], PackError&gt;&gt;</div>
+<p>Scan one complete Pack inventory while preserving the public path-only API.</p>
+</section>
+<section class="symbol-entry" id="s-scaninventory">
+<div class="symbol-head"><span class="symbol-name">scanInventory</span><span class="badge">function</span></div>
+<div class="symbol-sig">(roots: readonly string[], opts?: ScanOptions) =&gt; Promise&lt;ScanResult&lt;ScanInventory, PackError&gt;&gt;</div>
+<p>Return the validated source inventory without interpreting producer output kinds.</p>
+</section>
+<section class="symbol-entry" id="s-scaninventory">
+<div class="symbol-head"><span class="symbol-name">ScanInventory</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScanInventory { paths; inventory; declarations; instances }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>paths</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>inventory</code></td><td>是</td><td><code>readonly InventoryDeclaration[]</code></td></tr>
+<tr><td><code>declarations</code></td><td>是</td><td><code>ReadonlyMap&lt;string, ScanSourceDeclaration&gt;</code></td></tr>
+<tr><td><code>instances</code></td><td>是</td><td><code>ReadonlyMap&lt;string, PackInstanceResolution&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scanner-blacklist">
+<div class="symbol-head"><span class="symbol-name">SCANNER_BLACKLIST</span><span class="badge">const</span></div>
+<div class="symbol-sig">ReadonlySet&lt;string&gt;</div>
+</section>
+<section class="symbol-entry" id="s-scanoptions">
+<div class="symbol-head"><span class="symbol-name">ScanOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScanOptions { ignorePath?; scriptablePack?; onSourceFailure? }</div>
+<p>Host-owned source paths that should not enter the Pack catalog.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ignorePath</code></td><td>否</td><td><code>(path: string) =&gt; boolean</code></td></tr>
+<tr><td><code>scriptablePack</code></td><td>否</td><td><code>ScriptablePackScanOptions</code></td></tr>
+<tr><td><code>onSourceFailure</code></td><td>否</td><td><code>(sourcePath: string, error: PackError) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scanresult">
+<div class="symbol-head"><span class="symbol-name">ScanResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScanResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E }</div>
+</section>
+<section class="symbol-entry" id="s-scansourcedeclaration">
+<div class="symbol-head"><span class="symbol-name">ScanSourceDeclaration</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScanSourceDeclaration = | { readonly format: &#39;meta.json&#39;; readonly sourcePath: string; readonly sourceRevision: string; readonly value: MetaInventoryDocument; } | { readonly format: &#39;pack.json&#39;;…</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackinventorydeclaration">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackInventoryDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackInventoryDeclaration { sourcePath; sourceRevision; meta; definition; sourceClosure }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>meta</code></td><td>是</td><td><code>ScriptablePackSourceMeta</code></td></tr>
+<tr><td><code>definition</code></td><td>是</td><td><code>Readonly&lt;AnyScriptablePackDefinition&gt;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly ScriptablePackSourceClosureEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackscanoptions">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackScanOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackScanOptions {  }</div>
+<p>One bounded executor policy shared by ScriptablePack inventory and production.</p>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksourcedeclaration">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSourceDeclaration</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackSourceDeclaration = Extract&lt; ScanSourceDeclaration, { readonly format: &#39;pack.ts&#39; } &gt;</div>
+</section>
+<section class="symbol-entry" id="s-standard-scriptable-pack-scan-options">
+<div class="symbol-head"><span class="symbol-name">STANDARD_SCRIPTABLE_PACK_SCAN_OPTIONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ timeoutMs: 120000; readonly buildTimeoutMs: number; }&gt;</div>
+<p>Stable default policy shared by inventory and production owners.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/pack--scanner.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

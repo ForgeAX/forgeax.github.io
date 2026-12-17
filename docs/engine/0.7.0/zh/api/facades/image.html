@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/image — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/image.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/image.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>image</span></nav>
+      <h1>@forgeax/engine/image</h1>
+      <p class="summary">共 29 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="image.md">复制 Markdown</button>
+  <a class="pill-btn" href="image.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/image';</code></pre>
+<h2 id="exports">导出符号 (29)</h2>
+<section class="symbol-entry" id="s-createpixelsurface">
+<div class="symbol-head"><span class="symbol-name">createPixelSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: PixelSurfaceOptions) =&gt; Result&lt;PixelSurface, ImageError&gt;</div>
+<p>Create a deterministic, image-owned RGBA8 authoring surface.</p>
+</section>
+<section class="symbol-entry" id="s-decodehdr">
+<div class="symbol-head"><span class="symbol-name">decodeHdr</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;HdrDecoded, ImageError&gt;</div>
+<p>Decode a Radiance RGBE (.hdr) byte stream into linear RGBA float pixels.</p>
+</section>
+<section class="symbol-entry" id="s-decodeimageinbrowser">
+<div class="symbol-head"><span class="symbol-name">decodeImageInBrowser</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, mime: &quot;image/png&quot; | &quot;image/jpeg&quot;, opts?: { colorSpace?: ImageColorSpace; mipmap?: boolean; }) =&gt; Promise&lt;Result&lt;DecodedImage, ImageError&gt;&gt;</div>
+<p>Browser image decoder (plan-strategy section 3.3 + section 2.4 D Open Q-3).</p>
+</section>
+<section class="symbol-entry" id="s-deriveimagesourcekey">
+<div class="symbol-head"><span class="symbol-name">deriveImageSourceKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (role: &quot;texture&quot; | &quot;equirect&quot;): string; (role: string): string | undefined; }</div>
+<p>Derive the semantic identity for an image producer output.</p>
+</section>
+<section class="symbol-entry" id="s-equirectcontribution">
+<div class="symbol-head"><span class="symbol-name">equirectContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;EquirectAsset, &quot;equirect&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-existingexternalassetpackage">
+<div class="symbol-head"><span class="symbol-name">ExistingExternalAssetPackage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExistingExternalAssetPackage { importSettings }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>importSettings</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-externalassetpackage">
+<div class="symbol-head"><span class="symbol-name">ExternalAssetPackage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExternalAssetPackage { schemaVersion; kind; importer; source; importSettings; subAssets }</div>
+<p>External-asset-package envelope shape mirroring the `packages/pack/schema/meta.schema.json` $defs/ExternalAssetPackage.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;external-asset-package&#39;</code></td></tr>
+<tr><td><code>importer</code></td><td>是</td><td><code>&#39;image&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>importSettings</code></td><td>是</td><td><code>ImageImportSettings</code></td></tr>
+<tr><td><code>subAssets</code></td><td>是</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-image-error-expected">
+<div class="symbol-head"><span class="symbol-name">IMAGE_ERROR_EXPECTED</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;keyof ImageErrorDetailByCode, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-imageerror">
+<div class="symbol-head"><span class="symbol-name">imageError</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends ImageErrorCode&gt;(detail: ImageErrorDetailFor&lt;C&gt;, expected?: string) =&gt; ImageErrorFor&lt;C&gt;</div>
+<p>Construct a structured image error while preserving its code/detail pair.</p>
+</section>
+<section class="symbol-entry" id="s-imageerrorimpl">
+<div class="symbol-head"><span class="symbol-name">ImageErrorImpl</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ImageErrorImpl</div>
+<p>Runtime implementation of the correlated `ImageErrorFor&lt;C&gt;` envelope.</p>
+</section>
+<section class="symbol-entry" id="s-imageimportsettings">
+<div class="symbol-head"><span class="symbol-name">ImageImportSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ImageImportSettings { compression? }</div>
+<p>Free-form image importer settings persisted into `*.meta.json` (importer: &#39;image&#39;) `importSettings`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>compression</code></td><td>否</td><td><code>AssetCompression</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-pixelcolor">
+<div class="symbol-head"><span class="symbol-name">PixelColor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PixelColor = | readonly [number, number, number, number] | Readonly&lt;{ r: number; g: number; b: number; a: number }&gt;</div>
+<p>Four finite RGBA8 channels in source order.</p>
+</section>
+<section class="symbol-entry" id="s-pixelsurface">
+<div class="symbol-head"><span class="symbol-name">PixelSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PixelSurface { data; setPixel; fillRect; fillCircle; blit; noise; toDecodedImage; toTextureAsset }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>data</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>setPixel</code></td><td>是</td><td><code>(x: number, y: number, color: PixelColor) =&gt; Result&lt;void, ImageError&gt;</code></td></tr>
+<tr><td><code>fillRect</code></td><td>是</td><td><code>(x: number, y: number, width: number, height: number, color: PixelColor) =&gt; Result&lt;void, ImageError&gt;</code></td></tr>
+<tr><td><code>fillCircle</code></td><td>是</td><td><code>(cx: number, cy: number, radius: number, color: PixelColor) =&gt; Result&lt;void, ImageError&gt;</code></td></tr>
+<tr><td><code>blit</code></td><td>是</td><td><code>(source: PixelSurface, destinationX: number, destinationY: number, sourceRect?: …) =&gt; Result&lt;void, ImageError&gt;</code></td></tr>
+<tr><td><code>noise</code></td><td>是</td><td><code>(seed: number, options?: PixelSurfaceNoiseOptions) =&gt; Result&lt;void, ImageError&gt;</code></td></tr>
+<tr><td><code>toDecodedImage</code></td><td>是</td><td><code>() =&gt; DecodedImage</code></td></tr>
+<tr><td><code>toTextureAsset</code></td><td>是</td><td><code>() =&gt; TextureAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pixelsurfacenoiseoptions">
+<div class="symbol-head"><span class="symbol-name">PixelSurfaceNoiseOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PixelSurfaceNoiseOptions { min?; max?; alpha? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>alpha</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pixelsurfaceoptions">
+<div class="symbol-head"><span class="symbol-name">PixelSurfaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PixelSurfaceOptions {  }</div>
+</section>
+<section class="symbol-entry" id="s-pixelsurfacerect">
+<div class="symbol-head"><span class="symbol-name">PixelSurfaceRect</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PixelSurfaceRect { x?; y?; width?; height? }</div>
+<p>Optional source rectangle for a blit; coordinates are rounded and clipped.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareruntimetexture">
+<div class="symbol-head"><span class="symbol-name">prepareRuntimeTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: TextureAsset) =&gt; Result&lt;TextureAsset, AssetError&gt;</div>
+<p>Validates runtime source structure without copying pixels or initializing a codec.</p>
+</section>
+<section class="symbol-entry" id="s-reimportreusemeta">
+<div class="symbol-head"><span class="symbol-name">reimportReuseMeta</span><span class="badge">function</span></div>
+<div class="symbol-sig">(existing: ExistingExternalAssetPackage | undefined) =&gt; readonly ImportSubAsset[]</div>
+<p>Preserve the first matching source identity or unnamed legacy texture locator.</p>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>是</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-subassetkey">
+<div class="symbol-head"><span class="symbol-name">subAssetKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SubAssetKeyInput) =&gt; SubAssetKey</div>
+<p>Construct a sub-asset key from importer input.</p>
+</section>
+<section class="symbol-entry" id="s-subassetkey">
+<div class="symbol-head"><span class="symbol-name">SubAssetKey</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SubAssetKey { kind; name?; indexFallback }</div>
+<p>Sub-asset-key shape mirroring the in-flight gltf-loader feat (plan-strategy section 2.2 D-4 same-shape).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>indexFallback</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-subassetkeyequal">
+<div class="symbol-head"><span class="symbol-name">subAssetKeyEqual</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: SubAssetKey, b: SubAssetKey) =&gt; boolean</div>
+<p>Two-phase equality predicate used by reimportReuseMeta for GUID preservation across reimports: Phase 1 -- (kind + name + idx) full match: identical in all three fields Phase 2 -- (kind + idx) match: s</p>
+</section>
+<section class="symbol-entry" id="s-subassetkeyinput">
+<div class="symbol-head"><span class="symbol-name">SubAssetKeyInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SubAssetKeyInput { kind; sourceIndex; name? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturecontribution">
+<div class="symbol-head"><span class="symbol-name">textureContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;TextureAsset, &quot;texture&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-toassetpack">
+<div class="symbol-head"><span class="symbol-name">toAssetPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meta: ImageMeta) =&gt; ExternalAssetPackage</div>
+<p>Pure function that translates an ImageMeta POD into an external-asset-package envelope ready to be JSON-stringified into a `*.meta.json` sidecar with importer: &#39;image&#39; (plan-strategy section 3.2 seque</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/image.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

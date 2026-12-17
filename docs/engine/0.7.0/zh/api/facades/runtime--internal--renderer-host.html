@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime/internal/renderer-host — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/runtime--internal--renderer-host.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/runtime--internal--renderer-host.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>runtime/internal/renderer-host</span></nav>
+      <h1>@forgeax/engine/runtime/internal/renderer-host</h1>
+      <p class="summary">共 8 个公开导出（game 层级） — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime--internal--renderer-host.md">复制 Markdown</button>
+  <a class="pill-btn" href="runtime--internal--renderer-host.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime/internal/renderer-host';</code></pre>
+<h2 id="exports">导出符号 (8)</h2>
+<section class="symbol-entry" id="s-assetregistry">
+<div class="symbol-head"><span class="symbol-name">AssetRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetRegistry { attach(), validate(), retain(), release(), unload(), create(), create(), create() }</div>
+</section>
+<section class="symbol-entry" id="s-bundleroptions">
+<div class="symbol-head"><span class="symbol-name">BundlerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BundlerOptions { importTransport?; shaderManifestUrl?; readShaderManifest?; prepareShaderProgramCompiler?; build? }</div>
+<p>Host publication inputs and program services forwarded into renderer assembly.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>importTransport</code></td><td>否</td><td><code>ImportTransport | undefined</code></td></tr>
+<tr><td><code>shaderManifestUrl</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>readShaderManifest</code></td><td>否</td><td><code>ShaderRegistryOptions[&#39;readText&#39;]</code></td></tr>
+<tr><td><code>prepareShaderProgramCompiler</code></td><td>否</td><td><code>ShaderRegistryOptions[&#39;prepareProgramCompiler&#39;]</code></td></tr>
+<tr><td><code>build</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-constructruntimerendererhost">
+<div class="symbol-head"><span class="symbol-name">constructRuntimeRendererHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(canvas: unknown, options?: RendererOptions, bundler?: RendererHostBundlerOptions) =&gt; Promise&lt;RenderResult&lt;RendererHostAssembly, RenderError | EngineEnvironmentError&gt;&gt;</div>
+<p>Runtime alone owns the native-first, at-most-once backend attempt policy.</p>
+</section>
+<section class="symbol-entry" id="s-createpublicationassets">
+<div class="symbol-head"><span class="symbol-name">createPublicationAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bundler?: BundlerOptions, options?: { readonly assetBudgetBytes?: number; }) =&gt; Promise&lt;AssetRegistry&gt;</div>
+<p>Obtain the source asset assembly after its CPU shader catalog is ready.</p>
+</section>
+<section class="symbol-entry" id="s-loadbackendpack">
+<div class="symbol-head"><span class="symbol-name">loadBackendPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: RendererOptions, requested?: &quot;wgpu-webgl2&quot;) =&gt; Promise&lt;BackendPackSelection&gt;</div>
+<p>Select and load one identified backend; Runtime owns any subsequent attempt.</p>
+</section>
+<section class="symbol-entry" id="s-loadrhipack">
+<div class="symbol-head"><span class="symbol-name">loadRhiPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mod: Record&lt;string, unknown&gt;, instrumentation?: RhiBackendPack[&quot;instrumentation&quot;]) =&gt; RhiBackendPack</div>
+<p>Runtime preserves module instrumentation fallback over the Render helper.</p>
+</section>
+<section class="symbol-entry" id="s-rendererhostassembly">
+<div class="symbol-head"><span class="symbol-name">RendererHostAssembly</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RendererHostAssembly { renderer; initialization; debugDrawHost; featureHost; assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>renderer</code></td><td>是</td><td><code>Renderer</code></td></tr>
+<tr><td><code>initialization</code></td><td>是</td><td><code>Promise&lt;RenderResult&lt;void, RenderError&gt;&gt;</code></td></tr>
+<tr><td><code>debugDrawHost</code></td><td>是</td><td><code>RendererHostImplementation</code></td></tr>
+<tr><td><code>featureHost</code></td><td>是</td><td><code>RendererFeatureAssemblyHost</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>AssetRegistry</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagepublicationassets">
+<div class="symbol-head"><span class="symbol-name">stagePublicationAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bundler?: BundlerOptions, options?: { readonly assetBudgetBytes?: number; readonly shaderPublication?: ReturnType&lt;typeof stagePublicationShaders&gt;; }) =&gt; { assets: AssetRegistry; ready: Promise&lt;Shade…</div>
+<p>Stage the source Registry and shader readiness before the App installs its decoder leases.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/runtime--internal--renderer-host.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

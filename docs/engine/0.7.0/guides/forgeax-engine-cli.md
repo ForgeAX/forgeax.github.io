@@ -1,6 +1,6 @@
 # forgeax-engine-cli
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-cli`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-cli`
 
 
 `Simplified Chinese`

@@ -1,6 +1,6 @@
 # ForgeAX VFX
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-vfx`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-vfx`
 
 
 `Simplified Chinese`

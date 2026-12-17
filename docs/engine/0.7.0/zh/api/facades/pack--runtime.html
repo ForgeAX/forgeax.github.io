@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/runtime — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/pack--runtime.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/pack--runtime.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>pack/runtime</span></nav>
+      <h1>@forgeax/engine/pack/runtime</h1>
+      <p class="summary">共 57 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--runtime.md">复制 Markdown</button>
+  <a class="pill-btn" href="pack--runtime.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/runtime';</code></pre>
+<h2 id="exports">导出符号 (57)</h2>
+<section class="symbol-entry" id="s-animation-clip-samples-artifact">
+<div class="symbol-head"><span class="symbol-name">ANIMATION_CLIP_SAMPLES_ARTIFACT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;animation-clip/samples.bin&quot;</div>
+<p>Artifact key holding every numeric sampler array of one animation clip.</p>
+</section>
+<section class="symbol-entry" id="s-animationclipsamplewindow">
+<div class="symbol-head"><span class="symbol-name">AnimationClipSampleWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationClipSampleWindow { offset; count }</div>
+<p>Element window into the clip&#39;s little-endian f32 samples artifact.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindruntimepackscope">
+<div class="symbol-head"><span class="symbol-name">bindRuntimePackScope</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, scopeId: string, generation: number, admit?: (pack: unknown) =&gt; boolean) =&gt; unknown</div>
+<p>Rehydrate a DDC Pack payload after optional admission of the decoded contents.</p>
+</section>
+<section class="symbol-entry" id="s-catalognavigationrow">
+<div class="symbol-head"><span class="symbol-name">CatalogNavigationRow</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CatalogNavigationRow = Omit&lt;CatalogEntry, &#39;sourcePath&#39;&gt; &amp; { readonly sourcePath?: string; }</div>
+<p>Inline assets can lack a source path.</p>
+</section>
+<section class="symbol-entry" id="s-copypackdata">
+<div class="symbol-head"><span class="symbol-name">copyPackData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Copy lossless data and owned binary views.</p>
+</section>
+<section class="symbol-entry" id="s-copypackoutputdata">
+<div class="symbol-head"><span class="symbol-name">copyPackOutputData</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;(output: T, compactOutput: (shape: unknown) =&gt; boolean) =&gt; T</div>
+<p>Isolate a producer&#39;s complete output before encoding.</p>
+</section>
+<section class="symbol-entry" id="s-createpackageresponse">
+<div class="symbol-head"><span class="symbol-name">createPackageResponse</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Uint8Array, options?: { readonly status?: number; readonly mediaType?: string; }) =&gt; PackageResponse</div>
+<p>Own an immutable response body for retained publications and native file reads.</p>
+</section>
+<section class="symbol-entry" id="s-createruntimepackpublication">
+<div class="symbol-head"><span class="symbol-name">createRuntimePackPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: RuntimePackPublicationInput) =&gt; RuntimePackPublication</div>
+</section>
+<section class="symbol-entry" id="s-createstaticpackprogramhost">
+<div class="symbol-head"><span class="symbol-name">createStaticPackProgramHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: readonly { readonly modules: Readonly&lt;Record&lt;string, string&gt;&gt;; readonly entry?: string; readonly load: (entry: string) =&gt; Promise&lt;Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;; readonly taskUrl?: (ent…</div>
+<p>Immutable code-package modules retain ordinary admission and generation semantics.</p>
+</section>
+<section class="symbol-entry" id="s-decodeanimationclipsamples">
+<div class="symbol-head"><span class="symbol-name">decodeAnimationClipSamples</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: Record&lt;string, unknown&gt;, bytes: Uint8Array) =&gt; Result&lt;Record&lt;string, unknown&gt;, string&gt;</div>
+<p>Resolve sample windows into Float32Array views of a verified samples artifact.</p>
+</section>
+<section class="symbol-entry" id="s-decodecatalogwire">
+<div class="symbol-head"><span class="symbol-name">decodeCatalogWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: unknown) =&gt; Result&lt;readonly CatalogEntry[], AssetError&gt;</div>
+<p>Restore existing readonly rows before ordinary Catalog validation.</p>
+</section>
+<section class="symbol-entry" id="s-decodematerialprogramwire">
+<div class="symbol-head"><span class="symbol-name">decodeMaterialProgramWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;unknown, PackV2Error&gt;</div>
+<p>Restore sharing before ordinary envelope, publication and material integrity validation.</p>
+</section>
+<section class="symbol-entry" id="s-decodepackblob">
+<div class="symbol-head"><span class="symbol-name">decodePackBlob</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Uint8Array&lt;ArrayBuffer&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodepackdata">
+<div class="symbol-head"><span class="symbol-name">decodePackData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: object) =&gt; object</div>
+<p>Decode a plain-object snapshot already captured without invoking accessors.</p>
+</section>
+<section class="symbol-entry" id="s-decodepackdatarecord">
+<div class="symbol-head"><span class="symbol-name">decodePackDataRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: Uint8Array, maxBytes: number) =&gt; object</div>
+</section>
+<section class="symbol-entry" id="s-encodeanimationclipsamples">
+<div class="symbol-head"><span class="symbol-name">encodeAnimationClipSamples</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: Record&lt;string, unknown&gt;) =&gt; { readonly payload: Record&lt;string, unknown&gt;; readonly bytes: Uint8Array; } | undefined</div>
+<p>Move numeric sampler arrays into one f32 artifact so the Pack document keeps only channel structure.</p>
+</section>
+<section class="symbol-entry" id="s-encodecatalogwire">
+<div class="symbol-head"><span class="symbol-name">encodeCatalogWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(catalog: RuntimeCatalogSnapshot | readonly CatalogEntry[]) =&gt; RuntimeCatalogWire | CompactCatalogWire | readonly CatalogEntry[]</div>
+<p>Transport only: keep every producer field and complete publication tuple.</p>
+</section>
+<section class="symbol-entry" id="s-encodematerialprogramwire">
+<div class="symbol-head"><span class="symbol-name">encodeMaterialProgramWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Transport sharing ends at the package boundary; every material keeps its complete record.</p>
+</section>
+<section class="symbol-entry" id="s-encodepackdata">
+<div class="symbol-head"><span class="symbol-name">encodePackData</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends object&gt;(input: T) =&gt; T &amp; { binary?: PackBinary; }</div>
+<p>Encode a captured plain-object snapshot.</p>
+</section>
+<section class="symbol-entry" id="s-encodepackdatarecord">
+<div class="symbol-head"><span class="symbol-name">encodePackDataRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: object, maxBytes: number) =&gt; Uint8Array&lt;ArrayBuffer&gt;</div>
+<p>Store a privately owned Pack data graph with raw binary blocks.</p>
+</section>
+<section class="symbol-entry" id="s-findpublicationsibling">
+<div class="symbol-head"><span class="symbol-name">findPublicationSibling</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends { readonly guid: string; }&gt;(siblings: readonly T[], guid: string, ordinal: number) =&gt; T | undefined</div>
+<p>Verified siblings have unique GUIDs.</p>
+</section>
+<section class="symbol-entry" id="s-fixedpackexecution">
+<div class="symbol-head"><span class="symbol-name">FixedPackExecution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FixedPackExecution { programs; tools }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>programs</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, PackProgram&gt;&gt;</code></td></tr>
+<tr><td><code>tools</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, ToolCommandContract&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fixedpackpublication">
+<div class="symbol-head"><span class="symbol-name">FixedPackPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FixedPackPublication { pack; rows; blobs; executions? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pack</code></td><td>是</td><td><code>PackV2</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>blobs</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, PackBlob&gt;&gt;</code></td></tr>
+<tr><td><code>executions</code></td><td>否</td><td><code>Readonly&lt;Partial&lt;Record&lt;PluginBuildTarget, FixedPackExecution&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fixedpublicationdependencies">
+<div class="symbol-head"><span class="symbol-name">fixedPublicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(publication: AssetPublicationEnvelope) =&gt; Map&lt;string, AssetPublicationExternalEvidence | undefined&gt;</div>
+<p>Fixed recipes retain deliverable references, including independent version evidence.</p>
+</section>
+<section class="symbol-entry" id="s-linkpackprogram">
+<div class="symbol-head"><span class="symbol-name">linkPackProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(program: PackProgram, baseUrl: string, hostImports?: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;) =&gt; ResultErr&lt;PackProgramError&gt; | ResultOk&lt;{ entryUrl: string; files: { url: string; source: string; …</div>
+<p>Link a complete closure before making any module visible; cycles retain native ESM semantics.</p>
+</section>
+<section class="symbol-entry" id="s-loadpackprogram">
+<div class="symbol-head"><span class="symbol-name">loadPackProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: PackProgram, hostImports?: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;, host?: PackProgramHost) =&gt; Promise&lt;Result&lt;unknown, PackProgramError&gt;&gt;</div>
+<p>Explicit execution; the returned export is validated by its domain owner.</p>
+</section>
+<section class="symbol-entry" id="s-matchesfixeddependency">
+<div class="symbol-head"><span class="symbol-name">matchesFixedDependency</span><span class="badge">function</span></div>
+<div class="symbol-sig">(evidence: AssetPublicationExternalEvidence | undefined, pin: { readonly digest: string; readonly generation?: number; }) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-packarraykind">
+<div class="symbol-head"><span class="symbol-name">packArrayKind</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: object) =&gt; ArrayKind | undefined</div>
+</section>
+<section class="symbol-entry" id="s-packarraystorage">
+<div class="symbol-head"><span class="symbol-name">packArrayStorage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: ArrayBufferView) =&gt; { buffer: ArrayBuffer; byteOffset: number; byteLength: number; }</div>
+</section>
+<section class="symbol-entry" id="s-packbinary">
+<div class="symbol-head"><span class="symbol-name">PackBinary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBinary { byteOrder; buffers; views }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>byteOrder</code></td><td>是</td><td><code>&#39;little-endian&#39;</code></td></tr>
+<tr><td><code>buffers</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>views</code></td><td>是</td><td><code>readonly BinaryView[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packblob">
+<div class="symbol-head"><span class="symbol-name">PackBlob</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackBlob = Uint8Array&lt;ArrayBuffer&gt; | string | readonly number[]</div>
+<p>In-process bytes stay binary; JSON transport uses base64.</p>
+</section>
+<section class="symbol-entry" id="s-packbufferlength">
+<div class="symbol-head"><span class="symbol-name">packBufferLength</span><span class="badge">function</span></div>
+<div class="symbol-sig">(buffer: ArrayBuffer) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-packprogram">
+<div class="symbol-head"><span class="symbol-name">PackProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackProgram { digest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packprogramerror">
+<div class="symbol-head"><span class="symbol-name">PackProgramError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackProgramError = { readonly expected: string; readonly hint: string; readonly detail: { readonly module: string; readonly reason: string }; } &amp; { readonly code: | &#39;pack-program-invalid&#39; | &#39;pac…</div>
+</section>
+<section class="symbol-entry" id="s-packprogramhost">
+<div class="symbol-head"><span class="symbol-name">PackProgramHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackProgramHost { publish; publishForTask?; importModule? }</div>
+<p>Host publication keeps native ESM URLs alive for the consuming realm.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>publish</code></td><td>是</td><td><code>(program: PackProgram, imports: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;) =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>publishForTask</code></td><td>否</td><td><code>(program: PackProgram, imports: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;) =&gt; Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>importModule</code></td><td>否</td><td><code>(url: string) =&gt; Promise&lt;Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packprogramhostfactory">
+<div class="symbol-head"><span class="symbol-name">PackProgramHostFactory</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackProgramHostFactory = ( imports: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;, loadImport: (specifier: string) =&gt; Promise&lt;Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;, ) =&gt; PackProgramHost</div>
+<p>A realm host borrows the executing Engine&#39;s actual module namespaces.</p>
+</section>
+<section class="symbol-entry" id="s-packprogramimport">
+<div class="symbol-head"><span class="symbol-name">PackProgramImport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackProgramImport { identity; url }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>url</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packprogrammoduleidentity">
+<div class="symbol-head"><span class="symbol-name">packProgramModuleIdentity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: PackProgram, hostImports?: Readonly&lt;Record&lt;string, PackProgramImport&gt;&gt;) =&gt; Result&lt;string, PackProgramError&gt;</div>
+<p>Native module identity depends on the graph and its bindings, not the selected export.</p>
+</section>
+<section class="symbol-entry" id="s-packprogramsource">
+<div class="symbol-head"><span class="symbol-name">PackProgramSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackProgramSource { entry; export; modules; imports? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entry</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>export</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>modules</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>imports</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsepackv2">
+<div class="symbol-head"><span class="symbol-name">parsePackV2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;PackV2, PackV2Error&gt;</div>
+</section>
+<section class="symbol-entry" id="s-preparepackprogram">
+<div class="symbol-head"><span class="symbol-name">preparePackProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: PackProgramSource) =&gt; Result&lt;PackProgram, PackProgramError&gt;</div>
+<p>Parse and seal JavaScript without evaluating, transpiling or bundling it.</p>
+</section>
+<section class="symbol-entry" id="s-preparepackprogramselections">
+<div class="symbol-head"><span class="symbol-name">preparePackProgramSelections</span><span class="badge">function</span></div>
+<div class="symbol-sig">(graph: Pick&lt;PackProgramSource, &quot;modules&quot; | &quot;imports&quot;&gt;, selections: Iterable&lt;readonly [key: string, entry: string]&gt;, exportName: string) =&gt; ResultErr&lt;PackProgramError&gt; | ResultOk&lt;{ graph: Pick&lt;PackPr…</div>
+<p>Seal one delivery graph for several selected entries without reparsing its modules.</p>
+</section>
+<section class="symbol-entry" id="s-projectpackagecatalog">
+<div class="symbol-head"><span class="symbol-name">projectPackageCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: readonly PackageCatalogInput[], packageUrl: string) =&gt; PackIndexEntry[]</div>
+<p>Project self-contained Pack rows into the same Catalog contract as producer output.</p>
+</section>
+<section class="symbol-entry" id="s-readcatalognavigationrow">
+<div class="symbol-head"><span class="symbol-name">readCatalogNavigationRow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: unknown) =&gt; Result&lt;CatalogNavigationRow, AssetError&gt;</div>
+<p>Keep locator metadata in the Pack and preserve legacy inline navigation rows.</p>
+</section>
+<section class="symbol-entry" id="s-runtimepackassetinput">
+<div class="symbol-head"><span class="symbol-name">RuntimePackAssetInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackAssetInput { refs?; artifacts? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>refs</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackenvelope">
+<div class="symbol-head"><span class="symbol-name">RuntimePackEnvelope</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackEnvelope { schemaVersion; kind; scopeId; generation; digest; outputSetDigest; assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;internal-text-package&#39;</code></td></tr>
+<tr><td><code>scopeId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>outputSetDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>readonly RuntimePackAsset[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackinput">
+<div class="symbol-head"><span class="symbol-name">RuntimePackInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackInput { assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>assets</code></td><td>是</td><td><code>readonly RuntimePackAssetInput[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackpublication">
+<div class="symbol-head"><span class="symbol-name">RuntimePackPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackPublication { pack; publication }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pack</code></td><td>是</td><td><code>RuntimePackEnvelope</code></td></tr>
+<tr><td><code>publication</code></td><td>是</td><td><code>AssetPublicationEnvelope</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimepackpublicationinput">
+<div class="symbol-head"><span class="symbol-name">RuntimePackPublicationInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimePackPublicationInput { pack; scopeId; sourcePath; sourceRevision; packageUrl; inputFingerprint?; digest?; generation?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pack</code></td><td>是</td><td><code>RuntimePackInput</code></td></tr>
+<tr><td><code>scopeId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>packageUrl</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>inputFingerprint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>outputs</code></td><td>否</td><td><code>readonly AssetPublicationOutput[]</code></td></tr>
+<tr><td><code>sourceKeys</code></td><td>否</td><td><code>ReadonlyMap&lt;string, string&gt;</code></td></tr>
+<tr><td><code>externalEvidence</code></td><td>否</td><td><code>readonly AssetPublicationExternalEvidence[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stripruntimepacklifecycle">
+<div class="symbol-head"><span class="symbol-name">stripRuntimePackLifecycle</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Return the immutable Pack content used by DDC identity.</p>
+</section>
+<section class="symbol-entry" id="s-validateartifactpath">
+<div class="symbol-head"><span class="symbol-name">validateArtifactPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(locator: string, context: ArtifactPathContext) =&gt; Result&lt;string, AssetArtifactError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatefixedpackpublication">
+<div class="symbol-head"><span class="symbol-name">validateFixedPackPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: FixedPackPublication, selected?: CatalogEntry) =&gt; Result&lt;FixedPackPublication, PackV2Error | PackProgramError&gt;</div>
+<p>Shared capture/replay validation.</p>
+</section>
+<section class="symbol-entry" id="s-validatemeta">
+<div class="symbol-head"><span class="symbol-name">validateMeta</span><span class="badge">const</span></div>
+<div class="symbol-sig">ValidateFunction</div>
+</section>
+<section class="symbol-entry" id="s-validatepackblob">
+<div class="symbol-head"><span class="symbol-name">validatePackBlob</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; asserts value is PackBlob</div>
+<p>Validate without allocating a decoded buffer or enumerating properties per byte.</p>
+</section>
+<section class="symbol-entry" id="s-validatepackv2">
+<div class="symbol-head"><span class="symbol-name">validatePackV2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is PackV2</div>
+</section>
+<section class="symbol-entry" id="s-validatepluginasset">
+<div class="symbol-head"><span class="symbol-name">validatePluginAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;PluginAsset, PluginSourceError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-verifypackprogram">
+<div class="symbol-head"><span class="symbol-name">verifyPackProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: PackProgram) =&gt; Result&lt;PackProgram, PackProgramError&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/pack--runtime.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

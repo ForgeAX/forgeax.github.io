@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/state — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/state.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/state.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>state</span></nav>
+      <h1>@forgeax/engine/state</h1>
+      <p class="summary">共 28 个公开导出（game 层级） — Single-world typed-state machine with state-scoped entity lifecycle.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="state.md">复制 Markdown</button>
+  <a class="pill-btn" href="state.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Single-world typed-state machine with state-scoped entity lifecycle.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/state';</code></pre>
+<h2 id="exports">导出符号 (28)</h2>
+<section class="symbol-entry" id="s-addonenter">
+<div class="symbol-head"><span class="symbol-name">addOnEnter</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(token: T, variant: StateTokenVariant&lt;T&gt;, fn: StateCallback) =&gt; UnsubscribeHandle</div>
+<p>Register a callback to fire when `token` transitions into `variant`.</p>
+</section>
+<section class="symbol-entry" id="s-addonexit">
+<div class="symbol-head"><span class="symbol-name">addOnExit</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(token: T, variant: StateTokenVariant&lt;T&gt;, fn: StateCallback) =&gt; UnsubscribeHandle</div>
+<p>Register a callback to fire when `token` transitions away from `variant`.</p>
+</section>
+<section class="symbol-entry" id="s-definestate">
+<div class="symbol-head"><span class="symbol-name">defineState</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Name extends string, const Variants extends readonly string[]&gt;(name: Name, variants: Variants) =&gt; StateToken&lt;Name, Variants[number]&gt;</div>
+<p>Define a typed state machine.</p>
+</section>
+<section class="symbol-entry" id="s-despawnonenter">
+<div class="symbol-head"><span class="symbol-name">despawnOnEnter</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(world: World, entity: EntityHandle, token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; void</div>
+<p>Mark `entity` to be despawned when `token` enters `variant`.</p>
+</section>
+<section class="symbol-entry" id="s-despawnonexit">
+<div class="symbol-head"><span class="symbol-name">despawnOnExit</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(world: World, entity: EntityHandle, token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-getpreviousstate">
+<div class="symbol-head"><span class="symbol-name">getPreviousState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, token: StateToken) =&gt; Result&lt;string, StateError&gt;</div>
+<p>Read the previous-frame state value for `token`.</p>
+</section>
+<section class="symbol-entry" id="s-getstate">
+<div class="symbol-head"><span class="symbol-name">getState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, token: StateToken) =&gt; Result&lt;string, StateError&gt;</div>
+<p>Read the current state value for `token`.</p>
+</section>
+<section class="symbol-entry" id="s-instate">
+<div class="symbol-head"><span class="symbol-name">inState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(token: StateToken, variant: string) =&gt; (world: World) =&gt; boolean</div>
+<p>Create a run-condition predicate that passes when the state machine identified by `token` is in the given `variant`.</p>
+</section>
+<section class="symbol-entry" id="s-invalidvariantdetail">
+<div class="symbol-head"><span class="symbol-name">InvalidVariantDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InvalidVariantDetail { name; got; valid }</div>
+<p>{@link invalid-variant } payload: carries the token name, the invalid variant string, and the valid variants list.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>got</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>valid</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-onenter">
+<div class="symbol-head"><span class="symbol-name">OnEnter</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; string</div>
+<p>Returns a branded schedule-label string for an OnEnter hook.</p>
+</section>
+<section class="symbol-entry" id="s-onexit">
+<div class="symbol-head"><span class="symbol-name">OnExit</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; string</div>
+<p>Returns a branded schedule-label string for an OnExit hook.</p>
+</section>
+<section class="symbol-entry" id="s-registerstatesplugin">
+<div class="symbol-head"><span class="symbol-name">registerStatesPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; () =&gt; void</div>
+<p>Register the state-machine plugin on a {@link World}.</p>
+</section>
+<section class="symbol-entry" id="s-setnextstate">
+<div class="symbol-head"><span class="symbol-name">setNextState</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(world: World, token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; Result&lt;void, StateError&gt;</div>
+<p>Request a state transition for `token` to `variant` at the next frame.</p>
+</section>
+<section class="symbol-entry" id="s-setnextstateforce">
+<div class="symbol-head"><span class="symbol-name">setNextStateForce</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends StateToken&gt;(world: World, token: T, variant: StateTokenVariant&lt;T&gt;) =&gt; Result&lt;void, StateError&gt;</div>
+<p>Like {@link setNextState} but with `force=true`.</p>
+</section>
+<section class="symbol-entry" id="s-statealreadydefineddetail">
+<div class="symbol-head"><span class="symbol-name">StateAlreadyDefinedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateAlreadyDefinedDetail { name; firstDefinedAt }</div>
+<p>{@link state-already-defined } payload: carries the conflicting name and optional first-definition site.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>firstDefinedAt</code></td><td>是</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-statecallback">
+<div class="symbol-head"><span class="symbol-name">StateCallback</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateCallback = (world: World) =&gt; void</div>
+<p>Callback type for OnEnter / OnExit hooks.</p>
+</section>
+<section class="symbol-entry" id="s-statedefaultrequireddetail">
+<div class="symbol-head"><span class="symbol-name">StateDefaultRequiredDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateDefaultRequiredDetail { name }</div>
+<p>{@link state-default-required } payload: carries the token name whose variants array was empty.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stateerror">
+<div class="symbol-head"><span class="symbol-name">StateError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateError = { [C in StateErrorCode]: StateErrorVariant&lt;C&gt;; }[StateErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-stateerrorcode">
+<div class="symbol-head"><span class="symbol-name">StateErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateErrorCode = keyof StateErrorDetailByCode</div>
+<p>Closed {@link StateErrorCode} union -- 4 members, order-locked.</p>
+</section>
+<section class="symbol-entry" id="s-stateerrordetail">
+<div class="symbol-head"><span class="symbol-name">StateErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateErrorDetail = StateErrorDetailByCode[StateErrorCode]</div>
+<p>Detail payload union for {@link StateError}, narrowed per `StateError.code`.</p>
+</section>
+<section class="symbol-entry" id="s-statenotregistereddetail">
+<div class="symbol-head"><span class="symbol-name">StateNotRegisteredDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateNotRegisteredDetail { name }</div>
+<p>{@link state-not-registered } payload: carries the token name that has no plugin registration.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stateplugin">
+<div class="symbol-head"><span class="symbol-name">statePlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+<p>statePlugin -- registers the state-machine systems + per-token Resources.</p>
+</section>
+<section class="symbol-entry" id="s-stateresource">
+<div class="symbol-head"><span class="symbol-name">stateResource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(token: StateToken) =&gt; Resource&lt;StatePayload&gt;</div>
+</section>
+<section class="symbol-entry" id="s-stateset">
+<div class="symbol-head"><span class="symbol-name">StateSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-statetoken">
+<div class="symbol-head"><span class="symbol-name">StateToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StateToken { __forgeaxState; name; variants; nameToIdx; defaultValue }</div>
+<p>Opaque branded type for type-level state-machine tokens.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>__forgeaxState</code></td><td>是</td><td><code>typeof FORGEAX_STATE_BRAND</code></td></tr>
+<tr><td><code>name</code></td><td>是</td><td><code>Name</code></td></tr>
+<tr><td><code>variants</code></td><td>是</td><td><code>readonly V[]</code></td></tr>
+<tr><td><code>nameToIdx</code></td><td>是</td><td><code>ReadonlyMap&lt;V, number&gt;</code></td></tr>
+<tr><td><code>defaultValue</code></td><td>是</td><td><code>V</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-statetokenname">
+<div class="symbol-head"><span class="symbol-name">StateTokenName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateTokenName = T extends StateToken&lt;infer Name, infer _V&gt; ? Name : never</div>
+<p>Extract the name literal from a {@link StateToken}.</p>
+</section>
+<section class="symbol-entry" id="s-statetokenvariant">
+<div class="symbol-head"><span class="symbol-name">StateTokenVariant</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StateTokenVariant = T extends StateToken&lt;infer _Name, infer V&gt; ? V : never</div>
+<p>Extract the variant union from a {@link StateToken}.</p>
+</section>
+<section class="symbol-entry" id="s-unsubscribehandle">
+<div class="symbol-head"><span class="symbol-name">UnsubscribeHandle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UnsubscribeHandle = () =&gt; void</div>
+<p>Unsubscribe handle returned by {@link addOnEnter} / {@link addOnExit}.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/state.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

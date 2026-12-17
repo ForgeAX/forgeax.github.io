@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/internal/backend-contract — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/render--internal--backend-contract.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/render--internal--backend-contract.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>render/internal/backend-contract</span></nav>
+      <h1>@forgeax/engine/render/internal/backend-contract</h1>
+      <p class="summary">共 5 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--internal--backend-contract.md">复制 Markdown</button>
+  <a class="pill-btn" href="render--internal--backend-contract.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/internal/backend-contract';</code></pre>
+<h2 id="exports">导出符号 (5)</h2>
+<section class="symbol-entry" id="s-engineenvironmenterror">
+<div class="symbol-head"><span class="symbol-name">EngineEnvironmentError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineEnvironmentError</div>
+</section>
+<section class="symbol-entry" id="s-engineenvironmenterrordetail">
+<div class="symbol-head"><span class="symbol-name">EngineEnvironmentErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineEnvironmentErrorDetail { webgpuError?; wgpuError? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>webgpuError</code></td><td>否</td><td><code>RhiError | Error | undefined</code></td></tr>
+<tr><td><code>wgpuError</code></td><td>否</td><td><code>RhiError | Error | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-loadrhipack">
+<div class="symbol-head"><span class="symbol-name">loadRhiPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mod: Record&lt;string, unknown&gt;, instrumentation?: RhiBackendPack[&quot;instrumentation&quot;]) =&gt; RhiBackendPack</div>
+<p>Project a backend module into the Render-owned injected pack contract.</p>
+</section>
+<section class="symbol-entry" id="s-rhibackendinstrumentation">
+<div class="symbol-head"><span class="symbol-name">RhiBackendInstrumentation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiBackendInstrumentation { resolvePipelineReference?; isCaptureGenerationCurrent?; resolveSurfaceDevice?; beforeSubmit?; deviceLost?; onFrameBoundary?; onDeviceLost? }</div>
+<p>Optional host hooks for recorder and device-lifecycle capabilities.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resolvePipelineReference</code></td><td>否</td><td><code>( device: RhiDevice, pipeline: RenderPipeline, ) =&gt; RecordedPipelineReference | undefined</code></td></tr>
+<tr><td><code>isCaptureGenerationCurrent</code></td><td>否</td><td><code>(generation: number) =&gt; boolean</code></td></tr>
+<tr><td><code>resolveSurfaceDevice</code></td><td>否</td><td><code>(device: RhiDevice) =&gt; Result&lt;RhiDevice, RhiError&gt;</code></td></tr>
+<tr><td><code>beforeSubmit</code></td><td>否</td><td><code>(device: RhiDevice) =&gt; RhiError | undefined</code></td></tr>
+<tr><td><code>deviceLost</code></td><td>否</td><td><code>(device: RhiDevice) =&gt; RhiDevice[&#39;lost&#39;]</code></td></tr>
+<tr><td><code>onFrameBoundary</code></td><td>否</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>onDeviceLost</code></td><td>否</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhibackendpack">
+<div class="symbol-head"><span class="symbol-name">RhiBackendPack</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiBackendPack { rhi; createShaderModule?; prepareShaderModule?; createShaderModuleImmediate?; translateErrorEventToRhiError?; disposeDevice?; _internal_getRawDevice?; instrumentation? }</div>
+<p>Runtime-owned backend services injected into the render assembly.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rhi</code></td><td>是</td><td><code>RhiInstance &amp; { readonly acquireCanvasContext: (canvas: RhiCanvasTarget) =&gt; Result&lt;RhiCanvasContext…</code></td></tr>
+<tr><td><code>createShaderModule</code></td><td>否</td><td><code>( device: RhiDevice, desc: { code: string; label?: string | undefined }, ) =&gt; Promise&lt;Result&lt;Shader…</code></td></tr>
+<tr><td><code>prepareShaderModule</code></td><td>否</td><td><code>( device: RhiDevice, desc: { code: string; label?: string | undefined }, ) =&gt; Result&lt; { readonly mo…</code></td></tr>
+<tr><td><code>createShaderModuleImmediate</code></td><td>否</td><td><code>( device: RhiDevice, desc: { code: string; label?: string | undefined }, ) =&gt; Result&lt;ShaderModule, …</code></td></tr>
+<tr><td><code>translateErrorEventToRhiError</code></td><td>否</td><td><code>(event: unknown) =&gt; { readonly ok: false; readonly error: RhiError; }</code></td></tr>
+<tr><td><code>disposeDevice</code></td><td>否</td><td><code>(device: RhiDevice) =&gt; void</code></td></tr>
+<tr><td><code>_internal_getRawDevice</code></td><td>否</td><td><code>(device: RhiDevice) =&gt; unknown | undefined</code></td></tr>
+<tr><td><code>instrumentation</code></td><td>否</td><td><code>RhiBackendInstrumentation</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/render--internal--backend-contract.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

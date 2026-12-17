@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/graphics-extras — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/graphics-extras.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/graphics-extras.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>graphics-extras</span></nav>
+      <h1>@forgeax/engine/graphics-extras</h1>
+      <p class="summary">共 42 个公开导出（game 层级） — Pure-logic graphics-adjacent modules -- text glyph layout + mesh bake, tilemap bit encoding, and video playback -- for forgeax-engine (Tier 2.3 -- extracted from @forgeax/engine-runtime).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="graphics-extras.md">复制 Markdown</button>
+  <a class="pill-btn" href="graphics-extras.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Pure-logic graphics-adjacent modules -- text glyph layout + mesh bake, tilemap bit encoding, and video playback -- for forgeax-engine (Tier 2.3 -- extracted from @forgeax/engine-runtime).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/graphics-extras';</code></pre>
+<h2 id="exports">导出符号 (42)</h2>
+<section class="symbol-entry" id="s-buildglyphfamilymeshasset">
+<div class="symbol-head"><span class="symbol-name">buildGlyphFamilyMeshAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: GlyphFamilyLayout, fontCount: number) =&gt; MeshAsset</div>
+</section>
+<section class="symbol-entry" id="s-buildglyphmeshasset">
+<div class="symbol-head"><span class="symbol-name">buildGlyphMeshAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: GlyphLayoutResult) =&gt; MeshAsset</div>
+<p>Build the MeshAsset POD (12-float stride) from a glyph layout.</p>
+</section>
+<section class="symbol-entry" id="s-closeframesource">
+<div class="symbol-head"><span class="symbol-name">closeFrameSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VideoFrame | ImageBitmap) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-conservativecubeaabb">
+<div class="symbol-head"><span class="symbol-name">conservativeCubeAabb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius: number) =&gt; Float32Array</div>
+<p>Conservative cube AABB centered at the anchor with half-side = layout radius.</p>
+</section>
+<section class="symbol-entry" id="s-createvideoframeendpoint">
+<div class="symbol-head"><span class="symbol-name">createVideoFrameEndpoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: VideoFramePort) =&gt; VideoFrameEndpoint</div>
+<p>Wrap the Worker end of a page `MessagePort`.</p>
+</section>
+<section class="symbol-entry" id="s-createvideoframehost">
+<div class="symbol-head"><span class="symbol-name">createVideoFrameHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: VideoFramePort, options?: VideoFrameHostOptions) =&gt; VideoFrameHost</div>
+<p>Serve an Engine Worker&#39;s video demand from the page.</p>
+</section>
+<section class="symbol-entry" id="s-decodetilebits">
+<div class="symbol-head"><span class="symbol-name">decodeTileBits</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packed: number) =&gt; { readonly tileId: number; readonly flipH: boolean; readonly flipV: boolean; readonly flipDiagonal: boolean; readonly flipHex120: boolean; }</div>
+</section>
+<section class="symbol-entry" id="s-defaultvideoframecapture">
+<div class="symbol-head"><span class="symbol-name">defaultVideoFrameCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; FrameCapture | undefined</div>
+</section>
+<section class="symbol-entry" id="s-domvideosourceoptions">
+<div class="symbol-head"><span class="symbol-name">DomVideoSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DomVideoSourceOptions { document?; muted?; crossOrigin? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>document</code></td><td>否</td><td><code>Pick&lt;Document, &#39;createElement&#39;&gt;</code></td></tr>
+<tr><td><code>muted</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>crossOrigin</code></td><td>否</td><td><code>&#39;&#39; | &#39;anonymous&#39; | &#39;use-credentials&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-domvideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">DomVideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DomVideoSourceProvider { element; release; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>element</code></td><td>是</td><td><code>(entity: EntityHandle, clip: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; HTMLVideoElement | undefined</code></td></tr>
+<tr><td><code>release</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodetilebits">
+<div class="symbol-head"><span class="symbol-name">encodeTileBits</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tileId: number, flipH: boolean, flipV: boolean, flipDiagonal: boolean, flipHex120: boolean) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-glyphfamilylayout">
+<div class="symbol-head"><span class="symbol-name">GlyphFamilyLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlyphFamilyLayout { runs; advance; ascent; descent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>runs</code></td><td>是</td><td><code>readonly GlyphFontRun[]</code></td></tr>
+<tr><td><code>advance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ascent</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>descent</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glyphfamilylayoutoptions">
+<div class="symbol-head"><span class="symbol-name">GlyphFamilyLayoutOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlyphFamilyLayoutOptions { scale; baseline?; alignment?; letterSpacing?; kerning? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>scale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>baseline</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>alignment</code></td><td>否</td><td><code>&#39;left&#39; | &#39;center&#39;</code></td></tr>
+<tr><td><code>letterSpacing</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>kerning</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, number&gt;&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glyphfontrun">
+<div class="symbol-head"><span class="symbol-name">GlyphFontRun</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlyphFontRun { fontIndex; indexOffset; indexCount; vertexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fontIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glyphlayoutresult">
+<div class="symbol-head"><span class="symbol-name">GlyphLayoutResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlyphLayoutResult { attributes; indices; radius }</div>
+<p>Layout output: per-glyph quad geometry + conservative sphere radius.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>attributes</code></td><td>是</td><td><code>Readonly&lt;Record&lt;&#39;position&#39; | &#39;normal&#39; | &#39;uv&#39; | &#39;tangent&#39;, Float32Array&gt;&gt;</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint16Array | Uint32Array</code></td></tr>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-installdomvideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">installDomVideoSourceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: DomVideoSourceOptions) =&gt; Result&lt;DomVideoSourceProvider, VideoDomUnavailableError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-installworkervideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">installWorkerVideoSourceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, endpoint: VideoFrameEndpoint, options?: WorkerVideoSourceOptions) =&gt; Result&lt;WorkerVideoSourceProvider, VideoFrameBridgeError&gt;</div>
+<p>Install the Engine Worker `VideoSourceProvider`.</p>
+</section>
+<section class="symbol-entry" id="s-isbrowserresolvablevideourl">
+<div class="symbol-head"><span class="symbol-name">isBrowserResolvableVideoUrl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is string</div>
+</section>
+<section class="symbol-entry" id="s-isvideoframenotice">
+<div class="symbol-head"><span class="symbol-name">isVideoFrameNotice</span><span class="badge">function</span></div>
+<div class="symbol-sig">(v: unknown) =&gt; v is VideoFrameNotice</div>
+</section>
+<section class="symbol-entry" id="s-isvideoframerequest">
+<div class="symbol-head"><span class="symbol-name">isVideoFrameRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(v: unknown) =&gt; v is VideoFrameRequest</div>
+</section>
+<section class="symbol-entry" id="s-layoutglyphfamilytext">
+<div class="symbol-head"><span class="symbol-name">layoutGlyphFamilyText</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fonts: readonly FontAsset[], text: string, o: GlyphFamilyLayoutOptions) =&gt; ResultErr&lt;{ code: &quot;glyph-family-options-invalid&quot;; expected: string; hint: string; }&gt; | ResultErr&lt;{ code: &quot;glyph-family-glyp…</div>
+</section>
+<section class="symbol-entry" id="s-layoutglyphtext">
+<div class="symbol-head"><span class="symbol-name">layoutGlyphText</span><span class="badge">function</span></div>
+<div class="symbol-sig">(font: FontAsset, text: string, fontSize: number) =&gt; GlyphLayoutResult</div>
+</section>
+<section class="symbol-entry" id="s-probevideohighperfupload">
+<div class="symbol-head"><span class="symbol-name">probeVideoHighPerfUpload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: VideoCapabilityDevice | undefined) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-tilesetcontribution">
+<div class="symbol-head"><span class="symbol-name">tilesetContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;TilesetAsset, &quot;tileset&quot;&gt;</div>
+<p>Decode source atlas edges; AssetsRuntime owns complete admission validation.</p>
+</section>
+<section class="symbol-entry" id="s-video-source-provider-key">
+<div class="symbol-head"><span class="symbol-name">VIDEO_SOURCE_PROVIDER_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;VideoSourceProvider&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videocontribution">
+<div class="symbol-head"><span class="symbol-name">videoContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;VideoAsset, &quot;video&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videodomunavailableerror">
+<div class="symbol-head"><span class="symbol-name">VideoDomUnavailableError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoDomUnavailableError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;video-dom-unavailable&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly realm: &#39;worker&#39; | &#39;non-browser&#39; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerror">
+<div class="symbol-head"><span class="symbol-name">videoFrameBridgeError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(code: VideoFrameBridgeErrorCode, detail?: VideoFrameBridgeError[&quot;detail&quot;]) =&gt; VideoFrameBridgeError</div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerror">
+<div class="symbol-head"><span class="symbol-name">VideoFrameBridgeError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameBridgeError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>VideoFrameBridgeErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly url?: string; readonly reason?: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerrorcode">
+<div class="symbol-head"><span class="symbol-name">VideoFrameBridgeErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameBridgeErrorCode = | &#39;video-autoplay-blocked&#39; | &#39;video-load-failed&#39; | &#39;video-frame-unsupported&#39; | &#39;video-frame-capture-failed&#39;</div>
+<p>Expected bridge failures.</p>
+</section>
+<section class="symbol-entry" id="s-videoframeconsumerstatus">
+<div class="symbol-head"><span class="symbol-name">VideoFrameConsumerStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameConsumerStatus { id; hasFrame; received; dropped }</div>
+<p>Observable bridge state for one consumer.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>hasFrame</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>received</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>dropped</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframeendpoint">
+<div class="symbol-head"><span class="symbol-name">VideoFrameEndpoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameEndpoint { send; claim; drop; nextId; close }</div>
+<p>Worker end of one page port: id allocation and notice routing for every provider on it.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>send</code></td><td>是</td><td><code>(request: VideoFrameRequest) =&gt; void</code></td></tr>
+<tr><td><code>claim</code></td><td>是</td><td><code>(id: number, sink: (notice: VideoFrameNotice) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>drop</code></td><td>是</td><td><code>(id: number) =&gt; void</code></td></tr>
+<tr><td><code>nextId</code></td><td>是</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>close</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframehost">
+<div class="symbol-head"><span class="symbol-name">VideoFrameHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameHost { resume; size; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>resume</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframehostoptions">
+<div class="symbol-head"><span class="symbol-name">VideoFrameHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameHostOptions { document?; muted?; crossOrigin?; gestureTarget?; capture?; requestAnimationFrame?; cancelAnimationFrame? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>document</code></td><td>否</td><td><code>Pick&lt;Document, &#39;createElement&#39;&gt;</code></td></tr>
+<tr><td><code>muted</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>crossOrigin</code></td><td>否</td><td><code>&#39;&#39; | &#39;anonymous&#39; | &#39;use-credentials&#39;</code></td></tr>
+<tr><td><code>gestureTarget</code></td><td>否</td><td><code>Pick&lt;EventTarget, &#39;addEventListener&#39; | &#39;removeEventListener&#39;&gt;</code></td></tr>
+<tr><td><code>capture</code></td><td>否</td><td><code>FrameCapture</code></td></tr>
+<tr><td><code>requestAnimationFrame</code></td><td>否</td><td><code>(callback: () =&gt; void) =&gt; number</code></td></tr>
+<tr><td><code>cancelAnimationFrame</code></td><td>否</td><td><code>(handle: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframenotice">
+<div class="symbol-head"><span class="symbol-name">VideoFrameNotice</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameNotice = | { readonly kind: &#39;video-frame&#39;; readonly id: number; readonly frame: VideoFrame | ImageBitmap; readonly timestamp: number; } | { readonly kind: &#39;video-status&#39;; readonly id: …</div>
+</section>
+<section class="symbol-entry" id="s-videoframeport">
+<div class="symbol-head"><span class="symbol-name">VideoFramePort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFramePort { postMessage; addEventListener; removeEventListener; start?; close }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>postMessage</code></td><td>是</td><td><code>(message: unknown, transfer?: Transferable[]) =&gt; void</code></td></tr>
+<tr><td><code>addEventListener</code></td><td>是</td><td><code>(type: &#39;message&#39;, listener: (event: MessageEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>removeEventListener</code></td><td>是</td><td><code>(type: &#39;message&#39;, listener: (event: MessageEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>start</code></td><td>否</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframerequest">
+<div class="symbol-head"><span class="symbol-name">VideoFrameRequest</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameRequest = | { readonly kind: &#39;video-open&#39;; readonly id: number; readonly url: string; readonly playing: boolean; readonly loop: boolean; } | { readonly kind: &#39;video-state&#39;; readonly id…</div>
+</section>
+<section class="symbol-entry" id="s-videoplayer">
+<div class="symbol-head"><span class="symbol-name">VideoPlayer</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;VideoPlayer&quot;, { readonly clip: &quot;asset&lt;video&gt;&quot;; readonly playing: &quot;bool&quot;; readonly loop: &quot;bool&quot;; readonly currentTime: &quot;f32&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videosourceextent">
+<div class="symbol-head"><span class="symbol-name">videoSourceExtent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: HTMLVideoElement | VideoFrame) =&gt; { width: number; height: number; } | undefined</div>
+<p>A video element can have dimensions before a decoded frame is available.</p>
+</section>
+<section class="symbol-entry" id="s-videosourceprovider">
+<div class="symbol-head"><span class="symbol-name">VideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoSourceProvider { getSource }</div>
+<p>Host owns decoding and lifetime.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>getSource</code></td><td>是</td><td><code>(entity: EntityHandle, clipHandle: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; HTMLVideoElement | VideoFrame | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workervideosourceoptions">
+<div class="symbol-head"><span class="symbol-name">WorkerVideoSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkerVideoSourceOptions { videoFrame? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>videoFrame</code></td><td>否</td><td><code>typeof VideoFrame</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workervideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">WorkerVideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkerVideoSourceProvider { status; resume; sync; release; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>是</td><td><code>(entity: EntityHandle, clip: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; Result&lt;VideoFrameConsumerStatus | undefined, VideoFrameBrid…</code></td></tr>
+<tr><td><code>resume</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>sync</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/graphics-extras.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

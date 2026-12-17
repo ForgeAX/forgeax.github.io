@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-rhi — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-rhi.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-rhi.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-rhi</span></nav>
+      <h1>forgeax-engine-rhi</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-rhi.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-rhi.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文供人阅读；工具入口为英文 <code>SKILL.md</code>，示例代码保留原文。</p></div>
+<h2 id="pipeline">延迟 pipeline 检查</h2>
+<p><code>device.pipelineLibrary?.inspect({runtimeRequests:true})</code> 显式物化 WebGPU owner 有界 runtime-demand history。Renderer/Worker 调用者使用 runtimeRequests:true；普通 inspection 不展开。history mode 省略旧完整 pending recipe list，避免哈希未缓存 Shader 文本；compilation counters/cached nullable identities 仍可用。recipe 用 semantic identity，request 用 (libraryId, sequence)。null recipe、不支持 history、ring eviction 都是不完整证据。同步 returned handle 不等于 native completion。nearest-recipe matching、Shader source copy、scene/provenance 遍历不能进入逐帧处理。见 <code>owner 契约</code>。</p>
+<blockquote><p>RHI 是 Engine/GPU 间的纯接口。不明渲染失败先用 <a href="./forgeax-engine-rhi-debug.html">RHI Debug</a>；材质用 <a href="./forgeax-engine-material.html">Material</a>，pass/后处理用 <a href="./forgeax-engine-render-pipeline.html">Render Pipeline</a>。本技能负责 backend、capability、descriptor、resource lifetime。rhi-webgpu 适配浏览器；rhi-wgpu + wgpu-wasm 提供兼容路径；显式注入 rhi-null 用于结构测试。</p></blockquote>
+<p>opaque ray-query 基础工作查<code>参考验证</code>和 <code>native owner</code>。portable compute replay、native scene re-execution、RHI AS command capture 分开。RHI Debug 可在支持 ray-query 的 RhiNull，以及 Node opt-in napi addon @forgeax/engine-rhi-wgpu-native 的 native-wgpu device 记录 BLAS/TLAS build，见 <code>Node binding</code>。</p>
+<h2 id="native-timestamp">Native timestamp 诊断</h2>
+<p>Windows 源码检出缺 native compiler 时用 source-bound <code>Windows artifact producer</code>。加载前先准入 artifact，拒绝 host CPU flags、未知 DLL 依赖、source mismatch。独立 consumer load 不是硬件 qualification；加载成功后仍回到真实物理 DX12 gates。</p>
+<p>可选 producer 的非 main branch push 同时构建 addon/desktop conformance artifact；分别验证加载/物理 GPU 路径。preview SM 6.10 是基础 setup 之外的显式 maintainer diagnostic，见 <code>hit-vertex-return</code>。</p>
+<p>Windows qualification 中 Rust desktop owner 与 Node addon 均选 DX12、链接 DXC。先验证 adapter Dx12 身份/实际 Ray Query，再跑 acceleration/world-traversal、Renderer GI。同 Node device 关闭 Ray Query 提供 Global SDF control。保留平台报告，Metal 不等于 DX12。Windows 本地 GPU 也通过已有 lease，见<code>并发会话</code>。</p>
+<p>计数器过时或倒置时，以 FORGEAX_WEBGPU_NODE=wgpu-native 经既有 Dawn setup 跑 packages/rhi-wgpu-native/src/<strong>tests</strong>/timestamps.dawn.test.ts。保留 draw、clear-only、zero-draw、dispatch、empty compute 的 raw reused-query、adapter、validation errors；包含 zero/indirect compute、中间 copy 的多次 resolve、省略 stride 且非零 offset 的单行 texel copy。native-ray-query foundation 发布 receipt。fresh counter 不能证明独占 pass 成本；接受预算前验证 boundary scope/observer overhead。</p>
+<h2 id="parity">颜色光照 parity 交接</h2>
+<p>backend/native readback 失败先读 status index，再读 <code>parity README</code>和具名 CaseReport。保留 backend identity、native format、frame、size、raw hash。能力损失是不完整证据，不能当 fallback pass。</p>
+<h2 id="section">心智模型</h2>
+<p>RHI 遵循四项规则，契约以 AGENTS 的 RHI form rules 为准：</p>
+<ul><li>规范对齐：descriptor 匹配 @webgpu/types ^0.1.70；用 &#39;x&#39; in src 区分缺字段和显式 undefined，遵循 WebGPU descriptor。</li><li>不透明 handle：仅 brand 的 Id&lt;T&gt; 在编译期拒绝原始 GPU 字段访问；模块路径区分 RHI Buffer 与 native GPUBuffer。</li><li>无数学依赖：接受 POD、ArrayBuffer/Float32Array，不依赖 engine-math。</li><li>实现共同发布：rhi-webgpu/rhi-wgpu 同步 release，createRenderer 根据 navigator.gpu 选运行路径，不要求游戏作者选择。</li></ul>
+<p>功能用 device.caps.X 准入，字段以 RhiCaps 为准，不在此复制。Windows native source-pin 变化用<code>可选 artifact producer</code>，addon load/独立 conformance executable 是不同路径，保留完整 terminal report（unsupported、upstream/performance cases、真实 array readback），exit 0 不等于 API qualification。可选 upstream diagnostic 用固定 source/fixture bundle，在本地 GPU lease 下运行 packages/rhi-wgpu-native/scripts/run-wgpu-upstream-prebuilt.mjs。原 test name、截图阈值、timeout 保留，不重设 fixture baseline。producer Naga CPU 与物理 DX12 GPU 结果分开；native paired-query benchmark 不是 Renderer GI 性能。wgpu pin 变化触发 build/windows-dx12-desktop producer，等待新 source-bound artifact，不能复用旧 pin 结果。</p>
+<p>WebGL2 device loss 用 backend device.lost 和现有 Renderer recovery。renderer.recover() 前恢复 retained browser context；App split Render Worker 替换 realm/canvas。真实 GL loss、host injected loss、OS reset 分开。无 DOM event native canvas 仅证明 active-queue detection，见<code>后端契约</code>。</p>
+<p>Rust owner PR 改 WASM 时，stable/WebKit consumer 用既有 source-qualified preparation action。缺 main-only release asset 不是 GPU 失败，应验证或构建当前源码，不复用旧字节。见 <code>CI preparation</code>，各 carrier 断言/期限不变。</p>
+<h2 id="api">核心 API 速查</h2>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>包</th><th>形式</th><th>用途</th></tr></thead><tbody><tr><td>createRenderer(canvas, ...)</td><td>runtime</td><td>异步函数</td><td>Engine 入口，以 navigator.gpu 自动选 RHI。</td></tr><tr><td>device.caps</td><td>rhi</td><td>RhiCaps</td><td>含 backendKind 的能力准入。</td></tr><tr><td>RhiCaps.backendKind</td><td>rhi</td><td>webgpu / wgpu-native / wgpu-webgl2 / null</td><td>实际实现路径。</td></tr><tr><td>Opaque handles</td><td>rhi</td><td>仅 brand 的 Id&lt;T&gt;，如 Buffer/Texture</td><td>原始 GPU 字段访问为编译错误。</td></tr><tr><td>Descriptors</td><td>rhi</td><td>Pick&lt;GPUXxxDescriptor, ...&gt; + ExplicitUndefined&lt;&gt;</td><td>WebGPU 对齐创建参数。</td></tr><tr><td>RhiErrorCode</td><td>rhi</td><td>封闭联合，以源码为准</td><td>结构化失败，无 default 的穷尽 switch。</td></tr></tbody></table></div>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>完整 handle/interface/descriptor 签名见 packages/rhi/README.md，错误成员见 packages/rhi/src/errors.ts，不复制清单。已发布 RHI 声明加载其声明的 @webgpu/types 依赖，即使消费者显式设置 compilerOptions.types 也如此。</p></div>
+<h2 id="section-2">后端选择与依赖</h2>
+<pre><code class="language-mermaid">flowchart TD
+  CR[&quot;createRenderer(canvas, opts?)&quot;] --&gt;|opts.rhi injection| INJECTED[&quot;Explicit backend: no automatic fallback&quot;]
+  CR --&gt;|navigator.gpu present| WG[&quot;rhi-webgpu: thin browser adapter&quot;]
+  STUB[&quot;installWebGpuStub: no-op navigator.gpu&quot;] -.-&gt;|optional, per realm| WG
+  CR --&gt;|otherwise| WP[&quot;rhi-wgpu: thin TS shell&quot;]
+  WG --&gt;|environment admission failure, once| WP
+  WG --&gt; RHI[&quot;engine-rhi: interface authority&quot;]
+  WP --&gt; WASM[&quot;wgpu-wasm: one WASM artifact, wgpu 30 + naga 30&quot;]
+  WP --&gt; RHI
+  WASM --&gt; NAGA[&quot;engine-naga: TS shell, excluded from runtime engine-shader&quot;]
+  INJECTED --&gt; RHI</code></pre>
+<p>启动失败检查两个结构化 backend cause 及 host capability，见 <code>Runtime 诊断</code>。在实际 WebView 用 completed frame/pixel readback 验证 native WebGPU/WebGL2，浏览器初始化不证明设备支持。</p>
+<h2 id="section-3">使用骨架</h2>
+<pre><code class="language-ts">import { createRenderer } from &#39;@forgeax/engine-runtime&#39;;
+
+const created = await createRenderer(canvas);
+if (!created.ok) throw created.error;
+const renderer = created.value;
+
+// capability-gated: inspect() is the public POD boundary; raw devices stay
+// inside the RHI/backend construction seam.
+const caps = renderer.inspect().capabilities;
+if (caps.backendKind === &#39;wgpu-native&#39;) {
+  // native-only path; webgpu / wgpu-webgl2 / null take the portable branch
+}
+if (caps.rgba16floatRenderable) {
+  // HDR render-target path available (IBL cubemap, HDR post-processing)
+}</code></pre>
+<p>大部分游戏作者停在 createRenderer，使用 material/render-pipeline 技能。直接创建 buffer/texture 属于后端贡献或 custom pass。</p>
+<h2 id="rhinull">RhiNull：无头空操作后端</h2>
+<p>@forgeax/engine-rhi-null 无 GPU/DOM 依赖，单元测试断言 command structure。通过 Channel 1 显式注入，绝不由 navigator.gpu 自动选择：</p>
+<pre><code class="language-ts">import type { RhiNullDevice } from &#39;@forgeax/engine-rhi-null&#39;;
+import { rhi } from &#39;@forgeax/engine-rhi-null&#39;;
+import { createRenderer } from &#39;@forgeax/engine-runtime&#39;;
+
+// canvas is a required positional param; RhiNull never touches the DOM, so a
+// minimal stub suffices in headless CI (no `undefined` — it won&#39;t typecheck).
+const canvas = { width: 1, height: 1 } as unknown as HTMLCanvasElement;
+const created = await createRenderer(canvas, { rhi });
+if (!created.ok) throw created.error;
+const renderer = created.value;
+const attached = renderer.attach(world);
+if (!attached.ok) throw attached.error;
+if (!world.update().ok) throw new Error(&#39;World update failed&#39;);
+const frame = renderer.draw({
+  leases: [attached.value],
+  camera: { lease: attached.value },
+  environment: { lease: attached.value },
+});
+if (!frame.ok) throw frame.error; // no-op execution, command stream submitted
+
+// Read structural facts through renderer.inspect(). Detailed RhiNull counters
+// belong to owner-local tests using the injected backend pack, not Renderer.
+console.log(renderer.inspect().capabilities.backendKind); // &#39;null&#39;</code></pre>
+<h3 id="section-4">关键语义</h3>
+<ul><li>backendKind null 表示无真实 GPU 的结构 bookkeeping；graph barrier 与 webgpu/wgpu-webgl2 同组，不插 barrier。</li><li>除保留 multiDrawIndirect、pushConstants、textureBindingArray 外 boolean caps 均 true；maxColorAttachments=8，最大化结构能力覆盖。</li><li>跳过 shader 编译，返回合法 ShaderModule brand；createRenderer 只在 Result 成功时发布 Renderer。</li><li>每 device 注册 handle，setVertexBuffer/setBindGroup 以既有 rhi-not-available、destroy-after-destroy 等结构化错误拒绝跨 device/已毁 handle。</li><li>totalDispatchCount/totalDrawCount 包含直接和间接命令，配合 framePassNames 断言 compute-before-raster，不证明 shader/pixel 正确。</li><li>无像素：getCurrentTexture 只有 brand，无 GPU texture data，不能替代 smoke/Dawn readback。</li><li>每个 injected createRenderer 各有独立 RhiNullDevice/Bookkeeper。</li></ul>
+<p>API/caps/bookkeeping/与 Vitest mock 差异见 packages/rhi-null/README.md。</p>
+<p>&lt;a id=&quot;webgpu-stub-cpu-diagnostics-without-gpu-work&quot;&gt;&lt;/a&gt;</p>
+<h2 id="webgpu-stub-gpu-cpu">WebGPU stub：无 GPU 工作的 CPU 诊断</h2>
+<p>@forgeax/engine/rhi-webgpu 导出的 installWebGpuStub(profile) 替换当前 realm navigator.gpu 和 webgpu canvas context 为 no-op GPU。createApp({ gpuStub }) 在 main、Engine Worker、Render Worker 安装。generated host 用 ?forgeax-gpu-stub=1 及 DEFAULT_WEBGPU_STUB_PROFILE（Chrome155、Apple M4 Pro）。其他设备 profile 在该设备用 captureWebGpuStubProfile(navigator.gpu, name) 捕获。</p>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>RhiNull</th><th>WebGPU stub</th></tr></thead><tbody><tr><td>用途</td><td>Node 结构单测</td><td>无 GPU 的真实浏览器路径 CPU 成本</td></tr><tr><td>backendKind/caps</td><td>null，固定 caps/limits</td><td>webgpu，profile features/limits</td></tr><tr><td>Engine 路径</td><td>null 分支，不走 rhi-webgpu 翻译</td><td>原 rhi-webgpu/render 分支</td></tr><tr><td>验证</td><td>handle 所有权/生命周期</td><td>无，所有调用成功</td></tr><tr><td>选择</td><td>显式 opts.rhi</td><td>每 realm ambient navigator.gpu</td></tr></tbody></table></div>
+<p>submit 立即完成，mapped range 填零，GPU feedback 为空。不能用于 pixels/GPU timing/FPS/compatibility；真实 GPU/Dawn 仍为渲染权威。</p>
+<h2 id="uv-clamp-to-last">顶点布局别名：多 UV clamp-to-last</h2>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><p>WebGPU 允许不同 shaderLocation 的 attribute 共享 buffer offset。mesh 有 n 套 UV、shader 声明 m&gt;n 时，实际 draw 的 [n,m) 指向第 n-1 套 offset。</p></div>
+<h3 id="webgpu">WebGPU 行为</h3>
+<p>ValidateVertexAttribute 不检查 byte-range overlap；不同 shaderLocation 共享 offset 合法且有意。setBindGroup overlap 限制不适用于 vertex attribute，支持 D-1 决策。</p>
+<pre><code class="language-ts">// Legal: vertex attributes share a buffer offset.
+{
+  arrayStride: 80,
+  attributes: [
+    { shaderLocation: 6, offset: 72, format: &#39;float32x2&#39; },  // uv1: actual data.
+    { shaderLocation: 7, offset: 72, format: &#39;float32x2&#39; },  // uv2 aliases uv1.
+    { shaderLocation: 8, offset: 72, format: &#39;float32x2&#39; },  // uv3 aliases uv1.
+  ]
+}</code></pre>
+<p>现有路径通过 setVertexBuffer(0, ...) 使用一个 interleaved stream，别名留在 buffer 0。</p>
+<h3 id="derivevertexbufferlayout-clamp-to-last">deriveVertexBufferLayout 的 clamp-to-last 绑定</h3>
+<div class="table-wrap"><table><thead><tr><th>n 与 m</th><th>行为</th><th>绑定</th></tr></thead><tbody><tr><td>n&gt;0，m&lt;=n</td><td>一一对应</td><td>shader 0..m-1 用真实 offset。</td></tr><tr><td>n&gt;0，m&gt;n</td><td>clamp-to-last</td><td>0..n-1 真实，剩余 location 共享 n-1 offset。</td></tr><tr><td>n=0</td><td>zero buffer</td><td>分配 8 字节 zero default vec2，所有 UV offset=0。</td></tr></tbody></table></div>
+<p>所有组合静默，匹配约定 UE 语义。mesh n=0..8、shader m=1..8 均成功创建 PSO，不报 unsupported-vertex-layout。</p>
+<h3 id="section-5">推导规则</h3>
+<p>唯一入口 deriveVertexBufferLayout(map, { shaderUvSetCount? })：</p>
+<ol><li>规范顺序 position/normal/uv/tangent/skinIndex/skinWeight/uv1/uv2/uv3/uv4/uv5/uv6/uv7。</li><li>ATTRIBUTE_FORMAT_MAP、ATTRIBUTE_BYTE_STRIDE 推导 format/size，CANONICAL_KEYS.indexOf(key) 得 shaderLocation。</li><li>countMeshUvSets(map) 扫 UV_KEYS，从 defined UV key 得实际 count。</li><li>shader count 超过 mesh count 时 emitAliasEntries 为 `n,m) 增加 UV shaderLocation、最后一套 aliasOffset、UV format。</li><li>无 UV（fromIndex=0）时 stride 加 8 字节，添加 zero vec2f 支撑的首 UV entry。</li></ol>
+<p>原 locations0..5 保持 position=0/normal=12/uv=24/tangent=32/skinIndex=48/skinWeight=56；uv1..uv7 从72/80/...继续，glTF/FBX interleaving 同规范。</p>
+<h3 id="pso-cache-key">PSO cache key</h3>
+<p>cacheKeyOf 已哈希排序后的 layout keys/byteLength，uv1..uv7 自然区分布局，不能再增 variant axis 或 uvSetCount cache field（D-5）。</p>
+<h3 id="rhinull-2">RhiNull 交互</h3>
+<p>setVertexBuffer 只追踪 brand，不验证真实 stride/attribute。deriveVertexBufferLayout 仍产别名，command ledger 可作结构断言。</p>
+<h2 id="section-6">纹理互操作与零复制视频</h2>
+<p>按 capability data 准入，不能按 backendKind：</p>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>准入</th><th>失败</th></tr></thead><tbody><tr><td>nativeDevice()</td><td>存在 native WebGPU device</td><td>rhi-wgpu/null 返回 feature-not-enabled。</td></tr><tr><td>importTexture(gpuTexture)，异步</td><td>caps.textureImport</td><td>foreign device：rhi-not-available；shape/usage：rhi-descriptor-invalid；device-lost。</td></tr><tr><td>importExternalTexture({ source })</td><td>caps.externalTexture，需要 importExternalTexture/media realm</td><td>未解码 element/closed frame：rhi-descriptor-invalid；缺能力：feature-not-enabled。</td></tr></tbody></table></div>
+<p>browser rhi-webgpu 两 cap 均 true；Dawn node textureImport true、externalTexture false；rhi-wgpu 均 false；rhi-null 结构准入二者。ExternalTexture 在当前 task 后过期，必须每帧导入。externalTexture:{} layout entry 也接受 textureView，使 copy fallback/borrowed GPU texture 共用 layout/texture_external shader。borrowed texture 的 destroyTexture 仅移除 bookkeeping，所有权留调用者。graphics-extras 的 probeVideoHighPerfUpload 只看 caps.externalTexture。游戏用 renderer.importTexture，见 Render README External textures，不直接调用这些 RHI 方法。</p>
+<h3 id="video-upload-unsupported">两路都不可用：video-upload-unsupported</h3>
+<p>host 不提供 element 的 VideoPlayer 在同 record 路径经 renderer error channel 发 VideoUploadUnsupportedError。用 renderer.subscribe 和 err.code===video-upload-unsupported 的穷尽 switch 消费，定义在 packages/runtime/src/errors.ts。</p>
+<h3 id="section-7">能力边界</h3>
+<div class="table-wrap"><table><thead><tr><th>边界</th><th>含义</th></tr></thead><tbody><tr><td>Dawn 不解码视频</td><td>无 HTMLVideoElement/VideoFrame realm，零复制和视频像素需 browser e2e；GPUTexture import/texture_external layout 可在 Dawn 运行。</td></tr><tr><td>RHI Debug</td><td>recorder 把每个导入帧快照为 rgba8 texture view，tape 无 media object 也可 replay。</td></tr><tr><td>不处理 audio track</td><td>视频音频不属于 RHI。</td></tr></tbody></table></div>
+<h2 id="pipeline-library">Pipeline library 所有权</h2>
+<p>device.pipelineLibrary 仍可选。支持设备上 resource identity 跨累积注册增长保留；真实 handles、active requests、command/bundle owners 保留依赖，Renderer roster 为其 generation 保留 prewarm 结果。device content index 不增 strong reuse cache/source-body quota。source/state 不同仍不同，label 不授权等价。</p>
+<p>export(limits?) 与 prepare(manifest,{inputLimits}) 有独立有限 action policy，兼容默认值在 PIPELINE_LIBRARY_LIMITS。限制覆盖 output、escaping、temporary materialization、transport，不是 process memory。export failure 保留 readiness/recovery 且可重试；未知 dependency/pending compilation 明确失败。Renderer/Worker inspection 转发 pipelineLibraryLimits，返回真实 pipelineLibraryPolicy。改限额前查 [owner 契约`。retained-live-graph export 不证明全路覆盖。</p>
+<h2 id="destroybuffer-destroytexture">资源释放：destroyBuffer / destroyTexture</h2>
+<p>RhiDevice.destroyBuffer/destroyTexture 与创建配对，各 backend 对称。</p>
+<h3 id="section-8">正常路径</h3>
+<pre><code class="language-ts">// GPU handles remain owner-local. Public Renderer exposes capability facts only;
+// resource creation belongs to a RenderFeature plan or an owner-local test.
+console.log(renderer.inspect().capabilities.backendKind);</code></pre>
+<p>RhiDevice 自动补全同时暴露 createBuffer/destroyBuffer，在同入口发现释放（charter F1）。</p>
+<h3 id="section-9">签名与错误</h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>签名</th><th>结果</th></tr></thead><tbody><tr><td>RhiDevice.destroyBuffer</td><td>(buf: Buffer) =&gt; Result&lt;void, RhiError&gt;</td><td>成功 ok(undefined)</td></tr><tr><td>RhiDevice.destroyTexture</td><td>(tex: Texture) =&gt; Result&lt;void, RhiError&gt;</td><td>同上</td></tr></tbody></table></div>
+<p>重复 destroy 立即失败：</p>
+<pre><code class="language-ts">const r1 = device.destroyBuffer(buf); // ok
+const r2 = device.destroyBuffer(buf);
+// r2.ok === false
+switch (r2.error.code) {
+  case &#39;destroy-after-destroy&#39;:
+    // AI user self-detects &quot;I already released this&quot;
+    // hint: &quot;object already destroyed; track lifecycle in caller or check isDestroyed before re-destroy&quot;
+    break;
+}</code></pre>
+<p>destroy-after-destroy 是仅新增的 minor RhiErrorCode 成员，两后端用独立于 WASM 边界的 RHI-shim bookkeeping。rhi-descriptor-invalid 同属 add-only minor：</p>
+<ul><li>rhi-descriptor-invalid：调用 descriptor 格式错误，Rust wasm_bindgen(catch) 返回固定前缀 [wgpu-wasm] failed to parse，TS wrap() 分类。</li><li>webgpu-runtime-error：有效 descriptor 因 runtime 条件被拒，如 binding limits。</li></ul>
+<p>hint 定位 fragment.targets[0] 等字段，code 供穷尽处理，权威 packages/rhi/src/errors.ts。</p>
+<h3 id="runtime-gpuresource">Runtime GpuResource</h3>
+<p>Runtime 暴露 GpuBuffer/GpuTexture 及联合 GpuResource。wrapper 有 boolean isDestroyed、destroy(): Result&lt;void,RhiError&gt;，转发同重复销毁失败。Renderer.dispose() 经 gpuStore.destroyAll、graph.drain、instance-buffer 清理、IBL cache 清理、context.unconfigure、listener cleanup 释放；重复 dispose 幂等。App.stop() 仅停 frame scheduling，App.dispose() 同时 dispose renderer。</p>
+<h3 id="chromium-adapter-pool">Chromium adapter pool 注意事项</h3>
+<div class="callout callout-caution"><div class="callout-title">CAUTION</div><p>公开路径不能调用 device.destroy()，Chromium 在 GPUDevice.destroy 后可能无法重新取得 adapter。公开 API 只暴露资源销毁；低层 diagnostic 可通过 _internal_getRawDevice(device) 销毁 raw device。</p></div>
+<p>GpuResource 只有一个销毁 owner，无 refcount/shared ownership。</p>
+<h2 id="section-10">常见问题</h2>
+<ul><li>Opaque brand 在编译期拒绝 raw GPU field access，使用 RHI method。</li><li>不假设原生能力，用 device.caps 准入。</li><li>缺 WebGPU types 时检查发布 RHI type reference、解析 @webgpu/types 依赖，native descriptor 声明由 source 拥有。</li><li>runtime shader 导入 naga 被物理隔离 grep gate 拒绝；naga 只属构建期 shader-compiler。</li><li>destroy-after-destroy 为有意设计，穷尽处理或需幂等时先查 wrapper isDestroyed。</li><li>公共路径只销毁资源，避免 Chromium adapter pool 损坏，raw device diagnostic 必须内部 escape hatch。</li><li>wgpu-wasm Channel3 submit 后静默黑图/GPU loss：历史 submit void 且无 wasm_bindgen(catch)，error-sink validation 未到 JS。R5 M4 安装 device.on_uncaptured_error、每 queue last-error slot、submit 返回 Result，提交后读清 slot，传 [rhi-code:&lt;code&gt;]，TS queue.ts 映射既有 queueSubmitFailed/webgpuRuntimeError。现在经 onError 报 validation，实例仍可用于下一帧。</li></ul>
+<h2 id="ray-query">硬件 Ray Query</h2>
+<p>按 device.caps.rayQuery.supported（false 含封闭 reason）准入，不 try/catch 探测。browser WebGPU、wgpu WebGL2 报 backend-has-no-ray-query；RhiNull 仅 new RhiNullAdapter({ rayQuery: limits }) 模拟支持。native wgpu 从 EXPERIMENTAL_RAY_QUERY 推导，缺时 adapter-lacks-feature。</p>
+<pre><code class="language-ts">if (device.caps.rayQuery.supported) {
+  // vertexBuffer/indexBuffer need BLAS_INPUT_BUFFER_USAGE (refused as data without ray query)
+  const blas = device.createBlas({ geometries: [{ vertexFormat: &#39;float32x3&#39;, vertexCount, index: { format: &#39;uint32&#39;, count } }] });
+  const tlas = device.createTlas({ maxInstances: 1024, updateMode: &#39;refit&#39; });
+  encoder.buildAccelerationStructures(
+    [{ blas, geometries: [{ vertexBuffer, vertexStride: 12, index: { buffer: indexBuffer } }] }],
+    [{ tlas, instances: [{ blas, transform: rowMajor3x4, customIndex, mask: 0xff }] }],
+  ); // rebuild the TLAS each frame to move instances
+}</code></pre>
+<p>以 enable wgpu_ray_query; 开头的 shader 为 capability variant，无 Ray Query 时 feature-not-enabled。其他设备保留 compute/SDF traversal。见 RHI README Hardware Ray Query。GI world trace 经单一 worldTraversalWgsl(&#39;global-sdf&#39;|&#39;ray-query&#39;) 接口选择；renderer 自选 supported 且 limits 内的 ray-query，否则 global-sdf，并在 inspect().diffuseGi 给封闭 traversalFallback，无用户开关。Browser/Dawn 始终 backend-has-no-ray-query。Node opt-in @forgeax/engine-rhi-wgpu-native 是 native wgpu30 + Ray Query extension 上的 W3C GPU，经 rhi-webgpu shim 消费。</p>
+<p>运行任意 *.dawn.test.ts/hello-gi scripts：设 FORGEAX_WEBGPU_NODE=wgpu-native；caps 来自真实 adapter（含 Lavapipe25.2/Metal）；FORGEAX_WGPU_NATIVE_RAY_QUERY=off 在同设备给 Global SDF 对照。</p>
+<p>probe-direction/scheduling 变化要在 native wgpu、Dawn 都跑 production direction-integral audit、in-place add、two-CameraView fairness，ray budgets、physical targets、convergence windows、threshold 不变。native-ray-query.yml foundation/mutation roster 包含这些 owner，维护命令/证据边界查 CI README。其他证据为 RhiNull 结构和 rhi-wgpu-native cargo GPU tests（pnpm ci:graphics 下 FORGEAX_REQUIRE_NATIVE_RAY_QUERY=1）。缺 addon 为 adapter-unavailable。</p>
+<h2 id="membership-timing">延迟 membership timing</h2>
+<p>Render 为唯一 timing owner。opaque pass descriptor timestampWrites -&gt; resolveQuerySet -&gt; mapAsync 只包围真实 render/compute 工作。可信 backend 发布 caps.timestampQuery 和正 timestampPeriodNanoseconds；RhiNull/当前 wgpu WebGL2 为 false/null。旧 encoder writeTimestamp 不属 RHI，当前 Dawn 即使宣称 feature 也拒绝。不能合成 ticks、加 profiler、把 Render reason union 移到 RHI。feature-not-enabled 保留为 RHI detail，在边界转为 Render timestamp-query-unsupported。</p>
+<p>通用 GPU pass timing 同边界：RHI 仅提供 capability primitive/opaque handles；Render 拥有 admission、pass identity、receipt binding、parsing、retention、status、recovery，benchmark validation 是离线 Render 职责。RhiNull 拒绝或精确零 command evidence 不能升级为真实 GPU tick/duration，membership timing 不是通用已接受证据。</p>
+<h2 id="section-11">深入阅读</h2>
+<ul><li>Handle/interface/descriptor/ExplicitUndefined：packages/rhi/README.md。</li><li>封闭错误码：packages/rhi/src/errors.ts。</li><li>Capability 层与字段：RHI README、packages/rhi/src/index.ts。</li><li>RHI form rules（规范、不透明、无数学依赖、双实现、single-wasm、命名）：AGENTS 对应章节。</li><li>Backend/WASM：packages/rhi-webgpu/src/、packages/rhi-wgpu/src/、packages/wgpu-wasm/；Rust 构建见 CONTRIBUTING。</li><li>Null 契约与实现：packages/rhi-null/README.md、src/。</li><li>声明式 RHI-pure graph：<a href="./forgeax-engine-render-pipeline.html">Render Pipeline</a>；RenderGraphErrorCode 在 packages/render-graph/src/errors.ts。</li><li>createBindGroupLayout 接受变长 entries；material group1 从上游 shader paramSchema 派生，RHI 只创建装配 descriptor。sampler-first 见 <a href="./forgeax-engine-shader.html">Shader</a>。</li><li>渲染诊断先 <a href="./forgeax-engine-rhi-debug.html">RHI Debug</a>，再用 <code>Debug</code> 找 owner 症状。</li></ul>
+<h2 id="section-12">捕获视面</h2>
+<p>RenderFeature.capture 按 Feature 决定录入哪些视面，目前 planar mirror，probe/cube 后续：默认 display-only、all，或 { faces: [&#39;planar&#39;|&#39;probe&#39;|&#39;cube&#39;] }。GPU particle 声明 all，每个录制 face 按该 face 分辨率多一次 particle draw。用 createGpuParticleFeature({ capture: &#39;display-only&#39; }) 退出，post effect 保持 display-only。每 capture face 编译一个 graph，在其 scene pass 后包含 Feature pass；rhi capture 中表现为 display passes 之前的额外 pass。</p>
+<h2 id="webgpu-2">WebGPU 兼容性改动</h2>
+<p>native calls、RHI input forms、descriptor/enum、可选行为、WGSL、record/replay conversion 改动先读 <code>CI compatibility contract</code>。跑 <code>node scripts/ci/check-webgpu-compatibility.mjs</code> 检查当前 PR 改动面，命中时在 PR 描述或提交信息记录 <code>WebGPU-Compatibility-Review: &lt;decision&gt;</code>（无集中快照文件，不产生合并冲突）；它是 review tripwire，不是执行证明。使用 owner red/green regression、真实 byte/pixel 结果。保留 TypedArray 元素单位、DataView/ArrayBuffer 字节单位、source subview、显式零；复用 bufferWriteRange，不重复算区间。四个 Ubuntu lane 覆盖 native Chrome/Linux WebKit fallback，Android/iOS 认证独立，不能从 UA、launch、typecheck、Null、CPU-provider 推断。</p>
+<p>在固定 Ubuntu carrier 跑 node scripts/ci/run-webgpu-compatibility.mjs。software Vulkan carrier 同时选 software ANGLE 保证 swapchain 互操作。SharedImage backing failure 先诊断 carrier，不能先改 shader；保留 sandbox、完整 scene assertions。stable 还跑 native minimum、真实 Compatibility Mode、带 fresh-device pipeline-archive import 的变化 Renderer scene；WebKit 跑支持的 WebGL2 scene。四 job、浏览器执行十分钟预算不变，preparation/GPU queue time 分报。不能恢复 diagnostic limit/driver overrides 让 policy phase 通过。featureLevel 仅标准 adapter request hint，实际执行 mode 由真实 device feature set 证明。</p>
+<p>depthTextureLoad 为独立 operation capability。内置 Renderer startup/recovery 在 canvas acquisition 前准入并退役被拒 device。RHI-only Compatibility Mode 仍有效；Runtime 自动后端可退 WebGL2，显式 injection 保留错误。RHI mode probe 成功不能算内置 Renderer 支持。native graphics-stage storage limits 尊重显式零，不能只用 general limit。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-rhi.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

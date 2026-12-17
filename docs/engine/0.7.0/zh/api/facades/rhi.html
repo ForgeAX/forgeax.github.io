@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/rhi — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/rhi.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/rhi.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>rhi</span></nav>
+      <h1>@forgeax/engine/rhi</h1>
+      <p class="summary">共 171 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="rhi.md">复制 Markdown</button>
+  <a class="pill-btn" href="rhi.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/rhi';</code></pre>
+<h2 id="exports">导出符号 (171)</h2>
+<section class="symbol-entry" id="s-accelerationstructurebindinglayout">
+<div class="symbol-head"><span class="symbol-name">AccelerationStructureBindingLayout</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AccelerationStructureBindingLayout = Readonly&lt;Record&lt;string, never&gt;&gt;</div>
+<p>Bind-group-layout entry member for a TLAS binding (`acceleration_structure` in WGSL).</p>
+</section>
+<section class="symbol-entry" id="s-accelerationstructurebuildpreference">
+<div class="symbol-head"><span class="symbol-name">AccelerationStructureBuildPreference</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AccelerationStructureBuildPreference = &#39;fast-trace&#39; | &#39;fast-build&#39;</div>
+<p>Builder optimisation target.</p>
+</section>
+<section class="symbol-entry" id="s-accelerationstructureupdatemode">
+<div class="symbol-head"><span class="symbol-name">AccelerationStructureUpdateMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AccelerationStructureUpdateMode = &#39;rebuild&#39; | &#39;refit&#39;</div>
+<p>Behaviour of a later `buildAccelerationStructures` on the same handle.</p>
+</section>
+<section class="symbol-entry" id="s-addressmode">
+<div class="symbol-head"><span class="symbol-name">AddressMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AddressMode = GPUAddressMode</div>
+<p>GPU address mode (&#39;clamp-to-edge&#39; / &#39;repeat&#39; / &#39;mirror-repeat&#39;).</p>
+</section>
+<section class="symbol-entry" id="s-bindgroup">
+<div class="symbol-head"><span class="symbol-name">BindGroup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BindGroup { [RhiBindGroupBrand] }</div>
+<p>GPU bind group opaque handle (instantiated layout).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiBindGroupBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindgroupdescriptor">
+<div class="symbol-head"><span class="symbol-name">BindGroupDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindGroupDescriptor = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUBindGroupDescriptor, &#39;label&#39; | &#39;layout&#39; | &#39;entries&#39;&gt;, &#39;layout&#39; | &#39;entries&#39;&gt; &gt; &amp; { layout: BindGroupLayout; entries: Iterable&lt;BindGroupEntry&gt;…</div>
+<p>GPU bind group descriptor (Pick&lt;GPUBindGroupDescriptor, &#39;label&#39; | &#39;layout&#39; | &#39;entries&#39;&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-bindgroupentry">
+<div class="symbol-head"><span class="symbol-name">BindGroupEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindGroupEntry = Pick&lt;GPUBindGroupEntry, &#39;binding&#39;&gt; &amp; { resource: RhiBindingResource; }</div>
+<p>BindGroup entry — one slot in a BindGroup, identified by `binding` (the shader binding number) and `resource` (the tagged-union `RhiBindingResource` — replaces the spec polymorphic `GPUBindingResource</p>
+</section>
+<section class="symbol-entry" id="s-bindgrouplayout">
+<div class="symbol-head"><span class="symbol-name">BindGroupLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BindGroupLayout { [RhiBindGroupLayoutBrand] }</div>
+<p>GPU bind group layout opaque handle (declares binding shapes).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiBindGroupLayoutBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindgrouplayoutdescriptor">
+<div class="symbol-head"><span class="symbol-name">BindGroupLayoutDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindGroupLayoutDescriptor = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUBindGroupLayoutDescriptor, DescriptorField&lt;&#39;bindGroupLayout&#39;&gt;&gt;, &#39;entries&#39;&gt; &gt; &amp; { entries: Iterable&lt;BindGroupLayoutEntry&gt;; }</div>
+<p>GPU bind group layout descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-bindgrouplayoutentry">
+<div class="symbol-head"><span class="symbol-name">BindGroupLayoutEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindGroupLayoutEntry = GPUBindGroupLayoutEntry &amp; { accelerationStructure?: AccelerationStructureBindingLayout | undefined; }</div>
+<p>Bind group layout entry: the spec `GPUBindGroupLayoutEntry` plus the native `accelerationStructure` binding type (a TLAS, WGSL `acceleration_structure`).</p>
+</section>
+<section class="symbol-entry" id="s-blas">
+<div class="symbol-head"><span class="symbol-name">Blas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Blas { [RhiBlasBrand] }</div>
+<p>Bottom-level acceleration structure opaque handle (triangle geometry).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiBlasBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blas-input-buffer-usage">
+<div class="symbol-head"><span class="symbol-name">BLAS_INPUT_BUFFER_USAGE</span><span class="badge">const</span></div>
+<div class="symbol-sig">1024</div>
+<p>Buffer usage bit of a BLAS build input (vertex positions or indices).</p>
+</section>
+<section class="symbol-entry" id="s-blasbuildentry">
+<div class="symbol-head"><span class="symbol-name">BlasBuildEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlasBuildEntry { blas; geometries }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>blas</code></td><td>是</td><td><code>Blas</code></td></tr>
+<tr><td><code>geometries</code></td><td>是</td><td><code>readonly BlasTriangleGeometry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blasdescriptor">
+<div class="symbol-head"><span class="symbol-name">BlasDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlasDescriptor { label?; geometries; preference?; updateMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>geometries</code></td><td>是</td><td><code>readonly BlasTriangleGeometrySize[]</code></td></tr>
+<tr><td><code>preference</code></td><td>否</td><td><code>AccelerationStructureBuildPreference | undefined</code></td></tr>
+<tr><td><code>updateMode</code></td><td>否</td><td><code>AccelerationStructureUpdateMode | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blastrianglegeometry">
+<div class="symbol-head"><span class="symbol-name">BlasTriangleGeometry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlasTriangleGeometry { vertexBuffer; firstVertex?; vertexStride; index? }</div>
+<p>Build-time data of one geometry declared by `BlasDescriptor.geometries[i]`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertexBuffer</code></td><td>是</td><td><code>Buffer</code></td></tr>
+<tr><td><code>firstVertex</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>vertexStride</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>index</code></td><td>否</td><td><code>| { readonly buffer: Buffer; readonly firstIndex?: number | undefined } | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blastrianglegeometrysize">
+<div class="symbol-head"><span class="symbol-name">BlasTriangleGeometrySize</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlasTriangleGeometrySize { vertexFormat; vertexCount; opaque?; index? }</div>
+<p>Size and opacity declaration of one triangle geometry, fixed at BLAS creation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertexFormat</code></td><td>是</td><td><code>BlasVertexFormat</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>opaque</code></td><td>否</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>index</code></td><td>否</td><td><code>{ readonly format: GPUIndexFormat; readonly count: number } | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blasvertexformat">
+<div class="symbol-head"><span class="symbol-name">BlasVertexFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BlasVertexFormat = &#39;float32x3&#39;</div>
+<p>BLAS vertex positions.</p>
+</section>
+<section class="symbol-entry" id="s-buffer">
+<div class="symbol-head"><span class="symbol-name">Buffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Buffer { [RhiBufferBrand]; mapAsync; mapState }</div>
+<p>GPU buffer opaque handle (vertex / index / uniform / storage / indirect).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiBufferBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+<tr><td><code>mapAsync</code></td><td>是</td><td><code>(mode: GPUMapModeFlags, offset?: number | undefined, size?: number | undefined) =&gt; Promise&lt;Result&lt;MappedBuffer, RhiError&gt;&gt;</code></td></tr>
+<tr><td><code>mapState</code></td><td>是</td><td><code>&#39;unmapped&#39; | &#39;pending&#39; | &#39;mapped&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferdescriptor">
+<div class="symbol-head"><span class="symbol-name">BufferDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BufferDescriptor = ExplicitUndefined&lt; Pick&lt;GPUBufferDescriptor, DescriptorField&lt;&#39;buffer&#39;&gt;&gt; &gt;</div>
+<p>GPU buffer descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-bufferwriterange">
+<div class="symbol-head"><span class="symbol-name">bufferWriteRange</span><span class="badge">function</span></div>
+<div class="symbol-sig">(data: ArrayBufferView | ArrayBuffer, dataOffset?: number, size?: number) =&gt; Result&lt;{ readonly byteOffset: number; readonly byteLength: number; }, RhiError&gt;</div>
+<p>Source range in bytes, relative to the supplied view rather than its backing buffer.</p>
+</section>
+<section class="symbol-entry" id="s-canvasconfiguration">
+<div class="symbol-head"><span class="symbol-name">CanvasConfiguration</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CanvasConfiguration = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUCanvasConfiguration, DescriptorField&lt;&#39;canvas&#39;&gt;&gt;, &#39;device&#39;&gt; &gt; &amp; { device: RhiDevice; }</div>
+<p>Canvas configuration descriptor (Pick&lt;GPUCanvasConfiguration, 7 fields&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-checkpipelinelibraryallocation">
+<div class="symbol-head"><span class="symbol-name">checkPipelineLibraryAllocation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, operation: &quot;export&quot; | &quot;input&quot;, policy?: PipelineLibraryLimits) =&gt; void</div>
+<p>Conservative JSON/clone estimate before materializing source or cloning.</p>
+</section>
+<section class="symbol-entry" id="s-commandbuffer">
+<div class="symbol-head"><span class="symbol-name">CommandBuffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CommandBuffer { [RhiCommandBufferBrand] }</div>
+<p>GPU command buffer opaque handle (submitted to Queue).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiCommandBufferBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-commandencoder">
+<div class="symbol-head"><span class="symbol-name">CommandEncoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CommandEncoder { [RhiCommandEncoderBrand] }</div>
+<p>GPU command encoder opaque handle (single-use).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiCommandEncoderBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-commandencoderdescriptor">
+<div class="symbol-head"><span class="symbol-name">CommandEncoderDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CommandEncoderDescriptor = ExplicitUndefined&lt; Pick&lt;GPUCommandEncoderDescriptor, DescriptorField&lt;&#39;commandEncoder&#39;&gt;&gt; &gt;</div>
+<p>Command encoder descriptor (Pick&lt;GPUCommandEncoderDescriptor, &#39;label&#39;&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-commandencoderfinished">
+<div class="symbol-head"><span class="symbol-name">commandEncoderFinished</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind?: &quot;command&quot; | &quot;render bundle&quot;) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-comparefunction">
+<div class="symbol-head"><span class="symbol-name">CompareFunction</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CompareFunction = GPUCompareFunction</div>
+<p>GPU compare function (&#39;never&#39; / &#39;less&#39; / &#39;equal&#39; / &#39;less-equal&#39; / &#39;greater&#39; / &#39;not-equal&#39; / &#39;greater-equal&#39; / &#39;always&#39;).</p>
+</section>
+<section class="symbol-entry" id="s-comparisonsamplerdescriptor">
+<div class="symbol-head"><span class="symbol-name">comparisonSamplerDescriptor</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; SamplerDescriptor</div>
+<p>Build a SamplerDescriptor for a depth-comparison sampler used with texture_depth_2d or texture_depth_cube_array.</p>
+</section>
+<section class="symbol-entry" id="s-computepassdescriptor">
+<div class="symbol-head"><span class="symbol-name">ComputePassDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComputePassDescriptor = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUComputePassDescriptor, &#39;label&#39; | &#39;timestampWrites&#39;&gt;, &#39;timestampWrites&#39;&gt; &gt; &amp; { timestampWrites?: ComputePassTimestampWrites | undefined; }</div>
+<p>Compute-pass descriptor with forgeax-owned timestamp query handles.</p>
+</section>
+<section class="symbol-entry" id="s-computepasstimestampwrites">
+<div class="symbol-head"><span class="symbol-name">ComputePassTimestampWrites</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComputePassTimestampWrites = RenderPassTimestampWrites</div>
+<p>Timestamp writes attached to a compute pass descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-computepipeline">
+<div class="symbol-head"><span class="symbol-name">ComputePipeline</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ComputePipeline { [RhiComputePipelineBrand] }</div>
+<p>GPU compute pipeline opaque handle.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiComputePipelineBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-computepipelinedescriptor">
+<div class="symbol-head"><span class="symbol-name">ComputePipelineDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComputePipelineDescriptor = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUComputePipelineDescriptor, DescriptorField&lt;&#39;computePipeline&#39;&gt;&gt;, &#39;layout&#39; | &#39;compute&#39;&gt; &gt; &amp; { layout: &#39;auto&#39; | PipelineLayout; compute: …</div>
+<p>GPU compute pipeline descriptor (Pick&lt;GPUComputePipelineDescriptor, &#39;label&#39; | &#39;layout&#39; | &#39;compute&#39;&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-createqueuecompletionhold">
+<div class="symbol-head"><span class="symbol-name">createQueueCompletionHold</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; QueueCompletionHold</div>
+</section>
+<section class="symbol-entry" id="s-createunavailabler32floatreceipt">
+<div class="symbol-head"><span class="symbol-name">createUnavailableR32FloatReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: CreateUnavailableR32FloatReceiptOptions) =&gt; RhiTextureFormatCapabilityReceipt</div>
+</section>
+<section class="symbol-entry" id="s-createunavailabler32floatreceiptoptions">
+<div class="symbol-head"><span class="symbol-name">CreateUnavailableR32FloatReceiptOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CreateUnavailableR32FloatReceiptOptions { deviceGeneration; failedStage; detail; evidence? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>deviceGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>failedStage</code></td><td>是</td><td><code>RhiTextureFormatProbeStage</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>evidence</code></td><td>否</td><td><code>RhiTextureFormatProbeEvidence | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cubearraydepthdescriptor">
+<div class="symbol-head"><span class="symbol-name">cubeArrayDepthDescriptor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(faceSize?: number, layers?: number, usage?: number) =&gt; TextureDescriptor</div>
+<p>Build a TextureDescriptor for a cube-array depth texture suitable for point-light shadow atlas (texture_depth_cube_array).</p>
+</section>
+<section class="symbol-entry" id="s-cubearraydepthfaceview">
+<div class="symbol-head"><span class="symbol-name">cubeArrayDepthFaceView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layerIndex: number, faceIndex: number) =&gt; TextureViewDescriptor</div>
+<p>Build a TextureViewDescriptor to view a single cube layer + face as a 2D depth attachment during shadow-caster rendering.</p>
+</section>
+<section class="symbol-entry" id="s-deriverayquerycaps">
+<div class="symbol-head"><span class="symbol-name">deriveRayQueryCaps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(extension: boolean, hasFeature: boolean, limits: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; RhiRayQueryCaps</div>
+<p>Derive `caps.rayQuery` from a device&#39;s feature set and limits.</p>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-externalimagetexturedestination">
+<div class="symbol-head"><span class="symbol-name">ExternalImageTextureDestination</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ExternalImageTextureDestination = Omit&lt; Pick&lt; GPUCopyExternalImageDestInfo, &#39;texture&#39; | &#39;mipLevel&#39; | &#39;origin&#39; | &#39;aspect&#39; | &#39;colorSpace&#39; | &#39;premultipliedAlpha&#39; &gt;, &#39;texture&#39; &gt; &amp; { readonly texture…</div>
+<p>RHI-owned destination for queue.copyExternalImageToTexture.</p>
+</section>
+<section class="symbol-entry" id="s-externaltexture">
+<div class="symbol-head"><span class="symbol-name">ExternalTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExternalTexture { [RhiExternalTextureBrand] }</div>
+<p>Frame-scoped zero-copy video handle from `device.importExternalTexture`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiExternalTextureBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-externaltexturedescriptor">
+<div class="symbol-head"><span class="symbol-name">ExternalTextureDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExternalTextureDescriptor { source; label? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>ExternalTextureSource</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-externaltexturesource">
+<div class="symbol-head"><span class="symbol-name">ExternalTextureSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ExternalTextureSource = HTMLVideoElement | VideoFrame</div>
+<p>Closed set of browser media sources that `importExternalTexture` admits.</p>
+</section>
+<section class="symbol-entry" id="s-fence">
+<div class="symbol-head"><span class="symbol-name">Fence</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fence { [RhiFenceBrand] }</div>
+<p>GPU fence opaque handle (GPU/CPU sync barrier).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiFenceBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-filtermode">
+<div class="symbol-head"><span class="symbol-name">FilterMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FilterMode = GPUFilterMode</div>
+<p>GPU filter mode (&#39;nearest&#39; / &#39;linear&#39;).</p>
+</section>
+<section class="symbol-entry" id="s-inspectrhidevicefacts">
+<div class="symbol-head"><span class="symbol-name">inspectRhiDeviceFacts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: Readonly&lt;RhiCaps&gt;, limits: Readonly&lt;Record&lt;string, number&gt;&gt;) =&gt; { version: 1; compute: RhiCapabilityStatus; storageBuffer: RhiCapabilityStatus; indirectDraw: RhiCapabilityStatus; timestampQuer…</div>
+<p>Descriptor-validation facts.</p>
+</section>
+<section class="symbol-entry" id="s-limitexceeded">
+<div class="symbol-head"><span class="symbol-name">limitExceeded</span><span class="badge">function</span></div>
+<div class="symbol-sig">(limitName?: string | undefined) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-limitexceededdetail">
+<div class="symbol-head"><span class="symbol-name">LimitExceededDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LimitExceededDetail { maxStorageBufferBindingSize; requestedBytes }</div>
+<p>Detail structure exclusive to the `limit-exceeded` path.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxStorageBufferBindingSize</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>requestedBytes</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mappedbuffer">
+<div class="symbol-head"><span class="symbol-name">MappedBuffer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MappedBuffer { [RhiMappedBufferBrand]; getMappedRange; unmap }</div>
+<p>Brand on top of `Buffer` indicating the mapping is currently open; only the `MappedBuffer` exposes `getMappedRange` / `unmap` method forms so AI users cannot accidentally call them on an unmapped `Buf</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiMappedBufferBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+<tr><td><code>getMappedRange</code></td><td>是</td><td><code>(offset?: number | undefined, size?: number | undefined) =&gt; Result&lt;ArrayBuffer, RhiError&gt;</code></td></tr>
+<tr><td><code>unmap</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-multisamplerendercapability">
+<div class="symbol-head"><span class="symbol-name">multisampleRenderCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice) =&gt; ProbeResult | undefined</div>
+</section>
+<section class="symbol-entry" id="s-multisamplerendercapability">
+<div class="symbol-head"><span class="symbol-name">MultisampleRenderCapability</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MultisampleRenderCapability { sampleCount; colorFormat; depthFormat; deviceGeneration; evidence; resolvedCoverage }</div>
+<p>The fixed Standard Forward attachment/resolve profile, qualified on this device.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sampleCount</code></td><td>是</td><td><code>4</code></td></tr>
+<tr><td><code>colorFormat</code></td><td>是</td><td><code>&#39;rgba16float&#39; | &#39;rgba8unorm&#39;</code></td></tr>
+<tr><td><code>depthFormat</code></td><td>是</td><td><code>&#39;depth32float-stencil8&#39;</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>evidence</code></td><td>是</td><td><code>&#39;real&#39;</code></td></tr>
+<tr><td><code>resolvedCoverage</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-ownpipelinelibrary">
+<div class="symbol-head"><span class="symbol-name">ownPipelineLibrary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PipelineLibraryManifest, policy?: PipelineLibraryLimits) =&gt; PipelineLibraryManifest</div>
+<p>Snapshot recipes while retaining received immutable WGSL strings unchanged.</p>
+</section>
+<section class="symbol-entry" id="s-pipeline-library-limits">
+<div class="symbol-head"><span class="symbol-name">PIPELINE_LIBRARY_LIMITS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ outputBytes: number; temporaryBytes: number; entries: 65536; }&gt;</div>
+<p>Default finite policy shared by import, export and transport receipts.</p>
+</section>
+<section class="symbol-entry" id="s-pipelinedescriptorstate">
+<div class="symbol-head"><span class="symbol-name">pipelineDescriptorState</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: &quot;render&quot; | &quot;compute&quot;, descriptor: Record&lt;string, unknown&gt;) =&gt; PipelineRecipeState</div>
+</section>
+<section class="symbol-entry" id="s-pipelinelayout">
+<div class="symbol-head"><span class="symbol-name">PipelineLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLayout { [RhiPipelineLayoutBrand] }</div>
+<p>GPU pipeline layout opaque handle (aggregates BindGroupLayouts).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiPipelineLayoutBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelayoutdescriptor">
+<div class="symbol-head"><span class="symbol-name">PipelineLayoutDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PipelineLayoutDescriptor = ExplicitUndefined&lt; Omit&lt;Pick&lt;GPUPipelineLayoutDescriptor, DescriptorField&lt;&#39;pipelineLayout&#39;&gt;&gt;, &#39;bindGroupLayouts&#39;&gt; &gt; &amp; { bindGroupLayouts: Iterable&lt;BindGroupLayout&gt;; }</div>
+<p>GPU pipeline layout descriptor (Pick&lt;GPUPipelineLayoutDescriptor, &#39;label&#39; | &#39;bindGroupLayouts&#39;&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrary">
+<div class="symbol-head"><span class="symbol-name">PipelineLibrary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibrary { pendingRuntimeCompilation?; collect?; findRenderState?; selectRender?; selectCompute?; inspect; inspectRenderPipelineIdentity?; export, … (+1) }</div>
+<p>One physical device owns its library; initialization awaits the startup prepare before drawing, and a background prepare may run after readiness.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pendingRuntimeCompilation</code></td><td>否</td><td><code>() =&gt; Promise&lt;Result&lt;void, RhiError&gt;&gt; | undefined</code></td></tr>
+<tr><td><code>collect</code></td><td>否</td><td><code>() =&gt; { dispose(): void }</code></td></tr>
+<tr><td><code>findRenderState</code></td><td>否</td><td><code>(dependencies: { readonly layout: PipelineLayout | &#39;auto&#39;; readonly vertex: Shad…) =&gt; PipelineRecipeState | undefined</code></td></tr>
+<tr><td><code>selectRender</code></td><td>否</td><td><code>(state: PipelineRecipeState, dependencies: { readonly layout: PipelineLayout | &#39;…) =&gt; | Result&lt;RenderPipeline | undefined, RhiError&gt; | Promise&lt;Re…</code></td></tr>
+<tr><td><code>selectCompute</code></td><td>否</td><td><code>(state: PipelineRecipeState, dependencies: { readonly layout: PipelineLayout | &#39;…) =&gt; | Result&lt;ComputePipeline | undefined, RhiError&gt; | Promise&lt;R…</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>(options?: { readonly runtimeRequests?: boolean }) =&gt; PipelineLibraryInspection</code></td></tr>
+<tr><td><code>inspectRenderPipelineIdentity</code></td><td>否</td><td><code>(pipeline: RenderPipeline) =&gt; { readonly localIdentity: number; readonly identity: string…</code></td></tr>
+<tr><td><code>export</code></td><td>是</td><td><code>(limits?: PipelineLibraryLimits, options?: PipelineLibraryExportOptions) =&gt; Result&lt;PipelineLibraryManifest, RhiError&gt;</code></td></tr>
+<tr><td><code>prepare</code></td><td>是</td><td><code>(manifest: PipelineLibraryManifest, options?: PipelineLibraryPrepareOptions) =&gt; Promise&lt;Result&lt;PipelineLibraryInspection, RhiError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarycompute">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryCompute</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PipelineLibraryCompute = Omit&lt;GPUComputePipelineDescriptor, &#39;layout&#39; | &#39;compute&#39;&gt; &amp; { readonly layout: number | &#39;auto&#39;; readonly compute: PipelineLibraryStage; }</div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibraryexportoptions">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryExportOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibraryExportOptions { requestedOnly? }</div>
+<p>Selection for one export action; omission lists every compiled recipe.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requestedOnly</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibraryinspection">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibraryInspection { skippedRenderTargetRecipes?; state; shaders; renderPipelines; computePipelines; shaderHits; pipelineHits; synchronousCreations, … (+11) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>skippedRenderTargetRecipes</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>state</code></td><td>是</td><td><code>&#39;active&#39; | &#39;disposed&#39;</code></td></tr>
+<tr><td><code>shaders</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>renderPipelines</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>computePipelines</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>shaderHits</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pipelineHits</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>synchronousCreations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>asynchronousCreations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>compilationCompleted</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>compilationPending</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>failures</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unrecordable</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>overflow</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sourceBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>runtimeRequests</code></td><td>否</td><td><code>{ readonly libraryId: number; readonly capacity: number; readonly overwritten: number; readonly lat…</code></td></tr>
+<tr><td><code>pending</code></td><td>否</td><td><code>{ readonly unidentified: number; readonly pipelines: readonly { readonly identity: string; readonly…</code></td></tr>
+<tr><td><code>warmup</code></td><td>是</td><td><code>{ readonly requested: number; readonly completed: number; readonly failed: number; readonly elapsed…</code></td></tr>
+<tr><td><code>backgroundWarmup</code></td><td>是</td><td><code>{ readonly requested: number; readonly completed: number; readonly failed: number; readonly elapsed…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarylimit">
+<div class="symbol-head"><span class="symbol-name">pipelineLibraryLimit</span><span class="badge">function</span></div>
+<div class="symbol-sig">(operation: &quot;export&quot; | &quot;input&quot;, limit: keyof typeof PIPELINE_LIBRARY_LIMITS, requested: number, maximum: number) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarylimits">
+<div class="symbol-head"><span class="symbol-name">pipelineLibraryLimits</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input?: PipelineLibraryLimits) =&gt; { outputBytes: number; temporaryBytes: number; entries: number; }</div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarylimits">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryLimits</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibraryLimits { outputBytes?; temporaryBytes?; entries? }</div>
+<p>Limits for one input/export action, never a device resource capacity.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>outputBytes</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>temporaryBytes</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>entries</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarymanifest">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibraryManifest { version; backend; shaders; bindGroupLayouts; pipelineLayouts; renderPipelines; computePipelines; computeEntryModules? }</div>
+<p>Preparation compiles recipes in manifest position order across both tables (render 0, compute 0, render 1, ...): a producer places the recipes it needs first at the front of each table.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>1</code></td></tr>
+<tr><td><code>backend</code></td><td>是</td><td><code>&#39;webgpu&#39;</code></td></tr>
+<tr><td><code>shaders</code></td><td>是</td><td><code>readonly GPUShaderModuleDescriptor[]</code></td></tr>
+<tr><td><code>bindGroupLayouts</code></td><td>是</td><td><code>readonly GPUBindGroupLayoutDescriptor[]</code></td></tr>
+<tr><td><code>pipelineLayouts</code></td><td>是</td><td><code>readonly (readonly number[])[]</code></td></tr>
+<tr><td><code>renderPipelines</code></td><td>是</td><td><code>readonly PipelineLibraryRender[]</code></td></tr>
+<tr><td><code>computePipelines</code></td><td>是</td><td><code>readonly PipelineLibraryCompute[]</code></td></tr>
+<tr><td><code>computeEntryModules</code></td><td>否</td><td><code>readonly { readonly module: number; readonly entryPoint: string; readonly specializedModule: number…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibraryprepareoptions">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryPrepareOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipelineLibraryPrepareOptions { renderTargetPolicy?; owner?; inputLimits?; sources?; concurrency?; background? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>renderTargetPolicy</code></td><td>否</td><td><code>&#39;device-compatible&#39;</code></td></tr>
+<tr><td><code>owner</code></td><td>否</td><td><code>object</code></td></tr>
+<tr><td><code>inputLimits</code></td><td>否</td><td><code>PipelineLibraryLimits</code></td></tr>
+<tr><td><code>sources</code></td><td>否</td><td><code>readonly ShaderSource[]</code></td></tr>
+<tr><td><code>concurrency</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>background</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibraryrender">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryRender</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PipelineLibraryRender = Omit&lt; GPURenderPipelineDescriptor, &#39;layout&#39; | &#39;vertex&#39; | &#39;fragment&#39; &gt; &amp; { readonly layout: number | &#39;auto&#39;; readonly vertex: PipelineLibraryStage &amp; Pick&lt;GPUVertexState, &#39;…</div>
+</section>
+<section class="symbol-entry" id="s-pipelinelibrarystage">
+<div class="symbol-head"><span class="symbol-name">PipelineLibraryStage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PipelineLibraryStage = Omit&lt;GPUProgrammableStage, &#39;module&#39;&gt; &amp; { readonly module: number; }</div>
+<p>Portable creation recipes, never opaque handles or driver binaries.</p>
+</section>
+<section class="symbol-entry" id="s-pipelinerecipestate">
+<div class="symbol-head"><span class="symbol-name">PipelineRecipeState</span><span class="badge">class</span></div>
+<div class="symbol-sig">class PipelineRecipeState { matches(), is() }</div>
+</section>
+<section class="symbol-entry" id="s-probemultisamplerendercapability">
+<div class="symbol-head"><span class="symbol-name">probeMultisampleRenderCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, createModule: (descriptor: GPUShaderModuleDescriptor) =&gt; Result&lt;ShaderModule, RhiError&gt;, deviceGeneration: number) =&gt; Promise&lt;ProbeResult&gt;</div>
+<p>Test attachment creation, depth testing, four-sample rasterization and HDR resolve together.</p>
+</section>
+<section class="symbol-entry" id="s-prober32floatrendercapability">
+<div class="symbol-head"><span class="symbol-name">probeR32FloatRenderCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: RhiDevice, createModule: (descriptor: GPUShaderModuleDescriptor) =&gt; Result&lt;ShaderModule, RhiError&gt;, deviceGeneration: number) =&gt; Promise&lt;Result&lt;RhiTextureFormatCapabilityReceipt, RhiError&gt;&gt;</div>
+<p>Qualify the raster/copy/sample chain through opaque RHI handles on either backend.</p>
+</section>
+<section class="symbol-entry" id="s-projectadaptercapabilities">
+<div class="symbol-head"><span class="symbol-name">projectAdapterCapabilities</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawFeatures: ReadonlySet&lt;GPUFeatureName&gt; | null | undefined, rawLimits: Readonly&lt;Record&lt;string, unknown&gt;&gt; | null | undefined) =&gt; Pick&lt;RhiAdapter, &quot;features&quot; | &quot;limits&quot;&gt;</div>
+<p>Snapshot WebGPU-shaped adapter facts without retaining mutable native collections.</p>
+</section>
+<section class="symbol-entry" id="s-projectadapterinfo">
+<div class="symbol-head"><span class="symbol-name">projectAdapterInfo</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawAdapter: RawAdapterInfoSource | null | undefined) =&gt; RhiAdapterInfo | undefined</div>
+<p>Snapshot WebGPU-shaped adapter identity without retaining live native adapter objects.</p>
+</section>
+<section class="symbol-entry" id="s-queryset">
+<div class="symbol-head"><span class="symbol-name">QuerySet</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuerySet { [RhiQuerySetBrand] }</div>
+<p>GPU query set opaque handle (occlusion / timestamp).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiQuerySetBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-querysetdescriptor">
+<div class="symbol-head"><span class="symbol-name">QuerySetDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type QuerySetDescriptor = ExplicitUndefined&lt; Pick&lt;GPUQuerySetDescriptor, DescriptorField&lt;&#39;querySet&#39;&gt;&gt; &gt;</div>
+<p>GPU query set descriptor (Pick&lt;GPUQuerySetDescriptor, &#39;label&#39; | &#39;type&#39; | &#39;count&#39;&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-queuecompletionhold">
+<div class="symbol-head"><span class="symbol-name">QueueCompletionHold</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QueueCompletionHold { deliver; hold }</div>
+<p>Shared implementation of the optional `RhiQueue.holdCompletions` contract.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>deliver</code></td><td>是</td><td><code>(completion: Promise&lt;T&gt;) =&gt; Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>hold</code></td><td>是</td><td><code>() =&gt; () =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-queuesubmitfailed">
+<div class="symbol-head"><span class="symbol-name">queueSubmitFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(detailMessage?: string | undefined) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-queuewritebufferoutofbounds">
+<div class="symbol-head"><span class="symbol-name">queueWriteBufferOutOfBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { offset: number; byteLength: number; bufferSize: number; }) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-r32float-mip-sampled-render-profile">
+<div class="symbol-head"><span class="symbol-name">R32FLOAT_MIP_SAMPLED_RENDER_PROFILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;r32float-mip-sampled-render&quot;</div>
+</section>
+<section class="symbol-entry" id="s-r32float-mip-sampled-storage-profile">
+<div class="symbol-head"><span class="symbol-name">R32FLOAT_MIP_SAMPLED_STORAGE_PROFILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;r32float-mip-sampled-storage&quot;</div>
+<p>The only format profile currently admitted by the reflection fallback path.</p>
+</section>
+<section class="symbol-entry" id="s-r32float-probe-stages">
+<div class="symbol-head"><span class="symbol-name">R32FLOAT_PROBE_STAGES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly RhiTextureFormatProbeStage[]</div>
+</section>
+<section class="symbol-entry" id="s-r32float-render-probe-stages">
+<div class="symbol-head"><span class="symbol-name">R32FLOAT_RENDER_PROBE_STAGES</span><span class="badge">const</span></div>
+<div class="symbol-sig">(&quot;finish&quot; | &quot;submit&quot; | &quot;readback&quot; | &quot;texture-create&quot; | &quot;mip-view&quot; | &quot;pipeline-bind&quot; | &quot;completion&quot; | &quot;sampled-render-bind-group&quot;)[]</div>
+</section>
+<section class="symbol-entry" id="s-rawadapterinfosource">
+<div class="symbol-head"><span class="symbol-name">RawAdapterInfoSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RawAdapterInfoSource { info?; isFallbackAdapter? }</div>
+<p>Structural adapter metadata source accepted by `projectAdapterInfo`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>info</code></td><td>否</td><td><code>| { readonly vendor?: unknown; readonly architecture?: unknown; readonly device?: unknown; readonly…</code></td></tr>
+<tr><td><code>isFallbackAdapter</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ray-query-backend-unsupported">
+<div class="symbol-head"><span class="symbol-name">RAY_QUERY_BACKEND_UNSUPPORTED</span><span class="badge">const</span></div>
+<div class="symbol-sig">RhiRayQueryCaps</div>
+<p>The unsupported value shared by every backend family without acceleration structures.</p>
+</section>
+<section class="symbol-entry" id="s-ray-query-feature">
+<div class="symbol-head"><span class="symbol-name">RAY_QUERY_FEATURE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;wgpu-ray-query&quot;</div>
+<p>Device feature name of wgpu&#39;s experimental Ray Query extension (`Features::EXPERIMENTAL_RAY_QUERY`).</p>
+</section>
+<section class="symbol-entry" id="s-ray-query-wgsl-enable">
+<div class="symbol-head"><span class="symbol-name">RAY_QUERY_WGSL_ENABLE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;enable wgpu_ray_query;&quot;</div>
+<p>The WGSL directive a Ray Query module starts with.</p>
+</section>
+<section class="symbol-entry" id="s-rayqueryunsupported">
+<div class="symbol-head"><span class="symbol-name">rayQueryUnsupported</span><span class="badge">function</span></div>
+<div class="symbol-sig">(operation: string, caps: RhiRayQueryCaps) =&gt; Result&lt;never, RhiErrorType&gt;</div>
+<p>The error every non-Ray-Query backend returns from BLAS/TLAS operations.</p>
+</section>
+<section class="symbol-entry" id="s-readbufferwriterange">
+<div class="symbol-head"><span class="symbol-name">readBufferWriteRange</span><span class="badge">function</span></div>
+<div class="symbol-sig">(out: { byteOffset: number; byteLength: number; }, data: ArrayBufferView | ArrayBuffer, dataOffset?: number, size?: number) =&gt; Result&lt;void, RhiError&gt;</div>
+<p>Publish a validated range into caller-owned storage.</p>
+</section>
+<section class="symbol-entry" id="s-renderbundle">
+<div class="symbol-head"><span class="symbol-name">RenderBundle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderBundle { [RhiRenderBundleBrand] }</div>
+<p>Immutable commands, reusable across compatible passes on the issuing device.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiRenderBundleBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderbundledescriptor">
+<div class="symbol-head"><span class="symbol-name">RenderBundleDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderBundleDescriptor = ExplicitUndefined&lt;GPURenderBundleDescriptor&gt;</div>
+</section>
+<section class="symbol-entry" id="s-renderbundleencoderdescriptor">
+<div class="symbol-head"><span class="symbol-name">RenderBundleEncoderDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderBundleEncoderDescriptor = ExplicitUndefined&lt;GPURenderBundleEncoderDescriptor&gt;</div>
+</section>
+<section class="symbol-entry" id="s-renderpasscolorattachment">
+<div class="symbol-head"><span class="symbol-name">RenderPassColorAttachment</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPassColorAttachment = ExplicitUndefined&lt; Omit&lt; Pick&lt; GPURenderPassColorAttachment, &#39;view&#39; | &#39;depthSlice&#39; | &#39;resolveTarget&#39; | &#39;clearValue&#39; | &#39;loadOp&#39; | &#39;storeOp&#39; &gt;, &#39;view&#39; | &#39;resolveTarget&#39;…</div>
+<p>Render-pass color attachment (Pick&lt;GPURenderPassColorAttachment, ...&gt; with `view` field aligned to the forgeax `TextureView` opaque handle, per feat-20260510-rhi-resource-creation M2 view narrow Path </p>
+</section>
+<section class="symbol-entry" id="s-renderpassdepthstencilattachment">
+<div class="symbol-head"><span class="symbol-name">RenderPassDepthStencilAttachment</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPassDepthStencilAttachment = ExplicitUndefined&lt; Omit&lt; Pick&lt; GPURenderPassDepthStencilAttachment, | &#39;view&#39; | &#39;depthClearValue&#39; | &#39;depthLoadOp&#39; | &#39;depthStoreOp&#39; | &#39;depthReadOnly&#39; | &#39;stencilC…</div>
+<p>Render-pass depth/stencil attachment (Pick&lt;GPURenderPassDepthStencilAttachment, ...&gt; with `view` field aligned to the forgeax `TextureView` opaque handle, per feat-20260510-rhi-resource-creation M2 vi</p>
+</section>
+<section class="symbol-entry" id="s-renderpassdescriptor">
+<div class="symbol-head"><span class="symbol-name">RenderPassDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPassDescriptor = ExplicitUndefined&lt; Omit&lt; Pick&lt; GPURenderPassDescriptor, | &#39;label&#39; | &#39;colorAttachments&#39; | &#39;depthStencilAttachment&#39; | &#39;occlusionQuerySet&#39; | &#39;timestampWrites&#39; | &#39;maxDrawCount…</div>
+<p>Render-pass descriptor (Pick&lt;GPURenderPassDescriptor, ...&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-renderpassnotended">
+<div class="symbol-head"><span class="symbol-name">renderPassNotEnded</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-renderpasstimestampwrites">
+<div class="symbol-head"><span class="symbol-name">RenderPassTimestampWrites</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPassTimestampWrites = ExplicitUndefined&lt; Omit&lt;GPURenderPassTimestampWrites, &#39;querySet&#39;&gt; &gt; &amp; { querySet: QuerySet; }</div>
+<p>Timestamp writes attached to a render pass descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-renderpipeline">
+<div class="symbol-head"><span class="symbol-name">RenderPipeline</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderPipeline { [RhiRenderPipelineBrand] }</div>
+<p>GPU render pipeline opaque handle.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiRenderPipelineBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-renderpipelinedescriptor">
+<div class="symbol-head"><span class="symbol-name">RenderPipelineDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPipelineDescriptor = ExplicitUndefined&lt; Omit&lt; Pick&lt; GPURenderPipelineDescriptor, &#39;label&#39; | &#39;layout&#39; | &#39;vertex&#39; | &#39;primitive&#39; | &#39;depthStencil&#39; | &#39;multisample&#39; | &#39;fragment&#39; &gt;, &#39;layout&#39; | &#39;ve…</div>
+<p>GPU render pipeline descriptor with opaque forgeax layout and shader handles.</p>
+</section>
+<section class="symbol-entry" id="s-renderpipelinefragmentstate">
+<div class="symbol-head"><span class="symbol-name">RenderPipelineFragmentState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPipelineFragmentState = ExplicitUndefined&lt; Omit&lt;GPUFragmentState, &#39;module&#39; | &#39;targets&#39;&gt; &gt; &amp; { module: ShaderModule; targets: NonNullable&lt;GPUFragmentState[&#39;targets&#39;]&gt;; }</div>
+<p>GPU render pipeline fragment stage with an opaque forgeax shader module.</p>
+</section>
+<section class="symbol-entry" id="s-renderpipelinevertexstate">
+<div class="symbol-head"><span class="symbol-name">RenderPipelineVertexState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPipelineVertexState = ExplicitUndefined&lt; Omit&lt;GPUVertexState, &#39;module&#39; | &#39;buffers&#39;&gt; &gt; &amp; { module: ShaderModule; buffers: NonNullable&lt;GPUVertexState[&#39;buffers&#39;]&gt;; }</div>
+<p>GPU render pipeline vertex stage with an opaque forgeax shader module.</p>
+</section>
+<section class="symbol-entry" id="s-requestadapteroptions">
+<div class="symbol-head"><span class="symbol-name">RequestAdapterOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RequestAdapterOptions = ExplicitUndefined&lt; Pick&lt;GPURequestAdapterOptions, &#39;powerPreference&#39; | &#39;forceFallbackAdapter&#39; | &#39;featureLevel&#39;&gt; &gt;</div>
+<p>RhiAdapter request options.</p>
+</section>
+<section class="symbol-entry" id="s-requestdeviceoptions">
+<div class="symbol-head"><span class="symbol-name">RequestDeviceOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RequestDeviceOptions = ExplicitUndefined&lt; Pick&lt;GPUDeviceDescriptor, &#39;label&#39; | &#39;requiredFeatures&#39; | &#39;requiredLimits&#39;&gt; &gt;</div>
+<p>RhiAdapter.requestDevice options.</p>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>是</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>是</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>是</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>是</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiadapter">
+<div class="symbol-head"><span class="symbol-name">RhiAdapter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiAdapter { info?; features; limits; requestDevice }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>info</code></td><td>否</td><td><code>RhiAdapterInfo | undefined</code></td></tr>
+<tr><td><code>features</code></td><td>是</td><td><code>ReadonlySet&lt;GPUFeatureName&gt;</code></td></tr>
+<tr><td><code>limits</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>requestDevice</code></td><td>是</td><td><code>(opts?: RequestDeviceOptions | undefined) =&gt; Promise&lt;Result&lt;RhiDevice, RhiError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiadapterinfo">
+<div class="symbol-head"><span class="symbol-name">RhiAdapterInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiAdapterInfo { vendor; architecture; device; description; isFallbackAdapter }</div>
+<p>Read-only GPU adapter identity projected from WebGPU `GPUAdapter.info` (or equivalent native/WASM backend metadata).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vendor</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>architecture</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>device</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>description</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>isFallbackAdapter</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiassetnotregistereddetail">
+<div class="symbol-head"><span class="symbol-name">RhiAssetNotRegisteredDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiAssetNotRegisteredDetail { assetHandle }</div>
+<p>Detail structure exclusive to the `asset-not-registered` path (D-S6).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>assetHandle</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhibindingresource">
+<div class="symbol-head"><span class="symbol-name">RhiBindingResource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiBindingResource = | { readonly kind: &#39;sampler&#39;; readonly value: Sampler } | { readonly kind: &#39;buffer&#39;; readonly value: { readonly buffer: Buffer; readonly offset?: number; readonly size?: num…</div>
+<p>Discriminated union over the 4 BindGroup entry resource kinds (the spec polymorphic `GPUBindingResource` collapsed to a tagged union — charter proposition 4 closed-union exhaustive switch + propositio</p>
+</section>
+<section class="symbol-entry" id="s-rhicanvascontext">
+<div class="symbol-head"><span class="symbol-name">RhiCanvasContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCanvasContext { supportedTextureUsages?; supportedAlphaModes?; presentationProof?; configure; unconfigure; getConfiguration; getCurrentTexture }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>supportedTextureUsages</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>supportedAlphaModes</code></td><td>否</td><td><code>readonly GPUCanvasAlphaMode[] | undefined</code></td></tr>
+<tr><td><code>presentationProof</code></td><td>否</td><td><code>RhiCanvasSurfacePresentationProof</code></td></tr>
+<tr><td><code>configure</code></td><td>是</td><td><code>(desc: CanvasConfiguration) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>unconfigure</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>getConfiguration</code></td><td>是</td><td><code>() =&gt; CanvasConfiguration | undefined</code></td></tr>
+<tr><td><code>getCurrentTexture</code></td><td>是</td><td><code>() =&gt; Result&lt;Texture, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicanvassurfacedescriptorfacts">
+<div class="symbol-head"><span class="symbol-name">RhiCanvasSurfaceDescriptorFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCanvasSurfaceDescriptorFacts { format; usage; width; height; alphaMode; presentMode }</div>
+<p>Configure-time proof that a storage surface can present through its endpoint.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>usage</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>alphaMode</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>presentMode</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicanvassurfacepresentationproof">
+<div class="symbol-head"><span class="symbol-name">RhiCanvasSurfacePresentationProof</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCanvasSurfacePresentationProof { descriptor; acquisition; validation; surfaceIdentity?; requested?; validated? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>descriptor</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>acquisition</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>validation</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>surfaceIdentity</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>requested</code></td><td>否</td><td><code>RhiCanvasSurfaceDescriptorFacts</code></td></tr>
+<tr><td><code>validated</code></td><td>否</td><td><code>RhiCanvasSurfaceDescriptorFacts</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicanvastarget">
+<div class="symbol-head"><span class="symbol-name">RhiCanvasTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCanvasTarget { width; height; getContext }</div>
+<p>Same-realm display target.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>getContext</code></td><td>是</td><td><code>(kind: string, options?: unknown) =&gt; unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicapabilitystatus">
+<div class="symbol-head"><span class="symbol-name">RhiCapabilityStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiCapabilityStatus = &#39;supported&#39; | &#39;unsupported&#39; | &#39;unvalidated&#39;</div>
+</section>
+<section class="symbol-entry" id="s-rhicaps">
+<div class="symbol-head"><span class="symbol-name">RhiCaps</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCaps { backendKind; compute; timestampQuery; timestampPeriodNanoseconds; indirectDrawing; nativeVertexOnlyRenderBundles?; textureCompressionBc; textureCompressionEtc2, … (+23) }</div>
+<p>Hardware-probe layer: readonly boolean capability flags.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>backendKind</code></td><td>是</td><td><code>&#39;webgpu&#39; | &#39;wgpu-native&#39; | &#39;wgpu-webgl2&#39; | &#39;null&#39;</code></td></tr>
+<tr><td><code>compute</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>timestampQuery</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>timestampPeriodNanoseconds</code></td><td>是</td><td><code>number | null</code></td></tr>
+<tr><td><code>indirectDrawing</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>nativeVertexOnlyRenderBundles</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureCompressionBc</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureCompressionEtc2</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureCompressionAstc</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>multiDrawIndirect</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pushConstants</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureBindingArray</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>samplerAliasing</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>firstInstanceIndirect</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>storageBuffer</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>storageTexture</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>depthTextureLoad</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba16floatRenderable</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba32floatRenderable</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba16floatArrayRenderable</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba32floatArrayRenderable</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>depth32floatSampled</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rg16floatRenderable</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba16floatStorage</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rgba32floatStorage</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>rg11b10ufloatRenderable</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>float32Filterable</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>textureImport</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>externalTexture</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxColorAttachments</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rayQuery</code></td><td>是</td><td><code>RhiRayQueryCaps</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicommandencoder">
+<div class="symbol-head"><span class="symbol-name">RhiCommandEncoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiCommandEncoder { beginRenderPass; beginComputePass; encodeEmptyComputePass; copyBufferToBuffer; copyBufferToBuffer; copyBufferToTexture; copyTextureToBuffer; copyTextureToTexture, … (+7) }</div>
+<p>GPU command encoder - records render / compute passes + resource copies.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>beginRenderPass</code></td><td>是</td><td><code>(desc: RenderPassDescriptor) =&gt; RhiRenderPassEncoder</code></td></tr>
+<tr><td><code>beginComputePass</code></td><td>是</td><td><code>(desc?: ComputePassDescriptor | undefined) =&gt; RhiComputePassEncoder</code></td></tr>
+<tr><td><code>encodeEmptyComputePass</code></td><td>是</td><td><code>(desc: ComputePassDescriptor) =&gt; void</code></td></tr>
+<tr><td><code>copyBufferToBuffer</code></td><td>是</td><td><code>(source: Buffer, sourceOffset: number, destination: Buffer, destinationOffset: n…) =&gt; void</code></td></tr>
+<tr><td><code>copyBufferToBuffer</code></td><td>是</td><td><code>(source: Buffer, destination: Buffer, size?: number | undefined) =&gt; void</code></td></tr>
+<tr><td><code>copyBufferToTexture</code></td><td>是</td><td><code>(source: TexelCopyBufferInfo, destination: TexelCopyTextureInfo, copySize: GPUEx…) =&gt; void</code></td></tr>
+<tr><td><code>copyTextureToBuffer</code></td><td>是</td><td><code>(source: TexelCopyTextureInfo, destination: TexelCopyBufferInfo, copySize: GPUEx…) =&gt; void</code></td></tr>
+<tr><td><code>copyTextureToTexture</code></td><td>是</td><td><code>(source: TexelCopyTextureInfo, destination: TexelCopyTextureInfo, copySize: GPUE…) =&gt; void</code></td></tr>
+<tr><td><code>clearBuffer</code></td><td>是</td><td><code>(buffer: Buffer, offset?: number | undefined, size?: number | undefined) =&gt; void</code></td></tr>
+<tr><td><code>resolveQuerySet</code></td><td>是</td><td><code>(querySet: QuerySet, firstQuery: number, queryCount: number, destination: Buffer…) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>pushDebugGroup</code></td><td>是</td><td><code>(groupLabel: string) =&gt; void</code></td></tr>
+<tr><td><code>popDebugGroup</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>insertDebugMarker</code></td><td>是</td><td><code>(markerLabel: string) =&gt; void</code></td></tr>
+<tr><td><code>finish</code></td><td>是</td><td><code>() =&gt; Result&lt;CommandBuffer, RhiError&gt;</code></td></tr>
+<tr><td><code>buildAccelerationStructures</code></td><td>是</td><td><code>(blas: readonly BlasBuildEntry[], tlas: readonly TlasBuildEntry[]) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicomputepassencoder">
+<div class="symbol-head"><span class="symbol-name">RhiComputePassEncoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiComputePassEncoder { setPipeline; setBindGroup; dispatchWorkgroups; dispatchWorkgroupsIndirect; end }</div>
+<p>GPU compute pass encoder - records dispatch calls.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>setPipeline</code></td><td>是</td><td><code>(pipeline: ComputePipeline) =&gt; void</code></td></tr>
+<tr><td><code>setBindGroup</code></td><td>是</td><td><code>(index: number, bindGroup: BindGroup, dynamicOffsets?: readonly number[] | undef…) =&gt; void</code></td></tr>
+<tr><td><code>dispatchWorkgroups</code></td><td>是</td><td><code>(x: number, y?: number | undefined, z?: number | undefined) =&gt; void</code></td></tr>
+<tr><td><code>dispatchWorkgroupsIndirect</code></td><td>是</td><td><code>(indirectBuffer: Buffer, indirectOffset: number) =&gt; void</code></td></tr>
+<tr><td><code>end</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhicomputepipelineops">
+<div class="symbol-head"><span class="symbol-name">RhiComputePipelineOps</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiComputePipelineOps { getBindGroupLayout }</div>
+<p>GPU compute pipeline operations.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>getBindGroupLayout</code></td><td>是</td><td><code>(index: number) =&gt; BindGroupLayout</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhidevice">
+<div class="symbol-head"><span class="symbol-name">RhiDevice</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiDevice { adapterInfo?; pipelineLibrary?; caps; features; limits; probeTextureFormatCapability; createBuffer; createTexture, … (+24) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>adapterInfo</code></td><td>否</td><td><code>RhiAdapterInfo | undefined</code></td></tr>
+<tr><td><code>pipelineLibrary</code></td><td>否</td><td><code>PipelineLibrary</code></td></tr>
+<tr><td><code>caps</code></td><td>是</td><td><code>RhiCaps</code></td></tr>
+<tr><td><code>features</code></td><td>是</td><td><code>RhiFeatures</code></td></tr>
+<tr><td><code>limits</code></td><td>是</td><td><code>RhiLimits</code></td></tr>
+<tr><td><code>probeTextureFormatCapability</code></td><td>是</td><td><code>() =&gt; Promise&lt;Result&lt;RhiTextureFormatCapabilityReceipt, RhiError&gt;&gt;</code></td></tr>
+<tr><td><code>createBuffer</code></td><td>是</td><td><code>(desc: BufferDescriptor) =&gt; Result&lt;Buffer, RhiError&gt;</code></td></tr>
+<tr><td><code>createTexture</code></td><td>是</td><td><code>(desc: TextureDescriptor) =&gt; Result&lt;Texture, RhiError&gt;</code></td></tr>
+<tr><td><code>nativeDevice</code></td><td>是</td><td><code>() =&gt; Result&lt;GPUDevice, RhiError&gt;</code></td></tr>
+<tr><td><code>importTexture</code></td><td>是</td><td><code>(texture: GPUTexture) =&gt; Promise&lt;Result&lt;Texture, RhiError&gt;&gt;</code></td></tr>
+<tr><td><code>importExternalTexture</code></td><td>是</td><td><code>(desc: ExternalTextureDescriptor) =&gt; Result&lt;ExternalTexture, RhiError&gt;</code></td></tr>
+<tr><td><code>destroyBuffer</code></td><td>是</td><td><code>(buf: Buffer) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>createBlas</code></td><td>是</td><td><code>(desc: BlasDescriptor) =&gt; Result&lt;Blas, RhiError&gt;</code></td></tr>
+<tr><td><code>createTlas</code></td><td>是</td><td><code>(desc: TlasDescriptor) =&gt; Result&lt;Tlas, RhiError&gt;</code></td></tr>
+<tr><td><code>destroyBlas</code></td><td>是</td><td><code>(blas: Blas) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>destroyTlas</code></td><td>是</td><td><code>(tlas: Tlas) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>destroyQuerySet</code></td><td>是</td><td><code>(querySet: QuerySet) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>destroyTexture</code></td><td>是</td><td><code>(tex: Texture) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>createTextureView</code></td><td>是</td><td><code>(texture: Texture, desc: TextureViewDescriptor) =&gt; Result&lt;TextureView, RhiError&gt;</code></td></tr>
+<tr><td><code>createSampler</code></td><td>是</td><td><code>(desc?: SamplerDescriptor | undefined) =&gt; Result&lt;Sampler, RhiError&gt;</code></td></tr>
+<tr><td><code>createBindGroupLayout</code></td><td>是</td><td><code>(desc: BindGroupLayoutDescriptor) =&gt; Result&lt;BindGroupLayout, RhiError&gt;</code></td></tr>
+<tr><td><code>createBindGroup</code></td><td>是</td><td><code>(desc: BindGroupDescriptor) =&gt; Result&lt;BindGroup, RhiError&gt;</code></td></tr>
+<tr><td><code>createPipelineLayout</code></td><td>是</td><td><code>(desc: PipelineLayoutDescriptor) =&gt; Result&lt;PipelineLayout, RhiError&gt;</code></td></tr>
+<tr><td><code>createRenderPipeline</code></td><td>是</td><td><code>(desc: RenderPipelineDescriptor) =&gt; Result&lt;RenderPipeline, RhiError&gt;</code></td></tr>
+<tr><td><code>createRenderPipelineAsync</code></td><td>否</td><td><code>(desc: RenderPipelineDescriptor) =&gt; Result&lt;RenderPipeline, RhiError&gt; | Promise&lt;Result&lt;RenderPip…</code></td></tr>
+<tr><td><code>createComputePipeline</code></td><td>是</td><td><code>(desc: ComputePipelineDescriptor) =&gt; Result&lt;ComputePipeline, RhiError&gt;</code></td></tr>
+<tr><td><code>createComputePipelineAsync</code></td><td>否</td><td><code>(desc: ComputePipelineDescriptor) =&gt; Result&lt;ComputePipeline, RhiError&gt; | Promise&lt;Result&lt;ComputeP…</code></td></tr>
+<tr><td><code>createQuerySet</code></td><td>是</td><td><code>(desc: QuerySetDescriptor) =&gt; Result&lt;QuerySet, RhiError&gt;</code></td></tr>
+<tr><td><code>createRenderBundleEncoder</code></td><td>是</td><td><code>(desc: RenderBundleEncoderDescriptor) =&gt; Result&lt;RhiRenderBundleEncoder, RhiError&gt;</code></td></tr>
+<tr><td><code>createCommandEncoder</code></td><td>是</td><td><code>(desc?: CommandEncoderDescriptor | undefined) =&gt; Result&lt;RhiCommandEncoder, RhiError&gt;</code></td></tr>
+<tr><td><code>queue</code></td><td>是</td><td><code>RhiQueue</code></td></tr>
+<tr><td><code>lost</code></td><td>是</td><td><code>Promise&lt;{ readonly reason: &#39;destroyed&#39; | &#39;unknown&#39;; readonly message: string }&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhidevicefacts">
+<div class="symbol-head"><span class="symbol-name">RhiDeviceFacts</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiDeviceFacts = ReturnType&lt;typeof inspectRhiDeviceFacts&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rhierror">
+<div class="symbol-head"><span class="symbol-name">RhiError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RhiError { runtimeFailure(), invalidDescriptor(), alreadyDestroyed(), featureNotEnabled(), unavailable() }</div>
+<p>Structured RHI error.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrorcode">
+<div class="symbol-head"><span class="symbol-name">RhiErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorCode = | &#39;adapter-unavailable&#39; | &#39;feature-not-enabled&#39; | &#39;limit-exceeded&#39; | &#39;shader-compile-failed&#39; | &#39;rhi-not-available&#39; | &#39;webgpu-runtime-error&#39; | &#39;command-encoder-finished&#39; | &#39;render-…</div>
+<p>Closed RhiErrorCode union.</p>
+</section>
+<section class="symbol-entry" id="s-rhierrordetail">
+<div class="symbol-head"><span class="symbol-name">RhiErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiErrorDetail = | RhiPipelineLibraryLimitDetail | RhiShaderCompileDetail | RhiAssetNotRegisteredDetail | RhiWebgpuRuntimeDetail | LimitExceededDetail | RhiMultiLightDetail | RhiInstancingExceed…</div>
+</section>
+<section class="symbol-entry" id="s-rhifeatures">
+<div class="symbol-head"><span class="symbol-name">RhiFeatures</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiFeatures {  }</div>
+<p>Enabled feature set, opaque iteration only via `has()`.</p>
+</section>
+<section class="symbol-entry" id="s-rhiinstance">
+<div class="symbol-head"><span class="symbol-name">RhiInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiInstance { requestAdapter }</div>
+<p>RhiInstance — entry point for adapter discovery (K-6 strict two-step path).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>requestAdapter</code></td><td>是</td><td><code>(opts?: RequestAdapterOptions | undefined, compatibleSurface?: RhiCanvasTarget |…) =&gt; Promise&lt;Result&lt;RhiAdapter, RhiError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhilimits">
+<div class="symbol-head"><span class="symbol-name">RhiLimits</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiLimits = Readonly&lt;GPUSupportedLimits&gt;</div>
+<p>Numeric-limits layer aligned with GPUSupportedLimits (incl Compatibility Mode follow-on fields).</p>
+</section>
+<section class="symbol-entry" id="s-rhiqueue">
+<div class="symbol-head"><span class="symbol-name">RhiQueue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiQueue { writeBuffer; writeTexture; copyExternalImageToTexture; submit; onSubmittedWorkDone; holdCompletions?; onSubmittedWorkDoneUnheld? }</div>
+<p>GPU command queue - writeBuffer / submit + M5 writeTexture / copyExternalImageToTexture / onSubmittedWorkDone.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>writeBuffer</code></td><td>是</td><td><code>(buffer: Buffer, bufferOffset: number, data: ArrayBufferView | ArrayBuffer, data…) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>writeTexture</code></td><td>是</td><td><code>(destination: TexelCopyTextureInfo, data: ArrayBufferView | ArrayBuffer, dataLay…) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>copyExternalImageToTexture</code></td><td>是</td><td><code>(source: Pick&lt;GPUCopyExternalImageSourceInfo, &#39;source&#39; | &#39;origin&#39; | &#39;flipY&#39;&gt;, de…) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>submit</code></td><td>是</td><td><code>(commandBuffers: readonly CommandBuffer[]) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>onSubmittedWorkDone</code></td><td>是</td><td><code>() =&gt; Promise&lt;undefined&gt;</code></td></tr>
+<tr><td><code>holdCompletions</code></td><td>否</td><td><code>() =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>onSubmittedWorkDoneUnheld</code></td><td>否</td><td><code>() =&gt; Promise&lt;undefined&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhirayquerycaps">
+<div class="symbol-head"><span class="symbol-name">RhiRayQueryCaps</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiRayQueryCaps = | { readonly supported: false; readonly reason: RhiRayQueryUnsupportedReason } | ({ readonly supported: true } &amp; RhiRayQueryLimits)</div>
+<p>`caps.rayQuery`: unsupported with a closed reason, or supported with limits.</p>
+</section>
+<section class="symbol-entry" id="s-rhirayquerylimits">
+<div class="symbol-head"><span class="symbol-name">RhiRayQueryLimits</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiRayQueryLimits { maxBlasGeometryCount; maxBlasPrimitiveCount; maxTlasInstanceCount; maxAccelerationStructuresPerShaderStage }</div>
+<p>Admitted acceleration-structure limits of a Ray Query device.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxBlasGeometryCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxBlasPrimitiveCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxTlasInstanceCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxAccelerationStructuresPerShaderStage</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhirayqueryunsupportedreason">
+<div class="symbol-head"><span class="symbol-name">RhiRayQueryUnsupportedReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiRayQueryUnsupportedReason = &#39;backend-has-no-ray-query&#39; | &#39;adapter-lacks-feature&#39;</div>
+<p>Why a device cannot run Ray Query.</p>
+</section>
+<section class="symbol-entry" id="s-rhirenderbundleencoder">
+<div class="symbol-head"><span class="symbol-name">RhiRenderBundleEncoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiRenderBundleEncoder { finish }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>finish</code></td><td>是</td><td><code>(desc?: RenderBundleDescriptor | undefined) =&gt; Result&lt;RenderBundle, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhirendercommands">
+<div class="symbol-head"><span class="symbol-name">RhiRenderCommands</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiRenderCommands = Pick&lt; RhiRenderPassEncoder, | &#39;setPipeline&#39; | &#39;setBindGroup&#39; | &#39;setVertexBuffer&#39; | &#39;setIndexBuffer&#39; | &#39;draw&#39; | &#39;drawIndexed&#39; | &#39;drawIndirect&#39; | &#39;drawIndexedIndirect&#39; | &#39;pushD…</div>
+<p>The spec command mixins shared by render passes and bundle encoders.</p>
+</section>
+<section class="symbol-entry" id="s-rhirenderpassencoder">
+<div class="symbol-head"><span class="symbol-name">RhiRenderPassEncoder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiRenderPassEncoder { setPipeline; setVertexBuffer; setIndexBuffer; setBindGroup; setBindGroup; draw; drawIndexed; end, … (+12) }</div>
+<p>GPU render pass encoder - records draw calls + state changes.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>setPipeline</code></td><td>是</td><td><code>(pipeline: RenderPipeline) =&gt; void</code></td></tr>
+<tr><td><code>setVertexBuffer</code></td><td>是</td><td><code>(slot: number, buffer: Buffer, offset?: number | undefined, size?: number | unde…) =&gt; void</code></td></tr>
+<tr><td><code>setIndexBuffer</code></td><td>是</td><td><code>(buffer: Buffer, format: &#39;uint16&#39; | &#39;uint32&#39;, offset?: number | undefined, size?…) =&gt; void</code></td></tr>
+<tr><td><code>setBindGroup</code></td><td>是</td><td><code>(index: number, bindGroup: BindGroup, dynamicOffsets?: readonly number[] | undef…) =&gt; void</code></td></tr>
+<tr><td><code>setBindGroup</code></td><td>是</td><td><code>(index: number, bindGroup: BindGroup, dynamicOffsetsData: Uint32Array, dynamicOf…) =&gt; void</code></td></tr>
+<tr><td><code>draw</code></td><td>是</td><td><code>(vertexCount: number, instanceCount?: number | undefined, firstVertex?: number |…) =&gt; void</code></td></tr>
+<tr><td><code>drawIndexed</code></td><td>是</td><td><code>(indexCount: number, instanceCount?: number | undefined, firstIndex?: number | u…) =&gt; void</code></td></tr>
+<tr><td><code>end</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>setViewport</code></td><td>是</td><td><code>(x: number, y: number, w: number, h: number, minDepth: number, maxDepth: number) =&gt; void</code></td></tr>
+<tr><td><code>setScissorRect</code></td><td>是</td><td><code>(x: number, y: number, w: number, h: number) =&gt; void</code></td></tr>
+<tr><td><code>setBlendConstant</code></td><td>是</td><td><code>(color: GPUColor) =&gt; void</code></td></tr>
+<tr><td><code>setStencilReference</code></td><td>是</td><td><code>(reference: number) =&gt; void</code></td></tr>
+<tr><td><code>drawIndirect</code></td><td>是</td><td><code>(indirectBuffer: Buffer, indirectOffset: number) =&gt; void</code></td></tr>
+<tr><td><code>drawIndexedIndirect</code></td><td>是</td><td><code>(indirectBuffer: Buffer, indirectOffset: number) =&gt; void</code></td></tr>
+<tr><td><code>pushDebugGroup</code></td><td>是</td><td><code>(groupLabel: string) =&gt; void</code></td></tr>
+<tr><td><code>popDebugGroup</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>insertDebugMarker</code></td><td>是</td><td><code>(markerLabel: string) =&gt; void</code></td></tr>
+<tr><td><code>executeBundles</code></td><td>是</td><td><code>(bundles: Iterable&lt;RenderBundle&gt;) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>beginOcclusionQuery</code></td><td>是</td><td><code>(queryIndex: number) =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+<tr><td><code>endOcclusionQuery</code></td><td>是</td><td><code>() =&gt; Result&lt;void, RhiError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhirenderpipelineops">
+<div class="symbol-head"><span class="symbol-name">RhiRenderPipelineOps</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiRenderPipelineOps { getBindGroupLayout }</div>
+<p>GPU render pipeline operations - returned by RhiDevice.createRenderPipeline.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>getBindGroupLayout</code></td><td>是</td><td><code>(index: number) =&gt; BindGroupLayout</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhishadercompiledetail">
+<div class="symbol-head"><span class="symbol-name">RhiShaderCompileDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiShaderCompileDetail { compilerMessages }</div>
+<p>Detail structure exclusive to the `shader-compile-failed` path.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>compilerMessages</code></td><td>是</td><td><code>readonly GPUCompilationMessage[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhisurface">
+<div class="symbol-head"><span class="symbol-name">RhiSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiSurface { [RhiSurfaceBrand] }</div>
+<p>RhiSurface — opaque abstraction over a canvas surface (HTMLCanvasElement / OffscreenCanvas).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiSurfaceBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatcapabilityreceipt">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatCapabilityReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiTextureFormatCapabilityReceipt { profile; verdict; evidence; deviceGeneration; stages; sampleType; usages; readback?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>profile</code></td><td>是</td><td><code>RhiTextureFormatProfile</code></td></tr>
+<tr><td><code>verdict</code></td><td>是</td><td><code>RhiTextureFormatProbeVerdict</code></td></tr>
+<tr><td><code>evidence</code></td><td>是</td><td><code>RhiTextureFormatProbeEvidence</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>stages</code></td><td>是</td><td><code>readonly RhiTextureFormatProbeStageReceipt[]</code></td></tr>
+<tr><td><code>sampleType</code></td><td>是</td><td><code>&#39;unfilterable-float&#39;</code></td></tr>
+<tr><td><code>usages</code></td><td>是</td><td><code>readonly [ &#39;texture-binding&#39;, &#39;storage-binding&#39; | &#39;render-attachment&#39;, &#39;copy-src&#39;, ]</code></td></tr>
+<tr><td><code>readback</code></td><td>否</td><td><code>RhiTextureFormatReadback | undefined</code></td></tr>
+<tr><td><code>probeExecutions</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatprobeevidence">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatProbeEvidence</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiTextureFormatProbeEvidence = &#39;real&#39; | &#39;structural&#39;</div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatprobestage">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatProbeStage</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiTextureFormatProbeStage = | &#39;texture-create&#39; | &#39;mip-view&#39; | &#39;sampled-storage-bind-group&#39; | &#39;sampled-render-bind-group&#39; | &#39;pipeline-bind&#39; | &#39;finish&#39; | &#39;submit&#39; | &#39;completion&#39; | &#39;readback&#39;</div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatprobestagereceipt">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatProbeStageReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiTextureFormatProbeStageReceipt { stage; verdict; evidence; detail? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>是</td><td><code>RhiTextureFormatProbeStage</code></td></tr>
+<tr><td><code>verdict</code></td><td>是</td><td><code>RhiTextureFormatProbeVerdict</code></td></tr>
+<tr><td><code>evidence</code></td><td>是</td><td><code>RhiTextureFormatProbeEvidence</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatprobeverdict">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatProbeVerdict</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RhiTextureFormatProbeVerdict = &#39;admitted&#39; | &#39;unavailable&#39; | &#39;structural-only&#39;</div>
+</section>
+<section class="symbol-entry" id="s-rhitextureformatreadback">
+<div class="symbol-head"><span class="symbol-name">RhiTextureFormatReadback</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiTextureFormatReadback { byteLength; values }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimecause">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeCause</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeCause { code; message; name?; detail? }</div>
+<p>Structured non-RHI causes carried by a `webgpu-runtime-error` wrapper.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>object</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rhiwebgpuruntimedetail">
+<div class="symbol-head"><span class="symbol-name">RhiWebgpuRuntimeDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RhiWebgpuRuntimeDetail { error }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>error</code></td><td>是</td><td><code>RhiError | RhiWebgpuRuntimeCause</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sampler">
+<div class="symbol-head"><span class="symbol-name">Sampler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Sampler { [RhiSamplerBrand] }</div>
+<p>GPU sampler opaque handle.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiSamplerBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-samplerdescriptor">
+<div class="symbol-head"><span class="symbol-name">SamplerDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SamplerDescriptor = ExplicitUndefined&lt; Pick&lt;GPUSamplerDescriptor, DescriptorField&lt;&#39;sampler&#39;&gt;&gt; &gt;</div>
+<p>GPU sampler descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-shadercompilefailed">
+<div class="symbol-head"><span class="symbol-name">shaderCompileFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(compilerMessages: readonly GPUCompilationMessage[]) =&gt; RhiError</div>
+</section>
+<section class="symbol-entry" id="s-shadermodule">
+<div class="symbol-head"><span class="symbol-name">ShaderModule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderModule { [RhiShaderModuleBrand] }</div>
+<p>GPU shader module opaque handle (WGSL / SPIR-V compile artifact).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiShaderModuleBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texelcopybufferinfo">
+<div class="symbol-head"><span class="symbol-name">TexelCopyBufferInfo</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TexelCopyBufferInfo = Omit&lt;GPUTexelCopyBufferInfo, &#39;buffer&#39;&gt; &amp; { readonly buffer: Buffer; }</div>
+<p>Buffer layout for encoder copies, using an opaque RHI handle.</p>
+</section>
+<section class="symbol-entry" id="s-texelcopytextureinfo">
+<div class="symbol-head"><span class="symbol-name">TexelCopyTextureInfo</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TexelCopyTextureInfo = Omit&lt;GPUTexelCopyTextureInfo, &#39;texture&#39;&gt; &amp; { readonly texture: Texture; }</div>
+<p>Texture subresource for queue writes and encoder copies, using an opaque RHI handle.</p>
+</section>
+<section class="symbol-entry" id="s-texture">
+<div class="symbol-head"><span class="symbol-name">Texture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Texture { [RhiTextureBrand] }</div>
+<p>GPU texture opaque handle (2D / 3D / cube / array).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiTextureBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texture-copy-bytes-per-row-alignment">
+<div class="symbol-head"><span class="symbol-name">TEXTURE_COPY_BYTES_PER_ROW_ALIGNMENT</span><span class="badge">const</span></div>
+<div class="symbol-sig">256</div>
+<p>WebGPU buffer-to-texture row pitch alignment shared by upload and readback owners.</p>
+</section>
+<section class="symbol-entry" id="s-texturecopyorigin">
+<div class="symbol-head"><span class="symbol-name">textureCopyOrigin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(origin: GPUOrigin2D | GPUOrigin3D | undefined) =&gt; { x: number; y: number; z: number; }</div>
+<p>Normalize the WebGPU sequence/dictionary origin union at a copy boundary.</p>
+</section>
+<section class="symbol-entry" id="s-texturedescriptor">
+<div class="symbol-head"><span class="symbol-name">TextureDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureDescriptor = ExplicitUndefined&lt; Pick&lt;GPUTextureDescriptor, DescriptorField&lt;&#39;texture&#39;&gt;&gt; &gt;</div>
+<p>GPU texture descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-textureformat">
+<div class="symbol-head"><span class="symbol-name">TextureFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureFormat = GPUTextureFormat</div>
+<p>GPU texture format enum (e.g.</p>
+</section>
+<section class="symbol-entry" id="s-texturereadbacklayout">
+<div class="symbol-head"><span class="symbol-name">textureReadbackLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, block: TextureFormatBlock) =&gt; { rowBytes: number; rowsPerImage: number; bytesPerRow: number; byteLength: number; }</div>
+<p>Buffer layout for one admitted texture slice copied by a command encoder.</p>
+</section>
+<section class="symbol-entry" id="s-textureview">
+<div class="symbol-head"><span class="symbol-name">TextureView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureView { [RhiTextureViewBrand] }</div>
+<p>GPU texture view opaque handle.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiTextureViewBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewdescriptor">
+<div class="symbol-head"><span class="symbol-name">TextureViewDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureViewDescriptor = ExplicitUndefined&lt; Pick&lt;GPUTextureViewDescriptor, DescriptorField&lt;&#39;textureView&#39;&gt;&gt; &gt;</div>
+<p>GPU texture view descriptor (Pick&lt;GPUTextureViewDescriptor, 9 fields&gt;).</p>
+</section>
+<section class="symbol-entry" id="s-tlas">
+<div class="symbol-head"><span class="symbol-name">Tlas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Tlas { [RhiTlasBrand] }</div>
+<p>Top-level acceleration structure opaque handle (BLAS instances).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>[RhiTlasBrand]</code></td><td>是</td><td><code>void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tlasbuildentry">
+<div class="symbol-head"><span class="symbol-name">TlasBuildEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TlasBuildEntry { tlas; instances }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tlas</code></td><td>是</td><td><code>Tlas</code></td></tr>
+<tr><td><code>instances</code></td><td>是</td><td><code>readonly TlasInstance[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tlasdescriptor">
+<div class="symbol-head"><span class="symbol-name">TlasDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TlasDescriptor { label?; maxInstances; preference?; updateMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>maxInstances</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>preference</code></td><td>否</td><td><code>AccelerationStructureBuildPreference | undefined</code></td></tr>
+<tr><td><code>updateMode</code></td><td>否</td><td><code>AccelerationStructureUpdateMode | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tlasinstance">
+<div class="symbol-head"><span class="symbol-name">TlasInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TlasInstance { blas; transform; customIndex; mask }</div>
+<p>One TLAS instance.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>blas</code></td><td>是</td><td><code>Blas</code></td></tr>
+<tr><td><code>transform</code></td><td>是</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>customIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mask</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validateblasbuild">
+<div class="symbol-head"><span class="symbol-name">validateBlasBuild</span><span class="badge">function</span></div>
+<div class="symbol-sig">(desc: BlasDescriptor, entry: BlasBuildEntry, usageOf: (buffer: Buffer) =&gt; number) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Validate BLAS build data against the descriptor the handle was created with.</p>
+</section>
+<section class="symbol-entry" id="s-validateblasdescriptor">
+<div class="symbol-head"><span class="symbol-name">validateBlasDescriptor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: RhiRayQueryCaps, desc: BlasDescriptor) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Structural BLAS creation contract shared by every backend.</p>
+</section>
+<section class="symbol-entry" id="s-validater32floatreceipt">
+<div class="symbol-head"><span class="symbol-name">validateR32FloatReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(receipt: RhiTextureFormatCapabilityReceipt) =&gt; Result&lt;RhiTextureFormatCapabilityReceipt, RhiError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validaterayquerybindgrouplayout">
+<div class="symbol-head"><span class="symbol-name">validateRayQueryBindGroupLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: RhiRayQueryCaps, desc: BindGroupLayoutDescriptor) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Gate a bind group layout: an `accelerationStructure` entry requires `caps.rayQuery.supported`.</p>
+</section>
+<section class="symbol-entry" id="s-validaterayquerybufferusage">
+<div class="symbol-head"><span class="symbol-name">validateRayQueryBufferUsage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: RhiRayQueryCaps, usage: number) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Gate a buffer descriptor&#39;s usage: `BLAS_INPUT_BUFFER_USAGE` requires `caps.rayQuery.supported`.</p>
+</section>
+<section class="symbol-entry" id="s-validaterayqueryshader">
+<div class="symbol-head"><span class="symbol-name">validateRayQueryShader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: RhiRayQueryCaps, code: string) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Gate a shader module: Ray Query WGSL requires `caps.rayQuery.supported`.</p>
+</section>
+<section class="symbol-entry" id="s-validatetlasbuild">
+<div class="symbol-head"><span class="symbol-name">validateTlasBuild</span><span class="badge">function</span></div>
+<div class="symbol-sig">(desc: TlasDescriptor, entry: TlasBuildEntry) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Validate one TLAS build entry against the TLAS creation descriptor.</p>
+</section>
+<section class="symbol-entry" id="s-validatetlasdescriptor">
+<div class="symbol-head"><span class="symbol-name">validateTlasDescriptor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: RhiRayQueryCaps, desc: TlasDescriptor) =&gt; Result&lt;void, RhiErrorType&gt;</div>
+<p>Structural TLAS creation contract shared by every backend.</p>
+</section>
+<section class="symbol-entry" id="s-wgslenablesrayquery">
+<div class="symbol-head"><span class="symbol-name">wgslEnablesRayQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(code: string) =&gt; boolean</div>
+<p>Whether WGSL source enables the `wgpu_ray_query` extension.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/rhi.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

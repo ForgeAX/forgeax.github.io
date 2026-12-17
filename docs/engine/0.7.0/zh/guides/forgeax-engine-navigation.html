@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>forgeax-engine-navigation — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../" data-ver-root="../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="guides" data-path="guides/forgeax-engine-navigation.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../guides/forgeax-engine-navigation.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../guides/index.html">开发指南</a><span class="sep">/</span><span>forgeax-engine-navigation</span></nav>
+      <h1>forgeax-engine-navigation</h1>
+      <p class="summary">**语言**：English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  
+  <button type="button" class="pill-btn copy-md" data-md="forgeax-engine-navigation.md">复制 Markdown</button>
+  <a class="pill-btn" href="forgeax-engine-navigation.md">查看 .md</a>
+</div>
+      <div class="body">
+<p><strong>语言</strong>：<code>English</code> · <strong>简体中文</strong></p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><p>本文是供人阅读的中文版本；工具入口仍为 <code>SKILL.md</code>。</p></div>
+<p>ForgeAX 有界图、网格及静态 NavMesh 导航。适用于烘焙地面净空、投影路线、避让附近角色，或通过物理系统沿路径移动。</p>
+<div class="table-wrap"><table><thead><tr><th>需求</th><th>入口</th></tr></thead><tbody><tr><td>创作的网络或带权重瓦片网格</td><td><code>createNavigationGraph</code> / <code>createNavigationGrid</code>；查询 <code>findPath</code> 时提供展开预算</td></tr><tr><td>静态、有限体积的地面导航</td><td>通过 <code>@forgeax/engine/import/navigation-bake</code> 构建所选索引 Mesh 及世界放置；将 POD 作为普通 Pack 输出返回</td></tr><tr><td>固定世界空间表面查询</td><td>加载 <code>navigation-mesh</code>，将 <code>assets.read(handle)</code> 传给 <code>createNavigationMesh</code>，再用明确限制调用 <code>project</code> / <code>ground</code> / <code>findPath</code>；该复制后的查询保持固定</td></tr><tr><td>物理角色</td><td>使用 <code>world.assets</code> 的托管资产安装 <code>physics3d</code> 和 <code>navigationCharacterPlugin(handle)</code>；安装后释放调用方引用；创作 NavigationCharacter 和运动学胶囊体；设置 <code>setNavigationTarget</code></td></tr><tr><td>本地点跟随</td><td><code>NavigationAgent</code>、<code>navigationPlugin</code>、<code>setNavigationPath</code>；使用本地 Transform 坐标和速度</td></tr><tr><td>有界附近 Agent 意图</td><td><code>solveNavigationAvoidance</code>；消费实际速度并检查饱和情况；可选候选准入必须有界</td></tr><tr><td>运行时导航编辑</td><td><code>assets.update</code> / <code>replace</code> 修订多边形或设置内容；实际查询和 motor 步骤在每次活动版本变化时采用一次；即使 sourceDigest 不变，旧路线也在移动前取消</td></tr><tr><td>暂停、取消、替换</td><td>切换 idle/following；空 setNavigationPath；调用 <code>setNavigationMesh(world, handle).unwrap()</code> 后显式重新指定目标</td></tr></tbody></table></div>
+<p>路线提供移动意图。<code>navigationPlugin</code> 的点跟随直接写入 Transform，不处理碰撞。实体角色使用物理角色入口，按角色完整占地范围设置碰撞体尺寸和烘焙净空，包括缩放及转向。自定义网格查询必须实施相同的身体净空检查；中心格空闲不代表身体能通过。几何编辑需通过各自所属模块更新碰撞几何和导航内容；只更新渲染网格，两者都不会随之更新。</p>
+<p>胶囊体缩放、KCC offset、固定顺序、资产新鲜度和限制见<code>导航契约</code>。观察实际位移及阻塞状态；拥塞的局部求解器不是交通调度器。物理控制器不参与点跟随。无效、不可达或预算耗尽结果都不能证明已到达。通过所属 App 的恢复路径重建故障 World。</p>
+<p>运行包测试以及契约中的几何、Catalog、真实 KCC、浏览器与 Worker、性能验证流程。可见输出异常且原因不明时，修改着色器或材质之前先用 RHI Debug 捕获真实帧。</p>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../llms.txt">llms.txt</a> · <a href="../for-ai/index.html">复制给 AI</a> · <a href="../whats-changed/index.html">版本变更</a> · <a href="../../guides/forgeax-engine-navigation.html">EN</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

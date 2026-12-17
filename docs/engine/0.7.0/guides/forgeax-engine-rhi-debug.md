@@ -1,6 +1,6 @@
 # forgeax-engine-rhi-debug
 
-> ForgeAX Engine 0.7.0 · Guide `forgeax-engine-rhi-debug`
+> ForgeAX Engine 0.7.0 · `forgeax-engine-rhi-debug`
 
 
 `Simplified Chinese`

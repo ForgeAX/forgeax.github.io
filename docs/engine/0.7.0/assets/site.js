@@ -1,11 +1,29 @@
 (() => {
   const body = document.body;
   const root = body.dataset.root || '';
+  const verRoot = body.dataset.verRoot || root;
+  const langPrefix = body.dataset.langPrefix || '';
   const series = body.dataset.series || '';
   const channel = body.dataset.channel || 'dev';
   const currentArea = body.dataset.area || '';
   const currentPath = body.dataset.path || 'index.html';
   const product = body.dataset.product || 'ForgeAX Engine';
+
+  const ui = {
+    overview: 'Overview',
+    whatChanged: 'What changed',
+    copyForAi: 'Copy for AI',
+    copying: 'Copying…',
+    copied: 'Copied!',
+    copyFailed: 'Copy failed',
+    latestSuffix: ' (latest)',
+    outdatedBanner: 'You are viewing {product} {version}. Latest is {latest}. ',
+    openInLatest: 'Open in {latest}',
+    prereleaseBanner: 'Pre-release documentation ({channel} channel: {version}). Generated directly from engine source.',
+    returnToPage: 'Return to this page in {from}',
+    browseHome: 'Browse {product} {version} home',
+  };
+  const fmt = (tpl, vars) => String(tpl).replace(/\{([a-zA-Z0-9_]+)\}/g, (_, k) => (vars[k] ?? ''));
 
   const fetchJson = (url) => fetch(url).then((r) => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -35,112 +53,45 @@
       const mdPath = btn.getAttribute('data-md');
       if (!mdPath) return;
       const orig = btn.textContent;
-      btn.textContent = 'Copying…';
+      btn.textContent = ui.copying;
       try {
         const res = await fetch(mdPath);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const text = await res.text();
         await navigator.clipboard.writeText(text);
-        btn.textContent = 'Copied!';
+        btn.textContent = ui.copied;
       } catch {
-        btn.textContent = 'Copy failed';
+        btn.textContent = ui.copyFailed;
       }
       setTimeout(() => { btn.textContent = orig; }, 1800);
     });
   }
 
-  // Resolve whether a target version has the current page
-  const pageIn = async (targetSeries, fromSeries) => {
+  // Resolve whether a target version has the current page (preserving language if available)
+  const resolveTargetPath = async (targetSeries, fromSeries) => {
     const cleanPath = currentPath === 'not-in-version.html'
       ? (new URLSearchParams(location.search).get('path') || 'index.html')
       : currentPath;
-    if (cleanPath === 'index.html') return 'index.html';
-    try {
-      const nav = await fetchJson(root + '../' + targetSeries + '/nav.json');
-      const known = new Set(['index.html', 'whats-changed/index.html', 'for-ai/index.html']);
-      for (const a of nav.areas || []) {
-        known.add(a.index);
-        for (const p of a.pages || []) known.add(p[1]);
-      }
-      if (known.has(cleanPath)) return cleanPath + location.hash;
-    } catch {}
+    const prefixes = langPrefix ? [langPrefix, ''] : [''];
+    for (const pref of prefixes) {
+      try {
+        const nav = await fetchJson(verRoot + '../' + targetSeries + '/' + pref + 'nav.json');
+        if (cleanPath === 'index.html') return pref + 'index.html';
+        const known = new Set(['index.html', 'whats-changed/index.html', 'for-ai/index.html']);
+        for (const a of nav.areas || []) {
+          known.add(a.index);
+          for (const p of a.pages || []) known.add(p[1]);
+        }
+        if (known.has(cleanPath)) return pref + cleanPath + location.hash;
+        return pref + 'not-in-version.html?from=' + encodeURIComponent(fromSeries) + '&path=' + encodeURIComponent(cleanPath);
+      } catch {}
+    }
     return 'not-in-version.html?from=' + encodeURIComponent(fromSeries) + '&path=' + encodeURIComponent(cleanPath);
   };
 
-  // Populate version picker & outdated/prerelease banner from ../versions.json
-  const picker = document.getElementById('version-picker');
-  const banner = document.getElementById('version-banner');
-  fetchJson(root + '../versions.json').then((versions) => {
-    if (!Array.isArray(versions) || versions.length === 0) return;
-    if (picker) {
-      picker.textContent = '';
-      for (const v of versions) {
-        const opt = document.createElement('option');
-        opt.value = v.series;
-        const suffix = v.latest ? ' (latest)' : (v.channel && v.channel !== 'stable' ? ' (' + v.channel + ')' : '');
-        opt.textContent = v.version + suffix;
-        opt.selected = v.series === series;
-        picker.appendChild(opt);
-      }
-      picker.addEventListener('change', () => {
-        const target = picker.value;
-        pageIn(target, series).then((dest) => {
-          location.href = root + '../' + target + '/' + dest;
-        });
-      });
-    }
-
-    const latest = versions.find((v) => v.latest === true) || versions[0];
-    if (banner && latest && latest.series !== series && currentPath !== 'not-in-version.html') {
-      banner.textContent = 'You are viewing ' + product + ' ' + (body.dataset.version || series) + '. Latest is ' + latest.version + '. ';
-      const link = document.createElement('a');
-      link.href = root + '../' + latest.series + '/' + currentPath + location.hash;
-      link.textContent = 'Open in ' + latest.version;
-      banner.appendChild(link);
-      banner.hidden = false;
-      pageIn(latest.series, series).then((dest) => {
-        link.href = root + '../' + latest.series + '/' + dest;
-      });
-    } else if (banner && (channel === 'dev' || channel === 'rc')) {
-      banner.classList.add('prerelease');
-      banner.textContent = 'Pre-release documentation (' + channel + ' channel: ' + (body.dataset.version || series) + '). Generated directly from engine source.';
-      banner.hidden = false;
-    }
-  }).catch(() => {});
-
-  // not-in-version.html recovery links
-  if (currentPath === 'not-in-version.html') {
-    const q = new URLSearchParams(location.search);
-    const from = q.get('from') || '';
-    const was = q.get('path') || '';
-    const list = document.getElementById('niv-links');
-    if (list) {
-      const add = (href, text) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = href;
-        a.textContent = text;
-        li.appendChild(a);
-        list.appendChild(li);
-      };
-      if (/^[a-zA-Z0-9._-]+$/.test(from) && /^[a-zA-Z0-9._/#-]+$/.test(was) && !was.includes('..')) {
-        add(root + '../' + from + '/' + was, 'Return to this page in ' + from);
-      }
-      add(root + 'index.html', 'Browse ' + product + ' ' + (body.dataset.version || series) + ' home');
-    }
-  }
-
-  // Collapse sidebar on narrow viewports
-  const fold = document.querySelector('.sidebar-toggle');
-  if (fold && window.matchMedia) {
-    const narrow = window.matchMedia('(max-width: 860px)');
-    const sync = () => { fold.open = !narrow.matches; };
-    sync();
-    if (narrow.addEventListener) narrow.addEventListener('change', sync);
-  }
-
-  // Populate sidebar areas and active area tree from nav.json
-  fetchJson(root + 'nav.json').then((nav) => {
+  // Populate sidebar areas and active area tree from nav.json first (loads localized UI strings too)
+  const navReady = fetchJson(root + 'nav.json').then((nav) => {
+    if (nav && nav.ui) Object.assign(ui, nav.ui);
     const areasEl = document.querySelector('.area-list');
     const treeEl = document.getElementById('tree');
     if (!areasEl) return;
@@ -162,12 +113,12 @@
       areasEl.appendChild(li);
     };
 
-    addArea('', 'Overview', 'index.html', undefined, false);
+    addArea('', ui.overview, 'index.html', undefined, false);
     for (const area of nav.areas || []) {
       addArea(area.id, area.title, area.index, area.count, false);
     }
-    addArea('whats-changed', 'What changed', 'whats-changed/index.html', undefined, true);
-    addArea('for-ai', 'Copy for AI', 'for-ai/index.html', undefined, true);
+    addArea('whats-changed', ui.whatChanged, 'whats-changed/index.html', undefined, true);
+    addArea('for-ai', ui.copyForAi, 'for-ai/index.html', undefined, true);
     addArea('llms', 'llms.txt', 'llms.txt', undefined, true);
 
     const active = (nav.areas || []).find((a) => a.id === currentArea);
@@ -189,4 +140,78 @@
       treeEl.appendChild(ul);
     }
   }).catch(() => {});
+
+  // Populate version picker & outdated/prerelease banner from ../versions.json
+  const picker = document.getElementById('version-picker');
+  const banner = document.getElementById('version-banner');
+  Promise.all([navReady, fetchJson(verRoot + '../versions.json').catch(() => [])]).then(([, versions]) => {
+    if (!Array.isArray(versions) || versions.length === 0) return;
+    if (picker) {
+      picker.textContent = '';
+      for (const v of versions) {
+        const opt = document.createElement('option');
+        opt.value = v.series;
+        const suffix = v.latest ? ui.latestSuffix : (v.channel && v.channel !== 'stable' ? ' (' + v.channel + ')' : '');
+        opt.textContent = v.version + suffix;
+        opt.selected = v.series === series;
+        picker.appendChild(opt);
+      }
+      picker.addEventListener('change', () => {
+        const target = picker.value;
+        resolveTargetPath(target, series).then((dest) => {
+          location.href = verRoot + '../' + target + '/' + dest;
+        });
+      });
+    }
+
+    const latest = versions.find((v) => v.latest === true) || versions[0];
+    if (banner && latest && latest.series !== series && currentPath !== 'not-in-version.html') {
+      banner.textContent = fmt(ui.outdatedBanner, { product, version: body.dataset.version || series, latest: latest.version });
+      const link = document.createElement('a');
+      link.href = verRoot + '../' + latest.series + '/' + langPrefix + currentPath + location.hash;
+      link.textContent = fmt(ui.openInLatest, { latest: latest.version });
+      banner.appendChild(link);
+      banner.hidden = false;
+      resolveTargetPath(latest.series, series).then((dest) => {
+        link.href = verRoot + '../' + latest.series + '/' + dest;
+      });
+    } else if (banner && (channel === 'dev' || channel === 'rc')) {
+      banner.classList.add('prerelease');
+      banner.textContent = fmt(ui.prereleaseBanner, { channel, version: body.dataset.version || series });
+      banner.hidden = false;
+    }
+  }).catch(() => {});
+
+  // not-in-version.html recovery links
+  if (currentPath === 'not-in-version.html') {
+    navReady.then(() => {
+      const q = new URLSearchParams(location.search);
+      const from = q.get('from') || '';
+      const was = q.get('path') || '';
+      const list = document.getElementById('niv-links');
+      if (list) {
+        const add = (href, text) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = href;
+          a.textContent = text;
+          li.appendChild(a);
+          list.appendChild(li);
+        };
+        if (/^[a-zA-Z0-9._-]+$/.test(from) && /^[a-zA-Z0-9._/#-]+$/.test(was) && !was.includes('..')) {
+          add(verRoot + '../' + from + '/' + langPrefix + was, fmt(ui.returnToPage, { from }));
+        }
+        add(root + 'index.html', fmt(ui.browseHome, { product, version: body.dataset.version || series }));
+      }
+    });
+  }
+
+  // Collapse sidebar on narrow viewports
+  const fold = document.querySelector('.sidebar-toggle');
+  if (fold && window.matchMedia) {
+    const narrow = window.matchMedia('(max-width: 860px)');
+    const sync = () => { fold.open = !narrow.matches; };
+    sync();
+    if (narrow.addEventListener) narrow.addEventListener('change', sync);
+  }
 })();

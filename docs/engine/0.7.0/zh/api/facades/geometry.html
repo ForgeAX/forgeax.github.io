@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/geometry — ForgeAX Engine 0.7.0</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.0" data-version="0.7.0" data-channel="stable" data-area="facades" data-path="api/facades/geometry.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.0</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.0" selected>0.7.0</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/geometry.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.0</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>geometry</span></nav>
+      <h1>@forgeax/engine/geometry</h1>
+      <p class="summary">共 156 个公开导出（game 层级） — Procedural mesh geometry factories + vertex attribute layout SSOT for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.0 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="geometry.md">复制 Markdown</button>
+  <a class="pill-btn" href="geometry.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Procedural mesh geometry factories + vertex attribute layout SSOT for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/geometry';</code></pre>
+<h2 id="exports">导出符号 (156)</h2>
+<section class="symbol-entry" id="s-admitsmeshcardlayout">
+<div class="symbol-head"><span class="symbol-name">admitsMeshCardLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: { readonly submeshes: readonly { readonly topology?: unknown; }[]; readonly morphTargets?: unknown; readonly skinIndex?: unknown; }) =&gt; boolean</div>
+<p>Card layouts describe static triangle-list geometry; the producer and every decoder admit them by this rule.</p>
+</section>
+<section class="symbol-entry" id="s-applymeshmaterialslottopology">
+<div class="symbol-head"><span class="symbol-name">applyMeshMaterialSlotTopology</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, reconciled: Extract&lt;MeshMaterialSlotReconcileResult, { ok: true; }&gt;, authoredDefaults?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; MeshAsset</div>
+<p>Apply accepted stable indices and author defaults; removed slots stay unbound.</p>
+</section>
+<section class="symbol-entry" id="s-bakeclothsurface">
+<div class="symbol-head"><span class="symbol-name">bakeClothSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meshGuid: string, mesh: MeshAsset, rest: readonly number[], triangles: readonly number[]) =&gt; Result&lt;ClothAsset, AssetError&gt;</div>
+<p>Bake a coplanar, non-overlapping triangular control surface.</p>
+</section>
+<section class="symbol-entry" id="s-bakesoftbody">
+<div class="symbol-head"><span class="symbol-name">bakeSoftBody</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meshGuid: string, mesh: MeshAsset, rest: readonly number[], tetrahedra: readonly number[]) =&gt; Result&lt;SoftBodyAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildmeshattributemapforuvsets">
+<div class="symbol-head"><span class="symbol-name">buildMeshAttributeMapForUvSets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(uvSetCount: number) =&gt; VertexAttributeMap</div>
+<p>Build a non-skin `VertexAttributeMap` carrying exactly `uvSetCount` UV sets (set 0 = `uv`, then `uv1..uv{uvSetCount-1}`).</p>
+</section>
+<section class="symbol-entry" id="s-buildmeshcardlayout">
+<div class="symbol-head"><span class="symbol-name">buildMeshCardLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: ArrayLike&lt;number&gt;, indices: ArrayLike&lt;number&gt;, settings?: { readonly resolution?: number; readonly maxCards?: number; readonly triangleSidedness?: ArrayLike&lt;number&gt;; }) =&gt; Promise&lt;Result&lt;…</div>
+<p>Offline six-axis, multiple-depth card fitting.</p>
+</section>
+<section class="symbol-entry" id="s-buildmeshcollision">
+<div class="symbol-head"><span class="symbol-name">buildMeshCollision</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; Result&lt;MeshCollision, AssetError&gt;</div>
+<p>Weld exact positions across material/UV seams; include only authored triangle coverage.</p>
+</section>
+<section class="symbol-entry" id="s-buildmeshdistancefield">
+<div class="symbol-head"><span class="symbol-name">buildMeshDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: ArrayLike&lt;number&gt;, indices: ArrayLike&lt;number&gt;, options?: { readonly resolution?: number; readonly twoSided?: boolean; }) =&gt; Promise&lt;Result&lt;GeometricDistanceField, DistanceFieldError&gt;&gt;</div>
+<p>Explicit preparation work.</p>
+</section>
+<section class="symbol-entry" id="s-buildvisibilitydistancefield">
+<div class="symbol-head"><span class="symbol-name">buildVisibilityDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: ArrayLike&lt;number&gt;, indices: ArrayLike&lt;number&gt;, options: VisibilityDistanceFieldOptions) =&gt; Promise&lt;Result&lt;SampledDistanceField, DistanceFieldError&gt;&gt;</div>
+<p>Build-time approximate scene visibility.</p>
+</section>
+<section class="symbol-entry" id="s-capturevertexlayoutprojection">
+<div class="symbol-head"><span class="symbol-name">captureVertexLayoutProjection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VertexLayoutProjection) =&gt; VertexLayoutProjection</div>
+<p>Bind physical layout facts to an issued draw.</p>
+</section>
+<section class="symbol-entry" id="s-clothassetcontribution">
+<div class="symbol-head"><span class="symbol-name">clothAssetContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;ClothAsset, &quot;cloth&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-clothnodeframe">
+<div class="symbol-head"><span class="symbol-name">clothNodeFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: ClothAsset, positions: ArrayLike&lt;number&gt;, vectorStride?: 3 | 4) =&gt; Result&lt;Float32Array, AssetError&gt;</div>
+<p>Interleaved position and area-weighted unit normal for the GPU&#39;s control nodes.</p>
+</section>
+<section class="symbol-entry" id="s-compute2dbounds">
+<div class="symbol-head"><span class="symbol-name">compute2dBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape2d, pose?: Shape2dPose) =&gt; Result&lt;Shape2dBounds, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-computetangentvec4">
+<div class="symbol-head"><span class="symbol-name">computeTangentVec4</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: Float32Array, normals: Float32Array, uvs: Float32Array, indices?: Uint16Array | Uint32Array) =&gt; Result&lt;Float32Array, AssetError&gt;</div>
+<p>Compute per-vertex tangent (vec4) for a procedural mesh using path A (UV-derivative + face-area-weighted average + Gram-Schmidt + handedness).</p>
+</section>
+<section class="symbol-entry" id="s-copymeshattribute">
+<div class="symbol-head"><span class="symbol-name">copyMeshAttribute</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (mesh: Pick&lt;MeshAsset, &quot;vertices&quot; | &quot;attributes&quot; | &quot;attributeStorage&quot;&gt;, key: &quot;tangentFrame&quot;, output?: Uint32Array): Uint32Array | undefined; (mesh: Pick&lt;MeshAsset, &quot;vertices&quot; | &quot;attributes&quot; | &quot;attr…</div>
+<p>Explicit temporary/output channel for algorithms requiring contiguous lanes.</p>
+</section>
+<section class="symbol-entry" id="s-create2dgeometry">
+<div class="symbol-head"><span class="symbol-name">create2dGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape2d, options?: Shape2dMeshOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-create2dringgeometry">
+<div class="symbol-head"><span class="symbol-name">create2dRingGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: Shape2d, thickness: number, resolutionOverride?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createboxgeometry">
+<div class="symbol-head"><span class="symbol-name">createBoxGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, depth: number, widthSegments?: number, heightSegments?: number, depthSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Build a procedural box geometry aligned with Three.js r184 BoxGeometry.</p>
+</section>
+<section class="symbol-entry" id="s-createcapsulegeometry">
+<div class="symbol-head"><span class="symbol-name">createCapsuleGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius: number, length: number, capSegments?: number, radialSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Build a procedural capsule geometry aligned with Bevy Capsule3d / Three.js CapsuleGeometry.</p>
+</section>
+<section class="symbol-entry" id="s-createconegeometry">
+<div class="symbol-head"><span class="symbol-name">createConeGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius: number, height: number, radialSegments?: number, heightSegments?: number, openEnded?: boolean) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>A cone has one cylindrical side with a zero top radius.</p>
+</section>
+<section class="symbol-entry" id="s-createcylindergeometry">
+<div class="symbol-head"><span class="symbol-name">createCylinderGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radiusTop: number, radiusBottom: number, height: number, radialSegments?: number, heightSegments?: number, openEnded?: boolean) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createdecalgeometry">
+<div class="symbol-head"><span class="symbol-name">createDecalGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: MeshAsset, options: DecalGeometryOptions) =&gt; Result&lt;MeshAsset | null, AssetError&gt;</div>
+<p>Pure local-space mesh projection, suitable for Pack generation or occasional runtime placement.</p>
+</section>
+<section class="symbol-entry" id="s-createdodecahedrongeometry">
+<div class="symbol-head"><span class="symbol-name">createDodecahedronGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius?: number, detail?: number, options?: PolyhedronOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Three.js DodecahedronGeometry(radius = 1, detail = 0): 12 pentagons (36 triangles) at detail 0.</p>
+</section>
+<section class="symbol-entry" id="s-createedgesgeometry">
+<div class="symbol-head"><span class="symbol-name">createEdgesGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: MeshAsset, thresholdAngleDegrees?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Convert boundary, non-manifold, and threshold-surviving surface edges into a line carrier.</p>
+</section>
+<section class="symbol-entry" id="s-createextrusiongeometry">
+<div class="symbol-head"><span class="symbol-name">createExtrusionGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(contour: readonly Vec2Point[], depth: number, options?: ExtrusionOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createicosahedrongeometry">
+<div class="symbol-head"><span class="symbol-name">createIcosahedronGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius?: number, detail?: number, options?: PolyhedronOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Three.js IcosahedronGeometry(radius = 1, detail = 0): 20 faces at detail 0.</p>
+</section>
+<section class="symbol-entry" id="s-createmeshbuilder">
+<div class="symbol-head"><span class="symbol-name">createMeshBuilder</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (options?: MeshBuilderOptions): MeshBuilder; (options: MeshBuilderSectionsOptions): Pick&lt;MeshBuilder, &quot;build&quot;&gt;; }</div>
+<p>Create a geometry-owned builder.</p>
+</section>
+<section class="symbol-entry" id="s-createoctahedrongeometry">
+<div class="symbol-head"><span class="symbol-name">createOctahedronGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius?: number, detail?: number, options?: PolyhedronOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Three.js OctahedronGeometry(radius = 1, detail = 0): 8 faces at detail 0.</p>
+</section>
+<section class="symbol-entry" id="s-createplanegeometry">
+<div class="symbol-head"><span class="symbol-name">createPlaneGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, widthSegments?: number, heightSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createprimitivemesh">
+<div class="symbol-head"><span class="symbol-name">createPrimitiveMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kind: PrimitiveMeshKind) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Create one ordinary mesh payload for allocation or interning by an owning World.</p>
+</section>
+<section class="symbol-entry" id="s-createprofilesweepgeometry">
+<div class="symbol-head"><span class="symbol-name">createProfileSweepGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shape: PolygonShape, path: readonly Vec3Point[], options?: ProfileSweepOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Minimal-rotation transport, with distributed closure twist for a repeated endpoint.</p>
+</section>
+<section class="symbol-entry" id="s-createrevolutiongeometry">
+<div class="symbol-head"><span class="symbol-name">createRevolutionGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(profile: readonly Vec2Point[], radialSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Revolve a (radius, height) profile around the Y axis.</p>
+</section>
+<section class="symbol-entry" id="s-createspheregeometry">
+<div class="symbol-head"><span class="symbol-name">createSphereGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius: number, widthSegments?: number, heightSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createstagingmeshbuilder">
+<div class="symbol-head"><span class="symbol-name">createStagingMeshBuilder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: StagingMeshBuilderOptions) =&gt; Result&lt;StagingMeshBuilder, AssetError&gt;</div>
+<p>Create a zero-copy staging builder backed by `@forgeax/modeling-kernel`.</p>
+</section>
+<section class="symbol-entry" id="s-createsweepgeometry">
+<div class="symbol-head"><span class="symbol-name">createSweepGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(path: readonly Vec3Point[], radius: number, radialSegments?: number, options?: Pick&lt;ProfileSweepOptions, &quot;capped&quot;&gt;) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Sweep a circular profile along a 3D path.</p>
+</section>
+<section class="symbol-entry" id="s-createteapotgeometry">
+<div class="symbol-head"><span class="symbol-name">createTeapotGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(size?: number, segments?: number, bottom?: boolean, lid?: boolean, body?: boolean, fitLid?: boolean, blinn?: boolean) =&gt; Result&lt;TeapotMeshAsset, AssetError&gt;</div>
+<p>Build an exact Three.js TeapotGeometry-compatible Utah teapot mesh.</p>
+</section>
+<section class="symbol-entry" id="s-createterraingrids">
+<div class="symbol-head"><span class="symbol-name">createTerrainGrids</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: number) =&gt; readonly MeshAsset[]</div>
+<p>One shared rule grid; all integer LODs retain the same vertex bytes.</p>
+</section>
+<section class="symbol-entry" id="s-createtetrahedrongeometry">
+<div class="symbol-head"><span class="symbol-name">createTetrahedronGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius?: number, detail?: number, options?: PolyhedronOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Three.js TetrahedronGeometry(radius = 1, detail = 0): 4 faces at detail 0.</p>
+</section>
+<section class="symbol-entry" id="s-createtorusgeometry">
+<div class="symbol-head"><span class="symbol-name">createTorusGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radius: number, tube: number, radialSegments?: number, tubularSegments?: number) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createwireframegeometry">
+<div class="symbol-head"><span class="symbol-name">createWireframeGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: MeshAsset) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Convert every unique exact triangle edge into a sorted non-indexed line carrier.</p>
+</section>
+<section class="symbol-entry" id="s-decalgeometryoptions">
+<div class="symbol-head"><span class="symbol-name">DecalGeometryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecalGeometryOptions { transform; normalThreshold? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>transform</code></td><td>是</td><td><code>Mat4Like</code></td></tr>
+<tr><td><code>normalThreshold</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-decodemeshbinary">
+<div class="symbol-head"><span class="symbol-name">decodeMeshBinary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, refs: readonly string[], storage?: &quot;channels&quot; | &quot;interleaved&quot; | &quot;native&quot;) =&gt; MeshAsset | undefined</div>
+</section>
+<section class="symbol-entry" id="s-decodemeshcardlayout">
+<div class="symbol-head"><span class="symbol-name">decodeMeshCardLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, expectedMeshDigest: string) =&gt; Result&lt;MeshCardLayout, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodemeshdistancefield">
+<div class="symbol-head"><span class="symbol-name">decodeMeshDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, expectedMeshDigest: string) =&gt; Promise&lt;Result&lt;MeshDistanceField, DistanceFieldError&gt;&gt;</div>
+<p>Stale dense artifacts require a producer rebuild; no second runtime representation.</p>
+</section>
+<section class="symbol-entry" id="s-decodemeshdistancefieldattachment">
+<div class="symbol-head"><span class="symbol-name">decodeMeshDistanceFieldAttachment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, descriptor: unknown, bytes: Uint8Array) =&gt; Promise&lt;Result&lt;NonNullable&lt;MeshAsset[&quot;distanceField&quot;]&gt;, DistanceFieldError&gt;&gt;</div>
+<p>Decode one complete attachment from already admitted mesh source and artifact bytes.</p>
+</section>
+<section class="symbol-entry" id="s-decodetangentframe32">
+<div class="symbol-head"><span class="symbol-name">decodeTangentFrame32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(word: number, out: Float32Array | number[], offset?: number) =&gt; void</div>
+<p>A complete orthonormal tangent frame in 32 bits: oct11x2, diamond9, and the original bitangent orientation in bit 31.</p>
+</section>
+<section class="symbol-entry" id="s-default-vertex-attribute-map">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_VERTEX_ATTRIBUTE_MAP</span><span class="badge">const</span></div>
+<div class="symbol-sig">VertexAttributeMap</div>
+<p>Canonical position/normal/uv/tangent map for ordinary interleaved meshes.</p>
+</section>
+<section class="symbol-entry" id="s-deformationmeshsignature">
+<div class="symbol-head"><span class="symbol-name">deformationMeshSignature</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-derivevertexbufferlayout">
+<div class="symbol-head"><span class="symbol-name">deriveVertexBufferLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(map: VertexAttributeMap, opts?: { shaderUvSetCount?: number; }) =&gt; GpuVertexBufferLayoutEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-derivevertexbufferlayoutfromprojection">
+<div class="symbol-head"><span class="symbol-name">deriveVertexBufferLayoutFromProjection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: VertexLayoutProjection, opts?: { shaderUvSetCount?: number; }) =&gt; GpuVertexBufferLayoutEntry[]</div>
+<p>Build the GPU descriptor from an immutable projection, adding only shader UV aliases.</p>
+</section>
+<section class="symbol-entry" id="s-derivevertexcount">
+<div class="symbol-head"><span class="symbol-name">deriveVertexCount</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: { readonly byteLength: number; }, projection: VertexLayoutProjection) =&gt; number | undefined</div>
+<p>Derive a vertex count from the geometry-owned projection.</p>
+</section>
+<section class="symbol-entry" id="s-derivevertexlayoutprojection">
+<div class="symbol-head"><span class="symbol-name">deriveVertexLayoutProjection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(map: Readonly&lt;Partial&lt;Record&lt;keyof VertexAttributeMap, unknown&gt;&gt;&gt;) =&gt; VertexLayoutProjection</div>
+<p>Derive the one canonical immutable layout projection for a vertex map.</p>
+</section>
+<section class="symbol-entry" id="s-derivevertexlayoutprojectionfrommask">
+<div class="symbol-head"><span class="symbol-name">deriveVertexLayoutProjectionFromMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mask: number) =&gt; Result&lt;VertexLayoutProjection, VertexLayoutProjectionMaskError&gt;</div>
+<p>Rebuild the canonical projection from a packed wire mask without a second schema.</p>
+</section>
+<section class="symbol-entry" id="s-describemeshdraw">
+<div class="symbol-head"><span class="symbol-name">describeMeshDraw</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; MeshDrawDescription</div>
+<p>Project a mesh&#39;s draw facts without reading or retaining its bulk payload.</p>
+</section>
+<section class="symbol-entry" id="s-distancefielderror">
+<div class="symbol-head"><span class="symbol-name">DistanceFieldError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DistanceFieldError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;distance-field-invalid&#39; | &#39;distance-field-unsupported&#39; | &#39;distance-field-limit&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly reason: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-distancefieldmeshdigest">
+<div class="symbol-head"><span class="symbol-name">distanceFieldMeshDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(positions: ArrayLike&lt;number&gt;, indices: ArrayLike&lt;number&gt;) =&gt; Promise&lt;string&gt;</div>
+<p>Canonical derived-data identity; source validation belongs to buildMeshDistanceField.</p>
+</section>
+<section class="symbol-entry" id="s-distancefieldpolicy">
+<div class="symbol-head"><span class="symbol-name">DistanceFieldPolicy</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DistanceFieldPolicy = | { readonly kind: &#39;signed-solid&#39; | &#39;two-sided&#39;; readonly errorBound: number } | { readonly kind: &#39;sampled-visibility&#39;; readonly sourceDigest: string; readonly mostlyTwoSid…</div>
+</section>
+<section class="symbol-entry" id="s-distancefieldtexel">
+<div class="symbol-head"><span class="symbol-name">distanceFieldTexel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: Pick&lt;MeshDistanceField, &quot;dimensions&quot; | &quot;bricks&quot; | &quot;values&quot;&gt;, x: number, y: number, z: number) =&gt; number</div>
+<p>Exact lattice sample; callers use validated dimensions and coordinates.</p>
+</section>
+<section class="symbol-entry" id="s-encodemeshcardlayout">
+<div class="symbol-head"><span class="symbol-name">encodeMeshCardLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: MeshCardLayout) =&gt; Result&lt;Uint8Array, AssetError&gt;</div>
+<p>Pack/DDC owns byte integrity; this codec owns representation version and geometry identity.</p>
+</section>
+<section class="symbol-entry" id="s-encodemeshdistancefield">
+<div class="symbol-head"><span class="symbol-name">encodeMeshDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: MeshDistanceField) =&gt; Promise&lt;Result&lt;Uint8Array, DistanceFieldError&gt;&gt;</div>
+<p>Version 5 stores exact samples and flat, source-closed triangle/BVH channels.</p>
+</section>
+<section class="symbol-entry" id="s-encodetangentframe32">
+<div class="symbol-head"><span class="symbol-name">encodeTangentFrame32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(nx: number, ny: number, nz: number, tx: number, ty: number, tz: number, handedness: number) =&gt; number</div>
+<p>Scalar encode with no temporary vectors or retained numeric mirrors.</p>
+</section>
+<section class="symbol-entry" id="s-extrusionoptions">
+<div class="symbol-head"><span class="symbol-name">ExtrusionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtrusionOptions { holes?; bevelSize?; bevelSegments? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>holes</code></td><td>否</td><td><code>readonly (readonly Vec2Point[])[]</code></td></tr>
+<tr><td><code>bevelSize</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>bevelSegments</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fieldbounds">
+<div class="symbol-head"><span class="symbol-name">FieldBounds</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FieldBounds = { readonly min: FieldVec3; readonly max: FieldVec3 }</div>
+</section>
+<section class="symbol-entry" id="s-fieldvec3">
+<div class="symbol-head"><span class="symbol-name">FieldVec3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FieldVec3 = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-geometricdistancefield">
+<div class="symbol-head"><span class="symbol-name">GeometricDistanceField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GeometricDistanceField = Extract&lt; MeshDistanceField, { readonly policy: Extract&lt;DistanceFieldPolicy, { readonly errorBound: number }&gt;; } &gt;</div>
+</section>
+<section class="symbol-entry" id="s-gpuvertexbufferlayoutentry">
+<div class="symbol-head"><span class="symbol-name">GpuVertexBufferLayoutEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GpuVertexBufferLayoutEntry { arrayStride; attributes; stepMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>arrayStride</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>ReadonlyArray&lt;{ readonly shaderLocation: number; readonly offset: number; readonly format: string; …</code></td></tr>
+<tr><td><code>stepMode</code></td><td>否</td><td><code>&#39;vertex&#39; | &#39;instance&#39; | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-interleavedmesh">
+<div class="symbol-head"><span class="symbol-name">interleavedMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends MeshAsset&gt;(mesh: T) =&gt; T</div>
+<p>Call after validation.</p>
+</section>
+<section class="symbol-entry" id="s-interleavedmeshfinitefailure">
+<div class="symbol-head"><span class="symbol-name">interleavedMeshFiniteFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: Float32Array, layout: Pick&lt;VertexLayoutProjection, &quot;arrayStride&quot; | &quot;attributes&quot;&gt;) =&gt; MeshAttributeKey | undefined</div>
+<p>One sequential finite scan.</p>
+</section>
+<section class="symbol-entry" id="s-interleavestaticmeshvertexstreams">
+<div class="symbol-head"><span class="symbol-name">interleaveStaticMeshVertexStreams</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: Float32Array, sourceLayout: VertexLayoutProjection, output?: Float32Array) =&gt; Float32Array</div>
+<p>Rebuild canonical rows explicitly for consumers that need that physical order.</p>
+</section>
+<section class="symbol-entry" id="s-invalidmeshattributedeclaration">
+<div class="symbol-head"><span class="symbol-name">invalidMeshAttributeDeclaration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(attributes: VertexAttributeMap, layout: VertexLayoutProjection) =&gt; MeshAttributeKey | undefined</div>
+<p>Return the first packed layout declaration that still owns data or has the wrong format.</p>
+</section>
+<section class="symbol-entry" id="s-isfiniteaabb">
+<div class="symbol-head"><span class="symbol-name">isFiniteAabb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(aabb: unknown) =&gt; aabb is Float32Array</div>
+<p>Admit the complete finite, ordered six-value mesh bounds contract.</p>
+</section>
+<section class="symbol-entry" id="s-isstandalonestaticmesh">
+<div class="symbol-head"><span class="symbol-name">isStandaloneStaticMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: Pick&lt;MeshAsset, &quot;attributes&quot; | &quot;submeshes&quot;&gt;) =&gt; boolean</div>
+<p>A standalone geometry body preserves the complete supported static Mesh shape.</p>
+</section>
+<section class="symbol-entry" id="s-mesh-distance-field-generation-version">
+<div class="symbol-head"><span class="symbol-name">MESH_DISTANCE_FIELD_GENERATION_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">6</div>
+<p>Advance when the builder policy changes, independently of artifact encoding.</p>
+</section>
+<section class="symbol-entry" id="s-mesh-geometric-distance-field-codec">
+<div class="symbol-head"><span class="symbol-name">MESH_GEOMETRIC_DISTANCE_FIELD_CODEC</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly profile: &quot;geometric/6&quot;; readonly name: &quot;mesh-distance-field&quot;; readonly version: string; }</div>
+</section>
+<section class="symbol-entry" id="s-mesh-visibility-distance-field-codec">
+<div class="symbol-head"><span class="symbol-name">MESH_VISIBILITY_DISTANCE_FIELD_CODEC</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly name: &quot;mesh-distance-field&quot;; readonly version: string; readonly profile: &quot;sampled-visibility/6&quot;; }</div>
+<p>Existing asset codec profile binds this builder policy without a second identity field.</p>
+</section>
+<section class="symbol-entry" id="s-meshassetcontribution">
+<div class="symbol-head"><span class="symbol-name">meshAssetContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;MeshAsset, &quot;mesh&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-meshassetdecoder">
+<div class="symbol-head"><span class="symbol-name">meshAssetDecoder</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoder&lt;MeshAsset&gt;</div>
+<p>Geometry validates mesh payload shape before any render owner consumes it.</p>
+</section>
+<section class="symbol-entry" id="s-meshassetkind">
+<div class="symbol-head"><span class="symbol-name">meshAssetKind</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetKind&lt;MeshAsset, &quot;mesh&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-meshattributechannels">
+<div class="symbol-head"><span class="symbol-name">meshAttributeChannels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; VertexAttributeMap</div>
+<p>Authoring/cold conversion only; raster uploads and runtime edits use rows.</p>
+</section>
+<section class="symbol-entry" id="s-meshattributekey">
+<div class="symbol-head"><span class="symbol-name">MeshAttributeKey</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshAttributeKey = keyof VertexAttributeMap</div>
+</section>
+<section class="symbol-entry" id="s-meshattributelayout">
+<div class="symbol-head"><span class="symbol-name">meshAttributeLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VertexAttributeMap | VertexLayoutProjection) =&gt; VertexAttributeMap</div>
+<p>One empty backing per mesh: transferring a declaration cannot detach another mesh&#39;s layout metadata, and empty subviews never pin vertex-sized storage.</p>
+</section>
+<section class="symbol-entry" id="s-meshattributewindow">
+<div class="symbol-head"><span class="symbol-name">meshAttributeWindow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: Pick&lt;MeshAsset, &quot;vertices&quot; | &quot;attributes&quot; | &quot;attributeStorage&quot;&gt;, key: MeshAttributeKey) =&gt; MeshAttributeWindow | undefined</div>
+</section>
+<section class="symbol-entry" id="s-meshattributewindow">
+<div class="symbol-head"><span class="symbol-name">MeshAttributeWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshAttributeWindow { data }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>data</code></td><td>是</td><td><code>VertexAttributeArray</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbinasseterror">
+<div class="symbol-head"><span class="symbol-name">MeshBinAssetError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MeshBinAssetError</div>
+</section>
+<section class="symbol-entry" id="s-meshbinencodeerror">
+<div class="symbol-head"><span class="symbol-name">MeshBinEncodeError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshBinEncodeError = | MeshBinContractError | { readonly code: &#39;mesh-bin-payload-invalid&#39;; readonly subject: &#39;mesh-bin&#39;; readonly sourceKey: string; readonly expected: string; readonly actual: s…</div>
+</section>
+<section class="symbol-entry" id="s-meshbuilder">
+<div class="symbol-head"><span class="symbol-name">MeshBuilder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBuilder { appendVertices; appendIndices; addSubmesh; build }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>appendVertices</code></td><td>是</td><td><code>(attributes: VertexAttributeMap) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>appendIndices</code></td><td>是</td><td><code>(indices: ArrayLike&lt;number&gt;) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>addSubmesh</code></td><td>是</td><td><code>(submesh: MeshBuilderSubmesh) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>() =&gt; Result&lt;MeshAsset, AssetError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbuilderoptions">
+<div class="symbol-head"><span class="symbol-name">MeshBuilderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBuilderOptions { sections?; attributes?; indices?; submeshes?; materialSlots?; backend?; attributeStorage? }</div>
+<p>Mesh-global input for an already assembled stream or incremental authoring.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sections</code></td><td>否</td><td><code>never</code></td></tr>
+<tr><td><code>attributes</code></td><td>否</td><td><code>VertexAttributeMap</code></td></tr>
+<tr><td><code>indices</code></td><td>否</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>submeshes</code></td><td>否</td><td><code>readonly MeshBuilderSubmesh[]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>否</td><td><code>readonly MeshMaterialSlot[]</code></td></tr>
+<tr><td><code>backend</code></td><td>否</td><td><code>KernelBackendPolicy</code></td></tr>
+<tr><td><code>attributeStorage</code></td><td>否</td><td><code>&#39;interleaved&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbuildersection">
+<div class="symbol-head"><span class="symbol-name">MeshBuilderSection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshBuilderSection = { readonly materialSlot: number } &amp; ( | { readonly attributes: VertexAttributeMap; readonly indices: ArrayLike&lt;number&gt; } | { readonly attributes?: never; readonly indices?: …</div>
+<p>One indexed triangle section, or a reserved draw range with no geometry.</p>
+</section>
+<section class="symbol-entry" id="s-meshbuildersectionsoptions">
+<div class="symbol-head"><span class="symbol-name">MeshBuilderSectionsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBuilderSectionsOptions { sections; materialSlots?; attributes?; indices?; submeshes?; backend?; attributeStorage? }</div>
+<p>A batch of sections, each with its own zero-based vertex indices.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sections</code></td><td>是</td><td><code>readonly MeshBuilderSection[]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>否</td><td><code>readonly MeshMaterialSlot[]</code></td></tr>
+<tr><td><code>attributes</code></td><td>否</td><td><code>never</code></td></tr>
+<tr><td><code>indices</code></td><td>否</td><td><code>never</code></td></tr>
+<tr><td><code>submeshes</code></td><td>否</td><td><code>never</code></td></tr>
+<tr><td><code>backend</code></td><td>否</td><td><code>KernelBackendPolicy</code></td></tr>
+<tr><td><code>attributeStorage</code></td><td>否</td><td><code>&#39;interleaved&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbuildersubmesh">
+<div class="symbol-head"><span class="symbol-name">MeshBuilderSubmesh</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshBuilderSubmesh = Partial&lt;Submesh&gt;</div>
+<p>Input shape for one independently drawn submesh.</p>
+</section>
+<section class="symbol-entry" id="s-meshcardlayout">
+<div class="symbol-head"><span class="symbol-name">MeshCardLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshCardLayout { meshDigest; bounds; cards; sidednessDigest; sampling }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>meshDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>{ readonly min: readonly [number, number, number]; readonly max: readonly [number, number, number];…</code></td></tr>
+<tr><td><code>cards</code></td><td>是</td><td><code>readonly MeshCardProjection[]</code></td></tr>
+<tr><td><code>sidednessDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sampling</code></td><td>是</td><td><code>{ readonly resolution: number; readonly spacing: number; readonly rays: number; readonly surfels: n…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshcardprojection">
+<div class="symbol-head"><span class="symbol-name">MeshCardProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshCardProjection { origin; u; v; n; width; height; depth }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>u</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>v</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>n</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>depth</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshcardsidednessdigest">
+<div class="symbol-head"><span class="symbol-name">meshCardSidednessDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(flags: Uint8Array) =&gt; Promise&lt;string&gt;</div>
+<p>Representation policy identity; independent of geometry and material values.</p>
+</section>
+<section class="symbol-entry" id="s-meshdistancefield">
+<div class="symbol-head"><span class="symbol-name">MeshDistanceField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshDistanceField = MeshDistanceFieldData &amp; ( | { readonly policy: Extract&lt; DistanceFieldPolicy, { readonly kind: &#39;signed-solid&#39; | &#39;two-sided&#39; } &gt;; readonly surface?: never; } | { readonly polic…</div>
+<p>Sampled visibility requires the same canonical source surface as its samples.</p>
+</section>
+<section class="symbol-entry" id="s-meshdistancefielddescriptor">
+<div class="symbol-head"><span class="symbol-name">MeshDistanceFieldDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDistanceFieldDescriptor { sectionSidedness }</div>
+<p>Geometry-independent source policy, carried once by the ordinary Mesh publication.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sectionSidedness</code></td><td>是</td><td><code>readonly (0 | 1)[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshdistancefieldsource">
+<div class="symbol-head"><span class="symbol-name">meshDistanceFieldSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, descriptor: unknown) =&gt; Result&lt;{ positions: Float32Array; indices: Uint16Array | Uint32Array; triangleSidedness: Uint8Array; descriptor: MeshDistanceFieldDescriptor; }, DistanceFiel…</div>
+<p>Canonical triangle coverage shared by the producer and the ordinary asset loader.</p>
+</section>
+<section class="symbol-entry" id="s-meshdistancefieldsurface">
+<div class="symbol-head"><span class="symbol-name">MeshDistanceFieldSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDistanceFieldSurface { positions; indices; triangleSidedness; nodes; primitiveOrder }</div>
+<p>Flat canonical source geometry and a complete derived BVH.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>triangleSidedness</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>nodes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>primitiveOrder</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshdrawdescription">
+<div class="symbol-head"><span class="symbol-name">MeshDrawDescription</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDrawDescription { guid?; layout; indexFormat; submeshes; vertexWordCount; indexCount; aabb? }</div>
+<p>Draw metadata from a mesh revision.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>layout</code></td><td>是</td><td><code>VertexLayoutProjection</code></td></tr>
+<tr><td><code>indexFormat</code></td><td>是</td><td><code>&#39;none&#39; | &#39;uint16&#39; | &#39;uint32&#39;</code></td></tr>
+<tr><td><code>submeshes</code></td><td>是</td><td><code>readonly Submesh[]</code></td></tr>
+<tr><td><code>vertexWordCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>aabb</code></td><td>否</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshfrominterleaved">
+<div class="symbol-head"><span class="symbol-name">meshFromInterleaved</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: Float32Array, indices: Uint16Array | Uint32Array) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Shared helper: build MeshAsset POD from the factory-emitted 8-floats interleaved buffer (position + normal + uv) plus index list.</p>
+</section>
+<section class="symbol-entry" id="s-meshmaterialslotsfromtopology">
+<div class="symbol-head"><span class="symbol-name">meshMaterialSlotsFromTopology</span><span class="badge">function</span></div>
+<div class="symbol-sig">(slots: readonly MeshMaterialSlotTopologyEntry[]) =&gt; MeshMaterialSlot[]</div>
+<p>Project source topology into the runtime mesh; invalid defaults remain unbound.</p>
+</section>
+<section class="symbol-entry" id="s-meshmaterialslotstotopology">
+<div class="symbol-head"><span class="symbol-name">meshMaterialSlotsToTopology</span><span class="badge">function</span></div>
+<div class="symbol-sig">(slots: readonly MeshMaterialSlot[]) =&gt; MeshMaterialSlotTopologyEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-meshvertexstreamrange">
+<div class="symbol-head"><span class="symbol-name">MeshVertexStreamRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshVertexStreamRange { offset; size }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-normalizemeshpayload">
+<div class="symbol-head"><span class="symbol-name">normalizeMeshPayload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: unknown, refs: readonly string[]) =&gt; MeshAsset | undefined</div>
+</section>
+<section class="symbol-entry" id="s-packedvertexattributes">
+<div class="symbol-head"><span class="symbol-name">PackedVertexAttributes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackedVertexAttributes { projection; vertices }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>projection</code></td><td>是</td><td><code>VertexLayoutProjection</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packinterleavedvertexattributes">
+<div class="symbol-head"><span class="symbol-name">packInterleavedVertexAttributes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(map: VertexAttributeMap, vertexCount: number) =&gt; Result&lt;PackedVertexAttributes, VertexAttributePackError&gt;</div>
+<p>Pack tightly-owned attributes into the projection&#39;s canonical interleaved bytes.</p>
+</section>
+<section class="symbol-entry" id="s-packmeshbin">
+<div class="symbol-head"><span class="symbol-name">packMeshBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: MeshPayloadIn, sourceKey: string, refs?: readonly string[], storage?: &quot;interleaved&quot; | &quot;static-streams&quot;) =&gt; Result&lt;Uint8Array, MeshBinEncodeError&gt;</div>
+<p>Encode file-backed mesh bytes with explicit physical stream versioning.</p>
+</section>
+<section class="symbol-entry" id="s-packmeshtangentframe32">
+<div class="symbol-head"><span class="symbol-name">packMeshTangentFrame32</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends MeshAsset&gt;(mesh: T) =&gt; Result&lt;T, AssetError&gt;</div>
+<p>Replace normal/tangent lanes with one canonical u32.</p>
+</section>
+<section class="symbol-entry" id="s-packvertexattributes">
+<div class="symbol-head"><span class="symbol-name">packVertexAttributes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(map: VertexAttributeMap, vertexCount: number, storage: &quot;interleaved&quot; | &quot;static-streams&quot;) =&gt; Result&lt;PackedVertexAttributes, VertexAttributePackError&gt;</div>
+<p>Pack projected channels into their final mesh storage; single-stream layouts retain rows.</p>
+</section>
+<section class="symbol-entry" id="s-polygonshape">
+<div class="symbol-head"><span class="symbol-name">PolygonShape</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PolygonShape { contour; holes? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>contour</code></td><td>是</td><td><code>readonly Vec2Point[]</code></td></tr>
+<tr><td><code>holes</code></td><td>否</td><td><code>readonly (readonly Vec2Point[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-polyhedronoptions">
+<div class="symbol-head"><span class="symbol-name">PolyhedronOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PolyhedronOptions { normals? }</div>
+<p>Normal choice for a polyhedron: one normal per face, or the sphere normal per vertex.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>normals</code></td><td>否</td><td><code>&#39;flat&#39; | &#39;smooth&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparemeshdata">
+<div class="symbol-head"><span class="symbol-name">prepareMeshData</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: MeshPayloadIn, sourceKey: string) =&gt; Result&lt;PreparedMeshData, MeshBinEncodeError&gt;</div>
+<p>Canonical mesh validation shared by file encoding and runtime preparation.</p>
+</section>
+<section class="symbol-entry" id="s-preparestaticmeshvertexstreams">
+<div class="symbol-head"><span class="symbol-name">prepareStaticMeshVertexStreams</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: Float32Array, sourceLayout: VertexLayoutProjection) =&gt; { readonly layout: VertexLayoutProjection; readonly ranges: readonly MeshVertexStreamRange[]; pack(slot?: number, output?: Uint32Arra…</div>
+<p>Project and pack canonical rigid rows, with deferred allocation for residency reuse.</p>
+</section>
+<section class="symbol-entry" id="s-primitivemeshkind">
+<div class="symbol-head"><span class="symbol-name">PrimitiveMeshKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PrimitiveMeshKind = | &#39;cube&#39; | &#39;triangle&#39; | &#39;quad&#39; | &#39;sphere&#39; | &#39;cylinder&#39; | &#39;nine-slice-quad&#39;</div>
+</section>
+<section class="symbol-entry" id="s-procedural-floats-per-vertex">
+<div class="symbol-head"><span class="symbol-name">PROCEDURAL_FLOATS_PER_VERTEX</span><span class="badge">const</span></div>
+<div class="symbol-sig">12</div>
+<p>Floats per vertex emitted by the factories&#39; final MeshAsset `vertices` Float32Array buffer: position(3) + normal(3) + uv(2) + tangent(4) = 12.</p>
+</section>
+<section class="symbol-entry" id="s-profilesweepoptions">
+<div class="symbol-head"><span class="symbol-name">ProfileSweepOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileSweepOptions { capped?; closed?; up? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>capped</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>closed</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>up</code></td><td>否</td><td><code>Vec3Point</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectstaticmeshvertexstreams">
+<div class="symbol-head"><span class="symbol-name">projectStaticMeshVertexStreams</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceLayout: VertexLayoutProjection, count: number) =&gt; { readonly layout: VertexLayoutProjection; readonly ranges: readonly MeshVertexStreamRange[]; } | undefined</div>
+<p>Position, tangent basis, UV and color ranges share the same word count as canonical rows.</p>
+</section>
+<section class="symbol-entry" id="s-readonlymeshattributewindow">
+<div class="symbol-head"><span class="symbol-name">ReadonlyMeshAttributeWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReadonlyMeshAttributeWindow { data; offset; stride; components; count }</div>
+<p>A numeric window, resolved once outside a CPU loop.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>data</code></td><td>是</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>stride</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>components</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-samplemeshdistancefield">
+<div class="symbol-head"><span class="symbol-name">sampleMeshDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: MeshDistanceField, p: FieldVec3) =&gt; number | null</div>
+<p>Trilinear local-space distance under the published sign policy; null means outside the volume.</p>
+</section>
+<section class="symbol-entry" id="s-shape2d">
+<div class="symbol-head"><span class="symbol-name">Shape2d</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Shape2d = | { readonly kind: &#39;circle&#39;; readonly radius: number; readonly resolution?: number } | { readonly kind: &#39;circular-sector&#39;; readonly radius: number; readonly angle: number; readonly res…</div>
+</section>
+<section class="symbol-entry" id="s-shape2dbounds">
+<div class="symbol-head"><span class="symbol-name">Shape2dBounds</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Shape2dBounds = { readonly aabb: box2.Box2; readonly circle: circle2.Circle2; }</div>
+</section>
+<section class="symbol-entry" id="s-shape2dmeshoptions">
+<div class="symbol-head"><span class="symbol-name">Shape2dMeshOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Shape2dMeshOptions = { readonly uv?: { readonly kind: &#39;circular-mask&#39;; readonly angle: number }; }</div>
+</section>
+<section class="symbol-entry" id="s-shape2dpose">
+<div class="symbol-head"><span class="symbol-name">Shape2dPose</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Shape2dPose = { readonly translation?: Vec2; readonly rotation?: number; }</div>
+</section>
+<section class="symbol-entry" id="s-skin-vertex-attribute-map">
+<div class="symbol-head"><span class="symbol-name">SKIN_VERTEX_ATTRIBUTE_MAP</span><span class="badge">const</span></div>
+<div class="symbol-sig">VertexAttributeMap</div>
+<p>Canonical six-attribute map for skinned interleaved meshes.</p>
+</section>
+<section class="symbol-entry" id="s-skinweightdenominator">
+<div class="symbol-head"><span class="symbol-name">skinWeightDenominator</span><span class="badge">function</span></div>
+<div class="symbol-sig">(data: VertexAttributeArray) =&gt; 1 | 255 | 65535</div>
+</section>
+<section class="symbol-entry" id="s-softbodyassetcontribution">
+<div class="symbol-head"><span class="symbol-name">softBodyAssetContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;SoftBodyAsset, &quot;soft-body&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-stagingmeshbuilder">
+<div class="symbol-head"><span class="symbol-name">StagingMeshBuilder</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagingMeshBuilder { backend; disposed; allocateVertices; allocateIndices; addSubmesh; build; dispose }</div>
+<p>Zero-copy staging MeshBuilder over `@forgeax/modeling-kernel` returning a ForgeaX MeshAsset.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>是</td><td><code>&#39;rust&#39; | &#39;ts&#39;</code></td></tr>
+<tr><td><code>disposed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>allocateVertices</code></td><td>是</td><td><code>(count: number) =&gt; Result&lt;AllocatedVertexViews, AssetError&gt;</code></td></tr>
+<tr><td><code>allocateIndices</code></td><td>是</td><td><code>(count: number) =&gt; Result&lt;AllocatedIndexView, AssetError&gt;</code></td></tr>
+<tr><td><code>addSubmesh</code></td><td>是</td><td><code>(submesh: MeshBuilderSubmesh) =&gt; Result&lt;void, AssetError&gt;</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>(options?: StagingMeshBuildOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagingmeshbuilderoptions">
+<div class="symbol-head"><span class="symbol-name">StagingMeshBuilderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagingMeshBuilderOptions { layout; materialSlots?; vertexCapacity?; indexCapacity?; backend? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>layout</code></td><td>是</td><td><code>readonly (KernelAttributeKey | VertexLayoutDeclaration)[]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>否</td><td><code>readonly MeshMaterialSlot[]</code></td></tr>
+<tr><td><code>vertexCapacity</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>indexCapacity</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>backend</code></td><td>否</td><td><code>KernelBackendPolicy</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagingmeshbuildoptions">
+<div class="symbol-head"><span class="symbol-name">StagingMeshBuildOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagingMeshBuildOptions { attributeStorage?; dispose? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>attributeStorage</code></td><td>否</td><td><code>&#39;interleaved&#39; | &#39;channels&#39;</code></td></tr>
+<tr><td><code>dispose</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-staticmeshvertexstreamsmatchrows">
+<div class="symbol-head"><span class="symbol-name">staticMeshVertexStreamsMatchRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(split: Float32Array, rows: Float32Array, layout: VertexLayoutProjection) =&gt; boolean</div>
+<p>Compare the two physical orders in place, preserving packed integer and float bits.</p>
+</section>
+<section class="symbol-entry" id="s-teapotmeshasset">
+<div class="symbol-head"><span class="symbol-name">TeapotMeshAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TeapotMeshAsset = MeshAsset &amp; { readonly provenance: TeapotProvenance }</div>
+</section>
+<section class="symbol-entry" id="s-teapotprovenance">
+<div class="symbol-head"><span class="symbol-name">TeapotProvenance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TeapotProvenance { source; commit; path; license }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>&#39;three.js&#39;</code></td></tr>
+<tr><td><code>commit</code></td><td>是</td><td><code>&#39;ad005397bbd15b0a9fcd5159c782eba56e1cba2a&#39;</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>&#39;examples/jsm/geometries/TeapotGeometry.js&#39;</code></td></tr>
+<tr><td><code>license</code></td><td>是</td><td><code>&#39;MIT&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unpackedmeshbin">
+<div class="symbol-head"><span class="symbol-name">UnpackedMeshBin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UnpackedMeshBin { version; projection; vertices; attributes; attributeStorage?; indices?; submeshes; cardLayout?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>MeshBinHeader[&#39;version&#39;]</code></td></tr>
+<tr><td><code>projection</code></td><td>是</td><td><code>VertexLayoutProjection</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>VertexAttributeMap</code></td></tr>
+<tr><td><code>attributeStorage</code></td><td>否</td><td><code>&#39;interleaved&#39; | &#39;static-streams&#39;</code></td></tr>
+<tr><td><code>indices</code></td><td>否</td><td><code>Uint16Array | Uint32Array</code></td></tr>
+<tr><td><code>submeshes</code></td><td>是</td><td><code>ReadonlyArray&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>cardLayout</code></td><td>否</td><td><code>MeshCardLayout</code></td></tr>
+<tr><td><code>collision</code></td><td>否</td><td><code>unknown</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>是</td><td><code>readonly { readonly slotName: string; readonly sourceKey?: string; readonly defaultMaterialRef?: nu…</code></td></tr>
+<tr><td><code>aabb</code></td><td>否</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>否</td><td><code>ReadonlyArray&lt;Record&lt;string, Float32Array&gt;&gt;</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>否</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>lods</code></td><td>否</td><td><code>readonly MeshBinLod[]</code></td></tr>
+<tr><td><code>lodHysteresis</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unpackinterleavedvertexattributes">
+<div class="symbol-head"><span class="symbol-name">unpackInterleavedVertexAttributes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertices: Float32Array, projection: VertexLayoutProjection) =&gt; VertexAttributeMap | undefined</div>
+<p>Copy canonical interleaved bytes to owned attributes; callers validate semantic values.</p>
+</section>
+<section class="symbol-entry" id="s-unpackmeshbin">
+<div class="symbol-head"><span class="symbol-name">unpackMeshBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, sourceKey?: string, storage?: &quot;channels&quot; | &quot;interleaved&quot;) =&gt; Result&lt;UnpackedMeshBin, MeshBinAssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatemeshcardlayout">
+<div class="symbol-head"><span class="symbol-name">validateMeshCardLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: MeshCardLayout) =&gt; Result&lt;void, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatemeshcollisionattachment">
+<div class="symbol-head"><span class="symbol-name">validateMeshCollisionAttachment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, value: unknown) =&gt; Result&lt;MeshCollision, AssetError&gt;</div>
+<p>Binary/JSON admission refuses stale products rather than silently rebuilding them.</p>
+</section>
+<section class="symbol-entry" id="s-validatemeshdistancefield">
+<div class="symbol-head"><span class="symbol-name">validateMeshDistanceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: MeshDistanceField) =&gt; Result&lt;void, DistanceFieldError&gt;</div>
+<p>Structural admission is shared by decoded artifacts and direct query snapshots.</p>
+</section>
+<section class="symbol-entry" id="s-validatemeshdistancefieldattachment">
+<div class="symbol-head"><span class="symbol-name">validateMeshDistanceFieldAttachment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, descriptor: unknown, field: MeshDistanceField) =&gt; Promise&lt;Result&lt;void, DistanceFieldError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vec2">
+<div class="symbol-head"><span class="symbol-name">Vec2</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec2 = readonly [number, number]</div>
+</section>
+<section class="symbol-entry" id="s-vec2point">
+<div class="symbol-head"><span class="symbol-name">Vec2Point</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Vec2Point { x; y }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vec3point">
+<div class="symbol-head"><span class="symbol-name">Vec3Point</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec3Point = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-vertexattributepackdetail">
+<div class="symbol-head"><span class="symbol-name">VertexAttributePackDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VertexAttributePackDetail = | { readonly field: &#39;tangentFrame&#39;; readonly reason: &#39;attribute-conflict&#39;; readonly actualKeys: readonly string[]; } | { readonly field: &#39;vertexCount&#39;; readonly reaso…</div>
+<p>Lossless detail for one rejected canonical vertex attribute pack.</p>
+</section>
+<section class="symbol-entry" id="s-vertexattributepackerror">
+<div class="symbol-head"><span class="symbol-name">VertexAttributePackError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class VertexAttributePackError</div>
+</section>
+<section class="symbol-entry" id="s-vertexlayouthascolor">
+<div class="symbol-head"><span class="symbol-name">vertexLayoutHasColor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: VertexLayoutProjection) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-vertexlayoutprojection">
+<div class="symbol-head"><span class="symbol-name">VertexLayoutProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexLayoutProjection { schemaVersion; streams?; attributes; mask; arrayStride; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>1</code></td></tr>
+<tr><td><code>streams</code></td><td>否</td><td><code>readonly VertexStreamProjection[]</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>readonly VertexLayoutProjectionAttribute[]</code></td></tr>
+<tr><td><code>mask</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>arrayStride</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vertexlayoutprojectionattribute">
+<div class="symbol-head"><span class="symbol-name">VertexLayoutProjectionAttribute</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexLayoutProjectionAttribute { key; shaderLocation; offset; format; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>AttributeKey</code></td></tr>
+<tr><td><code>shaderLocation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>是</td><td><code>AttributeFormat</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-vertexlayoutprojectionmaskerror">
+<div class="symbol-head"><span class="symbol-name">VertexLayoutProjectionMaskError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VertexLayoutProjectionMaskError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;vertex-layout-mask-invalid&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly mask: number; readonly knownMask: number; readonly unknownMask: number; readonly reason:…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-visibilitydistancefieldoptions">
+<div class="symbol-head"><span class="symbol-name">VisibilityDistanceFieldOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VisibilityDistanceFieldOptions { voxelSize; triangleSidedness; closestPointBudget?; signRayBudget? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>voxelSize</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>triangleSidedness</code></td><td>是</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>closestPointBudget</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>signRayBudget</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-visibilitydistancefieldsourcedigest">
+<div class="symbol-head"><span class="symbol-name">visibilityDistanceFieldSourceDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meshDigest: string, flags: Uint8Array) =&gt; Promise&lt;string&gt;</div>
+<p>Same canonical geometry and sidedness identity at cook and asset admission.</p>
+</section>
+<section class="symbol-entry" id="s-visitstaticmeshwordspans">
+<div class="symbol-head"><span class="symbol-name">visitStaticMeshWordSpans</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: VertexLayoutProjection, count: number, visit: (from: number, to: number, width: number, streamStride: number, slot: number) =&gt; boolean) =&gt; boolean</div>
+<p>Visit corresponding word spans in split storage and canonical rows.</p>
+</section>
+<section class="symbol-entry" id="s-visitvertexuvaliases">
+<div class="symbol-head"><span class="symbol-name">visitVertexUvAliases</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: VertexLayoutProjection, setCount: number, visit: (key: AttributeKey, location: number, stream: number, offset: number) =&gt; void) =&gt; void</div>
+<p>Visit only shader UV inputs supplied by aliasing bytes in an existing physical stream.</p>
+</section>
+<section class="symbol-entry" id="s-withmeshaabb">
+<div class="symbol-head"><span class="symbol-name">withMeshAabb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: TypesMeshAsset) =&gt; TypesMeshAsset</div>
+</section>
+<section class="symbol-entry" id="s-withvertexcolor">
+<div class="symbol-head"><span class="symbol-name">withVertexColor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, rgbaLinear: readonly [number, number, number, number]) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Return a copy of `mesh` whose every vertex carries one constant linear RGBA `color`.</p>
+</section>
+<section class="symbol-entry" id="s-withvertexcolors">
+<div class="symbol-head"><span class="symbol-name">withVertexColors</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, colors: ArrayLike&lt;number&gt;, options?: WithVertexColorsOptions) =&gt; Result&lt;MeshAsset, AssetError&gt;</div>
+<p>Return a copy of `mesh` with per-vertex colours, the equivalent of Three&#39;s `geometry.setAttribute(&#39;color&#39;, ...)` + `vertexColors`.</p>
+</section>
+<section class="symbol-entry" id="s-withvertexcolorsoptions">
+<div class="symbol-head"><span class="symbol-name">WithVertexColorsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WithVertexColorsOptions { space? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>space</code></td><td>否</td><td><code>&#39;linear&#39; | &#39;srgb&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-writenormalplanetangent">
+<div class="symbol-head"><span class="symbol-name">writeNormalPlaneTangent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(out: Float32Array, offset: number, nx: number, ny: number, nz: number) =&gt; boolean</div>
+<p>Write a finite unit tangent in the normal plane; leave output unchanged on failure.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.0 · 提交 <code>147df10b8c32</code> · 由源码直接生成于 2026-12-08</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/geometry.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>
