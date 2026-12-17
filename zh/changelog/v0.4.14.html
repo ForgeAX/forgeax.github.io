@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ForgeAX Engine 0.4.14 · 首帧等待与启动检查</title>
+<meta name="description" content="资源预览可以查看单独的纹理通道和不同细节层级。渲染器复用管线，减少重复创建资源的开销。" />
+<link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
+<meta property="og:title" content="ForgeAX Engine 0.4.14 · 首帧等待与启动检查" />
+<meta property="og:description" content="资源预览可以查看单独的纹理通道和不同细节层级。渲染器复用管线，减少重复创建资源的开销。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.4.14.html" />
+<meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://forgeax.github.io/zh/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="en" href="https://forgeax.github.io/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://forgeax.github.io/zh/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="ja" href="https://forgeax.github.io/ja/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="ko" href="https://forgeax.github.io/ko/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="es" href="https://forgeax.github.io/es/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="de" href="https://forgeax.github.io/de/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="fr" href="https://forgeax.github.io/fr/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.4.14.html" />
+<link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.4.14.html" />
+<link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+
+<link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
+<link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+
+</head>
+<body class="lang-zh forgeax-site">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/zh/"><img src="/logo.svg?v=7" alt="天工引擎" /></a>
+    <button class="nav-burger" id="burger" aria-label="menu"><span class="ui-icon" aria-hidden="true"><i data-lucide="menu"></i></span></button>
+    <div class="nav-links" id="navlinks">
+      <a href="/zh/" data-nav="/">主页</a>
+      <a href="/zh/tutorials/" data-nav="/tutorials/">教程</a>
+      <a href="/zh/examples/" data-nav="/examples/">示例</a>
+      <a href="/zh/marketplace/" data-nav="/marketplace/">插件</a>
+      <a href="/zh/blog/" data-nav="/blog/">观点</a>
+      <a href="/zh/changelog/" data-nav="/changelog/" class="active">更新日志</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-menu-trigger lang-menu-trigger--icon" id="langMenuBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="语言">
+          <span class="ui-icon ui-icon--sm" aria-hidden="true"><i data-lucide="globe"></i></span>
+        </button>
+        <div class="lang-menu-list" id="langMenuList" role="listbox" hidden><a class="lang-item" href="/changelog/v0.4.14.html" data-l="en">English</a><a class="lang-item active" href="/zh/changelog/v0.4.14.html" data-l="zh" aria-current="true">中文</a><a class="lang-item" href="/ja/changelog/v0.4.14.html" data-l="ja">日本語</a><a class="lang-item" href="/ko/changelog/v0.4.14.html" data-l="ko">한국어</a><a class="lang-item" href="/es/changelog/v0.4.14.html" data-l="es">Español</a><a class="lang-item" href="/de/changelog/v0.4.14.html" data-l="de">Deutsch</a><a class="lang-item" href="/fr/changelog/v0.4.14.html" data-l="fr">Français</a><a class="lang-item" href="/pt/changelog/v0.4.14.html" data-l="pt">Português</a></div>
+      </div>
+      <a class="nav-cta" href="/zh/#install">开始使用</a>
+    </div>
+  </div>
+</nav>
+
+<main><article class="read article">
+    <a class="back" href="/zh/changelog/">← 更新日志</a>
+    <div class="meta">v0.4.14 · 2026-10-19 UTC</div>
+    <h1>v0.4.14 · 首帧等待与启动检查</h1>
+    <p class="standfirst">本版收录 173 个模块入口、6204 项导出记录。</p>
+    <a class="btn primary" href="/docs/engine-archive/0.4.14/zh/">引擎参考文档</a>
+    <div class="prose" style="overflow-wrap:anywhere">
+    <h2>v0.4.9–0.4.15 · 纹理检查与渲染管线复用</h2><p>资源预览可以查看单独的纹理通道和不同细节层级。渲染器复用管线，减少重复创建资源的开销。</p>
+    <p><a href="/zh/changelog/2026-10-20.html">阅读原始记录</a></p>
+    <h2>与 v0.4.13 的接口差异</h2>
+    <p>按公开模块、导出名称和签名摘要比较，不包含内部实现和性能变化。</p>
+    <details><summary style="cursor:pointer">新增 (1)</summary><ul><li><code>devkit · waitForFirstFrame</code></li></ul></details>
+    <h2>安装此版本</h2>
+    <pre><code>npm install --save-exact @forgeax/engine@0.4.14</code></pre>
+    <a href="https://www.npmjs.com/package/@forgeax/engine/v/0.4.14">npm · @forgeax/engine@0.4.14</a>
+    </div></article></main>
+<footer class="foot"><div class="foot-inner">
+  <div class="foot-brand-col">
+    <div class="foot-brand"><img src="/logo.svg?v=7" alt="天工引擎" /></div>
+    <p>AI 原生的个人游戏工作室 —— 把想法变成可玩的游戏。</p>
+  </div>
+  <nav class="foot-links" aria-label="站点">
+    <a href="/zh/tutorials/">教程</a>
+    <a href="/zh/examples/">天工引擎示例</a>
+    <a href="/zh/marketplace/">插件</a>
+    <a href="/zh/blog/">观点</a>
+    <a href="/zh/changelog/">更新日志</a>
+    <a href="https://github.com/ForgeAX" target="_blank" rel="noopener">GitHub 组织</a>
+    <a href="/zh/license.html">版权说明</a>
+  </nav>
+</div>
+<div class="foot-bottom">Apache License 2.0 · © 2026 天工引擎 · github.com/ForgeAX</div>
+</footer>
+
+<script src="/assets/site.js?v=e8774712"></script>
+</body>
+</html>

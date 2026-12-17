@@ -74,7 +74,7 @@
 <li><strong>原生建模扩展</strong> — Rust 建模内核在 WebAssembly 之外提供原生扩展，原生应用可以通过它编辑多边形和生成几何体。</li>
 <li><strong>逐物体着色</strong> — 多个角色共用同一份标准材质时，可以用 <code>MeshRenderer.tint</code> 单独设置队伍颜色或受击闪光。</li>
 <li><strong>玩法测试</strong> — 用 <code>createGameTest</code> 模拟按键、推进指定步数，即可验证角色移动和物理碰撞，无需启动浏览器或渲染器。</li>
-<li><strong>游戏存档</strong> — <code>GameHost.saves</code> 支持按存档槽读写带版本号的 JSON 数据。浏览器使用 IndexedDB，原生端使用平台存储。</li>
+<li><strong>存档迁移</strong> — 用 <code>defineGameSaveFormat</code> 校验存档结构，并逐版迁移旧存档。遇到不支持的版本时会返回 <code>unsupported-version</code>。</li>
 <li><strong>原生运行时与 XR</strong> — 新增的原生运行时可批量处理绘图和界面更新。OpenXR 接口可将头部、手部和控制器姿态传给 ECS，设备加载器和厂商 SDK 需另行接入。</li>
 <li><strong>2D 游戏模板</strong> — 运行 <code>forgeax project new my-game --template game-2d</code>，即可创建带收集物、终点和重新开始功能的平台跳跃游戏。</li>
 <li><strong>网格显示修复</strong> — 修复网格变形后顶点颜色丢失、工作线程传来的姿态显示异常和镜像模型三角形朝向错误。更新网格时，空子网格也能保留原来的位置。</li>
