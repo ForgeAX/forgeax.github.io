@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-05-10 · Build & runtime architecture takes shape — ForgeAX</title>
+<title>2026-05-10 · Build tools and runtime architecture — ForgeAX</title>
 <meta name="description" content="The ECS↔render bridge connects the game world to the screen, a benchmark spike sets a yardstick for performance, the front-end shell appears, and the Agent gets a command system and smarter context compaction." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-05-10 · Build & runtime architecture takes shape — ForgeAX" />
+<meta property="og:title" content="2026-05-10 · Build tools and runtime architecture — ForgeAX" />
 <meta property="og:description" content="The ECS↔render bridge connects the game world to the screen, a benchmark spike sets a yardstick for performance, the front-end shell appears, and the Agent gets a command system and smarter context compaction." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-05-10.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-05-10</span></div>
-    <h1>Build & runtime architecture takes shape</h1>
+    <h1>Build tools and runtime architecture</h1>
     <p class="standfirst">Day two formally connects the &quot;game world&quot; to the &quot;screen&quot;: the ECS↔render bridge runs, a benchmark sets a yardstick for performance, the Studio front-end shell appears for the first time, and the chat Agent grows a command system and smarter context compaction. The foundation moves from &quot;can draw a frame&quot; to &quot;a runtime that actually turns.&quot;</p>
     <div class="prose"><h2>From &quot;can draw a frame&quot; to &quot;the architecture takes shape&quot;</h2>
 <p>If day one answered &quot;can a pixel be drawn correctly in the browser,&quot; this day answers the next question: where the picture comes from. What actually moves in a game is a world model called ECS (Entity–Component–System) — every character, prop and camera is an &quot;entity,&quot; and their position, look and behavior are decided by &quot;components&quot; and &quot;systems.&quot; With rendering but no world model, the engine is just a drawing tool; with a world model but no rendering, the world stays invisible. This day&#39;s through-line is connecting those two halves, and along with it standing up the overall build-and-runtime architecture, the front-end shell, and several foundational Agent capabilities — so every link in the &quot;generate a game by conversation&quot; chain begins to take form.</p>

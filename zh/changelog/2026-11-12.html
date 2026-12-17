@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-11-12 · 引擎稳定版 v0.5.0：两周的预览成果进入稳定版，辉光重新校准 — 天工引擎</title>
-<meta name="description" content="SDK v0.5.0 是新的稳定版，已发布到 GitHub Releases，距 v0.4.19 两周。它带上了这段时间预览过的大部分工作，包括多个平行光、大幅扩充的 WebGL2 渲染、时间抗锯齿和自定义加载界面，并重新校准了辉光。同时还发布了三个预览版本。" />
+<title>2026-11-12 · 0.5.0 发布记录与辉光调整 — 天工引擎</title>
+<meta name="description" content="相比 0.4.19，本版扩大了渲染和资源导入的支持范围。升级旧项目时，请重点检查辉光、镜头色差和反射。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-11-12 · 引擎稳定版 v0.5.0：两周的预览成果进入稳定版，辉光重新校准 — 天工引擎" />
-<meta property="og:description" content="SDK v0.5.0 是新的稳定版，已发布到 GitHub Releases，距 v0.4.19 两周。它带上了这段时间预览过的大部分工作，包括多个平行光、大幅扩充的 WebGL2 渲染、时间抗锯齿和自定义加载界面，并重新校准了辉光。同时还发布了三个预览版本。" />
+<meta property="og:title" content="2026-11-12 · 0.5.0 发布记录与辉光调整 — 天工引擎" />
+<meta property="og:description" content="相比 0.4.19，本版扩大了渲染和资源导入的支持范围。升级旧项目时，请重点检查辉光、镜头色差和反射。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-11-12.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,18 +60,19 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-11-12</span></div>
-    <h1>引擎稳定版 v0.5.0：两周的预览成果进入稳定版，辉光重新校准</h1>
-    <p class="standfirst">SDK v0.5.0 是新的稳定版，已发布到 GitHub Releases，距 v0.4.19 两周。它带上了这段时间预览过的大部分工作，包括多个平行光、大幅扩充的 WebGL2 渲染、时间抗锯齿和自定义加载界面，并重新校准了辉光。同时还发布了三个预览版本。</p>
-    <div class="prose"><h3>引擎稳定版 v0.5.0：两周的预览成果进入稳定版，辉光重新校准</h3>
+    <h1>0.5.0 发布记录与辉光调整</h1>
+    <p class="standfirst">相比 0.4.19，本版扩大了渲染和资源导入的支持范围。升级旧项目时，请重点检查辉光、镜头色差和反射。</p>
+    <div class="prose"><ul>
+<li><strong>渲染路径</strong> — 可以根据设备能力自动选择前向或延迟渲染。WebGL2 支持多重采样抗锯齿，前向渲染可表现大气散射。</li>
+<li><strong>场景灯光</strong> — 可用多盏平行光照亮同一场景，第一盏负责天空与级联阴影。</li>
+<li><strong>模型与视频</strong> — 支持导入量化的 glTF 网格和 KTX2 纹理，可以在物体表面播放视频，也可以编辑网格。</li>
+<li><strong>启动界面</strong> — 项目可以自定义加载画面和启动失败提示。</li>
+</ul>
+<h3>升级注意事项</h3>
 <ul>
-<li>SDK v0.5.0 是新的稳定版，距 v0.4.19 两周，以自包含压缩包的形式发布在 GitHub Releases，附带来源证明、SPDX 软件物料清单和 SHA-256 校验和。同样这两天里还发布了三个预览版本：0.6.0-dev.16819 至 0.6.0-dev.16821。</li>
-<li>稳定版相对 v0.4.19 新增：同一场景中的多个平行光、更多 glTF 扩展、视频纹理、网格建模工具、按设备自动选择渲染路径、大幅扩充的 WebGL2 渲染（包括时间抗锯齿和超分）、自定义加载和失败界面，以及更快的热启动。</li>
-<li>不兼容变更（辉光）：<code>bloomIntensity</code> 现在表示高亮光线中被散射成辉光的比例，因此之前调好的场景只剩约三分之一的辉光；把原来的值乘以 3 即可保持原有效果。<code>bloomThreshold</code> 的默认值改为 -1，即不设阈值，彩色自发光表面也会产生辉光；需要阈值时请显式设置。</li>
-<li>不兼容变更（镜头与反射）：色差现在是径向色散，画面中心不受影响，越靠近角落越明显。<code>chromaticAberration</code> 改为 0 到 5 的百分比，移除 <code>chromaticAberrationAngle</code>，新增 <code>chromaticAberrationStartOffset</code>。<code>PlanarReflection.distortion</code> 现在是世界空间半径，不再是屏幕偏移量。</li>
-<li>天空与雾：完整的物理大气可在 WebGL2 的 Forward 路径上运行；雾现在会覆盖天空背景，可用 <code>Fog.skyOpacity</code> 控制；天空会跟随太阳的亮度和色调；新增 <code>ADDITIVE_BLEND</code> 材质预设、<code>setTransformLookAt</code> 辅助函数和一个电影感色调映射模式。</li>
-<li>视频与颜色修复：在不支持零拷贝视频导入的浏览器里，用作普通纹理的视频不再上下颠倒；恒等的颜色查找表现在不会改变画面，而不是压暗暗部。</li>
-<li>性能：Forward 路径新增深度预通道；物理不再轮询静止刚体，而是在运动状态变化时通知；每一帧在自身的 GPU 工作完成后即记为完成；在 Android 和 iOS 浏览器中，绘制缓冲区的短边默认为 720 像素。</li>
-<li>预览版本中：<code>forgeax project play --release</code> 可以对已构建的发布版本运行你的脚本试玩，<code>--session</code> 在多次运行之间保持浏览器热启动，后面的步骤可以从一个准备步骤开始而不必重放整局，<code>mouse.look</code> 可以转动鼠标视角相机。3D 起步模板现在拆成玩家、相机、世界和 UI 四个文件夹，每个都可以单独删除。</li>
+<li><strong>辉光</strong> — <code>bloomIntensity</code> 现在控制光线的散射比例，请重新检查高亮材质的效果。<code>bloomThreshold</code> 默认改为 -1，表示不设阈值。</li>
+<li><strong>镜头色差</strong> — <code>chromaticAberration</code> 取值为 0 到 5，单位是百分比，越靠近画面边缘越明显。请移除 <code>chromaticAberrationAngle</code>，可用 <code>chromaticAberrationStartOffset</code> 设置色差的起始位置。</li>
+<li><strong>平面反射</strong> — <code>PlanarReflection.distortion</code> 改用世界空间半径，原先按屏幕偏移设置的数值需要重新调整。</li>
 </ul>
 </div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>

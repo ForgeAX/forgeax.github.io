@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.1 · ForgeAX Engine 0.7.1 — 新增 2D 游戏模板，修复网格渲染问题 — 天工引擎</title>
-<meta name="description" content="使用新增的 game-2d 模板即可创建可玩的平台跳跃游戏。本版还修复了动画和程序化网格的颜色、姿势及子网格处理问题。" />
+<title>v0.7.1 · 跨平台渲染内核、硬件光追与玩法测试 — 天工引擎</title>
+<meta name="description" content="浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.1 · ForgeAX Engine 0.7.1 — 新增 2D 游戏模板，修复网格渲染问题 — 天工引擎" />
-<meta property="og:description" content="使用新增的 game-2d 模板即可创建可玩的平台跳跃游戏。本版还修复了动画和程序化网格的颜色、姿势及子网格处理问题。" />
+<meta property="og:title" content="v0.7.1 · 跨平台渲染内核、硬件光追与玩法测试 — 天工引擎" />
+<meta property="og:description" content="浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.7.1.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,19 +60,25 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>v0.7.1 · 2026-12-17</span></div>
-    <h1>ForgeAX Engine 0.7.1 — 新增 2D 游戏模板，修复网格渲染问题</h1>
-    <p class="standfirst">使用新增的 game-2d 模板即可创建可玩的平台跳跃游戏。本版还修复了动画和程序化网格的颜色、姿势及子网格处理问题。</p>
+    <h1>跨平台渲染内核、硬件光追与玩法测试</h1>
+    <p class="standfirst">浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.1/zh/">引擎 0.7.1 文档</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/whats-changed/">版本变更</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/for-ai/">复制给 AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/llms.txt">llms.txt</a>
-    </p><ul>
-<li><strong>2D 游戏模板</strong> — 运行 <code>forgeax project new my-game --template game-2d</code>，即可创建包含瓦片关卡、物理碰撞、金币收集、终点和重新开始流程的平台跳跃游戏。</li>
-<li><strong>变形网格</strong> — 网格变形后可保留顶点颜色，并修复了 Worker 驱动的姿势更新和镜像变换下的三角形绕序问题。</li>
-<li><strong>程序化几何</strong> — 创建或更新索引网格时会保留空的子网格区段。</li>
+    </p><h3>相比 0.7.0</h3>
+<ul>
+<li><strong>跨平台渲染内核</strong> — 浏览器和微信小游戏通过 WebAssembly 运行 wgpu 内核，原生应用直接运行 Rust 版本，并可捕获和回放 GPU 帧。npm 包自带 WebAssembly，桌面 Node.js 项目如需原生渲染，须另外准备对应平台的原生模块。</li>
+<li><strong>全局光照</strong> — Lumen HWRT 可用硬件光追计算间接光和反射，需要原生 Rust wgpu 后端支持光线查询和场景加速结构。浏览器 WebGPU 和 WebGL2 会关闭此功能，可通过 <code>renderer.inspect().gi</code> 查看实际模式和原因。</li>
+<li><strong>原生建模扩展</strong> — Rust 建模内核在 WebAssembly 之外提供原生扩展，原生应用可以通过它编辑多边形和生成几何体。</li>
+<li><strong>逐物体着色</strong> — 多个角色共用同一份标准材质时，可以用 <code>MeshRenderer.tint</code> 单独设置队伍颜色或受击闪光。</li>
+<li><strong>玩法测试</strong> — 用 <code>createGameTest</code> 模拟按键、推进指定步数，即可验证角色移动和物理碰撞，无需启动浏览器或渲染器。</li>
+<li><strong>游戏存档</strong> — <code>GameHost.saves</code> 支持按存档槽读写带版本号的 JSON 数据。浏览器使用 IndexedDB，原生端使用平台存储。</li>
+<li><strong>原生运行时与 XR</strong> — 新增的原生运行时可批量处理绘图和界面更新。OpenXR 接口可将头部、手部和控制器姿态传给 ECS，设备加载器和厂商 SDK 需另行接入。</li>
+<li><strong>2D 游戏模板</strong> — 运行 <code>forgeax project new my-game --template game-2d</code>，即可创建带收集物、终点和重新开始功能的平台跳跃游戏。</li>
+<li><strong>网格显示修复</strong> — 修复网格变形后顶点颜色丢失、工作线程传来的姿态显示异常和镜像模型三角形朝向错误。更新网格时，空子网格也能保留原来的位置。</li>
 </ul>
-<p>使用 <code>npm install -g @forgeax/engine@0.7.1</code> 安装命令行工具。详见<a href="/docs/engine/0.7.1/zh/">版本文档</a>。</p>
 </div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>
   </article>

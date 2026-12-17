@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-29 · Forge 学会组队:多个 Agent 一起干活 — 天工引擎</title>
-<meta name="description" content="这天最大的变化,是 Forge 不再只能一个人埋头串着做,而是能拉起一支队伍:多个 Agent 共享同一张任务看板、并行推进。同时,编辑器里单个 mesh 的场景资产能稳定落盘、重开和试玩都还在;出现了一键打包的界面雏形;你还能扫码用手机接管正在干活的 Agent;聊天也不再因为某些复杂排版而卡死。此外,项目的日常命令也收敛到了一个统一入口 bun fx。" />
+<title>2026-06-29 · 多个智能体协同执行任务 — 天工引擎</title>
+<meta name="description" content="多个智能体可以分工执行同一项任务。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-29 · Forge 学会组队:多个 Agent 一起干活 — 天工引擎" />
-<meta property="og:description" content="这天最大的变化,是 Forge 不再只能一个人埋头串着做,而是能拉起一支队伍:多个 Agent 共享同一张任务看板、并行推进。同时,编辑器里单个 mesh 的场景资产能稳定落盘、重开和试玩都还在;出现了一键打包的界面雏形;你还能扫码用手机接管正在干活的 Agent;聊天也不再因为某些复杂排版而卡死。此外,项目的日常命令也收敛到了一个统一入口 bun fx。" />
+<meta property="og:title" content="2026-06-29 · 多个智能体协同执行任务 — 天工引擎" />
+<meta property="og:description" content="多个智能体可以分工执行同一项任务。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-06-29.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-06-29</span></div>
-    <h1>Forge 学会组队:多个 Agent 一起干活</h1>
-    <p class="standfirst">这天最大的变化,是 Forge 不再只能一个人埋头串着做,而是能拉起一支队伍:多个 Agent 共享同一张任务看板、并行推进。同时,编辑器里单个 mesh 的场景资产能稳定落盘、重开和试玩都还在;出现了一键打包的界面雏形;你还能扫码用手机接管正在干活的 Agent;聊天也不再因为某些复杂排版而卡死。此外,项目的日常命令也收敛到了一个统一入口 <code>bun fx</code>。</p>
+    <h1>多个智能体协同执行任务</h1>
+    <p class="standfirst">多个智能体可以分工执行同一项任务。</p>
     <div class="prose"><h2>从&quot;一个 Forge&quot;到&quot;一支队伍&quot;</h2>
 <p>到目前为止,Forge 接到一个需求,基本是自己一步步串着做:规划、写代码、验证,一件接一件。这对小任务够用,但当需求一大、可以拆成好几块互不依赖的活时,串行就成了瓶颈——明明能同时进行的事,却只能排着队等。这一天引入了多 Agent 的 Team 模式:Forge 可以拉起若干&quot;队友&quot;Agent,大家共享同一张任务看板,各自认领、并行推进,再把结果汇总回来。技术上,这背后是几件事的合力:一个能真正并发执行队友的执行器、一套让队友之间互通消息的进程内&quot;信箱&quot;、以及一张所有人都能看、能认领、状态一致的共享任务表。它把&quot;指挥一个 AI&quot;升级成了&quot;指挥一个 AI 团队&quot;。</p>
 <h2>默认就开,带一个&quot;队长视角&quot;</h2>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-30 · Architecture unbundled: four frontend modules go standalone + OSS mirror hardened — ForgeAX</title>
+<title>2026-06-30 · Frontend modules and public mirror — ForgeAX</title>
 <meta name="description" content="The studio's four largest frontend packages — chat, workbench, settings, dashboard — are extracted into standalone submodules (R4); the CLI dependency closure is isolated into its own repos; the public OSS mirror gains real build CI, PR-based pushes and admin-bypass protection; a viewport 2×2 redesign spec lands; and nightly release v0.3.3 ships automatically." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-30 · Architecture unbundled: four frontend modules go standalone + OSS mirror hardened — ForgeAX" />
+<meta property="og:title" content="2026-06-30 · Frontend modules and public mirror — ForgeAX" />
 <meta property="og:description" content="The studio's four largest frontend packages — chat, workbench, settings, dashboard — are extracted into standalone submodules (R4); the CLI dependency closure is isolated into its own repos; the public OSS mirror gains real build CI, PR-based pushes and admin-bypass protection; a viewport 2×2 redesign spec lands; and nightly release v0.3.3 ships automatically." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-06-30.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-06-30</span></div>
-    <h1>Architecture unbundled: four frontend modules go standalone + OSS mirror hardened</h1>
+    <h1>Frontend modules and public mirror</h1>
     <p class="standfirst">This day was a large-scale architecture unbundling. The studio&#39;s four largest frontend packages — chat, workbench, settings, dashboard — were extracted into standalone submodules (the R4 plan); the CLI dependency closure was isolated into its own repositories; the public OSS mirror gained real build CI, PR-based pushes and admin-bypass protection; a viewport 2×2 redesign spec landed; and nightly release v0.3.3 shipped automatically.</p>
     <div class="prose"><h2>R4: splitting the frontend into truly independent modules</h2>
 <p>The studio&#39;s frontend had grown large enough that its four heaviest packages — chat, workbench, settings, dashboard — were all embedded in the main repo, compiled together and released together. For developers, changing one line in chat meant waiting for the entire frontend to rebuild; architecturally, the tangled dependencies between the four blocks grew harder and harder to untangle. This day&#39;s R4 plan registered each of these four packages as independent submodules, each with its own repository, its own version, its own CI. The benefit was immediate: each module can iterate and test independently, and touching chat doesn&#39;t force a workbench rebuild. The downside is also clear — more submodules to manage. But for a project moving from &quot;rapid prototype&quot; to &quot;long-term maintainable,&quot; this step had to come sooner or later, and sooner is better.</p>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-05-12 · 引擎资产系统 v1 + 聊天深度打磨 — 天工引擎</title>
-<meta name="description" content="一昼夜、四条线并行推进:引擎拿到正式的资产系统,渲染立起一把"逐像素对齐"的质量尺并接进持续集成守门,沙盒里让 Agent 自己"看"画面对不对,聊天面板做了上百次稳态打磨,后端则在安全与契约上扎了大量测试,最后用一次大重构把界面的热更新独立了出来。" />
+<title>2026-05-12 · 首版资源系统与对话界面 — 天工引擎</title>
+<meta name="description" content="引擎开始统一管理资源，对话界面同步改进了消息和工具结果的展示。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-05-12 · 引擎资产系统 v1 + 聊天深度打磨 — 天工引擎" />
-<meta property="og:description" content="一昼夜、四条线并行推进:引擎拿到正式的资产系统,渲染立起一把"逐像素对齐"的质量尺并接进持续集成守门,沙盒里让 Agent 自己"看"画面对不对,聊天面板做了上百次稳态打磨,后端则在安全与契约上扎了大量测试,最后用一次大重构把界面的热更新独立了出来。" />
+<meta property="og:title" content="2026-05-12 · 首版资源系统与对话界面 — 天工引擎" />
+<meta property="og:description" content="引擎开始统一管理资源，对话界面同步改进了消息和工具结果的展示。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-05-12.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-05-12</span></div>
-    <h1>引擎资产系统 v1 + 聊天深度打磨</h1>
-    <p class="standfirst">一昼夜、四条线并行推进:引擎拿到正式的资产系统,渲染立起一把&quot;逐像素对齐&quot;的质量尺并接进持续集成守门,沙盒里让 Agent 自己&quot;看&quot;画面对不对,聊天面板做了上百次稳态打磨,后端则在安全与契约上扎了大量测试,最后用一次大重构把界面的热更新独立了出来。</p>
+    <h1>首版资源系统与对话界面</h1>
+    <p class="standfirst">引擎开始统一管理资源，对话界面同步改进了消息和工具结果的展示。</p>
     <div class="prose"><h2>一昼夜四条线:这一天的全景</h2>
 <p>这是迄今最密集的一天,从午夜一直推到次日清晨,四条线同时在跑:引擎在一套严格的七步闭环流程下连推多个特性与修复、聊天面板进入&quot;永不收工&quot;的稳态打磨、后端把安全与接口契约用测试一条条钉死、再加上收官时一场把界面热更新独立出来的大重构。把这么多动作压在一天里而不乱,靠的是两件事:一是每条线都有清晰的边界和验收标准,二是越靠近地基的改动越要可验证。下面按主题拆开讲,但要记住它们是同一天里咬合着往前滚的。</p>
 <h2>引擎资产系统 v1:用句柄引用游戏内容</h2>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-12 · 引擎 Tier 2 运行时 + 单域编辑器清理 + Gateway 资产/组件接口 + 资产内嵌插件 — 天工引擎</title>
-<meta name="description" content="单域编辑器清理退役遗留 iframe/VAG 桥接；Gateway 资产导入+删除+组件读取接口；资产内嵌游戏插件；活跃世界查询路由；addSceneAssetToScene 操作；共享 Dock 布局；DEV 诊断桥接在 Play 模式持续存在。" />
+<title>2026-07-12 · 编辑器面板通信与资源内嵌插件 — 天工引擎</title>
+<meta name="description" content="面板改用统一通信接口，游戏插件可以随资源加载。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-12 · 引擎 Tier 2 运行时 + 单域编辑器清理 + Gateway 资产/组件接口 + 资产内嵌插件 — 天工引擎" />
-<meta property="og:description" content="单域编辑器清理退役遗留 iframe/VAG 桥接；Gateway 资产导入+删除+组件读取接口；资产内嵌游戏插件；活跃世界查询路由；addSceneAssetToScene 操作；共享 Dock 布局；DEV 诊断桥接在 Play 模式持续存在。" />
+<meta property="og:title" content="2026-07-12 · 编辑器面板通信与资源内嵌插件 — 天工引擎" />
+<meta property="og:description" content="面板改用统一通信接口，游戏插件可以随资源加载。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-07-12.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-07-12</span></div>
-    <h1>引擎 Tier 2 运行时 + 单域编辑器清理 + Gateway 资产/组件接口 + 资产内嵌插件</h1>
-    <p class="standfirst">编辑器完成单域迁移——所有遗留的 iframe 协议投影、VAG 遥测桥接和废弃的 EditSurface 宿主已退役，由类型化 PanelBridge 和共享 Dock 布局替代。Gateway API 获得完整的资产和组件读取接口、统一的导入/删除通道以及资产内嵌游戏插件（组件在编辑模式加载，系统在 Play 模式加载）。活跃世界的查询路由、场景资产放置以及持久化 DEV 诊断桥接也一并完善。</p>
+    <h1>编辑器面板通信与资源内嵌插件</h1>
+    <p class="standfirst">面板改用统一通信接口，游戏插件可以随资源加载。</p>
     <div class="prose"><h3>单域编辑器：遗留协议退役</h3>
 <p>编辑器完成单域迁移。所有此前通过遗留 iframe 投影传递的通信现在均在进程内处理：</p>
 <ul>

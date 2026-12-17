@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-30 · 架构大拆分:前端四大模块独立 + 开源镜像全面加固 — 天工引擎</title>
-<meta name="description" content="这天是一次大规模的架构拆分。Studio 前端最大的四个包——聊天、工作台、设置、仪表盘——被独立为子模块（R4 计划）；CLI 的依赖闭包也拆成了独立仓库；公开的开源镜像拿到了真正的构建 CI、PR 推送流程和管理员绕过保护；同时发布了一份视口 2×2 重设计方案,自动夜间发布 v0.3.3 也顺利产出。" />
+<title>2026-06-30 · 前端模块拆分与开源镜像 — 天工引擎</title>
+<meta name="description" content="聊天、工作台、设置和仪表盘拆分为独立模块，公开镜像流程也得到调整。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-30 · 架构大拆分:前端四大模块独立 + 开源镜像全面加固 — 天工引擎" />
-<meta property="og:description" content="这天是一次大规模的架构拆分。Studio 前端最大的四个包——聊天、工作台、设置、仪表盘——被独立为子模块（R4 计划）；CLI 的依赖闭包也拆成了独立仓库；公开的开源镜像拿到了真正的构建 CI、PR 推送流程和管理员绕过保护；同时发布了一份视口 2×2 重设计方案,自动夜间发布 v0.3.3 也顺利产出。" />
+<meta property="og:title" content="2026-06-30 · 前端模块拆分与开源镜像 — 天工引擎" />
+<meta property="og:description" content="聊天、工作台、设置和仪表盘拆分为独立模块，公开镜像流程也得到调整。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-06-30.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-06-30</span></div>
-    <h1>架构大拆分:前端四大模块独立 + 开源镜像全面加固</h1>
-    <p class="standfirst">这天是一次大规模的架构拆分。Studio 前端最大的四个包——聊天、工作台、设置、仪表盘——被独立为子模块（R4 计划）；CLI 的依赖闭包也拆成了独立仓库；公开的开源镜像拿到了真正的构建 CI、PR 推送流程和管理员绕过保护；同时发布了一份视口 2×2 重设计方案,自动夜间发布 v0.3.3 也顺利产出。</p>
+    <h1>前端模块拆分与开源镜像</h1>
+    <p class="standfirst">聊天、工作台、设置和仪表盘拆分为独立模块，公开镜像流程也得到调整。</p>
     <div class="prose"><h2>R4:把前端拆成真正独立的模块</h2>
 <p>Studio 的前端代码到现在已经足够庞大,四个最重的包——聊天（chat）、工作台（workbench）、设置（settings）、仪表盘（dashboard）——一直嵌在主仓里一起编译、一起发版。对开发者来说,改一行聊天的代码要等整个前端重新构建;对架构来说,四个大块之间的依赖纠缠越来越难理清。这天的 R4 计划就是把这四个包各自注册为独立子模块,拥有自己的仓库、自己的版本、自己的 CI。好处立竿见影:每个模块可以独立迭代、独立测试,修改聊天不必重编工作台;坏处也很明确——子模块管理变多了。但对一个正在从&quot;快速原型&quot;走向&quot;长期可维护&quot;的项目来说,这一步迟早要迈,越早越好。</p>
 <h2>CLI 依赖闭包也独立了</h2>

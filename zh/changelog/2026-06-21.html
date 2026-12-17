@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-21 · 3D 生成会绑骨配动作 + 编辑器自动体检 — 天工引擎</title>
-<meta name="description" content="这天 3D 生成工作台往"端到端能自己干活"又推了一大步:能在插件里填密钥、生成、绑骨、挑动作,一条龙走完;编辑器有了自动化的端到端体检和"保活"地基,切走也不被掐死;引擎完成了 GPU 与音频资源的对称回收,长时间玩不再越跑越卡;游戏也改成了更干净的统一加载方式。" />
+<title>2026-06-21 · 生成模型的骨骼绑定与动画 — 天工引擎</title>
+<meta name="description" content="生成的角色模型可绑定骨骼并添加动作，编辑器增加自动检查。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-21 · 3D 生成会绑骨配动作 + 编辑器自动体检 — 天工引擎" />
-<meta property="og:description" content="这天 3D 生成工作台往"端到端能自己干活"又推了一大步:能在插件里填密钥、生成、绑骨、挑动作,一条龙走完;编辑器有了自动化的端到端体检和"保活"地基,切走也不被掐死;引擎完成了 GPU 与音频资源的对称回收,长时间玩不再越跑越卡;游戏也改成了更干净的统一加载方式。" />
+<meta property="og:title" content="2026-06-21 · 生成模型的骨骼绑定与动画 — 天工引擎" />
+<meta property="og:description" content="生成的角色模型可绑定骨骼并添加动作，编辑器增加自动检查。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-06-21.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-06-21</span></div>
-    <h1>3D 生成会绑骨配动作 + 编辑器自动体检</h1>
-    <p class="standfirst">这天 3D 生成工作台往&quot;端到端能自己干活&quot;又推了一大步:能在插件里填密钥、生成、绑骨、挑动作,一条龙走完;编辑器有了自动化的端到端体检和&quot;保活&quot;地基,切走也不被掐死;引擎完成了 GPU 与音频资源的对称回收,长时间玩不再越跑越卡;游戏也改成了更干净的统一加载方式。</p>
+    <h1>生成模型的骨骼绑定与动画</h1>
+    <p class="standfirst">生成的角色模型可绑定骨骼并添加动作，编辑器增加自动检查。</p>
     <div class="prose"><h2>让能力更自主,让运行更可靠</h2>
 <p>这一天有两条彼此呼应的线。一条关于&quot;自主&quot;:让 3D 生成从一个需要人盯着、一步步操作的工具,变成一条能自己把&quot;生成 → 绑骨 → 配动作&quot;一气呵成走完的产线,而且密钥、模式都能由用户在插件里自行配置。另一条关于&quot;可靠&quot;:给编辑器立自动化体检、给嵌入式运行打保活地基、给引擎的资源管理立&quot;有借有还&quot;的对称规矩。前者拓展了&quot;能做到什么&quot;,后者保障了&quot;做出来的东西稳不稳、能不能长时间用&quot;。一个工具越是想让用户放手交给它自己跑,就越要在可靠性上下足功夫——能力越自主,对底层稳健的要求就越高。这一天,恰好是这两件事一起往前推。</p>
 <h2>3D 生成全面&quot;会自己干活&quot;:填密钥、生成、绑骨、配动作</h2>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-06 · ECS query caching + viewport gizmo GPU-driven + fx-math standalone — ForgeAX</title>
+<title>2026-07-06 · ECS query caching and viewport controls — ForgeAX</title>
 <meta name="description" content="ECS archetype query caching for up to 3× iteration speedup; viewport gizmos refactored to GPU-driven instanced pipeline; fx-math extracted as standalone reusable package; material system hot-reload; scene hierarchy multi-root drag-and-drop." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-06 · ECS query caching + viewport gizmo GPU-driven + fx-math standalone — ForgeAX" />
+<meta property="og:title" content="2026-07-06 · ECS query caching and viewport controls — ForgeAX" />
 <meta property="og:description" content="ECS archetype query caching for up to 3× iteration speedup; viewport gizmos refactored to GPU-driven instanced pipeline; fx-math extracted as standalone reusable package; material system hot-reload; scene hierarchy multi-root drag-and-drop." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-07-06.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-07-06</span></div>
-    <h1>ECS query caching + viewport gizmo GPU-driven + fx-math standalone</h1>
+    <h1>ECS query caching and viewport controls</h1>
     <p class="standfirst">The engine&#39;s ECS layer now caches archetype-matched queries, yielding up to 3× faster iteration on large scenes; viewport gizmos (translate/rotate/scale handles) have been refactored from CPU-side immediate-mode to a GPU-driven instanced pipeline, eliminating per-frame JS overhead; the shared math library has been extracted into a standalone fx-math package for reuse across engine, editor, and CLI sub-repos; the material system supports hot-reload so PBR tweaks appear instantly without re-entering Play mode; and the scene hierarchy panel now handles multi-root drag-and-drop for bulk entity reorganization.</p>
     <div class="prose"><h3>Engine: ECS query caching with archetype indexing</h3>
 <p>The ECS runtime now caches archetype-matched component queries across frames. Previously, every <code>world.query(Position, Velocity)</code> call performed a full archetype scan each tick. The engine now builds an archetype index on first query and invalidates only when archetypes are added or removed — a rare event in most gameplay loops. On scenes with 10k+ entities, iteration throughput improves up to 3× in benchmarks.</p>

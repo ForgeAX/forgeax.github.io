@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-29 · Forge learns teamwork: many Agents at once — ForgeAX</title>
+<title>2026-06-29 · Coordinating multiple agents — ForgeAX</title>
 <meta name="description" content="A multi-Agent Team mode lets Forge spin up teammates that share one task board and work in parallel; single-mesh scene assets now persist to disk, a packaging UI appears in the editor, you can take control from your phone by scanning a QR, and chat no longer freezes on tricky markdown." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-29 · Forge learns teamwork: many Agents at once — ForgeAX" />
+<meta property="og:title" content="2026-06-29 · Coordinating multiple agents — ForgeAX" />
 <meta property="og:description" content="A multi-Agent Team mode lets Forge spin up teammates that share one task board and work in parallel; single-mesh scene assets now persist to disk, a packaging UI appears in the editor, you can take control from your phone by scanning a QR, and chat no longer freezes on tricky markdown." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-06-29.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-06-29</span></div>
-    <h1>Forge learns teamwork: many Agents at once</h1>
+    <h1>Coordinating multiple agents</h1>
     <p class="standfirst">The day&#39;s biggest change: Forge is no longer a lone worker plodding through tasks one after another, but can raise a team — multiple Agents sharing one task board and progressing in parallel. Also, single-mesh scene assets in the editor now persist to disk and survive reopen and playtest; a first packaging UI appears; you can scan a QR to take over a working Agent from your phone; and chat no longer freezes on certain tricky formatting. On top of that, the project&#39;s everyday commands consolidated under one entry, <code>bun fx</code>.</p>
     <div class="prose"><h2>From &quot;one Forge&quot; to &quot;a team&quot;</h2>
 <p>Until now, when Forge took a request it basically did it step by step on its own: plan, write code, verify, one after another. Fine for small tasks, but when a request is large and splits into several independent chunks, serial becomes the bottleneck — things that could run at once are stuck queuing. This day introduced a multi-Agent Team mode: Forge can raise a number of &quot;teammate&quot; Agents who share one task board, each claiming and progressing in parallel, then folding results back together. Technically this is several things working in concert: an executor that can truly run teammates concurrently, an in-process &quot;mailbox&quot; letting teammates message one another, and a shared task table everyone can see, claim from and keep consistent. It upgrades &quot;directing one AI&quot; into &quot;directing a team of AI.&quot;</p>

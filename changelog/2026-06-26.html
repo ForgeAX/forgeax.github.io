@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-26 · Full-chain observability: see where it's slow at a glance — ForgeAX</title>
+<title>2026-06-26 · Runtime timing diagnostics — ForgeAX</title>
 <meta name="description" content="End-to-end trace+log telemetry follows one action from the UI through the backend to the Agent and back, with a browser tracer and stall watchdog; the render debugger can now capture initial GPU state to faithfully reproduce black-screen bugs." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-26 · Full-chain observability: see where it's slow at a glance — ForgeAX" />
+<meta property="og:title" content="2026-06-26 · Runtime timing diagnostics — ForgeAX" />
 <meta property="og:description" content="End-to-end trace+log telemetry follows one action from the UI through the backend to the Agent and back, with a browser tracer and stall watchdog; the render debugger can now capture initial GPU state to faithfully reproduce black-screen bugs." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-06-26.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-06-26</span></div>
-    <h1>Full-chain observability: see where it's slow at a glance</h1>
+    <h1>Runtime timing diagnostics</h1>
     <p class="standfirst">This day connected &quot;traces + logs&quot; into one complete chain spanning the front end, backend and Agents: an action sent from the UI, through the backend, into an Agent&#39;s execution and back to the picture is traceable end to end, with a stall watchdog, so where it&#39;s slow or stuck is visible at a glance. The render-debugging tooling also learned to record initial state, letting the nastiest problems like &quot;black screen&quot; reproduce stably on replay.</p>
     <div class="prose"><h2>A system you can&#39;t see, you can&#39;t control</h2>
 <p>As a system grows more complex and hands more and more steps to AI to run autonomously, a fundamental question surfaces: what&#39;s actually happening inside it? An action was sent, nothing responds for a while — is it stuck on the front end, the backend, or is some Agent heads-down at work? From surface symptoms alone, you can only guess. What this day did is turn the whole system from a &quot;black box&quot; into a &quot;transparent box&quot;: making an action&#39;s full journey — from your click in the UI, through backend processing, through an Agent executing turn by turn, back to the result on screen — traceable and visible all the way. It adds no new gameplay, yet is the precondition for steering a complex system long-term: only what you can see can you control, and only what you can control can you confidently hand more to. Observability is the starting point of all optimization and debugging — you cannot improve what you cannot clearly see.</p>

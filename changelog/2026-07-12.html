@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-12 · Engine Tier 2 runtime + Single-realm editor + Gateway asset/component surface + Asset-resident plugins — ForgeAX</title>
+<title>2026-07-12 · Panel communication and asset plugins — ForgeAX</title>
 <meta name="description" content="Single-realm editor cleanup retiring legacy iframe/VAG bridges; Gateway asset import+delete+component read surface; asset-resident game plugins; active-world query routing; addSceneAssetToScene op; shared dock layout; DEV diagnostics bridge persists through Play." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-12 · Engine Tier 2 runtime + Single-realm editor + Gateway asset/component surface + Asset-resident plugins — ForgeAX" />
+<meta property="og:title" content="2026-07-12 · Panel communication and asset plugins — ForgeAX" />
 <meta property="og:description" content="Single-realm editor cleanup retiring legacy iframe/VAG bridges; Gateway asset import+delete+component read surface; asset-resident game plugins; active-world query routing; addSceneAssetToScene op; shared dock layout; DEV diagnostics bridge persists through Play." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-07-12.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-07-12</span></div>
-    <h1>Engine Tier 2 runtime + Single-realm editor + Gateway asset/component surface + Asset-resident plugins</h1>
+    <h1>Panel communication and asset plugins</h1>
     <p class="standfirst">The editor completes its single-realm migration — all legacy iframe protocol projections, VAG telemetry bridges, and dead EditSurface hosts are retired, replaced by a typed PanelBridge and shared dock layout. The Gateway API gains a full asset and component read surface, converged import/delete, and asset-resident game plugins that load their components in Edit and systems in Play. Active-world query routing, scene-asset placement, and a persistent DEV diagnostics bridge round out the release.</p>
     <div class="prose"><h3>Single-realm editor: legacy protocol retirement</h3>
 <p>The editor completes its single-realm migration. All communication that previously tunnelled through legacy iframe projections is now handled in-process:</p>

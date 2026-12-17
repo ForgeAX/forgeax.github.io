@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-05-10 · 构建与运行时架构成型 — 天工引擎</title>
-<meta name="description" content="第二天,把"游戏世界"和"画面"正式接上:ECS↔渲染桥接跑通,给性能立了一把基准尺,Studio 前端外壳第一次出现,聊天 Agent 也长出了命令系统与更聪明的上下文压缩。地基从"能画一帧"走向"一套能转起来的运行时"。" />
+<title>2026-05-10 · 构建流程与运行时架构 — 天工引擎</title>
+<meta name="description" content="项目开始区分构建阶段和游戏运行阶段，分别处理代码打包与运行时加载。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-05-10 · 构建与运行时架构成型 — 天工引擎" />
-<meta property="og:description" content="第二天,把"游戏世界"和"画面"正式接上:ECS↔渲染桥接跑通,给性能立了一把基准尺,Studio 前端外壳第一次出现,聊天 Agent 也长出了命令系统与更聪明的上下文压缩。地基从"能画一帧"走向"一套能转起来的运行时"。" />
+<meta property="og:title" content="2026-05-10 · 构建流程与运行时架构 — 天工引擎" />
+<meta property="og:description" content="项目开始区分构建阶段和游戏运行阶段，分别处理代码打包与运行时加载。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-05-10.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-05-10</span></div>
-    <h1>构建与运行时架构成型</h1>
-    <p class="standfirst">第二天,把&quot;游戏世界&quot;和&quot;画面&quot;正式接上:ECS↔渲染桥接跑通,给性能立了一把基准尺,Studio 前端外壳第一次出现,聊天 Agent 也长出了命令系统与更聪明的上下文压缩。地基从&quot;能画一帧&quot;走向&quot;一套能转起来的运行时&quot;。</p>
+    <h1>构建流程与运行时架构</h1>
+    <p class="standfirst">项目开始区分构建阶段和游戏运行阶段，分别处理代码打包与运行时加载。</p>
     <div class="prose"><h2>承上启下:从&quot;能画一帧&quot;到&quot;架构成型&quot;</h2>
 <p>如果说第一天解决的是&quot;浏览器里能不能正确画出一个像素&quot;,那么这天要回答的是更进一步的问题:画面要从哪里来。游戏里真正在动的,是一套被称为 ECS(实体—组件—系统)的世界模型——所有角色、道具、相机都是其中的&quot;实体&quot;,它们的位置、外观、行为由&quot;组件&quot;和&quot;系统&quot;决定。光有渲染、没有这套世界模型,引擎就只是个画图工具;光有世界模型、不接渲染,世界就看不见。这天的主线,就是把这两半接起来,并顺势把构建与运行时的整体架构、前端外壳、以及聊天 Agent 的几项基础能力一起立起来——让&quot;对话生成游戏&quot;这条链路的每一环都开始有形。</p>
 <h2>ECS↔渲染桥接:让&quot;游戏世界&quot;和&quot;画面&quot;接上</h2>

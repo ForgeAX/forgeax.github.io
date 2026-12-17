@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-10-23 · 引擎 0.5 预览版：更小的游戏包、更少的重复渲染工作、新的诊断手段 — 天工引擎</title>
-<meta name="description" content="三天内公开了 0.5 系列的七个预览版本：游戏包更小，资源预算提高到 4 GiB，渲染逐帧重复的工作更少，并修复了在真实游戏项目中发现的灯光和遮蔽问题。" />
+<title>2026-10-23 · 0.5 预览 · 资源去重与压缩 — 天工引擎</title>
+<meta name="description" content="打包时只保存一份相同内容，并根据压缩收益选择是否压缩资源。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-10-23 · 引擎 0.5 预览版：更小的游戏包、更少的重复渲染工作、新的诊断手段 — 天工引擎" />
-<meta property="og:description" content="三天内公开了 0.5 系列的七个预览版本：游戏包更小，资源预算提高到 4 GiB，渲染逐帧重复的工作更少，并修复了在真实游戏项目中发现的灯光和遮蔽问题。" />
+<meta property="og:title" content="2026-10-23 · 0.5 预览 · 资源去重与压缩 — 天工引擎" />
+<meta property="og:description" content="打包时只保存一份相同内容，并根据压缩收益选择是否压缩资源。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-10-23.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,10 +60,9 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-10-23</span></div>
-    <h1>引擎 0.5 预览版：更小的游戏包、更少的重复渲染工作、新的诊断手段</h1>
-    <p class="standfirst">三天内公开了 0.5 系列的七个预览版本：游戏包更小，资源预算提高到 4 GiB，渲染逐帧重复的工作更少，并修复了在真实游戏项目中发现的灯光和遮蔽问题。</p>
-    <div class="prose"><h3>引擎 0.5 预览版：更小的游戏包、更少的重复渲染工作、新的诊断手段</h3>
-<ul>
+    <h1>0.5 预览 · 资源去重与压缩</h1>
+    <p class="standfirst">打包时只保存一份相同内容，并根据压缩收益选择是否压缩资源。</p>
+    <div class="prose"><ul>
 <li>0.5 系列的七个预览版本（0.5.0-dev.15088 至 0.5.0-dev.15095）在三天内进入公开源码。</li>
 <li>游戏包更小：Pack 产物改用 Asset Bundle 交付，相同字节只存一份，压缩能省 10% 以上时使用 zstd；较大的 JSON 文档默认压缩（可用 <code>--compress=false</code> 关闭）。</li>
 <li>能容纳更大的游戏：资源内容预算成为公开选项 <code>assetBudgetBytes</code>，默认值从 1 GiB 提高到 4 GiB；项目现在可以在构建选项里设置 <code>renderPipelineCapacity</code>。</li>

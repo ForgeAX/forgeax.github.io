@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-01 · R4 前端落地收官 + 视口 2×2 重设计 — 天工引擎</title>
-<meta name="description" content="这天 Studio 侧交付了几块能直接改变编辑体验的改动:R4 四大前端模块（聊天、工作台、设置、仪表盘）真正接上启动链并完成 interface 瘦身;视口从互斥的 Edit/Play 切换升级为运行模式 × 显示模式的 2×2 矩阵;编辑器不再自己写死游戏路径,改由 Studio 注入游戏目录布局。另外,`bun fx update` 加上了彩色结构化更新报告,桌面端打包脚本也做了跨平台加固。" />
+<title>2026-07-01 · 工作台模块与四视口布局 — 天工引擎</title>
+<meta name="description" content="四个前端模块接入桌面应用，视口支持四分屏布局。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-01 · R4 前端落地收官 + 视口 2×2 重设计 — 天工引擎" />
-<meta property="og:description" content="这天 Studio 侧交付了几块能直接改变编辑体验的改动:R4 四大前端模块（聊天、工作台、设置、仪表盘）真正接上启动链并完成 interface 瘦身;视口从互斥的 Edit/Play 切换升级为运行模式 × 显示模式的 2×2 矩阵;编辑器不再自己写死游戏路径,改由 Studio 注入游戏目录布局。另外,`bun fx update` 加上了彩色结构化更新报告,桌面端打包脚本也做了跨平台加固。" />
+<meta property="og:title" content="2026-07-01 · 工作台模块与四视口布局 — 天工引擎" />
+<meta property="og:description" content="四个前端模块接入桌面应用，视口支持四分屏布局。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-07-01.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-07-01</span></div>
-    <h1>R4 前端落地收官 + 视口 2×2 重设计</h1>
-    <p class="standfirst">这天 Studio 侧交付了几块能直接改变编辑体验的改动:R4 四大前端模块（聊天、工作台、设置、仪表盘）真正接上启动链并完成 interface 瘦身;视口从互斥的 Edit/Play 切换升级为运行模式 × 显示模式的 2×2 矩阵;编辑器不再自己写死游戏路径,改由 Studio 注入游戏目录布局。另外,<code>bun fx update</code> 加上了彩色结构化更新报告,桌面端打包脚本也做了跨平台加固。</p>
+    <h1>工作台模块与四视口布局</h1>
+    <p class="standfirst">四个前端模块接入桌面应用，视口支持四分屏布局。</p>
     <div class="prose"><h2>R4 前端:从独立子模块到真正跑起来</h2>
 <p>6 月 30 日把聊天、工作台、设置、仪表盘拆成独立子模块后,这天做的是&quot;接上电&quot;。interface 包瘦身成纯 AppKit 层（总线、广播、深链、浮层）,四个 L2 应用各自接管 Agent 偏好和文件预览,通过 bus 通信而不是挤在一个大 store 里。Studio 的 <code>main.tsx</code> 启动时初始化 <code>initAgentPrefs</code>、<code>initFilePreview</code>、<code>bootBroadcast</code> 和 daemon tick 订阅——四大模块不再是&quot;挂在那里的子目录&quot;,而是编辑器的正式组成部分。R4 从计划变成了能日常开发的结构。</p>
 <h2>视口 2×2:运行模式 × 显示模式</h2>

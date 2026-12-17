@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-11-20 · 引擎稳定版 v0.5.1，距 v0.5.0 一周：水体、云、应用打包，以及社区提出的灯光控制 — 天工引擎</title>
-<meta name="description" content="SDK v0.5.1 是新的稳定版，已发布到 GitHub Releases，距 v0.5.0 一周。水体、体积云、桌面和移动端打包以及性能分析工作台现已进入稳定版；SpotLight.decay 应社区请求加入；画质预设会按设备选出合适的设置。同时还发布了四个预览版本。" />
+<title>2026-11-20 · 0.5.1 发布记录与画质预设 — 天工引擎</title>
+<meta name="description" content="0.5.1 于 11 月 19 日（UTC）发布，新增水面、体积云和运行时画质设置。升级时请检查系统注册方式和阴影缓存配置。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-11-20 · 引擎稳定版 v0.5.1，距 v0.5.0 一周：水体、云、应用打包，以及社区提出的灯光控制 — 天工引擎" />
-<meta property="og:description" content="SDK v0.5.1 是新的稳定版，已发布到 GitHub Releases，距 v0.5.0 一周。水体、体积云、桌面和移动端打包以及性能分析工作台现已进入稳定版；SpotLight.decay 应社区请求加入；画质预设会按设备选出合适的设置。同时还发布了四个预览版本。" />
+<meta property="og:title" content="2026-11-20 · 0.5.1 发布记录与画质预设 — 天工引擎" />
+<meta property="og:description" content="0.5.1 于 11 月 19 日（UTC）发布，新增水面、体积云和运行时画质设置。升级时请检查系统注册方式和阴影缓存配置。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-11-20.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,20 +60,18 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-11-20</span></div>
-    <h1>引擎稳定版 v0.5.1，距 v0.5.0 一周：水体、云、应用打包，以及社区提出的灯光控制</h1>
-    <p class="standfirst">SDK v0.5.1 是新的稳定版，已发布到 GitHub Releases，距 v0.5.0 一周。水体、体积云、桌面和移动端打包以及性能分析工作台现已进入稳定版；SpotLight.decay 应社区请求加入；画质预设会按设备选出合适的设置。同时还发布了四个预览版本。</p>
-    <div class="prose"><h3>引擎稳定版 v0.5.1，距 v0.5.0 一周：水体、云、应用打包，以及社区提出的灯光控制</h3>
+    <h1>0.5.1 发布记录与画质预设</h1>
+    <p class="standfirst">0.5.1 于 11 月 19 日（UTC）发布，新增水面、体积云和运行时画质设置。升级时请检查系统注册方式和阴影缓存配置。</p>
+    <div class="prose"><ul>
+<li><strong>水面与天空</strong> — 湖泊示例展示了波浪、浮力与反射。场景还可使用预烘焙的体积云。</li>
+<li><strong>画质与灯光</strong> — 可按设备选择默认画质，或在游戏运行时切换档位。聚光灯通过 <code>SpotLight.decay</code> 调节距离衰减，默认值仍为 2。</li>
+<li><strong>打包与性能分析</strong> — 可使用 Tauri 打包桌面和移动应用，并在性能分析工具中查看 CPU、内存和 GPU 的使用情况。</li>
+<li><strong>试玩与检查</strong> — 使用 <code>forgeax project play --release</code> 对发布包执行脚本试玩，通过 <code>dev look --view luminance</code> 检查画面亮度。</li>
+</ul>
+<h3>升级注意事项</h3>
 <ul>
-<li>SDK v0.5.1 是新的稳定版，距 v0.5.0 一周，以自包含压缩包的形式发布在 GitHub Releases，附带来源证明、SPDX 软件物料清单和 SHA-256 校验和。同样这三天里还发布了四个预览版本：0.6.0-dev.16826 至 0.6.0-dev.16829。</li>
-<li>自 v0.5.0 以来进入稳定版的新内容：水体系统（现在附带一个可以直接复制到自己项目里的湖泊示例）、预烘焙体积云、通过 Tauri 生成的桌面和移动端原生安装包，以及 CPU、内存、GPU 性能分析工作台。设备不支持云时，场景会照常运行。</li>
-<li>同样进入稳定版的，还有 11 月 17 日预览过的两项不兼容变更：系统、调度和资源改为以你定义的对象来标识，注册系统写作 <code>world.addSystem(Update, defineSystem({ ... }))</code>；<code>DirectionalLight.staticShadowCache</code> 改为按需开启（默认 <code>false</code>）。时间缩放 <code>world.acquireTimeScale(scale)</code>、针对发布包的试玩 <code>forgeax project play --release</code>，以及 <code>dev look --view luminance</code> 亮度图也都进入了稳定版。</li>
-<li>社区提出的需求：<code>SpotLight.decay</code> 现在与 <code>PointLight.decay</code> 对齐，聚光灯可以在整个光锥内保持均匀亮度。这个需求是 11 月 5 日在一条 GitHub issue 里提出的，本次稳定版已经包含。默认值为 2，已有场景不受影响。</li>
-<li>画质预设和设备配置：项目声明 <code>quality: { base: { kind: &#39;device-default&#39; } }</code> 即可从针对设备的推荐值起步，玩家的选择会被保存，<code>app.configuration?.setQuality({ base: { kind: &#39;preset&#39;, preset: &#39;medium&#39; } })</code> 可在运行时切换低、中、高三档。屏幕空间反射可以用半密度追踪，再以全分辨率重建。</li>
-<li>文字和材质：<code>GlyphText</code> 新增 <code>worldOriented</code>，标签可以跟随所在实体的朝向而不是始终面向相机，并且可以使用随游戏打包的字体。使用 <code>alphaCutoff</code> 或 <code>alphaHash</code> 的镂空材质现在默认 <code>alphaMode: &#39;opaque&#39;</code>，修复了镂空处发灰和整帧变暗的问题。自动曝光会在帧与帧之间保留历史。</li>
-<li>面向 AI 智能体：SDK 附带一份引擎能力速览，起步指引会让智能体在写代码之前先读它，并对照已有能力做计划。3D 起步模板去掉了单元测试脚手架，改以真实试玩来验证；<code>forgeax project test</code> 在游戏没有测试文件时返回成功。</li>
-<li>工具：从 v0.5.1 起，可选的 View 资源工作区随 <code>@forgeax/engine</code> npm 包一起提供；用 npm 安装的游戏在项目根目录运行 <code>node ./node_modules/@forgeax/engine/tools/view/start.mjs --project .</code> 就能打开它。单 HTML 包现在默认压缩，<code>--compress=false</code> 可恢复为普通 JSON。</li>
-<li>预览版本中：引擎工具和启动界面的文字现在提供中文和英文，README 也在英文之外提供中文版。运行时在 GPU 上生成的纹理现在覆盖全景图和体积纹理，描边在开启 MSAA 时得以保留。</li>
-<li>预览版本中还有：关卡流式加载迈出第一步，关卡可以在隐藏状态下于后台准备好，再加入正在运行的场景；Deferred 渲染更快；3D 起步场景采用中性的默认曝光。</li>
+<li><strong>系统注册</strong> — 系统、调度和资源改为通过对象标识。注册系统时使用 <code>world.addSystem(Update, defineSystem({ ... }))</code>。</li>
+<li><strong>阴影缓存</strong> — <code>DirectionalLight.staticShadowCache</code> 默认关闭，依赖静态阴影缓存的场景需要显式开启。</li>
 </ul>
 </div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>

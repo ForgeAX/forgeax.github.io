@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>更新日志 · Changelog — 天工引擎</title>
-<meta name="description" content="天工引擎的重要产品更新,按阶段整理,快速了解最近变好了什么。" />
+<meta name="description" content="稳定版按 npm 发布日期（UTC）排列。预览功能和早期产品记录单独列出。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="更新日志 · Changelog — 天工引擎" />
-<meta property="og:description" content="天工引擎的重要产品更新,按阶段整理,快速了解最近变好了什么。" />
+<meta property="og:description" content="稳定版按 npm 发布日期（UTC）排列。预览功能和早期产品记录单独列出。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -24,7 +24,10 @@
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
 <style>
-  .cl-list{max-width:760px;margin:0 auto;padding-top:8px}
+  .cl-list{width:100%;max-width:760px;margin:0 auto;padding-top:8px}
+  .cl-section{font-size:20px;margin:36px 0 4px}
+  .cl-summary{grid-column:1/-1;margin:0 0 6px;color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .cl-group-link span:last-child{overflow-wrap:anywhere}
   .cl-group{border-bottom:1px solid var(--border-subtle)}
   .cl-row{display:block;list-style:none;text-decoration:none;color:inherit;padding:18px 0;cursor:pointer}
   .cl-row::-webkit-details-marker{display:none}
@@ -74,527 +77,612 @@
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" style="width:100%">
   <div class="page-head">
     <h1>更新日志</h1>
-    <p>这里记录天工引擎每个阶段真正有用的变化。</p>
+    <p>稳定版按 npm 发布日期（UTC）排列。预览功能和早期产品记录单独列出。</p>
   </div>
   <div class="cl-list">
-    <details class="cl-group" open>
+<h2 class="cl-section">引擎稳定版</h2>    <details class="cl-group" open>
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">v0.7.1 · 2026-12-17</span><span class="cl-count">稳定版</span></div>
-        <div class="cl-row-title">ForgeAX Engine 0.7.1 — 新增 2D 游戏模板，修复网格渲染问题<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">跨平台渲染内核、硬件光追与玩法测试<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <p style="margin:0 0 10px;color:var(--muted,inherit);font-size:14px">使用新增的 game-2d 模板即可创建可玩的平台跳跃游戏。本版还修复了动画和程序化网格的颜色、姿势及子网格处理问题。</p>
+        <p class="cl-summary">浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。</p>
         <a class="cl-group-link" href="/zh/changelog/v0.7.1.html">
-          <span class="cl-date">v0.7.1</span>
           <span>查看详情</span>
         </a>
         <a class="cl-group-link" href="/docs/engine/0.7.1/zh/">
-          <span class="cl-date">文档</span>
-          <span>引擎 0.7.1 参考文档与 AI 入口</span>
+          <span>引擎参考文档</span>
         </a>
       </div>
     </details>
     <details class="cl-group" open>
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">v0.7.0 · 2026-12-04</span><span class="cl-count">稳定版</span></div>
-        <div class="cl-row-title">ForgeAX Engine 0.7.0 — 单包 @forgeax/engine、统一 CLI 与版本化面向 AI 文档<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.7.0 · 2026-12-08</span><span class="cl-count">稳定版</span></div>
+        <div class="cl-row-title">Three.js 专用渲染内核<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <p style="margin:0 0 10px;color:var(--muted,inherit);font-size:14px">ForgeAX Engine 0.7.0 将运行时、分域门面导出、统一 CLI、View、项目模板与面向 AI 的技能文档整合进单一版本化 npm 包（@forgeax/engine），并配套发布同源生成的版本化文档。</p>
+        <p class="cl-summary">纯 Three.js 项目可以直接把场景变化交给 Rust 渲染内核，同时获得更多材质、光照和后处理选项。</p>
         <a class="cl-group-link" href="/zh/changelog/v0.7.0.html">
-          <span class="cl-date">v0.7.0</span>
           <span>查看详情</span>
         </a>
         <a class="cl-group-link" href="/docs/engine/0.7.0/zh/">
-          <span class="cl-date">文档</span>
-          <span>引擎 0.7.0 参考文档与 AI 入口</span>
+          <span>引擎参考文档</span>
         </a>
+      </div>
+    </details>    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">v0.6.0 · 2026-11-27</span></div>
+        <div class="cl-row-title">材质模板、关卡流式加载与桌面打包<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <p class="cl-summary">普通 .pack.ts 材质可以复用着色器模板，运行时按需编译并缓存，减少构建时预编译的变体。关卡可分批加载，桌面项目可生成 Windows 安装包和 macOS 磁盘映像。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-18 — 11-20</span></div>
-        <div class="cl-row-title">引擎稳定版 v0.5.1，距 v0.5.0 一周：水体、云、应用打包，以及社区提出的灯光控制<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.5.1 · 2026-11-19</span></div>
+        <div class="cl-row-title">水面、体积云与运行时画质切换<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-20.html">
-          <span class="cl-date">2026-11-20</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">场景可加入水面和体积云。游戏运行时可切换画质档位，也可以单独调节聚光灯随距离衰减的速度。</p>
+        <a class="cl-group-link" href="/zh/changelog/2026-11-20.html">查看详情</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-16 — 11-17</span></div>
-        <div class="cl-row-title">引擎 0.6 预览版：水体、体积云、桌面和移动端打包、性能分析工作台<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.5.0 · 2026-11-12</span></div>
+        <div class="cl-row-title">自动选择渲染路径与自定义加载界面<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-17.html">
-          <span class="cl-date">2026-11-17</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">标准渲染器可根据设备能力选择渲染路径，WebGL2 增加多重采样抗锯齿。项目可以自定义加载和启动失败时的界面。</p>
+        <a class="cl-group-link" href="/zh/changelog/2026-11-12.html">查看详情</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-11 — 11-12</span></div>
-        <div class="cl-row-title">引擎稳定版 v0.5.0：两周的预览成果进入稳定版，辉光重新校准<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.19 · 2026-10-29</span></div>
+        <div class="cl-row-title">安装体积缩减与自动试玩<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-12.html">
-          <span class="cl-date">2026-11-12</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">npm 包解压后从 0.4.18 的约 522 MB 降到约 194 MB。可用 forgeax project play 按脚本试玩，也能在加载时显示进度。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-09</span></div>
-        <div class="cl-row-title">引擎 0.6 预览版：自定义加载界面、WebGL2 渲染能力大幅扩充、更快的热启动<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.18 · 2026-10-22</span></div>
+        <div class="cl-row-title">运行画面验证与资源分包<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-09.html">
-          <span class="cl-date">2026-11-09</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">forgeax dev verify 可检查指定版本是否已正常出帧，并报告空白画面或页面错误。游戏资源支持按包交付。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-05 — 11-06</span></div>
-        <div class="cl-row-title">引擎 0.6 预览版：自动选择渲染路径、WebGL2 能力补齐、能看见渲染器所见的工具<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.16–0.4.17 · 2026-10-20 – 10-21</span></div>
+        <div class="cl-row-title">功能示例与物理初始化修复<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-06.html">
-          <span class="cl-date">2026-11-06</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">示例按功能分类，3D 模板可以实时调节太阳参数。修复刚体初始质量错误和物理启动失败后页面反复加载的问题。</p>
+        <a class="cl-group-link" href="/zh/changelog/2026-10-21.html">查看详情</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-02 — 11-03</span></div>
-        <div class="cl-row-title">引擎 0.6 预览版启动：多平行光、更多 glTF 支持、默认可用的视频纹理、网格建模<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.9–0.4.15 · 2026-10-16 – 10-20</span></div>
+        <div class="cl-row-title">纹理检查与渲染管线复用<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-11-03.html">
-          <span class="cl-date">2026-11-03</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">资源预览可以查看单独的纹理通道和不同细节层级。渲染器复用管线，减少重复创建资源的开销。</p>
+        <a class="cl-group-link" href="/zh/changelog/2026-10-20.html">查看详情</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-29 — 10-30</span></div>
-        <div class="cl-row-title">引擎 0.5 预览版：SDK 可从 GitHub Releases 下载、更小的游戏包、可自行恢复的启动<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.0–0.4.8 · 2026-10-10 – 10-15</span></div>
+        <div class="cl-row-title">引擎运行依赖随包分发<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-30.html">
-          <span class="cl-date">2026-10-30</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">引擎将运行所需的依赖一起装入 @forgeax/engine，项目仍可按功能导入模块。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-26 — 10-27</span></div>
-        <div class="cl-row-title">引擎 0.5 预览版：更流畅的特效、节奏均匀的帧率上限、4K 屏幕恢复全分辨率<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.3.x · 2026-09-25 – 10-10</span></div>
+        <div class="cl-row-title">动态分辨率与阴影细节<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-27.html">
-          <span class="cl-date">2026-10-27</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">渲染器可随负载调整分辨率，并支持屏幕空间接触阴影和角色胶囊体阴影。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-24 — 10-25</span></div>
-        <div class="cl-row-title">引擎 0.5 预览版：可度量的加载进度、精确的包体预览、更可靠的智能体工具<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.2.x · 2026-09-23 – 09-24</span></div>
+        <div class="cl-row-title">用命令行创建行为资源<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-25.html">
-          <span class="cl-date">2026-10-25</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">使用 forgeax asset plugin create 可生成行为代码和资源定义，写入前可以先预览。</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-21 — 10-23</span></div>
-        <div class="cl-row-title">引擎 0.5 预览版：更小的游戏包、更少的重复渲染工作、新的诊断手段<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.1.x · 2026-08-26 – 09-21</span></div>
+        <div class="cl-row-title">引擎运行时与命令行工具<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-23.html">
-          <span class="cl-date">2026-10-23</span>
-          <span>查看详情</span>
-        </a>
+        <p class="cl-summary">项目可以从 @forgeax/engine 导入场景、动画和物理模块，并使用随包提供的 forgeax 命令行工具。</p>
+        
       </div>
     </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-20 — 10-21</span></div>
-        <div class="cl-row-title">引擎稳定版 v0.4.16–v0.4.17：能力示例库、可实时调节的太阳、更稳的物理<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-21.html">
-          <span class="cl-date">2026-10-21</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-16 — 10-20</span></div>
-        <div class="cl-row-title">引擎稳定源码 v0.4.9–v0.4.15<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-20.html">
-          <span class="cl-date">2026-10-20</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-08 — 10-12</span></div>
-        <div class="cl-row-title">权限确认、对话、场景编辑更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-12.html">
-          <span class="cl-date">2026-10-12</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-28 — 2026-10-08</span></div>
-        <div class="cl-row-title">权限确认、对话、场景编辑更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-10-08.html">
-          <span class="cl-date">2026-10-08</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-24 — 09-28</span></div>
-        <div class="cl-row-title">场景编辑、视口与预览、资源导入更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-28.html">
-          <span class="cl-date">2026-09-28</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-21 — 09-24</span></div>
-        <div class="cl-row-title">自动化测试、依赖与构建配置更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-24.html">
-          <span class="cl-date">2026-09-24</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-17 — 09-21</span></div>
-        <div class="cl-row-title">对话、视口与预览、资源导入更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-21.html">
-          <span class="cl-date">2026-09-21</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-10 — 09-17</span></div>
-        <div class="cl-row-title">权限确认、对话、场景编辑更新<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-17.html">
-          <span class="cl-date">2026-09-17</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-09 — 09-10</span></div>
-        <div class="cl-row-title">权限审批、执行进度与原子化游戏切换<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-10.html">
-          <span class="cl-date">2026-09-10</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-07 — 09-08</span></div>
-        <div class="cl-row-title">更可靠的 Play/Stop、模板与 Windows 路径<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-08.html">
-          <span class="cl-date">2026-09-08</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-05 — 09-06</span></div>
-        <div class="cl-row-title">GPU 粒子与产品级控制能力<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-06.html">
-          <span class="cl-date">2026-09-06</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-03 — 09-04</span></div>
-        <div class="cl-row-title">桌面菜单、导入体验与模型目录恢复<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-04.html">
-          <span class="cl-date">2026-09-04</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-01 — 09-02</span></div>
-        <div class="cl-row-title">统一产品外壳与更好的反馈<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-09-02.html">
-          <span class="cl-date">2026-09-02</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-30 — 08-31</span></div>
-        <div class="cl-row-title">内容浏览器、纹理编辑器与更精致的面板<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-31.html">
-          <span class="cl-date">2026-08-31</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-28 — 08-29</span></div>
-        <div class="cl-row-title">更可靠的 3D 起点<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-29.html">
-          <span class="cl-date">2026-08-29</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-26 — 08-27</span></div>
-        <div class="cl-row-title">可分离面板与更稳定的游戏切换<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-27.html">
-          <span class="cl-date">2026-08-27</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-24 — 08-25</span></div>
-        <div class="cl-row-title">扩展页面与更丰富的创作工具<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-25.html">
-          <span class="cl-date">2026-08-25</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-22 — 08-23</span></div>
-        <div class="cl-row-title">更可靠的 Play 与项目持久化<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-23.html">
-          <span class="cl-date">2026-08-23</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-20 — 08-21</span></div>
-        <div class="cl-row-title">专员对话与更清晰的影游预览<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/zh/changelog/2026-08-21.html">
-          <span class="cl-date">2026-08-21</span>
-          <span>查看详情</span>
-        </a>
-      </div>
-    </details>
+<h2 class="cl-section">引擎预览版</h2>    <a class="cl-group cl-row" href="/zh/changelog/2026-11-17.html">
+      <span class="cl-date">2026-11-16 — 11-17</span>
+      <span class="cl-row-title">0.6 预览 · 水面、体积云与性能分析<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-11-09.html">
+      <span class="cl-date">2026-11-09</span>
+      <span class="cl-row-title">0.6 预览 · 加载界面与热启动<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-11-06.html">
+      <span class="cl-date">2026-11-05 — 11-06</span>
+      <span class="cl-row-title">0.6 预览 · 渲染路径选择与 WebGL2 支持<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-11-03.html">
+      <span class="cl-date">2026-11-02 — 11-03</span>
+      <span class="cl-row-title">0.6 预览 · 多平行光、glTF 导入与视频纹理<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-10-30.html">
+      <span class="cl-date">2026-10-29 — 10-30</span>
+      <span class="cl-row-title">0.5 预览 · 启动恢复与游戏包体优化<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-10-27.html">
+      <span class="cl-date">2026-10-26 — 10-27</span>
+      <span class="cl-row-title">0.5 预览 · 帧率限制与高分辨率显示<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-10-25.html">
+      <span class="cl-date">2026-10-24 — 10-25</span>
+      <span class="cl-row-title">0.5 预览 · 加载进度与包体预估<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-10-23.html">
+      <span class="cl-date">2026-10-21 — 10-23</span>
+      <span class="cl-row-title">0.5 预览 · 资源去重与压缩<span aria-hidden="true">→</span></span>
+    </a>
+<h2 class="cl-section">早期开发与产品记录</h2>    <a class="cl-group cl-row" href="/zh/changelog/2026-10-12.html">
+      <span class="cl-date">2026-10-08 — 10-12</span>
+      <span class="cl-row-title">权限提示与会话消息同步<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-10-08.html">
+      <span class="cl-date">2026-09-28 — 2026-10-08</span>
+      <span class="cl-row-title">反馈状态刷新与资源重建恢复<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-28.html">
+      <span class="cl-date">2026-09-24 — 09-28</span>
+      <span class="cl-row-title">游戏资源迁移与网页构建检查<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-24.html">
+      <span class="cl-date">2026-09-21 — 09-24</span>
+      <span class="cl-row-title">桌面菜单与面板布局命令<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-21.html">
+      <span class="cl-date">2026-09-17 — 09-21</span>
+      <span class="cl-row-title">对话请求与资源导入检查<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-17.html">
+      <span class="cl-date">2026-09-10 — 09-17</span>
+      <span class="cl-row-title">任务交接与并行提问<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-10.html">
+      <span class="cl-date">2026-09-09 — 09-10</span>
+      <span class="cl-row-title">权限审批、执行进度与游戏切换<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-08.html">
+      <span class="cl-date">2026-09-07 — 09-08</span>
+      <span class="cl-row-title">试玩启停、模板与 Windows 路径<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-06.html">
+      <span class="cl-date">2026-09-05 — 09-06</span>
+      <span class="cl-row-title">GPU 粒子控制<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-04.html">
+      <span class="cl-date">2026-09-03 — 09-04</span>
+      <span class="cl-row-title">桌面菜单、导入与模型目录恢复<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-09-02.html">
+      <span class="cl-date">2026-09-01 — 09-02</span>
+      <span class="cl-row-title">应用界面与反馈入口<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-31.html">
+      <span class="cl-date">2026-08-30 — 08-31</span>
+      <span class="cl-row-title">内容浏览器与纹理编辑器<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-29.html">
+      <span class="cl-date">2026-08-28 — 08-29</span>
+      <span class="cl-row-title">3D 项目初始化<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-27.html">
+      <span class="cl-date">2026-08-26 — 08-27</span>
+      <span class="cl-row-title">面板分离与游戏切换<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-25.html">
+      <span class="cl-date">2026-08-24 — 08-25</span>
+      <span class="cl-row-title">扩展管理与创作工具<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-23.html">
+      <span class="cl-date">2026-08-22 — 08-23</span>
+      <span class="cl-row-title">试玩与项目保存<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/zh/changelog/2026-08-21.html">
+      <span class="cl-date">2026-08-20 — 08-21</span>
+      <span class="cl-row-title">专员对话与互动视频预览<span aria-hidden="true">→</span></span>
+    </a>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-08-13 — 08-19</span><span class="cl-count">2 项更新</span></div>
-        <div class="cl-row-title">修复安装与光标显示<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">Studio 安装与 Hellforge 示例<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-08-19.html">
           <span class="cl-date">2026-08-19</span>
-          <span>查看详情</span>
+          <span>Hellforge 光标与示例亮度修复</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-08-13.html">
           <span class="cl-date">2026-08-13</span>
-          <span>查看详情</span>
+          <span>Studio 安装与独立游戏运行时</span>
         </a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-08-01 — 08-06</span><span class="cl-count">2 项更新</span></div>
-        <div class="cl-row-title">资产画布与 AI 编辑控制<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">资源画布、材质编辑与视频生成<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-08-06.html">
           <span class="cl-date">2026-08-06</span>
-          <span>查看详情</span>
+          <span>智能体操作编辑器与视频工作流</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-08-01.html">
           <span class="cl-date">2026-08-01</span>
-          <span>查看详情</span>
+          <span>资源画布与场景创作</span>
         </a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-07-22 — 07-28</span><span class="cl-count">3 项更新</span></div>
-        <div class="cl-row-title">修复试玩白屏，支持材质编辑<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">材质编辑与试玩修复<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-07-28.html">
           <span class="cl-date">2026-07-28</span>
-          <span>查看详情</span>
+          <span>材质编辑、本地坐标与多选</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-24.html">
           <span class="cl-date">2026-07-24</span>
-          <span>查看详情</span>
+          <span>编辑器面板扩展与视频资源</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-22.html">
           <span class="cl-date">2026-07-22</span>
-          <span>查看详情</span>
+          <span>修复试玩冻结与新游戏白屏</span>
         </a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-07-13 — 07-17</span><span class="cl-count">5 项更新</span></div>
-        <div class="cl-row-title">项目启动、相机与动画改进<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">相机控制、碰撞体调试与动画<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-07-17.html">
           <span class="cl-date">2026-07-17</span>
-          <span>查看详情</span>
+          <span>蒙皮模型自动挂载动画播放器</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-16.html">
           <span class="cl-date">2026-07-16</span>
-          <span>查看详情</span>
+          <span>相机飞行与视口稳定性</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-15.html">
           <span class="cl-date">2026-07-15</span>
-          <span>查看详情</span>
+          <span>试玩输入与网格材质编辑</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-14.html">
           <span class="cl-date">2026-07-14</span>
-          <span>查看详情</span>
+          <span>碰撞体调试与资源导入</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-13.html">
           <span class="cl-date">2026-07-13</span>
-          <span>查看详情</span>
+          <span>项目启动与试玩引导</span>
         </a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-07-07 — 07-12</span><span class="cl-count">5 项更新</span></div>
-        <div class="cl-row-title">多选、插件宿主与运行时升级<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">层级多选与插件管理<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-07-12.html">
           <span class="cl-date">2026-07-12</span>
-          <span>查看详情</span>
+          <span>编辑器面板通信与资源内嵌插件</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-10.html">
           <span class="cl-date">2026-07-10</span>
-          <span>查看详情</span>
+          <span>编辑和试玩时保持场景层级一致</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-09.html">
           <span class="cl-date">2026-07-09</span>
-          <span>查看详情</span>
+          <span>插件宿主、试玩快捷键与视频时间轴</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-08.html">
           <span class="cl-date">2026-07-08</span>
-          <span>查看详情</span>
+          <span>视口操作、图片粘贴与 iOS 导出</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-07.html">
           <span class="cl-date">2026-07-07</span>
-          <span>查看详情</span>
+          <span>层级多选与批量编辑</span>
         </a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-07-01 — 07-06</span><span class="cl-count">5 项更新</span></div>
-        <div class="cl-row-title">修复 Windows 试玩与3D生成<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">工作台布局与 Windows 试玩<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
         <a class="cl-group-link" href="/zh/changelog/2026-07-06.html">
           <span class="cl-date">2026-07-06</span>
-          <span>查看详情</span>
+          <span>ECS 查询缓存与视口操作手柄</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-04.html">
           <span class="cl-date">2026-07-04</span>
-          <span>查看详情</span>
+          <span>3D 生成修复与多语言工作台</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-03.html">
           <span class="cl-date">2026-07-03</span>
-          <span>查看详情</span>
+          <span>Windows 试玩与模型调用调试</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-02.html">
           <span class="cl-date">2026-07-02</span>
-          <span>查看详情</span>
+          <span>跨会话记忆</span>
         </a>
         <a class="cl-group-link" href="/zh/changelog/2026-07-01.html">
           <span class="cl-date">2026-07-01</span>
-          <span>查看详情</span>
+          <span>工作台模块与四视口布局</span>
+        </a>
+      </div>
+    </details>
+    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">2026-06-01 — 06-30</span><span class="cl-count">30 项更新</span></div>
+        <div class="cl-row-title">开发日记<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <a class="cl-group-link" href="/zh/changelog/2026-06-30.html">
+          <span class="cl-date">2026-06-30</span>
+          <span>前端模块拆分与开源镜像</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-29.html">
+          <span class="cl-date">2026-06-29</span>
+          <span>多个智能体协同执行任务</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-28.html">
+          <span class="cl-date">2026-06-28</span>
+          <span>Windows 启动流程</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-27.html">
+          <span class="cl-date">2026-06-27</span>
+          <span>资源拖放设计与编辑器检查</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-26.html">
+          <span class="cl-date">2026-06-26</span>
+          <span>运行耗时分析</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-25.html">
+          <span class="cl-date">2026-06-25</span>
+          <span>打开项目时预览场景与长期记忆</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-24.html">
+          <span class="cl-date">2026-06-24</span>
+          <span>资源浏览器与首次使用引导</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-23.html">
+          <span class="cl-date">2026-06-23</span>
+          <span>资源检查器与 Windows 兼容性</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-22.html">
+          <span class="cl-date">2026-06-22</span>
+          <span>项目开源与桌面启动修复</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-21.html">
+          <span class="cl-date">2026-06-21</span>
+          <span>生成模型的骨骼绑定与动画</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-20.html">
+          <span class="cl-date">2026-06-20</span>
+          <span>中英文界面与开发工具</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-19.html">
+          <span class="cl-date">2026-06-19</span>
+          <span>修复桌面游戏加载卡顿</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-18.html">
+          <span class="cl-date">2026-06-18</span>
+          <span>动态头像与项目数据管理</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-17.html">
+          <span class="cl-date">2026-06-17</span>
+          <span>角色移动与独立编辑窗口</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-16.html">
+          <span class="cl-date">2026-06-16</span>
+          <span>角色投影与独立编辑器</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-15.html">
+          <span class="cl-date">2026-06-15</span>
+          <span>动作角色扮演示例与模型上传</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-14.html">
+          <span class="cl-date">2026-06-14</span>
+          <span>特效过曝修复与角色移动</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-13.html">
+          <span class="cl-date">2026-06-13</span>
+          <span>多关卡工程与阴影渲染</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-12.html">
+          <span class="cl-date">2026-06-12</span>
+          <span>角色动画与对话稳定性</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-11.html">
+          <span class="cl-date">2026-06-11</span>
+          <span>生成模型导入与自动验证</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-10.html">
+          <span class="cl-date">2026-06-10</span>
+          <span>默认天空光与文字生成模型</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-09.html">
+          <span class="cl-date">2026-06-09</span>
+          <span>游戏自动化检查</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-08.html">
+          <span class="cl-date">2026-06-08</span>
+          <span>模型材质实时预览</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-07.html">
+          <span class="cl-date">2026-06-07</span>
+          <span>编辑器工具与 Windows 兼容性</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-06.html">
+          <span class="cl-date">2026-06-06</span>
+          <span>拖入模型生成场景</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-05.html">
+          <span class="cl-date">2026-06-05</span>
+          <span>编辑模式与工具整合</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-04.html">
+          <span class="cl-date">2026-06-04</span>
+          <span>场景编辑与预览</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-03.html">
+          <span class="cl-date">2026-06-03</span>
+          <span>场景编辑模式设计</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-02.html">
+          <span class="cl-date">2026-06-02</span>
+          <span>桌面启动命令与节点编辑器</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-06-01.html">
+          <span class="cl-date">2026-06-01</span>
+          <span>桌面运行与 3D 场景文字</span>
+        </a>
+      </div>
+    </details>
+    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">2026-05-09 — 05-31</span><span class="cl-count">23 项更新</span></div>
+        <div class="cl-row-title">开发日记<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <a class="cl-group-link" href="/zh/changelog/2026-05-31.html">
+          <span class="cl-date">2026-05-31</span>
+          <span>网页打包、天空盒与辉光</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-30.html">
+          <span class="cl-date">2026-05-30</span>
+          <span>桌面应用与游戏库</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-29.html">
+          <span class="cl-date">2026-05-29</span>
+          <span>物理模拟与场景点选</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-28.html">
+          <span class="cl-date">2026-05-28</span>
+          <span>动画工作台与工具输出</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-27.html">
+          <span class="cl-date">2026-05-27</span>
+          <span>独立引擎与材质渲染</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-26.html">
+          <span class="cl-date">2026-05-26</span>
+          <span>对话整理与 WebGPU 软件渲染</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-25.html">
+          <span class="cl-date">2026-05-25</span>
+          <span>骨骼动画与场景检查</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-24.html">
+          <span class="cl-date">2026-05-24</span>
+          <span>游戏运行时迁移到自研引擎</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-23.html">
+          <span class="cl-date">2026-05-23</span>
+          <span>操作确认、环境光与阴影</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-22.html">
+          <span class="cl-date">2026-05-22</span>
+          <span>场景投影与叙事工作台</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-21.html">
+          <span class="cl-date">2026-05-21</span>
+          <span>可嵌入工具窗口的工作台</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-20.html">
+          <span class="cl-date">2026-05-20</span>
+          <span>对话服务与模型密钥设置</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-19.html">
+          <span class="cl-date">2026-05-19</span>
+          <span>后台任务恢复与场景灯光</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-18.html">
+          <span class="cl-date">2026-05-18</span>
+          <span>目录工作区与应用快捷键</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-17.html">
+          <span class="cl-date">2026-05-17</span>
+          <span>对话中的模型、图片预览与提及</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-16.html">
+          <span class="cl-date">2026-05-16</span>
+          <span>任务事件与仪表盘筛选</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-15.html">
+          <span class="cl-date">2026-05-15</span>
+          <span>对话布局与嵌套工具调用</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-14.html">
+          <span class="cl-date">2026-05-14</span>
+          <span>关闭浏览器后继续运行任务</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-13.html">
+          <span class="cl-date">2026-05-13</span>
+          <span>实时预览与会话回放</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-12.html">
+          <span class="cl-date">2026-05-12</span>
+          <span>首版资源系统与对话界面</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-11.html">
+          <span class="cl-date">2026-05-11</span>
+          <span>通过对话生成旋转立方体</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-10.html">
+          <span class="cl-date">2026-05-10</span>
+          <span>构建流程与运行时架构</span>
+        </a>
+        <a class="cl-group-link" href="/zh/changelog/2026-05-09.html">
+          <span class="cl-date">2026-05-09</span>
+          <span>WebGPU 渲染管线与着色器编译</span>
         </a>
       </div>
     </details>

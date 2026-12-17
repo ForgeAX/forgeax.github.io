@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-05-09 · Project kickoff — ForgeAX</title>
+<title>2026-05-09 · WebGPU rendering and shader compilation — ForgeAX</title>
 <meta name="description" content="Day one: a working WebGPU shader pipeline, the rendering device layer taken over end to end, a cross-environment GPU-memory hotfix, safe concurrent Agents, and a sturdier terminal." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-05-09 · Project kickoff — ForgeAX" />
+<meta property="og:title" content="2026-05-09 · WebGPU rendering and shader compilation — ForgeAX" />
 <meta property="og:description" content="Day one: a working WebGPU shader pipeline, the rendering device layer taken over end to end, a cross-environment GPU-memory hotfix, safe concurrent Agents, and a sturdier terminal." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-05-09.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-05-09</span></div>
-    <h1>Project kickoff</h1>
+    <h1>WebGPU rendering and shader compilation</h1>
     <p class="standfirst">Day one pours the hardest part of the foundation: a working WebGPU shader pipeline, the rendering device layer taken over end to end, a cross-environment GPU-memory lifecycle hotfix, and a chat Agent that is concurrency-safe with sturdier input. Everything tall starts from lighting the first pixel correctly in a browser.</p>
     <div class="prose"><h2>Why day one starts from the rendering foundation</h2>
 <p>This is day one of the platform&#39;s public record. For a platform where &quot;you chat and a game appears,&quot; one thing must hold true at the very bottom: the browser has to render 3D — genuinely and stably. So day one wasn&#39;t about piling on a flashy interface; it put all the effort into the hardest part, the rendering foundation: building a rendering pipeline directly on the browser&#39;s next-generation graphics capability (WebGPU) in-house, rather than wrapping an off-the-shelf general library. That path is harder and slower at first — many details others have packaged away must be walked through ourselves, and the pitfalls filled one by one. But it decides whether image quality, performance and features stay in our own hands later, instead of being throttled by an upstream library&#39;s trade-offs. Today&#39;s deliverables are really different faces of one big thing — &quot;lighting the first pixel correctly in a browser.&quot; Getting this most-underestimated, least-compromisable thing solid first is what gives every later dream of &quot;generating games by conversation&quot; a place to stand.</p>

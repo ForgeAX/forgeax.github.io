@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-06-12 · 角色真的动起来了 + 聊天更稳 — 天工引擎</title>
-<meta name="description" content="这天是当月提交量的峰值。带骨骼的角色第一次真正播放起了动画;配套的角色生成产线推进到"绑骨 + 加动作 + 减面",让"生成一个角色 → 让它动起来"连成一条线;聊天做了内存泄漏专项、流式生成时也能继续打字、还能弹出可点选的"询问卡片";编辑器能脱离主界面独立运行,跨界面消息全部双侧严格校验;监控台还多了一个可翻阅的知识库。" />
+<title>2026-06-12 · 角色动画与对话稳定性 — 天工引擎</title>
+<meta name="description" content="角色可播放动画，同时修复了对话过程中的稳定性问题。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-06-12 · 角色真的动起来了 + 聊天更稳 — 天工引擎" />
-<meta property="og:description" content="这天是当月提交量的峰值。带骨骼的角色第一次真正播放起了动画;配套的角色生成产线推进到"绑骨 + 加动作 + 减面",让"生成一个角色 → 让它动起来"连成一条线;聊天做了内存泄漏专项、流式生成时也能继续打字、还能弹出可点选的"询问卡片";编辑器能脱离主界面独立运行,跨界面消息全部双侧严格校验;监控台还多了一个可翻阅的知识库。" />
+<meta property="og:title" content="2026-06-12 · 角色动画与对话稳定性 — 天工引擎" />
+<meta property="og:description" content="角色可播放动画，同时修复了对话过程中的稳定性问题。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-06-12.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-06-12</span></div>
-    <h1>角色真的动起来了 + 聊天更稳</h1>
-    <p class="standfirst">这天是当月提交量的峰值。带骨骼的角色第一次真正播放起了动画;配套的角色生成产线推进到&quot;绑骨 + 加动作 + 减面&quot;,让&quot;生成一个角色 → 让它动起来&quot;连成一条线;聊天做了内存泄漏专项、流式生成时也能继续打字、还能弹出可点选的&quot;询问卡片&quot;;编辑器能脱离主界面独立运行,跨界面消息全部双侧严格校验;监控台还多了一个可翻阅的知识库。</p>
+    <h1>角色动画与对话稳定性</h1>
+    <p class="standfirst">角色可播放动画，同时修复了对话过程中的稳定性问题。</p>
     <div class="prose"><h2>峰值的一天:角色、对话、架构同时收口</h2>
 <p>这是当月开发最密集的一天,但热闹之下有清晰的脉络。最有标志性的一件事,是角色第一次真正动了起来——这对一个做游戏的平台来说是绕不开的里程碑,因为没有会动的角色,大部分游戏就无从谈起;而它又恰好和角色生成产线&quot;绑骨、加动作&quot;的推进相互呼应,让&quot;凭空生成一个角色,再让它活过来&quot;这条完整链路第一次连通。另一条线落在&quot;对话&quot;这个你每天接触最多的界面上:修内存泄漏、流式时可输入、可点选的询问卡片,一组改动让它更稳也更顺。第三条线则更偏底层:把编辑器做成能独立运行的模块、给跨界面消息加上严格校验、把知识沉淀成可翻阅的库——这些是为长期可维护、可扩展打的底。能力、体验、架构,这天在三个层面上同时往前收了一程。</p>
 <h2>角色真的动起来了:骨骼动画整条链跑通</h2>

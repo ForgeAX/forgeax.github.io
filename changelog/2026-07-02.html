@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-02 · Forge gets long-term memory: the more you talk, the more it knows — ForgeAX</title>
+<title>2026-07-02 · Cross-session memory — ForgeAX</title>
 <meta name="description" content="Agents gain a Soul memory system that automatically extracts and persists key context from conversations, with a new Settings panel to control it; the editor's Mesh panel shows per-entity geometry stats; a ring-0 agent-host sidecar handles process supervision and IPC; and the CLI fixes a Windows argument-length limit that broke Cursor integration." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-02 · Forge gets long-term memory: the more you talk, the more it knows — ForgeAX" />
+<meta property="og:title" content="2026-07-02 · Cross-session memory — ForgeAX" />
 <meta property="og:description" content="Agents gain a Soul memory system that automatically extracts and persists key context from conversations, with a new Settings panel to control it; the editor's Mesh panel shows per-entity geometry stats; a ring-0 agent-host sidecar handles process supervision and IPC; and the CLI fixes a Windows argument-length limit that broke Cursor integration." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-07-02.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-07-02</span></div>
-    <h1>Forge gets long-term memory: the more you talk, the more it knows</h1>
+    <h1>Cross-session memory</h1>
     <p class="standfirst">The biggest change this day is giving Forge &quot;long-term memory.&quot; Before, every new conversation started like a first meeting; now it can automatically distill key information from past sessions and recall it in new ones — your preferences, your project conventions, the bug you were halfway through fixing, it remembers all of it. A Memory toggle was added to the Settings panel so you stay in control. On the editor side, the Mesh panel can now show per-entity geometry stats; underneath, a new agent-host process supervisor landed; and a Windows argument-length limit that broke Cursor integration was fixed.</p>
     <div class="prose"><h2>Soul memory: from &quot;starting fresh each time&quot; to &quot;learning as you go&quot;</h2>
 <p>One of the most frustrating things about AI assistants is &quot;amnesia between sessions.&quot; You spend 20 minutes yesterday explaining your project&#39;s code conventions, naming preferences and pitfalls to avoid, then open a new conversation today and it&#39;s forgotten everything — you start from scratch. The Soul memory system shipped this day exists to fix that. At the end of each conversation (or at suitable moments during it), it automatically distills information worth retaining long-term — things like &quot;this project uses Bun not Node,&quot; &quot;the user prefers concise code without excessive comments,&quot; &quot;the game&#39;s protagonist is called Arin&quot; — and persists these memories to disk. When a new conversation begins, these memories are injected into Forge&#39;s context so it &quot;starts with memory.&quot; Technically, memory extraction uses a fork mechanism: it forks a lightweight extraction task from the current conversation, runs it asynchronously without disturbing the ongoing chat, and writes to the memory store when done.</p>

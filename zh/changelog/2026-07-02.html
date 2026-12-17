@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-02 · Forge 有了长期记忆:对话越多越懂你 — 天工引擎</title>
-<meta name="description" content="这天最大的变化是给 Forge 装上了"长期记忆"。以前每次新对话,Forge 都像第一次见面;现在它能从历次对话中自动提炼关键信息,在新会话里调用——你的偏好、你的项目约定、上次修到一半的 bug,它都记得。设置面板里新增了记忆开关,让你随时掌控。编辑器这边,Mesh 面板能显示每个实体的几何统计了;底层还新增了 agent-host 进程管理器,以及修掉了 Windows 上 Cursor 集成的一个参数长度限制问题。" />
+<title>2026-07-02 · 跨会话记忆 — 天工引擎</title>
+<meta name="description" content="后续对话可以沿用之前会话中保存的信息。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-02 · Forge 有了长期记忆:对话越多越懂你 — 天工引擎" />
-<meta property="og:description" content="这天最大的变化是给 Forge 装上了"长期记忆"。以前每次新对话,Forge 都像第一次见面;现在它能从历次对话中自动提炼关键信息,在新会话里调用——你的偏好、你的项目约定、上次修到一半的 bug,它都记得。设置面板里新增了记忆开关,让你随时掌控。编辑器这边,Mesh 面板能显示每个实体的几何统计了;底层还新增了 agent-host 进程管理器,以及修掉了 Windows 上 Cursor 集成的一个参数长度限制问题。" />
+<meta property="og:title" content="2026-07-02 · 跨会话记忆 — 天工引擎" />
+<meta property="og:description" content="后续对话可以沿用之前会话中保存的信息。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-07-02.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-07-02</span></div>
-    <h1>Forge 有了长期记忆:对话越多越懂你</h1>
-    <p class="standfirst">这天最大的变化是给 Forge 装上了&quot;长期记忆&quot;。以前每次新对话,Forge 都像第一次见面;现在它能从历次对话中自动提炼关键信息,在新会话里调用——你的偏好、你的项目约定、上次修到一半的 bug,它都记得。设置面板里新增了记忆开关,让你随时掌控。编辑器这边,Mesh 面板能显示每个实体的几何统计了;底层还新增了 agent-host 进程管理器,以及修掉了 Windows 上 Cursor 集成的一个参数长度限制问题。</p>
+    <h1>跨会话记忆</h1>
+    <p class="standfirst">后续对话可以沿用之前会话中保存的信息。</p>
     <div class="prose"><h2>Soul 记忆:从&quot;每次从头&quot;到&quot;越用越懂&quot;</h2>
 <p>AI 助手最让人沮丧的事情之一,是&quot;每次对话都像失忆了一样&quot;。你昨天花 20 分钟跟它解释了项目的代码规范、命名偏好、要避免的坑,今天开个新对话,它全忘了,你又得从头来一遍。这天上线的 Soul 记忆系统就是要解决这个问题。它在每次对话结束时（或在对话过程中的合适时机）,自动从对话内容中提炼出值得长期保留的信息——比如&quot;这个项目用 Bun 而不是 Node&quot;、&quot;用户喜欢简洁的代码不要过多注释&quot;、&quot;游戏的主角叫 Arin&quot;——然后把这些记忆持久化到磁盘。下次新对话开始时,这些记忆会被注入到 Forge 的上下文里,让它&quot;带着记忆&quot;开始工作。技术上,记忆提取用了 fork 机制:从当前对话分叉出一个轻量的提取任务,不干扰正在进行的对话,异步完成后写入记忆库。</p>
 <h2>设置面板:记忆由你掌控</h2>

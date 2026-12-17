@@ -24,7 +24,10 @@
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
 <style>
-  .cl-list{max-width:760px;margin:0 auto;padding-top:8px}
+  .cl-list{width:100%;max-width:760px;margin:0 auto;padding-top:8px}
+  .cl-section{font-size:20px;margin:36px 0 4px}
+  .cl-summary{grid-column:1/-1;margin:0 0 6px;color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .cl-group-link span:last-child{overflow-wrap:anywhere}
   .cl-group{border-bottom:1px solid var(--border-subtle)}
   .cl-row{display:block;list-style:none;text-decoration:none;color:inherit;padding:18px 0;cursor:pointer}
   .cl-row::-webkit-details-marker{display:none}
@@ -74,394 +77,251 @@
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" style="width:100%">
   <div class="page-head">
     <h1>Journal des modifications</h1>
     <p>Les changements utiles de chaque étape de ForgeAX. Les petites mises à jour liées sont regroupées pour montrer rapidement ce qui s'est amélioré.</p>
   </div>
   <div class="cl-list">
-    <details class="cl-group" open>
+<h2 class="cl-section">Versions stables du moteur</h2>    <details class="cl-group" open>
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">v0.7.1 · 2026-12-17</span><span class="cl-count">stable</span></div>
-        <div class="cl-row-title">ForgeAX Engine 0.7.1 — 2D starter game and mesh rendering fixes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-title">Cross-platform rendering, ray tracing and gameplay tests<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <p style="margin:0 0 10px;color:var(--muted,inherit);font-size:14px">Start a playable platformer with the new game-2d template. This release also fixes color, pose and submesh handling for animated and procedural geometry.</p>
+        <p class="cl-summary">Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser.</p>
         <a class="cl-group-link" href="/fr/changelog/v0.7.1.html">
-          <span class="cl-date">v0.7.1</span>
           <span>Voir les détails</span>
         </a>
         <a class="cl-group-link" href="/docs/engine/0.7.1/">
-          <span class="cl-date">Docs</span>
-          <span>Engine 0.7.1 Reference &amp; For AI</span>
+          <span>Engine reference</span>
         </a>
       </div>
     </details>
     <details class="cl-group" open>
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">v0.7.0 · 2026-12-04</span><span class="cl-count">stable</span></div>
-        <div class="cl-row-title">ForgeAX Engine 0.7.0 — Single-package @forgeax/engine, unified CLI, and versioned AI docs<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.7.0 · 2026-12-08</span><span class="cl-count">stable</span></div>
+        <div class="cl-row-title">A dedicated rendering path for Three.js<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <p style="margin:0 0 10px;color:var(--muted,inherit);font-size:14px">ForgeAX Engine 0.7.0 consolidates the runtime, focused package facades, CLI, View, project templates, and authoring skills into one versioned npm package (@forgeax/engine) paired with source-generated versioned docs.</p>
+        <p class="cl-summary">Pure Three.js projects can send scene changes directly to the Rust rendering kernel. This release also expands material, lighting and post-processing options.</p>
         <a class="cl-group-link" href="/fr/changelog/v0.7.0.html">
-          <span class="cl-date">v0.7.0</span>
           <span>Voir les détails</span>
         </a>
         <a class="cl-group-link" href="/docs/engine/0.7.0/">
-          <span class="cl-date">Docs</span>
-          <span>Engine 0.7.0 Reference &amp; For AI</span>
+          <span>Engine reference</span>
         </a>
+      </div>
+    </details>    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">v0.6.0 · 2026-11-27</span></div>
+        <div class="cl-row-title">Material templates, level streaming and desktop builds<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <p class="cl-summary">Materials in .pack.ts files share shader templates and compile variants on demand, reducing build-time work. Games can stream levels and ship desktop builds as Windows installers or macOS disk images.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-18 — 11-20</span></div>
-        <div class="cl-row-title">Engine stable v0.5.1, une semaine après v0.5.0 : eau, nuages, empaquetage d’applications et un réglage de lumière demandé par la communauté<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.5.1 · 2026-11-19</span></div>
+        <div class="cl-row-title">Water, volumetric clouds and runtime quality settings<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-20.html">
-          <span class="cl-date">2026-11-20</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">Scenes can include water and volumetric clouds. Games can switch quality presets during play and tune how quickly a spotlight fades with distance.</p>
+        <a class="cl-group-link" href="/fr/changelog/2026-11-20.html">Voir les détails</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-16 — 11-17</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.6 : eau, nuages volumétriques, empaquetage pour ordinateur et mobile, un atelier de profilage<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.5.0 · 2026-11-12</span></div>
+        <div class="cl-row-title">Device-aware rendering and custom loading screens<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-17.html">
-          <span class="cl-date">2026-11-17</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">The standard renderer selects a path based on device capabilities. WebGL2 gains multisample anti-aliasing, and projects can supply their own loading and startup error screens.</p>
+        <a class="cl-group-link" href="/fr/changelog/2026-11-12.html">Voir les détails</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-11 — 11-12</span></div>
-        <div class="cl-row-title">Engine stable v0.5.0 : deux semaines d’aperçus passent en stable, bloom recalibré<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.19 · 2026-10-29</span></div>
+        <div class="cl-row-title">Smaller installs and scripted playthroughs<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-12.html">
-          <span class="cl-date">2026-11-12</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">The unpacked npm package shrank from about 522 MB in 0.4.18 to 194 MB. Use forgeax project play to script a playthrough or display progress while the game loads.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-09</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.6 : vos propres écrans de chargement, bien plus de rendu sur WebGL2, démarrages à chaud plus rapides<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.18 · 2026-10-22</span></div>
+        <div class="cl-row-title">Runtime verification and asset bundles<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-09.html">
-          <span class="cl-date">2026-11-09</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">The forgeax dev verify command checks that a specific revision renders frames and reports blank output or page errors. Games can also ship assets in bundles.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-05 — 11-06</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.6 : chemin de rendu automatique, WebGL2 rattrape son retard, des outils qui montrent ce que voit le moteur de rendu<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.16–0.4.17 · 2026-10-20 – 10-21</span></div>
+        <div class="cl-row-title">Runnable examples and physics startup fixes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-06.html">
-          <span class="cl-date">2026-11-06</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">Examples are grouped by feature. The 3D starter lets you adjust sunlight live. Rigid bodies start with the correct mass, and physics startup failures no longer trigger a reload loop.</p>
+        <a class="cl-group-link" href="/fr/changelog/2026-10-21.html">Voir les détails</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-11-02 — 11-03</span></div>
-        <div class="cl-row-title">L’aperçu d’Engine 0.6 commence : plusieurs lumières directionnelles, davantage de glTF, textures vidéo par défaut, modélisation de maillages<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.9–0.4.15 · 2026-10-16 – 10-20</span></div>
+        <div class="cl-row-title">Texture inspection and render pipeline reuse<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-11-03.html">
-          <span class="cl-date">2026-11-03</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">Inspect individual texture channels and mip levels in asset previews. The renderer reuses pipelines to avoid recreating resources.</p>
+        <a class="cl-group-link" href="/fr/changelog/2026-10-20.html">Voir les détails</a>
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-29 — 10-30</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.5 : SDK téléchargeable sur GitHub Releases, paquets de jeu plus légers, démarrage qui se rétablit<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.4.0–0.4.8 · 2026-10-10 – 10-15</span></div>
+        <div class="cl-row-title">Bundled runtime dependencies<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-30.html">
-          <span class="cl-date">2026-10-30</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">The @forgeax/engine package bundles runtime dependencies while keeping individual modules available through focused imports.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-26 — 10-27</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.5 : effets plus fluides, limite d’images régulière, pleine résolution sur les écrans 4K<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.3.x · 2026-09-25 – 10-10</span></div>
+        <div class="cl-row-title">Dynamic resolution and shadow detail<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-27.html">
-          <span class="cl-date">2026-10-27</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">The renderer can adapt resolution to workload and draw screen-space contact shadows and capsule shadows for characters.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-24 — 10-25</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.5 : progression de chargement mesurée, aperçu exact du paquet, outils plus fiables pour les agents<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.2.x · 2026-09-23 – 09-24</span></div>
+        <div class="cl-row-title">Behavior assets from the CLI<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-25.html">
-          <span class="cl-date">2026-10-25</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">Use forgeax asset plugin create to generate a behavior and its asset definition. Preview the result before writing files.</p>
+        
       </div>
     </details>
     <details class="cl-group">
       <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-21 — 10-23</span></div>
-        <div class="cl-row-title">Aperçu d’Engine 0.5 : paquets de jeu plus légers, moins de travail de rendu répété, nouveaux diagnostics<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+        <div class="cl-row-meta"><span class="cl-date">v0.1.x · 2026-08-26 – 09-21</span></div>
+        <div class="cl-row-title">Engine runtime and CLI<span class="cl-chevron" aria-hidden="true">⌄</span></div>
       </summary>
       <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-23.html">
-          <span class="cl-date">2026-10-23</span>
-          <span>Voir les détails</span>
-        </a>
+        <p class="cl-summary">Projects can import scene, animation and physics modules from @forgeax/engine and use the included forgeax command.</p>
+        
       </div>
     </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-20 — 10-21</span></div>
-        <div class="cl-row-title">Engine stable v0.4.16–v0.4.17 : catalogue d’exemples, Soleil réglable en direct, physique plus stable<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-21.html">
-          <span class="cl-date">2026-10-21</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-16 — 10-20</span></div>
-        <div class="cl-row-title">Sources stables d’Engine v0.4.9–v0.4.15<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-20.html">
-          <span class="cl-date">2026-10-20</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-10-08 — 10-12</span></div>
-        <div class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-12.html">
-          <span class="cl-date">2026-10-12</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-28 — 2026-10-08</span></div>
-        <div class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-10-08.html">
-          <span class="cl-date">2026-10-08</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-24 — 09-28</span></div>
-        <div class="cl-row-title">Mises à jour : édition de scènes, vues et aperçus, importation des ressources<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-28.html">
-          <span class="cl-date">2026-09-28</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-21 — 09-24</span></div>
-        <div class="cl-row-title">Mises à jour : tests automatisés, dépendances et configuration de compilation<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-24.html">
-          <span class="cl-date">2026-09-24</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-17 — 09-21</span></div>
-        <div class="cl-row-title">Mises à jour : conversations, vues et aperçus, importation des ressources<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-21.html">
-          <span class="cl-date">2026-09-21</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-10 — 09-17</span></div>
-        <div class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-17.html">
-          <span class="cl-date">2026-09-17</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-09 — 09-10</span></div>
-        <div class="cl-row-title">Permissions, progression d’exécution et changement atomique de jeu<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-10.html">
-          <span class="cl-date">2026-09-10</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-07 — 09-08</span></div>
-        <div class="cl-row-title">Play/Stop, modèles et chemins Windows fiables<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-08.html">
-          <span class="cl-date">2026-09-08</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-05 — 09-06</span></div>
-        <div class="cl-row-title">Particules GPU et contrôles gérés par le produit<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-06.html">
-          <span class="cl-date">2026-09-06</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-03 — 09-04</span></div>
-        <div class="cl-row-title">Menus desktop, import et catalogues restaurés<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-04.html">
-          <span class="cl-date">2026-09-04</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-09-01 — 09-02</span></div>
-        <div class="cl-row-title">Une coque produit unifiée et de meilleurs retours<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-09-02.html">
-          <span class="cl-date">2026-09-02</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-30 — 08-31</span></div>
-        <div class="cl-row-title">Navigateur de contenu, éditeur de textures et panneaux peaufinés<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-31.html">
-          <span class="cl-date">2026-08-31</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-28 — 08-29</span></div>
-        <div class="cl-row-title">Un meilleur point de départ 3D<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-29.html">
-          <span class="cl-date">2026-08-29</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-26 — 08-27</span></div>
-        <div class="cl-row-title">Panneaux détachables et changement de jeu plus stable<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-27.html">
-          <span class="cl-date">2026-08-27</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-24 — 08-25</span></div>
-        <div class="cl-row-title">Pages d’extension et outils de création enrichis<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-25.html">
-          <span class="cl-date">2026-08-25</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-22 — 08-23</span></div>
-        <div class="cl-row-title">Play et persistance de projet plus robustes<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-23.html">
-          <span class="cl-date">2026-08-23</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
-    <details class="cl-group">
-      <summary class="cl-row">
-        <div class="cl-row-meta"><span class="cl-date">2026-08-20 — 08-21</span></div>
-        <div class="cl-row-title">Chat spécialiste et aperçus vidéo plus clairs<span class="cl-chevron" aria-hidden="true">⌄</span></div>
-      </summary>
-      <div class="cl-group-days">
-        <a class="cl-group-link" href="/fr/changelog/2026-08-21.html">
-          <span class="cl-date">2026-08-21</span>
-          <span>Voir les détails</span>
-        </a>
-      </div>
-    </details>
+<h2 class="cl-section">Préversions du moteur</h2>    <a class="cl-group cl-row" href="/fr/changelog/2026-11-17.html">
+      <span class="cl-date">2026-11-16 — 11-17</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.6 : eau, nuages volumétriques, empaquetage pour ordinateur et mobile, un atelier de profilage<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-11-09.html">
+      <span class="cl-date">2026-11-09</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.6 : vos propres écrans de chargement, bien plus de rendu sur WebGL2, démarrages à chaud plus rapides<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-11-06.html">
+      <span class="cl-date">2026-11-05 — 11-06</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.6 : chemin de rendu automatique, WebGL2 rattrape son retard, des outils qui montrent ce que voit le moteur de rendu<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-11-03.html">
+      <span class="cl-date">2026-11-02 — 11-03</span>
+      <span class="cl-row-title">L’aperçu d’Engine 0.6 commence : plusieurs lumières directionnelles, davantage de glTF, textures vidéo par défaut, modélisation de maillages<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-10-30.html">
+      <span class="cl-date">2026-10-29 — 10-30</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.5 : SDK téléchargeable sur GitHub Releases, paquets de jeu plus légers, démarrage qui se rétablit<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-10-27.html">
+      <span class="cl-date">2026-10-26 — 10-27</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.5 : effets plus fluides, limite d’images régulière, pleine résolution sur les écrans 4K<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-10-25.html">
+      <span class="cl-date">2026-10-24 — 10-25</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.5 : progression de chargement mesurée, aperçu exact du paquet, outils plus fiables pour les agents<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-10-23.html">
+      <span class="cl-date">2026-10-21 — 10-23</span>
+      <span class="cl-row-title">Aperçu d’Engine 0.5 : paquets de jeu plus légers, moins de travail de rendu répété, nouveaux diagnostics<span aria-hidden="true">→</span></span>
+    </a>
+<h2 class="cl-section">Archives du développement et des produits</h2>    <a class="cl-group cl-row" href="/fr/changelog/2026-10-12.html">
+      <span class="cl-date">2026-10-08 — 10-12</span>
+      <span class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-10-08.html">
+      <span class="cl-date">2026-09-28 — 2026-10-08</span>
+      <span class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-28.html">
+      <span class="cl-date">2026-09-24 — 09-28</span>
+      <span class="cl-row-title">Mises à jour : édition de scènes, vues et aperçus, importation des ressources<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-24.html">
+      <span class="cl-date">2026-09-21 — 09-24</span>
+      <span class="cl-row-title">Mises à jour : tests automatisés, dépendances et configuration de compilation<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-21.html">
+      <span class="cl-date">2026-09-17 — 09-21</span>
+      <span class="cl-row-title">Mises à jour : conversations, vues et aperçus, importation des ressources<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-17.html">
+      <span class="cl-date">2026-09-10 — 09-17</span>
+      <span class="cl-row-title">Mises à jour : confirmation des permissions, conversations, édition de scènes<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-10.html">
+      <span class="cl-date">2026-09-09 — 09-10</span>
+      <span class="cl-row-title">Permissions, progression d’exécution et changement atomique de jeu<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-08.html">
+      <span class="cl-date">2026-09-07 — 09-08</span>
+      <span class="cl-row-title">Play/Stop, modèles et chemins Windows fiables<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-06.html">
+      <span class="cl-date">2026-09-05 — 09-06</span>
+      <span class="cl-row-title">Particules GPU et contrôles gérés par le produit<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-04.html">
+      <span class="cl-date">2026-09-03 — 09-04</span>
+      <span class="cl-row-title">Menus desktop, import et catalogues restaurés<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-09-02.html">
+      <span class="cl-date">2026-09-01 — 09-02</span>
+      <span class="cl-row-title">Une coque produit unifiée et de meilleurs retours<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-31.html">
+      <span class="cl-date">2026-08-30 — 08-31</span>
+      <span class="cl-row-title">Navigateur de contenu, éditeur de textures et panneaux peaufinés<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-29.html">
+      <span class="cl-date">2026-08-28 — 08-29</span>
+      <span class="cl-row-title">Un meilleur point de départ 3D<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-27.html">
+      <span class="cl-date">2026-08-26 — 08-27</span>
+      <span class="cl-row-title">Panneaux détachables et changement de jeu plus stable<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-25.html">
+      <span class="cl-date">2026-08-24 — 08-25</span>
+      <span class="cl-row-title">Pages d’extension et outils de création enrichis<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-23.html">
+      <span class="cl-date">2026-08-22 — 08-23</span>
+      <span class="cl-row-title">Play et persistance de projet plus robustes<span aria-hidden="true">→</span></span>
+    </a>
+    <a class="cl-group cl-row" href="/fr/changelog/2026-08-21.html">
+      <span class="cl-date">2026-08-20 — 08-21</span>
+      <span class="cl-row-title">Chat spécialiste et aperçus vidéo plus clairs<span aria-hidden="true">→</span></span>
+    </a>
     <details class="cl-group">
       <summary class="cl-row">
         <div class="cl-row-meta"><span class="cl-date">2026-08-13 — 08-19</span><span class="cl-count">2 mises à jour</span></div>
@@ -470,11 +330,11 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-08-19.html">
           <span class="cl-date">2026-08-19</span>
-          <span>Voir les détails</span>
+          <span>Hellforge 1.2.1 : curseur visible et démo publique plus claire</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-08-13.html">
           <span class="cl-date">2026-08-13</span>
-          <span>Voir les détails</span>
+          <span>ForgeAX Studio v0.3.27 : configuration plus fiable, prévisualisations enrichies et packages Game Runtime indépendants</span>
         </a>
       </div>
     </details>
@@ -486,11 +346,11 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-08-06.html">
           <span class="cl-date">2026-08-06</span>
-          <span>Voir les détails</span>
+          <span>Contrôle natif par IA, workflows vidéo et Studio repensé</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-08-01.html">
           <span class="cl-date">2026-08-01</span>
-          <span>Voir les détails</span>
+          <span>Workflow Asset Canvas, création de scènes renforcée et stabilité desktop</span>
         </a>
       </div>
     </details>
@@ -502,15 +362,15 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-07-28.html">
           <span class="cl-date">2026-07-28</span>
-          <span>Voir les détails</span>
+          <span>Éditeur de matériaux, gizmo local, multi-sélection et stabilité du mode Play</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-24.html">
           <span class="cl-date">2026-07-24</span>
-          <span>Voir les détails</span>
+          <span>v0.3.22 — Corrections mode Play et écran blanc, UX de l'éditeur, contributions de panneaux, ressources vidéo</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-22.html">
           <span class="cl-date">2026-07-22</span>
-          <span>Voir les détails</span>
+          <span>v0.3.21 — Correction gel mode Play, écran blanc nouveau jeu, dépendance CLI zod</span>
         </a>
       </div>
     </details>
@@ -522,23 +382,23 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-07-17.html">
           <span class="cl-date">2026-07-17</span>
-          <span>Voir les détails</span>
+          <span>AnimationPlayer automatique sur modèles skinnés, priors visuels génératifs et upload de workspace</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-16.html">
           <span class="cl-date">2026-07-16</span>
-          <span>Voir les détails</span>
+          <span>Caméra vol, projection d'actions de jeu et stabilité du viewport</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-15.html">
           <span class="cl-date">2026-07-15</span>
-          <span>Voir les détails</span>
+          <span>Contrôle d'entrée Play, UI matériaux MeshRenderer et sélection de personnage Hellforge</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-14.html">
           <span class="cl-date">2026-07-14</span>
-          <span>Voir les détails</span>
+          <span>Overlay de débogage de colliders, assets plus sûrs et import d'assets IA dans le jeu</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-13.html">
           <span class="cl-date">2026-07-13</span>
-          <span>Voir les détails</span>
+          <span>Démarrage de projet plus rapide, mode Play renforcé et onboarding amélioré</span>
         </a>
       </div>
     </details>
@@ -550,23 +410,23 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-07-12.html">
           <span class="cl-date">2026-07-12</span>
-          <span>Voir les détails</span>
+          <span>Runtime Tier 2 moteur + éditeur single-realm + surface Gateway + plugins résidents dans les assets</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-10.html">
           <span class="cl-date">2026-07-10</span>
-          <span>Voir les détails</span>
+          <span>Runtime Tier 2 + nettoyage de l’éditeur + APIs Gateway pour assets/composants + plugins d’assets intégrés</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-09.html">
           <span class="cl-date">2026-07-09</span>
-          <span>Voir les détails</span>
+          <span>Architecture hôte de plugins + corrections du mode Play + transfert de raccourcis clavier + chronologie QTE vidéo de jeu</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-08.html">
           <span class="cl-date">2026-07-08</span>
-          <span>Voir les détails</span>
+          <span>Refonte du Gizmo viewport + collage d'images Composer + i18n persona Agent + export iOS</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-07.html">
           <span class="cl-date">2026-07-07</span>
-          <span>Voir les détails</span>
+          <span>Sélection multiple dans Hierarchy + couche d'opération sémantique IA + corrections de stabilité de l'éditeur</span>
         </a>
       </div>
     </details>
@@ -578,23 +438,251 @@
       <div class="cl-group-days">
         <a class="cl-group-link" href="/fr/changelog/2026-07-06.html">
           <span class="cl-date">2026-07-06</span>
-          <span>Voir les détails</span>
+          <span>Cache de requêtes ECS + gizmos viewport pilotés GPU + fx-math autonome</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-04.html">
           <span class="cl-date">2026-07-04</span>
-          <span>Voir les détails</span>
+          <span>Corrections de génération 3D + i18n workbench + terminal TUI Agent</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-03.html">
           <span class="cl-date">2026-07-03</span>
-          <span>Voir les détails</span>
+          <span>Mode Play Windows stabilisé + proxy de débogage LLM pour développeurs</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-02.html">
           <span class="cl-date">2026-07-02</span>
-          <span>Voir les détails</span>
+          <span>Forge obtient une mémoire à long terme : plus vous parlez, plus il en sait</span>
         </a>
         <a class="cl-group-link" href="/fr/changelog/2026-07-01.html">
           <span class="cl-date">2026-07-01</span>
-          <span>Voir les détails</span>
+          <span>Terrain frontal R4 + refonte de la fenêtre d'affichage 2 × 2</span>
+        </a>
+      </div>
+    </details>
+    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">2026-06-01 — 06-30</span><span class="cl-count">30 mises à jour</span></div>
+        <div class="cl-row-title">Development diary<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <a class="cl-group-link" href="/fr/changelog/2026-06-30.html">
+          <span class="cl-date">2026-06-30</span>
+          <span>Architecture dégroupée : quatre modules frontend deviennent autonomes + miroir OSS renforcé</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-29.html">
+          <span class="cl-date">2026-06-29</span>
+          <span>Forge apprend le travail d'équipe : plusieurs Agents à la fois</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-28.html">
+          <span class="cl-date">2026-06-28</span>
+          <span>Une seule commande, désormais également sous Windows</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-27.html">
+          <span class="cl-date">2026-06-27</span>
+          <span>Un plan de niveau professionnel pour le navigateur de contenu et le glisser-déplacer vers la scène, ainsi qu'une porte d'assurance qualité pour l'éditeur</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-26.html">
+          <span class="cl-date">2026-06-26</span>
+          <span>Observabilité de la chaîne complète : voyez où c'est lent en un coup d'œil</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-25.html">
+          <span class="cl-date">2026-06-25</span>
+          <span>Ouvrez un projet et il s'affiche simplement + les Agents obtiennent une mémoire à long terme</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-24.html">
+          <span class="cl-date">2026-06-24</span>
+          <span>Un nouveau navigateur d'actifs + une intégration plus fluide dès la première exécution</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-23.html">
+          <span class="cl-date">2026-06-23</span>
+          <span>Un inspecteur d'actifs + un commutateur sans blocage + un support Windows</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-22.html">
+          <span class="cl-date">2026-06-22</span>
+          <span>Le projet devient open source + l'application de bureau arrête le crash-looping</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-21.html">
+          <span class="cl-date">2026-06-21</span>
+          <span>La 3D générée est truquée et animée + QA de l'éditeur automatisé</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-20.html">
+          <span class="cl-date">2026-06-20</span>
+          <span>Interface utilisateur bilingue complète + panneaux d'outils de développement complets</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-19.html">
+          <span class="cl-date">2026-06-19</span>
+          <span>Durcissement du bureau : les jeux ne restent plus bloqués au chargement</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-18.html">
+          <span class="cl-date">2026-06-18</span>
+          <span>Avatars d'Agent animés + une source de vérité pour les données du projet</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-17.html">
+          <span class="cl-date">2026-06-17</span>
+          <span>Mouvement coulissant le long des murs + un éditeur autonome mature</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-16.html">
+          <span class="cl-date">2026-06-16</span>
+          <span>Les personnages projettent enfin des ombres + un éditeur entièrement autonome</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-15.html">
+          <span class="cl-date">2026-06-15</span>
+          <span>Un échantillon d'ARPG dark-fantasy + téléchargez un modèle et utilisez-le</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-14.html">
+          <span class="cl-date">2026-06-14</span>
+          <span>Les effets arrêtent de laver le blanc + marche et saute dans les scènes importées</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-13.html">
+          <span class="cl-date">2026-06-13</span>
+          <span>Plusieurs niveaux par projet + une mise à niveau du système fantôme</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-12.html">
+          <span class="cl-date">2026-06-12</span>
+          <span>Les personnages sont réellement animés + une conversation plus stable</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-11.html">
+          <span class="cl-date">2026-06-11</span>
+          <span>Le Text-to-3D débarque dans votre jeu + les Agents vérifient avant de continuer</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-10.html">
+          <span class="cl-date">2026-06-10</span>
+          <span>Ciel réel prêt à l'emploi + modèles texte en 3D</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-09.html">
+          <span class="cl-date">2026-06-09</span>
+          <span>Une porte de construction pour que l'IA ne puisse pas faire semblant de "terminé"</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-08.html">
+          <span class="cl-date">2026-06-08</span>
+          <span>Une grande intégration d'éditeur + des modèles texturés rendus en direct</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-07.html">
+          <span class="cl-date">2026-06-07</span>
+          <span>Les panneaux de l'éditeur principal arrivent + Prise en charge de Windows</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-06.html">
+          <span class="cl-date">2026-06-06</span>
+          <span>Faites glisser un modèle et il devient une scène</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-05.html">
+          <span class="cl-date">2026-06-05</span>
+          <span>Mode éditeur, terminé</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-04.html">
+          <span class="cl-date">2026-06-04</span>
+          <span>Le mode éditeur est réellement utilisable</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-03.html">
+          <span class="cl-date">2026-06-03</span>
+          <span>Un mode éditeur obtient sa feuille de route + le moteur prépare l'édition visuelle</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-02.html">
+          <span class="cl-date">2026-06-02</span>
+          <span>Une commande pour lancer l'application de bureau + un éditeur de nœuds rejoint</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-06-01.html">
+          <span class="cl-date">2026-06-01</span>
+          <span>L'application de bureau s'exécute de bout en bout + texte net dans le monde</span>
+        </a>
+      </div>
+    </details>
+    <details class="cl-group">
+      <summary class="cl-row">
+        <div class="cl-row-meta"><span class="cl-date">2026-05-09 — 05-31</span><span class="cl-count">23 mises à jour</span></div>
+        <div class="cl-row-title">Development diary<span class="cl-chevron" aria-hidden="true">⌄</span></div>
+      </summary>
+      <div class="cl-group-days">
+        <a class="cl-group-link" href="/fr/changelog/2026-05-31.html">
+          <span class="cl-date">2026-05-31</span>
+          <span>Exporter un jeu en site autonome + skybox et bloom</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-30.html">
+          <span class="cl-date">2026-05-30</span>
+          <span>Une application de bureau arrive + une bibliothèque de jeux partagée</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-29.html">
+          <span class="cl-date">2026-05-29</span>
+          <span>Le moteur gagne en physique et en sélection + une base d'interface utilisateur reconstruite</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-28.html">
+          <span class="cl-date">2026-05-28</span>
+          <span>Un atelier d'animation dédié + streaming d'outils en direct</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-27.html">
+          <span class="cl-date">2026-05-27</span>
+          <span>Le moteur est entièrement autonome + des matériaux plus riches</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-26.html">
+          <span class="cl-date">2026-05-26</span>
+          <span>Compactage du contexte en un clic + solution de repli logicielle WebGPU</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-25.html">
+          <span class="cl-date">2026-05-25</span>
+          <span>Animation squelettique + établis de scène et d'observatoire</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-24.html">
+          <span class="cl-date">2026-05-24</span>
+          <span>Le runtime du jeu passe entièrement au moteur interne</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-23.html">
+          <span class="cl-date">2026-05-23</span>
+          <span>Confirmer avant les actions à risque + lumière et ombres ambiantes du moteur</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-22.html">
+          <span class="cl-date">2026-05-22</span>
+          <span>Le moteur apprend les ombres + un nouvel atelier narratif</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-21.html">
+          <span class="cl-date">2026-05-21</span>
+          <span>Une interface rafraîchie + un workbench intégrable</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-20.html">
+          <span class="cl-date">2026-05-20</span>
+          <span>Le chat se reconnecte au nouveau backend + gère les modèles et les clés dans les paramètres</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-19.html">
+          <span class="cl-date">2026-05-19</span>
+          <span>Un backend récupérable en cas de crash + le premier véritable éclairage du moteur</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-18.html">
+          <span class="cl-date">2026-05-18</span>
+          <span>Ouvrez n'importe quel dossier en tant qu'espace de travail + version et raccourcis intégrés à l'application</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-17.html">
+          <span class="cl-date">2026-05-17</span>
+          <span>3D en ligne et aperçu d'image + pilules @-mention</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-16.html">
+          <span class="cl-date">2026-05-16</span>
+          <span>Le bus Agent entre dans les filtres de l'interface utilisateur + du tableau de bord</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-15.html">
+          <span class="cl-date">2026-05-15</span>
+          <span>L'interface utilisateur de chat grandit : mise en page redimensionnable, appels d'outils imbriqués, cartes de sous-Agents</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-14.html">
+          <span class="cl-date">2026-05-14</span>
+          <span>Fermez le navigateur : les Agents continuent de travailler</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-13.html">
+          <span class="cl-date">2026-05-13</span>
+          <span>Aperçu du rechargement à chaud en direct + relecture de session</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-12.html">
+          <span class="cl-date">2026-05-12</span>
+          <span>Système d'actifs du moteur v1 + peaufinage du chat en profondeur</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-11.html">
+          <span class="cl-date">2026-05-11</span>
+          <span>De zéro à un cube tournant créé par le chat</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-10.html">
+          <span class="cl-date">2026-05-10</span>
+          <span>L'architecture de construction et d'exécution prend forme</span>
+        </a>
+        <a class="cl-group-link" href="/fr/changelog/2026-05-09.html">
+          <span class="cl-date">2026-05-09</span>
+          <span>Coup d'envoi du projet</span>
         </a>
       </div>
     </details>

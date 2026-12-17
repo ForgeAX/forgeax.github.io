@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.1 · ForgeAX Engine 0.7.1 — 2D starter game and mesh rendering fixes — ForgeAX</title>
-<meta name="description" content="Start a playable platformer with the new game-2d template. This release also fixes color, pose and submesh handling for animated and procedural geometry." />
+<title>v0.7.1 · Cross-platform rendering, ray tracing and gameplay tests — ForgeAX</title>
+<meta name="description" content="Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.1 · ForgeAX Engine 0.7.1 — 2D starter game and mesh rendering fixes — ForgeAX" />
-<meta property="og:description" content="Start a playable platformer with the new game-2d template. This release also fixes color, pose and submesh handling for animated and procedural geometry." />
+<meta property="og:title" content="v0.7.1 · Cross-platform rendering, ray tracing and gameplay tests — ForgeAX" />
+<meta property="og:description" content="Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/pt/changelog/v0.7.1.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,19 +60,25 @@
   <article class="read article">
     <a class="back" href="/pt/changelog/">← Registro de alterações</a>
     <div class="meta"><span class="tag brand">Atualização</span><span>v0.7.1 · 2026-12-17</span></div>
-    <h1>ForgeAX Engine 0.7.1 — 2D starter game and mesh rendering fixes</h1>
-    <p class="standfirst">Start a playable platformer with the new game-2d template. This release also fixes color, pose and submesh handling for animated and procedural geometry.</p>
+    <h1>Cross-platform rendering, ray tracing and gameplay tests</h1>
+    <p class="standfirst">Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser.</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.1/">Engine 0.7.1 Docs</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/whats-changed/">What changed</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/for-ai/">Copy for AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/llms.txt">llms.txt</a>
-    </p><ul>
-<li><strong>2D starter game</strong> — Run <code>forgeax project new my-game --template game-2d</code> for a tile level with physics, collectibles, a goal and a restart flow.</li>
-<li><strong>Deformed meshes</strong> — Vertex colors survive deformation, and worker-driven poses and mirrored triangle winding are handled correctly.</li>
-<li><strong>Procedural geometry</strong> — Creating or updating an indexed mesh now preserves empty submesh sections.</li>
+    </p><h3>Changes since 0.7.0</h3>
+<ul>
+<li><strong>Shared rendering kernel</strong> — Browser and WeChat builds run the wgpu kernel through WebAssembly. Native apps use Rust directly and can capture and replay GPU frames. The npm package includes WebAssembly. Desktop Node.js users need a separate native addon.</li>
+<li><strong>Global illumination</strong> — Lumen HWRT adds indirect light and reflections on native Rust wgpu devices with ray queries and scene acceleration structures. Browser WebGPU and WebGL2 keep this option off. Check <code>renderer.inspect().gi</code> for the active mode and fallback reason.</li>
+<li><strong>Native modeling</strong> — The Rust modeling kernel now includes a native extension alongside WebAssembly. Native hosts can use it for polygon editing and procedural geometry.</li>
+<li><strong>Object tint</strong> — Set <code>MeshRenderer.tint</code> to flash a character on impact or color team members individually while they share a Standard material.</li>
+<li><strong>Gameplay tests</strong> — With <code>createGameTest</code>, inject input and advance a fixed number of steps to test movement or collisions without opening a window or starting a renderer.</li>
+<li><strong>Game saves</strong> — <code>GameHost.saves</code> reads and writes versioned JSON records in named slots. Browsers use IndexedDB and native hosts use platform storage.</li>
+<li><strong>Native runtime and XR</strong> — The new native runtime batches drawing and UI updates. The OpenXR integration exposes head, hand and controller poses to ECS. Device loaders and vendor SDKs remain separate.</li>
+<li><strong>2D starter</strong> — Run <code>forgeax project new my-game --template game-2d</code> to try a platformer with collectibles, a goal and a restart flow.</li>
+<li><strong>Mesh fixes</strong> — Deformed meshes retain vertex colors. The renderer now handles poses from workers and mirrored triangles correctly. Empty indexed submeshes keep their positions when a mesh changes.</li>
 </ul>
-<p>Install the CLI with <code>npm install -g @forgeax/engine@0.7.1</code>. See the <a href="/docs/engine/0.7.1/">versioned documentation</a>.</p>
 </div>
     <p style="margin-top:32px"><a class="btn ghost" href="/pt/changelog/">← Todas as atualizações</a></p>
   </article>

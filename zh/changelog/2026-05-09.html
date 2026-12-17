@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-05-09 · 项目启动 — 天工引擎</title>
-<meta name="description" content="第一天就把最硬的那块地基浇下去:一条能跑的 WebGPU 着色器管线、完整承接的渲染设备层、一个跨环境的显存生命周期热修,以及一个并发安全、输入更扛得住的聊天 Agent。万丈高楼,从能在浏览器里正确点亮第一个像素开始。" />
+<title>2026-05-09 · WebGPU 渲染管线与着色器编译 — 天工引擎</title>
+<meta name="description" content="浏览器可以编译 WGSL 着色器，并通过 WebGPU 绘制带材质的 3D 画面。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-05-09 · 项目启动 — 天工引擎" />
-<meta property="og:description" content="第一天就把最硬的那块地基浇下去:一条能跑的 WebGPU 着色器管线、完整承接的渲染设备层、一个跨环境的显存生命周期热修,以及一个并发安全、输入更扛得住的聊天 Agent。万丈高楼,从能在浏览器里正确点亮第一个像素开始。" />
+<meta property="og:title" content="2026-05-09 · WebGPU 渲染管线与着色器编译 — 天工引擎" />
+<meta property="og:description" content="浏览器可以编译 WGSL 着色器，并通过 WebGPU 绘制带材质的 3D 画面。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/2026-05-09.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -60,8 +60,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>2026-05-09</span></div>
-    <h1>项目启动</h1>
-    <p class="standfirst">第一天就把最硬的那块地基浇下去:一条能跑的 WebGPU 着色器管线、完整承接的渲染设备层、一个跨环境的显存生命周期热修,以及一个并发安全、输入更扛得住的聊天 Agent。万丈高楼,从能在浏览器里正确点亮第一个像素开始。</p>
+    <h1>WebGPU 渲染管线与着色器编译</h1>
+    <p class="standfirst">浏览器可以编译 WGSL 着色器，并通过 WebGPU 绘制带材质的 3D 画面。</p>
     <div class="prose"><h2>为什么第一天从渲染地基开始</h2>
 <p>这是整个平台公开记录里的第一天。一个&quot;聊着天就能做出游戏&quot;的平台,最底下必须先有一件事能成立:浏览器里要能真正、稳定地把 3D 画面画出来。所以第一天没有去堆花哨的界面,而是把精力全压在最硬的渲染地基上——直接基于浏览器新一代图形能力(WebGPU)自研一套渲染管线,而不是借现成的通用库套个壳。这条路一开始更难、更慢:很多别人封装好的细节都得自己重走一遍,踩的坑也得自己一个个填。但它决定了之后画质、性能、特性是不是都掌握在自己手里,而不是被上游库的取舍卡住脖子。今天交付的几件事,合起来其实是同一件大事的不同侧面——&quot;让第一个像素在浏览器里被正确点亮&quot;。把这件最容易被低估、却最不能将就的事先做扎实,后面&quot;对话生成游戏&quot;的所有想象才有立足之地。</p>
 <h2>着色器管线跑通:WGSL + 着色器编译垫片 + 简化 PBR</h2>

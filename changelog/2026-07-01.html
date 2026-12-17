@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2026-07-01 · R4 frontend lands + viewport 2×2 redesign — ForgeAX</title>
+<title>2026-07-01 · Workspace modules and four-view layout — ForgeAX</title>
 <meta name="description" content="R4 frontend app extraction completes with interface store slimming and studio boot wiring; the viewport gets a 2×2 run × display redesign; the editor no longer bakes game paths — Studio injects layout instead; bun fx update gains a color-coded structured report; and desktop builds harden for cross-platform packaging." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="2026-07-01 · R4 frontend lands + viewport 2×2 redesign — ForgeAX" />
+<meta property="og:title" content="2026-07-01 · Workspace modules and four-view layout — ForgeAX" />
 <meta property="og:description" content="R4 frontend app extraction completes with interface store slimming and studio boot wiring; the viewport gets a 2×2 run × display redesign; the editor no longer bakes game paths — Studio injects layout instead; bun fx update gains a color-coded structured report; and desktop builds harden for cross-platform packaging." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/changelog/2026-07-01.html" />
@@ -60,7 +60,7 @@
   <article class="read article">
     <a class="back" href="/changelog/">← Changelog</a>
     <div class="meta"><span class="tag brand">Update</span><span>2026-07-01</span></div>
-    <h1>R4 frontend lands + viewport 2×2 redesign</h1>
+    <h1>Workspace modules and four-view layout</h1>
     <p class="standfirst">This day shipped several Studio changes you can feel in the editor: the R4 frontend apps (chat, workbench, settings, dashboard) finally wired into the boot chain with a slimmed interface store; the viewport moved from mutually exclusive Edit/Play toggles to a 2×2 run × display matrix; and the editor no longer hard-codes game paths — Studio injects the game layout instead. On top of that, <code>bun fx update</code> gained a color-coded structured report, and the desktop packaging script was hardened for cross-platform builds.</p>
     <div class="prose"><h2>R4 frontend: from standalone submodules to actually running</h2>
 <p>After splitting chat, workbench, settings and dashboard into standalone submodules on June 30, this day was about &quot;turning them on.&quot; The interface package was slimmed to a pure AppKit layer (bus, broadcast, deep links, overlays); the four L2 apps each own Agent preferences and file preview via the bus instead of crowding one big store. Studio&#39;s <code>main.tsx</code> now initializes <code>initAgentPrefs</code>, <code>initFilePreview</code>, <code>bootBroadcast</code> and daemon tick subscriptions at boot — the four modules are no longer &quot;subdirectories sitting there&quot; but formal parts of the editor. R4 went from plan to structure you can develop against daily.</p>
