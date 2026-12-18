@@ -70,7 +70,7 @@
     </p><h3>相比 0.7.0</h3>
 <ul>
 <li><strong>跨平台渲染内核</strong> — 浏览器和微信小游戏通过 WebAssembly 运行 wgpu 内核，原生应用直接运行 Rust 版本，并可捕获和回放 GPU 帧。npm 包自带 WebAssembly，桌面 Node.js 项目如需原生渲染，须另外准备对应平台的原生模块。</li>
-<li><strong>全局光照</strong> — Lumen HWRT 可用硬件光追计算间接光和反射，需要原生 Rust wgpu 后端支持光线查询和场景加速结构。浏览器 WebGPU 和 WebGL2 会关闭此功能，可通过 <code>renderer.inspect().gi</code> 查看实际模式和原因。</li>
+<li><strong>实时动态全局光照</strong> — 硬件光追会随场景变化实时更新间接光照和反射。该功能需要原生 Rust wgpu 后端支持光线查询和场景加速结构。浏览器 WebGPU 和 WebGL2 不支持此模式。可通过 <code>renderer.inspect().gi</code> 查看实际模式和原因。</li>
 <li><strong>原生建模扩展</strong> — Rust 建模内核在 WebAssembly 之外提供原生扩展，原生应用可以通过它编辑多边形和生成几何体。</li>
 <li><strong>逐物体着色</strong> — 多个角色共用同一份标准材质时，可以用 <code>MeshRenderer.tint</code> 单独设置队伍颜色或受击闪光。</li>
 <li><strong>玩法测试</strong> — 用 <code>createGameTest</code> 模拟按键、推进指定步数，即可验证角色移动和物理碰撞，无需启动浏览器或渲染器。</li>

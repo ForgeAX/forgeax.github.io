@@ -70,7 +70,7 @@
     </p><h3>Changes since 0.7.0</h3>
 <ul>
 <li><strong>Shared rendering kernel</strong> — Browser and WeChat builds run the wgpu kernel through WebAssembly. Native apps use Rust directly and can capture and replay GPU frames. The npm package includes WebAssembly. Desktop Node.js users need a separate native addon.</li>
-<li><strong>Global illumination</strong> — Lumen HWRT adds indirect light and reflections on native Rust wgpu devices with ray queries and scene acceleration structures. Browser WebGPU and WebGL2 keep this option off. Check <code>renderer.inspect().gi</code> for the active mode and fallback reason.</li>
+<li><strong>Real-time dynamic global illumination</strong> — Hardware ray tracing updates indirect lighting and reflections as the scene changes. This requires the native Rust wgpu backend with ray queries and scene acceleration structures. Browser WebGPU and WebGL2 do not support this mode. Check <code>renderer.inspect().gi</code> for the active mode and fallback reason.</li>
 <li><strong>Native modeling</strong> — The Rust modeling kernel now includes a native extension alongside WebAssembly. Native hosts can use it for polygon editing and procedural geometry.</li>
 <li><strong>Object tint</strong> — Set <code>MeshRenderer.tint</code> to flash a character on impact or color team members individually while they share a Standard material.</li>
 <li><strong>Gameplay tests</strong> — With <code>createGameTest</code>, inject input and advance a fixed number of steps to test movement or collisions without opening a window or starting a renderer.</li>
