@@ -306,7 +306,7 @@ const STEPS = [
         <div class="msg msg-agent">
           <div class="tool${done ? "" : " is-wait"}"><span>${L("steps.ship.check")}</span><b>${L("steps.ship.checkDetail")}</b></div>
           <div class="tool${done ? "" : " is-wait"}"><span>${L("steps.ship.pack")}</span><b>${esc(p.name)}</b></div>
-          ${done ? `<p>${p.soon ? esc(F("steps.ship.soon", { name: p.name })) : esc(F("steps.ship.done", { name: p.name }))}</p>` : `<p class="wait">${L("steps.ship.packing")}</p>`}
+          ${done ? `<p>${esc(F(`plats.${p.id}.shipResult`, { name: p.name }) || F(p.soon ? "steps.ship.soon" : "steps.ship.done", { name: p.name }))}</p>` : `<p class="wait">${L("steps.ship.packing")}</p>`}
         </div>`;
     }
   }
