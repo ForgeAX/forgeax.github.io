@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.1 · 跨平台渲染内核、硬件光追与玩法测试 — 天工引擎</title>
-<meta name="description" content="浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。" />
+<title>v0.7.1 · 跨平台渲染、全局光照、原生建模与 XR — 天工引擎</title>
+<meta name="description" content="相比 0.7.0，网页和原生应用共用渲染内核。原生端新增实时动态全局光照、建模扩展和 XR 输入支持。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.1 · 跨平台渲染内核、硬件光追与玩法测试 — 天工引擎" />
-<meta property="og:description" content="浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。" />
+<meta property="og:title" content="v0.7.1 · 跨平台渲染、全局光照、原生建模与 XR — 天工引擎" />
+<meta property="og:description" content="相比 0.7.0，网页和原生应用共用渲染内核。原生端新增实时动态全局光照、建模扩展和 XR 输入支持。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.7.1.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.7.1.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.7.1.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-zh forgeax-site">
+<body class="lang-zh forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -60,26 +79,31 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>v0.7.1 · 2026-12-17</span></div>
-    <h1>跨平台渲染内核、硬件光追与玩法测试</h1>
-    <p class="standfirst">浏览器、微信小游戏和原生应用共用渲染内核。原生端新增硬件光追，游戏开发新增 2D 模板和无需浏览器的玩法测试。</p>
+    <h1>跨平台渲染、全局光照、原生建模与 XR</h1>
+    <p class="standfirst">相比 0.7.0，网页和原生应用共用渲染内核。原生端新增实时动态全局光照、建模扩展和 XR 输入支持。</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.1/zh/">引擎 0.7.1 文档</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/whats-changed/">版本变更</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/for-ai/">复制给 AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/zh/llms.txt">llms.txt</a>
-    </p><h3>相比 0.7.0</h3>
+    </p><div class="release-columns"><section><h3>重要特性</h3>
 <ul>
-<li><strong>跨平台渲染内核</strong> — 浏览器和微信小游戏通过 WebAssembly 运行 wgpu 内核，原生应用直接运行 Rust 版本，并可捕获和回放 GPU 帧。npm 包自带 WebAssembly，桌面 Node.js 项目如需原生渲染，须另外准备对应平台的原生模块。</li>
-<li><strong>实时动态全局光照</strong> — 硬件光追会随场景变化实时更新间接光照和反射。该功能需要原生 Rust wgpu 后端支持光线查询和场景加速结构。浏览器 WebGPU 和 WebGL2 不支持此模式。可通过 <code>renderer.inspect().gi</code> 查看实际模式和原因。</li>
-<li><strong>原生建模扩展</strong> — Rust 建模内核在 WebAssembly 之外提供原生扩展，原生应用可以通过它编辑多边形和生成几何体。</li>
-<li><strong>逐物体着色</strong> — 多个角色共用同一份标准材质时，可以用 <code>MeshRenderer.tint</code> 单独设置队伍颜色或受击闪光。</li>
-<li><strong>玩法测试</strong> — 用 <code>createGameTest</code> 模拟按键、推进指定步数，即可验证角色移动和物理碰撞，无需启动浏览器或渲染器。</li>
-<li><strong>存档迁移</strong> — 用 <code>defineGameSaveFormat</code> 校验存档结构，并逐版迁移旧存档。遇到不支持的版本时会返回 <code>unsupported-version</code>。</li>
-<li><strong>原生运行时与 XR</strong> — 新增的原生运行时可批量处理绘图和界面更新。OpenXR 接口可将头部、手部和控制器姿态传给 ECS，设备加载器和厂商 SDK 需另行接入。</li>
-<li><strong>2D 游戏模板</strong> — 运行 <code>forgeax project new my-game --template game-2d</code>，即可创建带收集物、终点和重新开始功能的平台跳跃游戏。</li>
-<li><strong>网格显示修复</strong> — 修复网格变形后顶点颜色丢失、工作线程传来的姿态显示异常和镜像模型三角形朝向错误。更新网格时，空子网格也能保留原来的位置。</li>
+<li><strong>跨平台渲染内核</strong> 浏览器和微信小游戏通过 WebAssembly 运行 wgpu 内核，原生应用直接运行 Rust 版本，并支持捕获和回放 GPU 帧。</li>
+<li><strong>实时动态全局光照</strong> 硬件光追可实时更新间接光照和反射。原生 wgpu 需支持光线查询和场景加速结构，浏览器 WebGPU 和 WebGL2 暂不支持。</li>
+<li><strong>原生建模扩展</strong> 原生应用可以直接调用 Rust 建模内核，编辑多边形网格并生成几何体。</li>
+<li><strong>原生运行时与 XR</strong> 原生端可批量处理绘图和界面更新。通过 OpenXR，游戏系统能读取头部、手部和控制器的姿态。设备加载器和厂商 SDK 需另行接入。</li>
 </ul>
-</div>
+</section><section><h3>细节改进与修复</h3>
+<ul>
+<li><strong>玩法测试</strong> — 用 <code>createGameTest</code> 模拟输入、验证移动和碰撞，无需浏览器。</li>
+<li><strong>2D 模板</strong> — <code>game-2d</code> 提供带收集物、终点和重开功能的平台跳跃示例。</li>
+<li><strong>存档迁移</strong> — <code>defineGameSaveFormat</code> 可校验存档结构，逐版迁移旧数据。</li>
+<li><strong>单独调色</strong> — 用 <code>MeshRenderer.tint</code> 设置队伍颜色或受击闪光，无需复制材质。</li>
+<li><strong>网格修复</strong> — 修复变形后顶点颜色丢失、工作线程姿态异常和镜像三角形朝向错误，保留空子网格的位置。</li>
+<li><strong>光照诊断</strong> — 用 <code>renderer.inspect().gi</code> 查看实际光照模式和回退原因。</li>
+<li><strong>桌面安装</strong> — npm 包自带 WebAssembly，Node.js 原生渲染需另装对应平台的模块。</li>
+</ul>
+</section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>
   </article>
 </main>

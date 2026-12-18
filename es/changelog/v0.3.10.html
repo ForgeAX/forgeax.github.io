@@ -8,7 +8,7 @@
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="ForgeAX Engine 0.3.10 · Skeletal motion and acoustic regions" />
 <meta property="og:description" content="The renderer can adapt resolution to workload and draw screen-space contact shadows and capsule shadows for characters." />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/es/changelog/v0.3.10.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.3.10.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.3.10.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-es forgeax-site">
+<body class="lang-es forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -63,11 +82,17 @@
     <p class="standfirst">This release lists 152 module paths and 5920 exported entries.</p>
     <a class="btn primary" href="/docs/engine-archive/0.3.10/">Engine Reference</a>
     <div class="prose" style="overflow-wrap:anywhere">
-    <h2>v0.3.x · Dynamic resolution and shadow detail</h2><p>The renderer can adapt resolution to workload and draw screen-space contact shadows and capsule shadows for characters.</p>
+    <div class="release-columns">
+    <section><h3>Release overview</h3>
+    <p><strong>v0.3.10</strong> · Skeletal motion and acoustic regions</p>
+    <h2>Series · v0.3.x</h2><p>The renderer can adapt resolution to workload and draw screen-space contact shadows and capsule shadows for characters.</p>
     
+    </section>
+    <section><h3>API details</h3>
     <h2>Compared with v0.3.9</h2>
     <p>Sources differ, so only module paths and exported names are compared.</p>
     <details><summary style="cursor:pointer">Added (39)</summary><ul><li><code>animation · AnimationPlaybackOptions</code></li><li><code>animation/skeletal-motion</code></li><li><code>audio · AcousticEnvironment</code></li><li><code>audio · acousticFailure</code></li><li><code>audio · AcousticParameter</code></li><li><code>audio · AcousticRegion</code></li><li><code>audio · AcousticRoutes</code></li><li><code>audio · AcousticShapeValue</code></li><li><code>audio · createAcousticRegionSystem</code></li><li><code>audio · validateAcousticEnvironment</code></li><li><code>audio · validateAcousticRoutes</code></li><li><code>dawn-node · create</code></li><li><code>dawn-node · globals</code></li><li><code>devkit/plugin-build · preparePackProgramSource</code></li><li><code>devkit/plugin-build · prepareRuntimePackProgram</code></li><li><code>geometry · unpackInterleavedVertexAttributes</code></li><li><code>geometry · writeNormalPlaneTangent</code></li><li><code>import · projectMaterialPackTransport</code></li><li><code>pack · CompactCatalogWire</code></li><li><code>pack · decodeCatalogWire</code></li><li><code>pack · encodeCatalogWire</code></li><li><code>pack/source-node · createLazyScriptablePackDefinition</code></li><li><code>physics · BodyMotion</code></li><li><code>physics · finitePhysicsVector</code></li><li><code>physics · ManagedJointBinding</code></li><li><code>physics · ManagedJointInput</code></li><li><code>physics · ManagedPhysicsError</code></li><li><code>physics · ManagedPhysicsErrorCode</code></li><li><code>physics · ManagedPhysicsFailure</code></li><li><code>physics · unitPhysicsQuaternion</code></li><li><code>physics · validateAdditionalSolverIterations</code></li><li><code>physics · validateManagedJoints</code></li><li><code>render · LIGHTING_CHANNELS_DEFAULT</code></li><li><code>render · MeshResidencyError</code></li><li><code>render · MeshResidencyErrorCode</code></li><li><code>render · MeshResidencyPhaseObserver</code></li><li><code>render · PreparedMeshResidency</code></li><li><code>shader-compiler · createShaderProgramCompiler</code></li><li><code>vite-plugin-pack/http-artifact</code></li></ul></details><details><summary style="cursor:pointer">Removed (3)</summary><ul><li><code>devkit · preparePackProgramSource</code></li><li><code>devkit · prepareRuntimePackProgram</code></li><li><code>shader-compiler · createMaterialProgramCompiler</code></li></ul></details>
+    </section></div>
     <h2>Install this version</h2>
     <pre><code>npm install --save-exact @forgeax/engine@0.3.10</code></pre>
     <a href="https://www.npmjs.com/package/@forgeax/engine/v/0.3.10">npm · @forgeax/engine@0.3.10</a>

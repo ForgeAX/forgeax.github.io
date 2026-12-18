@@ -8,7 +8,7 @@
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="ForgeAX Engine 0.1.28 · 应用状态观察与工具命令" />
 <meta property="og:description" content="项目可以从 @forgeax/engine 导入场景、动画和物理模块，并使用随包提供的 forgeax 命令行工具。" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.1.28.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.1.28.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.1.28.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-zh forgeax-site">
+<body class="lang-zh forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -63,11 +82,17 @@
     <p class="standfirst">本版收录 136 个模块入口、4638 项导出记录。</p>
     <a class="btn primary" href="/docs/engine-archive/0.1.28/zh/">引擎参考文档</a>
     <div class="prose" style="overflow-wrap:anywhere">
-    <h2>v0.1.x · 引擎运行时与命令行工具</h2><p>项目可以从 @forgeax/engine 导入场景、动画和物理模块，并使用随包提供的 forgeax 命令行工具。</p>
+    <div class="release-columns">
+    <section><h3>版本概览</h3>
+    <p><strong>v0.1.28</strong> · 应用状态观察与工具命令</p>
+    <h2>所属系列 · v0.1.x</h2><p>项目可以从 @forgeax/engine 导入场景、动画和物理模块，并使用随包提供的 forgeax 命令行工具。</p>
     
+    </section>
+    <section><h3>接口细节</h3>
     <h2>与 v0.1.27 的接口差异</h2>
     <p>按公开模块、导出名称和签名摘要比较，不包含内部实现和性能变化。</p>
     <details><summary style="cursor:pointer">新增 (78)</summary><ul><li><code>app · AppObservation</code></li><li><code>app · createAppObservation</code></li><li><code>devkit · command</code></li><li><code>devkit · commandPathForToolId</code></li><li><code>devkit · createUnifiedCommandContributions</code></li><li><code>devkit · LiveDevBackend</code></li><li><code>devkit · liveDevControl</code></li><li><code>devkit · LiveDevExecutionTier</code></li><li><code>devkit · liveDevStatus</code></li><li><code>devkit · LiveDevStatus</code></li><li><code>devkit · removeLiveDevSession</code></li><li><code>devkit · runLiveDevDaemon</code></li><li><code>devkit · runLiveProjectProcess</code></li><li><code>devkit · runUnifiedCli</code></li><li><code>devkit · startLiveDev</code></li><li><code>devkit · UnifiedCliResult</code></li><li><code>host · createHostStartup</code></li><li><code>host · HostStartup</code></li><li><code>host · HostStartupOptions</code></li><li><code>pack/cli-asset · runAtlas</code></li><li><code>physics · cloneDerivedPhysicsInput</code></li><li><code>physics · DERIVED_PHYSICS_LIMITS</code></li><li><code>physics · DerivedPhysicsCandidate</code></li><li><code>physics · DerivedPhysicsCandidateInput</code></li><li><code>physics · DerivedPhysicsCandidateState</code></li><li><code>physics · DerivedPhysicsError</code></li><li><code>physics · DerivedPhysicsErrorCode</code></li><li><code>physics · DerivedPhysicsErrorDetail</code></li><li><code>physics · DerivedPhysicsFailure</code></li><li><code>physics · DerivedPhysicsMotion</code></li><li><code>physics · DerivedPhysicsPublication</code></li><li><code>physics · DerivedPhysicsSnapshot</code></li><li><code>physics · DerivedShapeSeamInput</code></li><li><code>physics · DerivedShapeState</code></li><li><code>physics · estimateDerivedPhysicsInputBytes</code></li><li><code>physics · normalizeVoxelShapeInput</code></li><li><code>physics · PhysicsConstraintBodyDependency</code></li><li><code>physics · PhysicsConstraintInput</code></li><li><code>physics · PhysicsContactObservation</code></li><li><code>physics · PhysicsMassProperties</code></li><li><code>physics · PhysicsQuaternion</code></li><li><code>physics · PhysicsVector</code></li><li><code>physics · PhysicsVelocityPolicy</code></li><li><code>physics · preserveCenterOfMassVelocity</code></li><li><code>physics · validateMassProperties</code></li><li><code>physics · VoxelCell</code></li><li><code>physics · VoxelShapeInput</code></li><li><code>plugin · defineToolCommandContract</code></li><li><code>plugin · isToolCommandContract</code></li><li><code>plugin · ToolCommandContract</code></li><li><code>plugin · ToolCommandDeclaration</code></li><li><code>render · createDynamicGeometryLifecycle</code></li><li><code>render · DynamicGeometryCandidate</code></li><li><code>render · DynamicGeometryCandidateState</code></li><li><code>render · DynamicGeometryError</code></li><li><code>render · DynamicGeometryErrorCode</code></li><li><code>render · DynamicGeometryErrorDetail</code></li><li><code>render · DynamicGeometryInspection</code></li><li><code>render · DynamicGeometryLifecycle</code></li><li><code>render · DynamicGeometryOrdering</code></li><li><code>render · DynamicGeometryPrepareInput</code></li><li><code>render · DynamicGeometryReceipt</code></li><li><code>render · getActiveCamera</code></li><li><code>render · setActiveCamera</code></li><li><code>tool-runtime · commandPath</code></li><li><code>tool-runtime · createToolCommandRegistry</code></li><li><code>tool-runtime · defineCommand</code></li><li><code>tool-runtime · parseToolJsonSchema</code></li><li><code>tool-runtime · ToolCommandDescriptor</code></li><li><code>tool-runtime · ToolCommandError</code></li><li><code>tool-runtime · ToolCommandErrorCode</code></li><li><code>tool-runtime · ToolCommandHelp</code></li><li><code>tool-runtime · ToolCommandNode</code></li><li><code>tool-runtime · ToolCommandPath</code></li><li><code>tool-runtime · ToolCommandRegistry</code></li><li><code>tool-runtime · toolJsonSchema</code></li><li><code>tool-runtime · ToolJsonSchema</code></li><li><code>tool-runtime · ToolSchemaFailure</code></li></ul></details><details><summary style="cursor:pointer">移除 (7)</summary><ul><li><code>devkit · CommandEnvelope</code></li><li><code>devkit · describeCommand</code></li><li><code>devkit · execCommand</code></li><li><code>devkit · ForgeaXCommand</code></li><li><code>devkit · ForgeaXExecContext</code></li><li><code>devkit · listCommand</code></li><li><code>devkit · runCommand</code></li></ul></details><details><summary style="cursor:pointer">签名变化 (16)</summary><ul><li><code>app · App</code></li><li><code>app · ExecutionApp</code></li><li><code>app · ExecutionAssetCatalog</code></li><li><code>app · ExecutionBootstrapHost</code></li><li><code>devkit · SoftwareBrowserOpenOptions</code></li><li><code>devkit · SoftwareCaptureCheckpointOptions</code></li><li><code>devkit · ToolCatalogEntry</code></li><li><code>devkit · ToolClient</code></li><li><code>physics · PhysicsWorld</code></li><li><code>physics-rapier3d · Rapier3DCollisionEvent</code></li><li><code>physics-rapier3d · RapierPhysicsWorld3D</code></li><li><code>project · GameProjectPluginEntry</code></li><li><code>render · Renderer</code></li><li><code>render · RenderFrameInput</code></li><li><code>render · RenderInspection</code></li><li><code>tool-runtime · ToolDescriptor</code></li></ul></details>
+    </section></div>
     <h2>安装此版本</h2>
     <pre><code>npm install --save-exact @forgeax/engine@0.1.28</code></pre>
     <a href="https://www.npmjs.com/package/@forgeax/engine/v/0.1.28">npm · @forgeax/engine@0.1.28</a>

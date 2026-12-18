@@ -8,7 +8,7 @@
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="ForgeAX Engine 0.3.6 · 网格距离场与表面分区" />
 <meta property="og:description" content="渲染器可随负载调整分辨率，并支持屏幕空间接触阴影和角色胶囊体阴影。" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.3.6.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.3.6.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.3.6.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-zh forgeax-site">
+<body class="lang-zh forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -63,11 +82,17 @@
     <p class="standfirst">本版收录 139 个模块入口、5458 项导出记录。</p>
     <a class="btn primary" href="/docs/engine-archive/0.3.6/zh/">引擎参考文档</a>
     <div class="prose" style="overflow-wrap:anywhere">
-    <h2>v0.3.x · 动态分辨率与阴影细节</h2><p>渲染器可随负载调整分辨率，并支持屏幕空间接触阴影和角色胶囊体阴影。</p>
+    <div class="release-columns">
+    <section><h3>版本概览</h3>
+    <p><strong>v0.3.6</strong> · 网格距离场与表面分区</p>
+    <h2>所属系列 · v0.3.x</h2><p>渲染器可随负载调整分辨率，并支持屏幕空间接触阴影和角色胶囊体阴影。</p>
     
+    </section>
+    <section><h3>接口细节</h3>
     <h2>与 v0.3.5 的接口差异</h2>
     <p>按公开模块、导出名称和签名摘要比较，不包含内部实现和性能变化。</p>
     <details><summary style="cursor:pointer">新增 (57)</summary><ul><li><code>app · PointShadowCapabilityRequirement</code></li><li><code>geometry · buildMeshCardLayout</code></li><li><code>geometry · buildMeshDistanceField</code></li><li><code>geometry · buildVisibilityDistanceField</code></li><li><code>geometry · decodeMeshCardLayout</code></li><li><code>geometry · decodeMeshDistanceField</code></li><li><code>geometry · DistanceFieldError</code></li><li><code>geometry · distanceFieldMeshDigest</code></li><li><code>geometry · DistanceFieldPolicy</code></li><li><code>geometry · distanceFieldTexel</code></li><li><code>geometry · encodeMeshCardLayout</code></li><li><code>geometry · encodeMeshDistanceField</code></li><li><code>geometry · FieldBounds</code></li><li><code>geometry · FieldVec3</code></li><li><code>geometry · GeometricDistanceField</code></li><li><code>geometry · MeshCardLayout</code></li><li><code>geometry · MeshCardProjection</code></li><li><code>geometry · meshCardSidednessDigest</code></li><li><code>geometry · MeshDistanceField</code></li><li><code>geometry · sampleMeshDistanceField</code></li><li><code>geometry · validateMeshCardLayout</code></li><li><code>geometry · validateMeshDistanceField</code></li><li><code>import · createMeshCardCooker</code></li><li><code>import · createMeshDistanceFieldCooker</code></li><li><code>import · DistanceFieldCookInput</code></li><li><code>import · DistanceFieldCookPayload</code></li><li><code>import · MeshCardCookInput</code></li><li><code>import · MeshCardCookPayload</code></li><li><code>pack · MaterialCookRasterContext</code></li><li><code>pack · MaterialCookRayContext</code></li><li><code>pack/build · MaterialCookRasterContext</code></li><li><code>pack/build · MaterialCookRayContext</code></li><li><code>pack/material-cook · MaterialCookRasterContext</code></li><li><code>pack/material-cook · MaterialCookRayContext</code></li><li><code>pack/material-cook · materialProgramContextForPass</code></li><li><code>preview · NativePreviewPlugin</code></li><li><code>render · resolveVisibleSurface</code></li><li><code>render · VisibleSurfaceIdentity</code></li><li><code>rhi-debug · BufferRecordLayout</code></li><li><code>rhi-debug · BufferRecords</code></li><li><code>rhi-debug · BufferScalar</code></li><li><code>rhi-debug · decodeBufferRecords</code></li><li><code>rhi-debug · inspectBufferRecords</code></li><li><code>shader · admitRayMaterial</code></li><li><code>shader · admitRayMaterialValues</code></li><li><code>shader · DEPTH_PYRAMID_SHADER_MODULES</code></li><li><code>shader · rayMaterialContract</code></li><li><code>shader · RayMaterialError</code></li><li><code>shader · rayMaterialFailure</code></li><li><code>shader · rayMaterialNeedsCoverage</code></li><li><code>shader · RaySurfaceProgram</code></li><li><code>shader-compiler · CookedRayMaterial</code></li><li><code>shader-compiler · cookRayMaterial</code></li><li><code>shader-compiler · RayMaterialCookRequest</code></li><li><code>types · MeshCardLayout</code></li><li><code>types · MeshCardProjection</code></li><li><code>vite-plugin-shader · publishShaderManifest</code></li></ul></details><details><summary style="cursor:pointer">签名变化 (39)</summary><ul><li><code>app · admitPointShadowBudget</code></li><li><code>assets-runtime · MaterialRuntimeInfo</code></li><li><code>assets-runtime · MeshAsset</code></li><li><code>assets-runtime · UnpackedMeshBin</code></li><li><code>devkit · RhiInspectInput</code></li><li><code>devkit · RhiInspectOutput</code></li><li><code>image/ktx2-encode · EncodedTexture</code></li><li><code>image/ktx2-encode · EncodeSourceInfo</code></li><li><code>image/ktx2-encode · resolveEncodeMode</code></li><li><code>import · MeshAsset</code></li><li><code>import · runImport</code></li><li><code>import · SourcePackageProducerInput</code></li><li><code>pack · MaterialCookProgramContext</code></li><li><code>pack · MeshAsset</code></li><li><code>pack/build · MaterialCookProgramContext</code></li><li><code>pack/build · MeshAsset</code></li><li><code>pack/material-cook · MaterialCookProgramContext</code></li><li><code>preview/material · materialPreviewPlugin</code></li><li><code>preview/mesh · meshPreviewPlugin</code></li><li><code>preview/texture · texturePreviewPlugin</code></li><li><code>preview/vfx · vfxPreviewPlugin</code></li><li><code>render · RenderInspection</code></li><li><code>render/authoring · TypedScenePassOptions</code></li><li><code>rhi · RhiCaps</code></li><li><code>rhi-debug · buildResourceLifecycle</code></li><li><code>rhi-webgpu · RhiCaps</code></li><li><code>rhi-wgpu · RhiCaps</code></li><li><code>shader · SSR_SHADER_MODULES</code></li><li><code>shader-compiler · cookMaterialAsset</code></li><li><code>shader-compiler · MaterialBackend</code></li><li><code>shader-compiler · MaterialCapability</code></li><li><code>shader-compiler · MaterialGeometry</code></li><li><code>shader-compiler · MaterialInstrumentation</code></li><li><code>shader-compiler · MaterialPass</code></li><li><code>shader-compiler · MaterialPipeline</code></li><li><code>shader-compiler · MaterialVariantContext</code></li><li><code>shader-compiler · MaterialVariantContextInput</code></li><li><code>types · MeshAsset</code></li><li><code>vite-plugin-rhi-debug · ViteProviderError</code></li></ul></details>
+    </section></div>
     <h2>安装此版本</h2>
     <pre><code>npm install --save-exact @forgeax/engine@0.3.6</code></pre>
     <a href="https://www.npmjs.com/package/@forgeax/engine/v/0.3.6">npm · @forgeax/engine@0.3.6</a>

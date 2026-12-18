@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.1 · Cross-platform rendering, ray tracing and gameplay tests — ForgeAX</title>
-<meta name="description" content="Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser." />
+<title>v0.7.1 · Cross-platform rendering, dynamic lighting, native modeling and XR — ForgeAX</title>
+<meta name="description" content="Compared with 0.7.0, web and native apps share a rendering kernel. Native apps gain dynamic global illumination, mesh editing and support for XR input." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.1 · Cross-platform rendering, ray tracing and gameplay tests — ForgeAX" />
-<meta property="og:description" content="Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser." />
+<meta property="og:title" content="v0.7.1 · Cross-platform rendering, dynamic lighting, native modeling and XR — ForgeAX" />
+<meta property="og:description" content="Compared with 0.7.0, web and native apps share a rendering kernel. Native apps gain dynamic global illumination, mesh editing and support for XR input." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/ja/changelog/v0.7.1.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.7.1.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.7.1.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-ja forgeax-site">
+<body class="lang-ja forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -60,26 +79,31 @@
   <article class="read article">
     <a class="back" href="/ja/changelog/">← 変更履歴</a>
     <div class="meta"><span class="tag brand">更新</span><span>v0.7.1 · 2026-12-17</span></div>
-    <h1>Cross-platform rendering, ray tracing and gameplay tests</h1>
-    <p class="standfirst">Browser, WeChat and native targets share a rendering kernel. This release adds native ray tracing, a playable 2D starter and gameplay tests that run without a browser.</p>
+    <h1>Cross-platform rendering, dynamic lighting, native modeling and XR</h1>
+    <p class="standfirst">Compared with 0.7.0, web and native apps share a rendering kernel. Native apps gain dynamic global illumination, mesh editing and support for XR input.</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.1/">Engine 0.7.1 Docs</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/whats-changed/">What changed</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/for-ai/">Copy for AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.1/llms.txt">llms.txt</a>
-    </p><h3>Changes since 0.7.0</h3>
+    </p><div class="release-columns"><section><h3>Key features</h3>
 <ul>
-<li><strong>Shared rendering kernel</strong> — Browser and WeChat builds run the wgpu kernel through WebAssembly. Native apps use Rust directly and can capture and replay GPU frames. The npm package includes WebAssembly. Desktop Node.js users need a separate native addon.</li>
-<li><strong>Real-time dynamic global illumination</strong> — Hardware ray tracing updates indirect lighting and reflections as the scene changes. This requires the native Rust wgpu backend with ray queries and scene acceleration structures. Browser WebGPU and WebGL2 do not support this mode. Check <code>renderer.inspect().gi</code> for the active mode and fallback reason.</li>
-<li><strong>Native modeling</strong> — The Rust modeling kernel now includes a native extension alongside WebAssembly. Native hosts can use it for polygon editing and procedural geometry.</li>
-<li><strong>Object tint</strong> — Set <code>MeshRenderer.tint</code> to flash a character on impact or color team members individually while they share a Standard material.</li>
-<li><strong>Gameplay tests</strong> — With <code>createGameTest</code>, inject input and advance a fixed number of steps to test movement or collisions without opening a window or starting a renderer.</li>
-<li><strong>Save migrations</strong> — Use <code>defineGameSaveFormat</code> to validate save data and migrate older records one version at a time. Unsupported versions return <code>unsupported-version</code>.</li>
-<li><strong>Native runtime and XR</strong> — The new native runtime batches drawing and UI updates. The OpenXR integration exposes head, hand and controller poses to ECS. Device loaders and vendor SDKs remain separate.</li>
-<li><strong>2D starter</strong> — Run <code>forgeax project new my-game --template game-2d</code> to try a platformer with collectibles, a goal and a restart flow.</li>
-<li><strong>Mesh fixes</strong> — Deformed meshes retain vertex colors. The renderer now handles poses from workers and mirrored triangles correctly. Empty indexed submeshes keep their positions when a mesh changes.</li>
+<li><strong>Shared rendering kernel</strong> Browsers and WeChat Mini Games run the wgpu kernel through WebAssembly. Native apps run it directly in Rust and can capture and replay GPU frames.</li>
+<li><strong>Real-time dynamic global illumination</strong> Hardware ray tracing updates indirect lighting and reflections as the scene changes. This requires native wgpu with ray queries and scene acceleration structures. Browser WebGPU and WebGL2 do not support this mode.</li>
+<li><strong>Native modeling extension</strong> Native apps can use the Rust modeling kernel to edit polygon meshes and generate geometry.</li>
+<li><strong>Native runtime and XR</strong> The runtime batches drawing and UI updates. OpenXR makes head, hand and controller poses available to game systems. Device loaders and vendor SDKs are separate.</li>
 </ul>
-</div>
+</section><section><h3>Smaller updates and fixes</h3>
+<ul>
+<li><strong>Gameplay tests</strong> — Use <code>createGameTest</code> to test input, movement and collisions without a browser.</li>
+<li><strong>2D starter</strong> — The <code>game-2d</code> template includes collectibles, a goal and a restart flow.</li>
+<li><strong>Save migrations</strong> — <code>defineGameSaveFormat</code> validates and upgrades old saves one version at a time.</li>
+<li><strong>Object tint</strong> — Use <code>MeshRenderer.tint</code> for team colors or hit flashes without duplicating materials.</li>
+<li><strong>Mesh fixes</strong> — Corrected vertex colors after deformation, worker poses and mirrored triangles. Empty submeshes keep their positions.</li>
+<li><strong>Diagnostics</strong> — <code>renderer.inspect().gi</code> reports the active lighting mode and fallback reason.</li>
+<li><strong>Desktop setup</strong> — npm includes WebAssembly. Native rendering in Node.js needs a separate platform addon.</li>
+</ul>
+</section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/ja/changelog/">← すべての更新</a></p>
   </article>
 </main>

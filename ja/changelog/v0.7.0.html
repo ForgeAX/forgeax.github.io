@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.7.0.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.7.0.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-ja forgeax-site">
+<body class="lang-ja forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -67,14 +86,17 @@
       <a class="btn ghost" href="/docs/engine/0.7.0/whats-changed/">What changed</a>
       <a class="btn ghost" href="/docs/engine/0.7.0/for-ai/">Copy for AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.0/llms.txt">llms.txt</a>
-    </p><h3>Changes since 0.6.0</h3>
+    </p><div class="release-columns"><section><h3>Key features</h3>
 <ul>
-<li><strong>Three.js rendering</strong> — Set <code>forgeax.mode</code> to <code>direct-kernel</code> when creating the ForgeAX Three.js adapter’s <code>WebGPURenderer</code>. It sends changes to transforms, lights and materials incrementally. Keep the existing path for scenes that also use ForgeAX ECS entities.</li>
-<li><strong>Custom effects</strong> — The adapter supports more <code>ShaderMaterial</code> meshes and fullscreen post-processing passes. Check the supported shader features before moving a custom effect.</li>
+<li><strong>Three.js rendering</strong> Set <code>forgeax.mode</code> to <code>direct-kernel</code> when creating the ForgeAX Three.js adapter’s <code>WebGPURenderer</code>. It sends changes to transforms, lights and materials incrementally. Keep the existing path for scenes that also use ForgeAX ECS entities.</li>
+<li><strong>Custom effects</strong> The adapter supports more <code>ShaderMaterial</code> meshes and fullscreen post-processing passes. Check the supported shader features before moving a custom effect.</li>
+</ul>
+</section><section><h3>Smaller updates and fixes</h3>
+<ul>
 <li><strong>Skin and lighting</strong> — New skin shading options simulate light scattering below the surface. Point and spot lights can model extended sources, and a camera can render shafts of sunlight through foliage.</li>
 <li><strong>Low-end devices</strong> — The Forward renderer can write directly to an LDR target for scenes that do not need HDR processing.</li>
 </ul>
-</div>
+</section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/ja/changelog/">← すべての更新</a></p>
   </article>
 </main>

@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.7.0.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.7.0.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-zh forgeax-site">
+<body class="lang-zh forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -67,14 +86,17 @@
       <a class="btn ghost" href="/docs/engine/0.7.0/zh/whats-changed/">版本变更</a>
       <a class="btn ghost" href="/docs/engine/0.7.0/zh/for-ai/">复制给 AI</a>
       <a class="btn ghost" href="/docs/engine/0.7.0/zh/llms.txt">llms.txt</a>
-    </p><h3>相比 0.6.0</h3>
+    </p><div class="release-columns"><section><h3>重要特性</h3>
 <ul>
-<li><strong>Three.js 专用渲染路径</strong> — 使用引擎的 Three.js 适配层时，可在创建 <code>WebGPURenderer</code> 时将 <code>forgeax.mode</code> 设为 <code>direct-kernel</code>，只同步发生变化的物体变换、灯光和材质。混用 ForgeAX ECS 实体的场景请继续使用原有路径。</li>
-<li><strong>自定义特效</strong> — 适配层支持更多使用 <code>ShaderMaterial</code> 的网格和全屏后处理效果。迁移自定义特效前，请先核对着色器所用的功能是否受支持。</li>
+<li><strong>Three.js 专用渲染路径</strong> 使用引擎的 Three.js 适配层时，可在创建 <code>WebGPURenderer</code> 时将 <code>forgeax.mode</code> 设为 <code>direct-kernel</code>，只同步发生变化的物体变换、灯光和材质。混用 ForgeAX ECS 实体的场景请继续使用原有路径。</li>
+<li><strong>自定义特效</strong> 适配层支持更多使用 <code>ShaderMaterial</code> 的网格和全屏后处理效果。迁移自定义特效前，请先核对着色器所用的功能是否受支持。</li>
+</ul>
+</section><section><h3>细节改进与修复</h3>
+<ul>
 <li><strong>皮肤与光照</strong> — 新增皮肤次表面散射，可表现光线在皮肤下扩散的效果。点光源和聚光灯可设置光源尺寸，相机可呈现阳光穿过树叶形成的光束。</li>
 <li><strong>低配设备渲染</strong> — 不需要 HDR 后处理时，前向渲染可以直接输出低动态范围画面，减少中间渲染步骤。</li>
 </ul>
-</div>
+</section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>
   </article>
 </main>

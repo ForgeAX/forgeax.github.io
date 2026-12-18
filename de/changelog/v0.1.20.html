@@ -8,7 +8,7 @@
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
 <meta property="og:title" content="ForgeAX Engine 0.1.20 · Teapot geometry and texture imports" />
 <meta property="og:description" content="Projects can import scene, animation and physics modules from @forgeax/engine and use the included forgeax command." />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/de/changelog/v0.1.20.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,25 @@
 <link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.1.20.html" />
 <link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.1.20.html" />
 <link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
 
 <link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
 <link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
@@ -30,7 +49,7 @@
 <meta name="color-scheme" content="dark" />
 
 </head>
-<body class="lang-de forgeax-site">
+<body class="lang-de forgeax-site release-highlights">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -63,11 +82,17 @@
     <p class="standfirst">This release lists 130 module paths and 3848 exported entries.</p>
     <a class="btn primary" href="/docs/engine-archive/0.1.20/">Engine Reference</a>
     <div class="prose" style="overflow-wrap:anywhere">
-    <h2>v0.1.x · Engine runtime and CLI</h2><p>Projects can import scene, animation and physics modules from @forgeax/engine and use the included forgeax command.</p>
+    <div class="release-columns">
+    <section><h3>Release overview</h3>
+    <p><strong>v0.1.20</strong> · Teapot geometry and texture imports</p>
+    <h2>Series · v0.1.x</h2><p>Projects can import scene, animation and physics modules from @forgeax/engine and use the included forgeax command.</p>
     
+    </section>
+    <section><h3>API details</h3>
     <h2>Compared with v0.1.19</h2>
     <p>Comparison covers public modules, export names and signature summaries. Implementation and performance changes are outside this comparison.</p>
     <details><summary style="cursor:pointer">Added (46)</summary><ul><li><code>geometry · createTeapotGeometry</code></li><li><code>geometry · TeapotMeshAsset</code></li><li><code>geometry · TeapotProvenance</code></li><li><code>import · textureAssetOutputProducer</code></li><li><code>render · extractVolumetricFog</code></li><li><code>render · hasVolumetricFogCapability</code></li><li><code>render · inspectVolumetricFog</code></li><li><code>render · IntegratedVolumeResource</code></li><li><code>render · resolveIntegratedVolumeConsumer</code></li><li><code>render · resolveSelectedVolumetricLight</code></li><li><code>render · resolveVolumetricFogLightPair</code></li><li><code>render · SpotLightAuthoring</code></li><li><code>render · SpotLightProjector</code></li><li><code>render · StandardVolumetricFogProfile</code></li><li><code>render · StandardVolumetricFogQuality</code></li><li><code>render · TemporalInspectionInput</code></li><li><code>render · TemporalInspectionStatus</code></li><li><code>render · ValidatedVolumetricFog</code></li><li><code>render · validateVolumetricFog</code></li><li><code>render · VolumeBounds</code></li><li><code>render · VolumeConsumer</code></li><li><code>render · VolumeDensityBinding</code></li><li><code>render · VolumetricFog</code></li><li><code>render · VolumetricFogAuthoring</code></li><li><code>render · VolumetricFogExtract</code></li><li><code>render · VolumetricFogInspection</code></li><li><code>render · VolumetricFogInspectionInput</code></li><li><code>render · VolumetricFogInspectionStatus</code></li><li><code>render · VolumetricFogLightKind</code></li><li><code>render · VolumetricFogLightPairResolution</code></li><li><code>render · VolumetricFogLightResolution</code></li><li><code>render · VolumetricFogLightSelection</code></li><li><code>render · VolumetricFogResourceStage</code></li><li><code>types · deriveTextureLayout</code></li><li><code>types · isCompressedFormat</code></li><li><code>types · TEXTURE_ERROR_HINTS</code></li><li><code>types · textureError</code></li><li><code>types · TextureError</code></li><li><code>types · TextureErrorCode</code></li><li><code>types · TextureErrorDetail</code></li><li><code>types · TextureLayout</code></li><li><code>types · TextureLayoutInput</code></li><li><code>types · TextureMipLayout</code></li><li><code>types · TextureMipPolicy</code></li><li><code>types · TextureShape</code></li><li><code>types · validateTextureShape</code></li></ul></details><details><summary style="cursor:pointer">Changed signatures (15)</summary><ul><li><code>assets-runtime · TextureAsset</code></li><li><code>import · TextureAsset</code></li><li><code>pack · TextureAsset</code></li><li><code>pack/build · TextureAsset</code></li><li><code>render · FrameReceiptObservation</code></li><li><code>render · RendererOptions</code></li><li><code>render · RenderInspection</code></li><li><code>render-graph · CompiledRenderGraphInfo</code></li><li><code>render-graph · GraphTextureAccess</code></li><li><code>runtime · MATERIAL_PARAM_TYPES</code></li><li><code>runtime · TextureAsset</code></li><li><code>shader · MATERIAL_PARAM_TYPES</code></li><li><code>types · MATERIAL_PARAM_TYPES</code></li><li><code>types · TextureAsset</code></li><li><code>types · TextureBindingParamType</code></li></ul></details>
+    </section></div>
     <h2>Install this version</h2>
     <pre><code>npm install --save-exact @forgeax/engine@0.1.20</code></pre>
     <a href="https://www.npmjs.com/package/@forgeax/engine/v/0.1.20">npm · @forgeax/engine@0.1.20</a>
