@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.2 · Three-level virtual shadow maps, local exposure and faster Pack builds — ForgeAX</title>
-<meta name="description" content="Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel." />
+<title>v0.7.2 · Virtual geometry, mobile performance and 3D rendering upgrades — ForgeAX</title>
+<meta name="description" content="Large scenes can stream geometry on demand. Mobile devices can select quality settings based on hardware. Before upgrading from 0.7.1, check the breaking changes to 2D, networking and Three.js." />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.2 · Three-level virtual shadow maps, local exposure and faster Pack builds — ForgeAX" />
-<meta property="og:description" content="Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel." />
+<meta property="og:title" content="v0.7.2 · Virtual geometry, mobile performance and 3D rendering upgrades — ForgeAX" />
+<meta property="og:description" content="Large scenes can stream geometry on demand. Mobile devices can select quality settings based on hardware. Before upgrading from 0.7.1, check the breaking changes to 2D, networking and Three.js." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/ja/changelog/v0.7.2.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -40,6 +40,12 @@
   .release-columns summary{cursor:pointer;padding:5px 0}
   .release-columns section>p{margin:10px 0}
   .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  .release-columns section:nth-child(3){color:var(--text);border-color:var(--brand)}
+  .release-columns section:nth-child(3) h3{color:inherit}
+  @media(min-width:801px){
+    .release-columns section:first-child:nth-last-child(3){grid-row:span 2}
+    .release-columns:has(section:nth-child(3)){row-gap:20px}
+  }
   @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 
@@ -79,8 +85,8 @@
   <article class="read article">
     <a class="back" href="/ja/changelog/">← 変更履歴</a>
     <div class="meta"><span class="tag brand">更新</span><span>v0.7.2 · 2026-12-24</span></div>
-    <h1>Three-level virtual shadow maps, local exposure and faster Pack builds</h1>
-    <p class="standfirst">Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel.</p>
+    <h1>Virtual geometry, mobile performance and 3D rendering upgrades</h1>
+    <p class="standfirst">Large scenes can stream geometry on demand. Mobile devices can select quality settings based on hardware. Before upgrading from 0.7.1, check the breaking changes to 2D, networking and Three.js.</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.2/">Engine 0.7.2 Docs</a>
       <a class="btn ghost" href="/docs/engine/0.7.2/whats-changed/">What changed</a>
@@ -88,16 +94,33 @@
       <a class="btn ghost" href="/docs/engine/0.7.2/llms.txt">llms.txt</a>
     </p><div class="release-columns"><section><h3>Key features</h3>
 <ul>
-<li><strong>Three-level virtual shadow maps</strong> Three distance ranges share a fixed pool of shadow pages. This lets a scene preserve nearby detail while covering more distant objects.</li>
-<li><strong>Local exposure</strong> The standard HDR pipeline can adjust exposure by region to retain detail in both dark interiors and bright outdoor views.</li>
-<li><strong>Faster Pack builds</strong> Development builds can process multiple Packs in parallel and reuse cached metadata, reducing repeated work when editing assets.</li>
+<li><strong>GPU-driven virtual geometry</strong> With Cluster LOD enabled, the GPU selects detail for each part of a prepared mesh. Large models can stream detail on demand. Deferred rendering also offers an optional visibility buffer.</li>
+<li><strong>Mobile rendering</strong> Android and iOS can start at a lower quality level on devices with limited memory, CPU or GPU resources. A specialized Forward shading path reduces work on mobile GPUs.</li>
+<li><strong>Real-time dynamic global illumination</strong> A surface cache reuses lighting across frames. Hardware ray tracing can now follow animated mesh deformation as characters move.</li>
+<li><strong>Virtual shadow maps</strong> Single-sample WebGPU deferred rendering can use three distance ranges that share shadow pages, keeping nearby shadows sharp while covering distant scenery.</li>
+<li><strong>Modular rendering pipelines</strong> The standard renderer now assembles its pipeline from reusable stages, so developers can change individual stages without replacing the whole pipeline.</li>
+<li><strong>A smaller, 3D-focused SDK</strong> The unpacked npm package shrank from 222 MB to 126 MB, about 43%. This measures the SDK on disk. The size of a shipped game depends on its code and assets.</li>
+<li><strong>Water, sky and fog</strong> Water reflections and foam, sky lighting, volumetric clouds and fog now respond more consistently to changes in light and viewing angle.</li>
+<li><strong>API discovery for AI and developers</strong> Run <code>forgeax api --search &lt;term&gt;</code> to find interfaces in the installed SDK, then check their usage in the matching version of the reference.</li>
 </ul>
 </section><section><h3>Smaller updates and fixes</h3>
 <ul>
-<li><strong>Rendering</strong> — Fixed issues with fog at occlusion boundaries, sky reflections on water and temporal anti-aliasing.</li>
-<li><strong>Mesh streaming</strong> — Improved mesh uploads and memory management during streaming.</li>
-<li><strong>Forward decals</strong> — Decals on supported surfaces now affect both direct and indirect lighting.</li>
+<li><strong>Temporal anti-aliasing</strong> — Improved image stability in TSR and TAA during motion.</li>
+<li><strong>Local exposure</strong> — The HDR pipeline can preserve detail in dark interiors and bright outdoor views at the same time.</li>
+<li><strong>Forward decals</strong> — Decals on supported surfaces affect both direct and indirect lighting.</li>
+<li><strong>Pack builds</strong> — Development builds can process Packs in parallel and reuse cached metadata.</li>
+<li><strong>Mesh uploads</strong> — Improved GPU uploads and memory management while streaming geometry.</li>
+<li><strong>Startup</strong> — Reduced redundant reloads during development and repeated shader compilation.</li>
 </ul>
+</section><section><h3>Breaking changes and migration</h3>
+<ul>
+<li><strong>2D projects</strong> — The <code>game-2d</code> starter, built-in sprites, tilemaps and Rapier 2D physics have been removed. Projects using them need replacements before upgrading.</li>
+<li><strong>Networking</strong> — The SDK no longer provides <code>@forgeax/engine/net</code> or its WebSocket modules. Review transport and state synchronization code.</li>
+<li><strong>Navigation</strong> — Use <code>@forgeax/engine/geometry/navmesh</code> for navigation meshes and <code>@forgeax/engine/scene/path</code> for paths. Review calls to the former navigation module.</li>
+<li><strong>Three.js</strong> — Legacy post-processing imports such as <code>EffectComposer.js</code> have been removed. Check which effects can move to <code>PostProcessing</code> or <code>RenderPipeline</code>.</li>
+<li><strong>Ray tracing</strong> — The software ray tracing fallback has been removed. The ray-traced global illumination mode requires hardware ray tracing. Plan a separate lighting setup for unsupported devices.</li>
+</ul>
+<p><a href="/docs/engine/0.7.2/whats-changed/">Compare the 0.7.1 and 0.7.2 APIs</a></p>
 </section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/ja/changelog/">← すべての更新</a></p>
   </article>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>v0.7.2 · 三级虚拟阴影贴图、局部曝光与 Pack 构建提速 — 天工引擎</title>
-<meta name="description" content="相比 0.7.1，场景可按远近分三级分配阴影细节，也能单独调整局部明暗。开发时可复用缓存，并行构建多个 Pack。" />
+<title>v0.7.2 · 虚拟几何、移动端优化与高品质 3D 渲染升级 — 天工引擎</title>
+<meta name="description" content="大场景可按需加载几何细节，移动设备可按硬件能力选择画质。从 0.7.1 升级前，请先核对 2D、联网和 Three.js 等接口的破坏性变更。" />
 <link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
-<meta property="og:title" content="v0.7.2 · 三级虚拟阴影贴图、局部曝光与 Pack 构建提速 — 天工引擎" />
-<meta property="og:description" content="相比 0.7.1，场景可按远近分三级分配阴影细节，也能单独调整局部明暗。开发时可复用缓存，并行构建多个 Pack。" />
+<meta property="og:title" content="v0.7.2 · 虚拟几何、移动端优化与高品质 3D 渲染升级 — 天工引擎" />
+<meta property="og:description" content="大场景可按需加载几何细节，移动设备可按硬件能力选择画质。从 0.7.1 升级前，请先核对 2D、联网和 Three.js 等接口的破坏性变更。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://forgeax.github.io/zh/changelog/v0.7.2.html" />
 <meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
@@ -40,6 +40,12 @@
   .release-columns summary{cursor:pointer;padding:5px 0}
   .release-columns section>p{margin:10px 0}
   .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  .release-columns section:nth-child(3){color:var(--text);border-color:var(--brand)}
+  .release-columns section:nth-child(3) h3{color:inherit}
+  @media(min-width:801px){
+    .release-columns section:first-child:nth-last-child(3){grid-row:span 2}
+    .release-columns:has(section:nth-child(3)){row-gap:20px}
+  }
   @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 
@@ -79,8 +85,8 @@
   <article class="read article">
     <a class="back" href="/zh/changelog/">← 更新日志</a>
     <div class="meta"><span class="tag brand">更新</span><span>v0.7.2 · 2026-12-24</span></div>
-    <h1>三级虚拟阴影贴图、局部曝光与 Pack 构建提速</h1>
-    <p class="standfirst">相比 0.7.1，场景可按远近分三级分配阴影细节，也能单独调整局部明暗。开发时可复用缓存，并行构建多个 Pack。</p>
+    <h1>虚拟几何、移动端优化与高品质 3D 渲染升级</h1>
+    <p class="standfirst">大场景可按需加载几何细节，移动设备可按硬件能力选择画质。从 0.7.1 升级前，请先核对 2D、联网和 Three.js 等接口的破坏性变更。</p>
     <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
       <a class="btn primary" href="/docs/engine/0.7.2/zh/">引擎 0.7.2 文档</a>
       <a class="btn ghost" href="/docs/engine/0.7.2/zh/whats-changed/">版本变更</a>
@@ -88,16 +94,33 @@
       <a class="btn ghost" href="/docs/engine/0.7.2/zh/llms.txt">llms.txt</a>
     </p><div class="release-columns"><section><h3>重要特性</h3>
 <ul>
-<li><strong>三级虚拟阴影贴图</strong> 近、中、远三个距离范围共用固定数量的阴影页，在保留近景阴影细节的同时覆盖更远的物体。</li>
-<li><strong>局部曝光</strong> 标准 HDR 渲染管线可按区域调整曝光，让昏暗室内和窗外亮景同时保留细节。</li>
-<li><strong>Pack 构建提速</strong> 开发时可并行构建多个 Pack，并复用缓存的元数据，减少反复修改资源时的重复工作。</li>
+<li><strong>GPU 驱动的虚拟几何</strong> 为模型预生成分簇数据并开启 Cluster LOD 后，GPU 可为模型各部分选择精度，按需加载高精度细节。延迟渲染还可单独启用可见性缓冲。</li>
+<li><strong>移动端渲染优化</strong> Android 和 iOS 可根据内存、CPU 和 GPU 能力为低配设备选择更低的初始画质，移动端前向渲染也减少了着色计算。</li>
+<li><strong>实时动态全局光照升级</strong> 通过表面缓存跨帧复用光照结果。角色运动时，硬件光追可跟随蒙皮网格的形变更新几何数据。</li>
+<li><strong>虚拟阴影贴图</strong> 在单采样 WebGPU 延迟渲染中，可让近、中、远三级阴影共用一组阴影页，兼顾近景细节和远景覆盖。</li>
+<li><strong>渲染管线架构升级</strong> 标准渲染器改用可组合的渲染阶段，开发者可以单独调整某个阶段，无需替换整条管线。</li>
+<li><strong>引擎聚焦 3D</strong> npm 包解压后从 222 MB 减至 126 MB，缩小约 43%。这一数字衡量 SDK 的磁盘占用，游戏包体仍取决于项目代码和资源。</li>
+<li><strong>水体与环境渲染</strong> 改进水面反射与泡沫、天空光照、体积云和雾效，让环境在光照和视角变化时表现更连贯。</li>
+<li><strong>AI 开发与接口查询</strong> 用 <code>forgeax api --search &lt;关键词&gt;</code> 检索当前安装版本的接口，结合对应版本的参考文档查阅用法。</li>
 </ul>
 </section><section><h3>细节改进与修复</h3>
 <ul>
-<li><strong>画面修复</strong> — 修复遮挡边缘的雾效、水面天空反射和时域抗锯齿问题。</li>
-<li><strong>网格流式加载</strong> — 优化加载过程中的网格上传和内存管理。</li>
+<li><strong>时域抗锯齿</strong> — 改善 TSR 和 TAA 在运动画面中的稳定性。</li>
+<li><strong>局部曝光</strong> — HDR 渲染可同时保留昏暗室内和窗外亮景的细节。</li>
 <li><strong>前向渲染贴花</strong> — 在支持的表面上，贴花可同时影响直接光照和间接光照。</li>
+<li><strong>Pack 构建提速</strong> — 开发时可并行构建多个 Pack，并复用缓存的元数据。</li>
+<li><strong>网格上传</strong> — 优化几何数据流式加载时的 GPU 上传和内存管理。</li>
+<li><strong>启动性能</strong> — 减少开发环境重复加载和着色器重复编译。</li>
 </ul>
+</section><section><h3>破坏性变更与升级建议</h3>
+<ul>
+<li><strong>2D 项目</strong> — 移除 <code>game-2d</code> 模板、内置精灵、瓦片地图和 Rapier 2D 物理。依赖这些能力的项目请先落实替代方案。</li>
+<li><strong>联网</strong> — 移除 <code>@forgeax/engine/net</code> 及其 WebSocket 子模块。升级前请检查网络传输和状态同步代码。</li>
+<li><strong>导航</strong> — 导航网格改用 <code>@forgeax/engine/geometry/navmesh</code>，路径改用 <code>@forgeax/engine/scene/path</code>。请逐项核对原导航模块的调用。</li>
+<li><strong>Three.js</strong> — 移除 <code>EffectComposer.js</code> 等旧版后处理入口。请核对现有效果能否迁移至 <code>PostProcessing</code> 或 <code>RenderPipeline</code>。</li>
+<li><strong>光线追踪</strong> — 移除软件光追回退路径。光追全局光照模式依赖硬件光追，不支持的设备需另配光照方案。</li>
+</ul>
+<p><a href="/docs/engine/0.7.2/zh/whats-changed/">查看 0.7.1 到 0.7.2 的完整接口差异</a></p>
 </section></div></div>
     <p style="margin-top:32px"><a class="btn ghost" href="/zh/changelog/">← 查看全部更新</a></p>
   </article>
