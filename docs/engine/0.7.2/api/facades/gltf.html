@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/gltf — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/gltf.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/gltf.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>gltf</span></nav>
+      <h1>@forgeax/engine/gltf</h1>
+      <p class="summary">116 public exports (game tier) — Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes &lt;source&gt;.meta.json for runtime loadByGuid&lt;SceneAsset&gt;.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="gltf.md">Copy Markdown</button>
+  <a class="pill-btn" href="gltf.md">View .md</a>
+</div>
+      <div class="body">
+<p>Runtime glTF 2.0 importer and build-time producer. Pure-function parseGlb / parseGltf / toAssetPack is invoked by the unified ForgeAX asset command and writes &lt;source&gt;.meta.json for runtime loadByGuid&lt;SceneAsset&gt;.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/gltf';</code></pre>
+<h2 id="exports">Exports (116)</h2>
+<section class="symbol-entry" id="s-accessorjson">
+<div class="symbol-head"><span class="symbol-name">AccessorJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AccessorJson { bufferView?; byteOffset?; componentType; count; normalized?; type; sparse? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bufferView</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>componentType</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>normalized</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sparse</code></td><td>no</td><td><code>{ readonly count: number; readonly indices: { readonly bufferView: number; readonly byteOffset?: nu…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-accessorrole">
+<div class="symbol-head"><span class="symbol-name">AccessorRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AccessorRole = &#39;attribute&#39; | &#39;indices&#39; | &#39;joints&#39; | &#39;weights&#39;</div>
+</section>
+<section class="symbol-entry" id="s-animationclippod">
+<div class="symbol-head"><span class="symbol-name">AnimationClipPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationClipPod { name?; duration; channels }</div>
+<p>AnimationClipPod: keyframe animation clip IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>duration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>readonly AnimationTransformChannel[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationsampler">
+<div class="symbol-head"><span class="symbol-name">AnimationSampler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationSampler { input; output; interpolation }</div>
+<p>Animation sampler — keyframe curve for a single animation-target-property pair.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>input</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>output</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>interpolation</code></td><td>yes</td><td><code>&#39;LINEAR&#39; | &#39;STEP&#39; | &#39;CUBICSPLINE&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationtransformchannel">
+<div class="symbol-head"><span class="symbol-name">AnimationTransformChannel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationTransformChannel { targetId; property; sampler }</div>
+<p>Stable target identity linking a sampler to a scene entity.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>AnimationTargetIdValue</code></td></tr>
+<tr><td><code>property</code></td><td>yes</td><td><code>&#39;translation&#39; | &#39;rotation&#39; | &#39;scale&#39; | &#39;weights&#39;</code></td></tr>
+<tr><td><code>sampler</code></td><td>yes</td><td><code>AnimationSampler</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bufferviewjson">
+<div class="symbol-head"><span class="symbol-name">BufferViewJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BufferViewJson { buffer; byteOffset?; byteLength; byteStride? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>buffer</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteStride</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-checkextensions">
+<div class="symbol-head"><span class="symbol-name">checkExtensions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: GltfExtensionsJson) =&gt; Result&lt;ExtensionsCheckResult, GltfError&gt;</div>
+<p>Validate the glTF JSON&#39;s extension declarations against the supported set.</p>
+</section>
+<section class="symbol-entry" id="s-component-type">
+<div class="symbol-head"><span class="symbol-name">COMPONENT_TYPE</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly I8: 5120; readonly U8: 5121; readonly I16: 5122; readonly U16: 5123; readonly U32: 5125; readonly F32: 5126; }</div>
+</section>
+<section class="symbol-entry" id="s-componenttypeid">
+<div class="symbol-head"><span class="symbol-name">ComponentTypeId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ComponentTypeId = (typeof COMPONENT_TYPE)[keyof typeof COMPONENT_TYPE]</div>
+</section>
+<section class="symbol-entry" id="s-createdracodecoder">
+<div class="symbol-head"><span class="symbol-name">createDracoDecoder</span><span class="badge">function</span></div>
+<div class="symbol-sig">(loadModule: () =&gt; Promise&lt;DecoderModule&gt;) =&gt; GltfDracoDecodeCapability</div>
+<p>Build-only adapter; WASM initializes on the first compressed primitive.</p>
+</section>
+<section class="symbol-entry" id="s-decodeaccessor">
+<div class="symbol-head"><span class="symbol-name">decodeAccessor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: DecodeAccessorInput) =&gt; Result&lt;DecodedAccessor, GltfError&gt;</div>
+<p>A single decoder for attributes, indices, skin, morph and animation.</p>
+</section>
+<section class="symbol-entry" id="s-decodeaccessorinput">
+<div class="symbol-head"><span class="symbol-name">DecodeAccessorInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecodeAccessorInput { accessorIndex; accessor; bufferViews; buffers; role }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>accessorIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>accessor</code></td><td>yes</td><td><code>AccessorJson</code></td></tr>
+<tr><td><code>bufferViews</code></td><td>yes</td><td><code>readonly BufferViewJson[]</code></td></tr>
+<tr><td><code>buffers</code></td><td>yes</td><td><code>readonly Uint8Array[]</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>AccessorRole</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-decodecoloraccessor">
+<div class="symbol-head"><span class="symbol-name">decodeColorAccessor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: DecodeColorAccessorInput, flags?: { readonly morph?: boolean; }) =&gt; Result&lt;Float32Array, GltfError&gt;</div>
+<p>COLOR_0 validation wraps the shared sparse/stride decoder; output is linear RGBA.</p>
+</section>
+<section class="symbol-entry" id="s-decodecoloraccessorinput">
+<div class="symbol-head"><span class="symbol-name">DecodeColorAccessorInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DecodeColorAccessorInput = Omit&lt;DecodeAccessorInput, &#39;role&#39;&gt; &amp; { readonly semantic: &#39;COLOR_0&#39;; }</div>
+</section>
+<section class="symbol-entry" id="s-decodedaccessor">
+<div class="symbol-head"><span class="symbol-name">DecodedAccessor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DecodedAccessor = | { readonly kind: &#39;f32&#39;; readonly data: Float32Array } | { readonly kind: &#39;u8&#39;; readonly data: Uint8Array } | { readonly kind: &#39;u16&#39;; readonly data: Uint16Array } | { readonly…</div>
+</section>
+<section class="symbol-entry" id="s-decomposedtransform">
+<div class="symbol-head"><span class="symbol-name">DecomposedTransform</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecomposedTransform { translation; rotation; scale }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>translation</code></td><td>yes</td><td><code>Vec3Tuple</code></td></tr>
+<tr><td><code>rotation</code></td><td>yes</td><td><code>Vec4Tuple</code></td></tr>
+<tr><td><code>scale</code></td><td>yes</td><td><code>Vec3Tuple</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-decomposenodetransform">
+<div class="symbol-head"><span class="symbol-name">decomposeNodeTransform</span><span class="badge">function</span></div>
+<div class="symbol-sig">(node: NodeTransformJson, nodeIndex: number, diagnostics: TransformDiagnostics) =&gt; DecomposedTransform</div>
+<p>Decompose a glTF node&#39;s transform into a POD readonly TRS triple.</p>
+</section>
+<section class="symbol-entry" id="s-derivegltfsourcekeys">
+<div class="symbol-head"><span class="symbol-name">deriveGltfSourceKeys</span><span class="badge">function</span></div>
+<div class="symbol-sig">(items: readonly GltfDocItem[]) =&gt; GltfSourceKeyResult</div>
+<p>Require every output in a multi-output declaration to carry a unique key.</p>
+</section>
+<section class="symbol-entry" id="s-dracoattributearray">
+<div class="symbol-head"><span class="symbol-name">DracoAttributeArray</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DracoAttributeArray = InstanceType&lt;NonNullable&lt;ReturnType&lt;typeof accessorStorage&gt;&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-dracocompressionjson">
+<div class="symbol-head"><span class="symbol-name">DracoCompressionJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DracoCompressionJson { bufferView; attributes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bufferView</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>attributes</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-extension-allowlist">
+<div class="symbol-head"><span class="symbol-name">EXTENSION_ALLOWLIST</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly string[]</div>
+<p>Public supported extension list used by the required/used declaration gate.</p>
+</section>
+<section class="symbol-entry" id="s-extensionscheckresult">
+<div class="symbol-head"><span class="symbol-name">ExtensionsCheckResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtensionsCheckResult { unsupportedUsed }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>unsupportedUsed</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-externalloader">
+<div class="symbol-head"><span class="symbol-name">ExternalLoader</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ExternalLoader = (uri: string) =&gt; Promise&lt;ArrayBuffer&gt;</div>
+</section>
+<section class="symbol-entry" id="s-glbchunks">
+<div class="symbol-head"><span class="symbol-name">GlbChunks</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlbChunks { version; length; jsonChunk; binChunk? }</div>
+<p>Result payload of {@link parseGlbChunks}.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>jsonChunk</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>binChunk</code></td><td>no</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltf-error-hints">
+<div class="symbol-head"><span class="symbol-name">GLTF_ERROR_HINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;keyof DetailFor, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-gltfaccessortypemismatchdetail">
+<div class="symbol-head"><span class="symbol-name">GltfAccessorTypeMismatchDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfAccessorTypeMismatchDetail { accessorIndex; reason }</div>
+<p>`gltf-accessor-type-mismatch` payload with a closed reason discriminator.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>accessorIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;sparse&#39; | &#39;layout&#39; | &#39;unknownComponentType&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfanimationcubicsplineunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfAnimationCubicsplineUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfAnimationCubicsplineUnsupportedDetail { animationIndex; samplerIndex }</div>
+<p>`gltf-animation-cubicspline-unsupported` payload: CUBICSPLINE sampler.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>animationIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samplerIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfassetpack">
+<div class="symbol-head"><span class="symbol-name">GltfAssetPack</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfAssetPack { meta; subAssets }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meta</code></td><td>yes</td><td><code>GltfMetaJson</code></td></tr>
+<tr><td><code>subAssets</code></td><td>yes</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfassetpackresult">
+<div class="symbol-head"><span class="symbol-name">GltfAssetPackResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfAssetPackResult = Result&lt;GltfAssetPack, GltfSourceKeyError | GltfError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-gltfbridgecontext">
+<div class="symbol-head"><span class="symbol-name">GltfBridgeContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfBridgeContext { meshHandles; materialHandles; skeletonGuidBySkinIndex? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meshHandles</code></td><td>yes</td><td><code>ReadonlyMap&lt;number, AssetHandle&lt;&#39;mesh&#39;&gt;&gt;</code></td></tr>
+<tr><td><code>materialHandles</code></td><td>yes</td><td><code>ReadonlyMap&lt;number, AssetHandle&lt;&#39;material&#39;&gt;&gt;</code></td></tr>
+<tr><td><code>skeletonGuidBySkinIndex</code></td><td>no</td><td><code>ReadonlyMap&lt;number, string&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfbufferoutofboundsdetail">
+<div class="symbol-head"><span class="symbol-name">GltfBufferOutOfBoundsDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfBufferOutOfBoundsDetail { accessor; byteOffset; byteLength; bufferIndex }</div>
+<p>`gltf-buffer-out-of-bounds` payload: accessor + bufferView coordinates.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>accessor</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bufferIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfcamerair">
+<div class="symbol-head"><span class="symbol-name">GltfCameraIr</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfCameraIr = | { readonly projection: 0; readonly autoAspect: boolean; readonly fov: number; readonly aspect: number; readonly near: number; readonly far: number; } | { readonly projection: 1;…</div>
+</section>
+<section class="symbol-entry" id="s-gltfcoloraccessormalformeddetail">
+<div class="symbol-head"><span class="symbol-name">GltfColorAccessorMalformedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfColorAccessorMalformedDetail { semantic; accessorIndex; reason; expectedCount?; expectedRange? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>semantic</code></td><td>yes</td><td><code>&#39;COLOR_0&#39;</code></td></tr>
+<tr><td><code>accessorIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;count&#39; | &#39;bounds&#39; | &#39;finite&#39; | &#39;range&#39; | &#39;reference&#39;</code></td></tr>
+<tr><td><code>expectedCount</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedRange</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfcoloraccessorunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfColorAccessorUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfColorAccessorUnsupportedDetail { semantic; accessorIndex; reason; expectedType?; expectedComponent?; expectedNormalized? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>semantic</code></td><td>yes</td><td><code>&#39;COLOR_0&#39;</code></td></tr>
+<tr><td><code>accessorIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;component&#39; | &#39;type&#39; | &#39;normalized&#39; | &#39;sparse&#39; | &#39;morph&#39;</code></td></tr>
+<tr><td><code>expectedType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedComponent</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedNormalized</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfdiagnosticsir">
+<div class="symbol-head"><span class="symbol-name">GltfDiagnosticsIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfDiagnosticsIr { nodeNames; unsupportedExtensions; matrixTrsCoexistNodes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nodeNames</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>unsupportedExtensions</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>matrixTrsCoexistNodes</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfdoc">
+<div class="symbol-head"><span class="symbol-name">GltfDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfDoc { meshes; materials; nodes; scenes; textures; images; samplers; skeletons, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meshes</code></td><td>yes</td><td><code>readonly GltfMeshIr[]</code></td></tr>
+<tr><td><code>materials</code></td><td>yes</td><td><code>readonly GltfMaterialIr[]</code></td></tr>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>readonly GltfNodeIr[]</code></td></tr>
+<tr><td><code>scenes</code></td><td>yes</td><td><code>readonly GltfSceneIr[]</code></td></tr>
+<tr><td><code>textures</code></td><td>yes</td><td><code>readonly GltfTextureIr[] | undefined</code></td></tr>
+<tr><td><code>images</code></td><td>yes</td><td><code>readonly GltfImageIr[] | undefined</code></td></tr>
+<tr><td><code>samplers</code></td><td>yes</td><td><code>readonly GltfSamplerIr[] | undefined</code></td></tr>
+<tr><td><code>skeletons</code></td><td>yes</td><td><code>readonly SkeletonPod[]</code></td></tr>
+<tr><td><code>animationClips</code></td><td>yes</td><td><code>readonly GltfAnimationClipRecord[]</code></td></tr>
+<tr><td><code>defaultSceneIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>GltfDiagnosticsIr</code></td></tr>
+<tr><td><code>lights</code></td><td>no</td><td><code>readonly GltfPunctualLightIr[]</code></td></tr>
+<tr><td><code>extensions</code></td><td>no</td><td><code>{ readonly KHR_lights_punctual?: { readonly lights?: readonly GltfPunctualLightIr[] }; }</code></td></tr>
+<tr><td><code>lod</code></td><td>no</td><td><code>GltfLodRelation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfdocitem">
+<div class="symbol-head"><span class="symbol-name">GltfDocItem</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfDocItem { kind; sourceIndex; name? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfdoctosceneasset">
+<div class="symbol-head"><span class="symbol-name">gltfDocToSceneAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: GltfDoc, ctx: GltfBridgeContext) =&gt; SceneAsset</div>
+<p>Convert a parsed GltfDoc into a SceneAsset POD.</p>
+</section>
+<section class="symbol-entry" id="s-gltfdracodecodecapability">
+<div class="symbol-head"><span class="symbol-name">GltfDracoDecodeCapability</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfDracoDecodeCapability { decode }</div>
+<p>Decoder produces raw accessor components; normalized integer attributes stay integers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>decode</code></td><td>yes</td><td><code>(input: { readonly source: Uint8Array; readonly attributes: Readonly&lt; Record&lt;string, { readonly id:…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltferr">
+<div class="symbol-head"><span class="symbol-name">gltfErr</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends GltfErrorCode&gt;(code: C, detail: DetailFor[C]) =&gt; Extract&lt;GltfError, { readonly code: C; }&gt;</div>
+<p>Build a fully-typed GltfError.</p>
+</section>
+<section class="symbol-entry" id="s-gltferror">
+<div class="symbol-head"><span class="symbol-name">GltfError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfError = { readonly [C in GltfErrorCode]: { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: DetailFor[C]; }; }[GltfErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-gltferrorcode">
+<div class="symbol-head"><span class="symbol-name">GltfErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfErrorCode = keyof DetailFor</div>
+</section>
+<section class="symbol-entry" id="s-gltferrordetail">
+<div class="symbol-head"><span class="symbol-name">GltfErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfErrorDetail = DetailFor[GltfErrorCode]</div>
+<p>Discriminated detail family unifying all 19 GltfError variants.</p>
+</section>
+<section class="symbol-entry" id="s-gltfextensionsjson">
+<div class="symbol-head"><span class="symbol-name">GltfExtensionsJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfExtensionsJson { extensionsRequired?; extensionsUsed? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extensionsRequired</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>extensionsUsed</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfextensionunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfExtensionUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfExtensionUnsupportedDetail { extension; source }</div>
+<p>`gltf-extension-unsupported` payload: extension name + which array it appeared in.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extension</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>&#39;extensionsRequired&#39; | &#39;extensionsUsed&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfheaderjson">
+<div class="symbol-head"><span class="symbol-name">GltfHeaderJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfHeaderJson { asset? }</div>
+<p>Minimal JSON shape touched by the version gate.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>no</td><td><code>{ readonly version?: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfimageextractfaileddetail">
+<div class="symbol-head"><span class="symbol-name">GltfImageExtractFailedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfImageExtractFailedDetail { imageIndex; source; reason }</div>
+<p>`gltf-image-extract-failed` payload: image bytes extraction failure.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>imageIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>&#39;bufferView&#39; | &#39;data-uri&#39; | &#39;external-uri&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfimageir">
+<div class="symbol-head"><span class="symbol-name">GltfImageIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfImageIr { name?; mimeType?; source }</div>
+<p>Source locators are resolved while the parser owns their backing buffers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>mimeType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>| { readonly kind: &#39;bufferView&#39;; readonly bytes: Result&lt;Uint8Array, string&gt; } | { readonly kind: &#39;d…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfimagemimeunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfImageMimeUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfImageMimeUnsupportedDetail { mimeType }</div>
+<p>`gltf-image-mime-unsupported` payload: rejected MIME type.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mimeType</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfimporter">
+<div class="symbol-head"><span class="symbol-name">gltfImporter</span><span class="badge">const</span></div>
+<div class="symbol-sig">Importer</div>
+<p>Importer for hosts that provide an optional build-only Meshopt decoder.</p>
+</section>
+<section class="symbol-entry" id="s-gltfinstancingcountmismatchdetail">
+<div class="symbol-head"><span class="symbol-name">GltfInstancingCountMismatchDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfInstancingCountMismatchDetail { nodeIndex; accessor; expectedCount; actualCount }</div>
+<p>`gltf-instancing-count-mismatch` payload: TRS accessor count disagreement.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>nodeIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>accessor</code></td><td>yes</td><td><code>&#39;TRANSLATION&#39; | &#39;ROTATION&#39; | &#39;SCALE&#39;</code></td></tr>
+<tr><td><code>expectedCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>actualCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltflodrelation">
+<div class="symbol-head"><span class="symbol-name">GltfLodRelation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfLodRelation { rootNode; lodNodeIds; screenSizes; groups }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rootNode</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lodNodeIds</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>screenSizes</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly GltfLodGroup[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmalformedheaderdetail">
+<div class="symbol-head"><span class="symbol-name">GltfMalformedHeaderDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMalformedHeaderDetail { filePath; byteOffset; magic? }</div>
+<p>`gltf-malformed-header` payload: GLB magic / chunk header surface.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>filePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>magic</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmaterialir">
+<div class="symbol-head"><span class="symbol-name">GltfMaterialIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMaterialIr { name?; baseColorFactor; emissiveFactor?; emissiveStrength?; unlit?; baseColorTexture?; emissiveTexture?; metallicFactor, … (+53) }</div>
+</section>
+<section class="symbol-entry" id="s-gltfmaterialphysicalinvaliddetail">
+<div class="symbol-head"><span class="symbol-name">GltfMaterialPhysicalInvalidDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMaterialPhysicalInvalidDetail { extension; field; reason; actual? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extension</code></td><td>yes</td><td><code>| &#39;KHR_materials_clearcoat&#39; | &#39;KHR_materials_anisotropy&#39; | &#39;KHR_materials_sheen&#39; | &#39;KHR_materials_i…</code></td></tr>
+<tr><td><code>field</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;type&#39; | &#39;range&#39; | &#39;non-finite&#39;</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmaterialtransmissioninvaliddetail">
+<div class="symbol-head"><span class="symbol-name">GltfMaterialTransmissionInvalidDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMaterialTransmissionInvalidDetail { extension; field; reason; actual? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extension</code></td><td>yes</td><td><code>&#39;KHR_materials_transmission&#39; | &#39;KHR_materials_ior&#39; | &#39;KHR_materials_volume&#39;</code></td></tr>
+<tr><td><code>field</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;type&#39; | &#39;range&#39; | &#39;non-finite&#39; | &#39;blend&#39;</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmeshir">
+<div class="symbol-head"><span class="symbol-name">GltfMeshIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMeshIr { name?; positions; normals?; texcoord0?; texcoord1?; texcoord2?; texcoord3?; texcoord4?, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>positions</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord0</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord1</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord2</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord3</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord4</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord5</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord6</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>texcoord7</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tangents</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>colors0</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>joints0</code></td><td>no</td><td><code>Uint16Array</code></td></tr>
+<tr><td><code>weights0</code></td><td>no</td><td><code>GltfSkinWeights</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>no</td><td><code>readonly { readonly position?: Float32Array; readonly normal?: Float32Array; readonly tangent?: Flo…</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>Uint16Array | Uint32Array</code></td></tr>
+<tr><td><code>materialIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmetajson">
+<div class="symbol-head"><span class="symbol-name">GltfMetaJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMetaJson { schemaVersion; kind; importer; source; subAssets; sourceOverrides?; sourceOverrideDescriptors?; importSettings }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;external-asset-package&#39;</code></td></tr>
+<tr><td><code>importer</code></td><td>yes</td><td><code>&#39;gltf&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>subAssets</code></td><td>yes</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+<tr><td><code>sourceOverrides</code></td><td>no</td><td><code>| Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;&gt; | undefined</code></td></tr>
+<tr><td><code>sourceOverrideDescriptors</code></td><td>no</td><td><code>readonly SourceOverrideDescriptor[]</code></td></tr>
+<tr><td><code>importSettings</code></td><td>yes</td><td><code>{ readonly defaultSceneIndex: number; readonly standardMaterialGuid?: string; readonly downscaleMax…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmetamissingdetail">
+<div class="symbol-head"><span class="symbol-name">GltfMetaMissingDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMetaMissingDetail { filePath; expectedMetaPath }</div>
+<p>`gltf-meta-missing` payload: source path + expected sidecar path.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>filePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expectedMetaPath</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmorphinvaliddetail">
+<div class="symbol-head"><span class="symbol-name">GltfMorphInvalidDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMorphInvalidDetail { meshIndex; primitiveIndex; reason; targetCount; attributeCount; vertexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>primitiveIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>| &#39;target-count-exceeded&#39; | &#39;attribute-count-exceeded&#39; | &#39;attribute-length-mismatch&#39; | &#39;weights-len…</code></td></tr>
+<tr><td><code>targetCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>attributeCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfmorphunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfMorphUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfMorphUnsupportedDetail { animationIndex; channelIndex; nodeIndex }</div>
+<p>`gltf-morph-unsupported` payload: channel targeting morph weights.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>animationIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channelIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nodeIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfnodeir">
+<div class="symbol-head"><span class="symbol-name">GltfNodeIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfNodeIr { name?; transform; meshIndex; morphWeights?; skinIndex; children; instancing?; camera, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>DecomposedTransform</code></td></tr>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>skinIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>children</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>instancing</code></td><td>no</td><td><code>NodeInstancingIr</code></td></tr>
+<tr><td><code>camera</code></td><td>yes</td><td><code>GltfCameraIr | null</code></td></tr>
+<tr><td><code>lightIndex</code></td><td>no</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfnormaltextureinfoir">
+<div class="symbol-head"><span class="symbol-name">GltfNormalTextureInfoIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfNormalTextureInfoIr { scale? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>scale</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfocclusiontextureinfoir">
+<div class="symbol-head"><span class="symbol-name">GltfOcclusionTextureInfoIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfOcclusionTextureInfoIr { strength? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>strength</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfparseerror">
+<div class="symbol-head"><span class="symbol-name">GltfParseError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfParseError = GltfError | ImportError</div>
+</section>
+<section class="symbol-entry" id="s-gltfsamplerir">
+<div class="symbol-head"><span class="symbol-name">GltfSamplerIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSamplerIr { magFilter?; minFilter?; wrapS; wrapT; name? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>magFilter</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>minFilter</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>wrapS</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>wrapT</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfsceneir">
+<div class="symbol-head"><span class="symbol-name">GltfSceneIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSceneIr { name?; nodes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfskinattrasymmetricdetail">
+<div class="symbol-head"><span class="symbol-name">GltfSkinAttrAsymmetricDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSkinAttrAsymmetricDetail { meshIndex; primitiveIndex; hasJoints; hasWeights }</div>
+<p>`gltf-skin-attr-asymmetric` payload: JOINTS_0/WEIGHTS_0 paired-presence fail.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>primitiveIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>hasJoints</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>hasWeights</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfskinjointcountexceededdetail">
+<div class="symbol-head"><span class="symbol-name">GltfSkinJointCountExceededDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSkinJointCountExceededDetail { skinIndex; jointCount; maxJoints }</div>
+<p>`gltf-skin-joint-count-exceeded` payload: skin joint count exceeds MAX_JOINTS.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>skinIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>jointCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxJoints</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfskinjointnamemissingdetail">
+<div class="symbol-head"><span class="symbol-name">GltfSkinJointNameMissingDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSkinJointNameMissingDetail { reason; skinIndex; jointPathIndex; nodeIndex }</div>
+<p>`gltf-skin-joint-name-missing` payload: joint node has no name.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>reason</code></td><td>yes</td><td><code>&#39;name-missing&#39; | &#39;hierarchy-cycle&#39;</code></td></tr>
+<tr><td><code>skinIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>jointPathIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nodeIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfsourcekeyconflictentry">
+<div class="symbol-head"><span class="symbol-name">GltfSourceKeyConflictEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfSourceKeyConflictEntry { kind; name; sourceIndex }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfsourcekeyerror">
+<div class="symbol-head"><span class="symbol-name">GltfSourceKeyError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfSourceKeyError = | (GltfSourceKeyErrorBase &amp; { readonly code: &#39;missing-source-key&#39;; readonly detail: { readonly sourceIndices: readonly number[] }; }) | (GltfSourceKeyErrorBase &amp; { readonly …</div>
+</section>
+<section class="symbol-entry" id="s-gltfsourcekeyerrorcode">
+<div class="symbol-head"><span class="symbol-name">GltfSourceKeyErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfSourceKeyErrorCode = GltfSourceKeyError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-gltfsourcekeyresult">
+<div class="symbol-head"><span class="symbol-name">GltfSourceKeyResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type GltfSourceKeyResult = | { readonly ok: true; readonly items: readonly (GltfDocItem &amp; { readonly sourceKey: string })[]; } | { readonly ok: false; readonly error: GltfSourceKeyError }</div>
+</section>
+<section class="symbol-entry" id="s-gltftextureinfoir">
+<div class="symbol-head"><span class="symbol-name">GltfTextureInfoIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfTextureInfoIr { texture; sampler?; texCoord?; transform? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sampler</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>texCoord</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>transform</code></td><td>no</td><td><code>GltfTextureTransformIr</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltftextureir">
+<div class="symbol-head"><span class="symbol-name">GltfTextureIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfTextureIr { sampler?; source; name? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sampler</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltftextureloadfaileddetail">
+<div class="symbol-head"><span class="symbol-name">GltfTextureLoadFailedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfTextureLoadFailedDetail { uri }</div>
+<p>`gltf-texture-load-failed` payload: URI that failed to load.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>uri</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltftexturetransformir">
+<div class="symbol-head"><span class="symbol-name">GltfTextureTransformIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfTextureTransformIr { offset?; rotation?; scale? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>no</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>rotation</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>scale</code></td><td>no</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-gltfversionunsupporteddetail">
+<div class="symbol-head"><span class="symbol-name">GltfVersionUnsupportedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GltfVersionUnsupportedDetail { filePath; actualVersion }</div>
+<p>`gltf-version-unsupported` payload: surfaced asset.version literal.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>filePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>actualVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialbridgecontext">
+<div class="symbol-head"><span class="symbol-name">MaterialBridgeContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialBridgeContext { textureHandles?; samplerHandles?; standardRootGuid?; skinned? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>textureHandles</code></td><td>no</td><td><code>ReadonlyMap&lt;number, MaterialTextureValue[&#39;texture&#39;]&gt;</code></td></tr>
+<tr><td><code>samplerHandles</code></td><td>no</td><td><code>ReadonlyMap&lt;number, NonNullable&lt;MaterialTextureValue[&#39;sampler&#39;]&gt;&gt;</code></td></tr>
+<tr><td><code>standardRootGuid</code></td><td>no</td><td><code>AssetGuid</code></td></tr>
+<tr><td><code>skinned</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialpod">
+<div class="symbol-head"><span class="symbol-name">MaterialPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPod { name?; baseColorFactor; metallicFactor; roughnessFactor; baseColorTextureIndex?; metallicRoughnessTextureIndex?; normalTextureIndex?; occlusionTextureIndex?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>baseColorFactor</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>metallicFactor</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>roughnessFactor</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baseColorTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>metallicRoughnessTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>normalTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>occlusionTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>emissiveTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>specularTintTextureIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>textureBindings</code></td><td>no</td><td><code>readonly MaterialTextureBindingPod[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshirtomeshasset">
+<div class="symbol-head"><span class="symbol-name">meshIrToMeshAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(prims: readonly GltfMeshIr[], materials?: MeshMaterialSlotSource) =&gt; Result&lt;MeshAsset, GltfError&gt;</div>
+<p>Convert parsed `GltfMeshIr` primitives sharing a meshIndex into one `MeshAsset` POD.</p>
+</section>
+<section class="symbol-entry" id="s-meshjson">
+<div class="symbol-head"><span class="symbol-name">MeshJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJson { name?; weights?; primitives }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>weights</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>primitives</code></td><td>yes</td><td><code>readonly MeshPrimitiveJson[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshpod">
+<div class="symbol-head"><span class="symbol-name">MeshPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPod { name?; vertices; indices?; attributes; morphTargets?; morphWeights?; submeshes; sourceIndex }</div>
+<p>MeshPod: pre-kind geometric data IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>vertices</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>Uint16Array | Uint32Array</code></td></tr>
+<tr><td><code>attributes</code></td><td>yes</td><td><code>Record&lt;string, Float32Array | Uint16Array | Uint32Array&gt;</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>no</td><td><code>readonly MorphTarget[]</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>submeshes</code></td><td>yes</td><td><code>readonly MeshSubmeshPod[]</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshprimitivejson">
+<div class="symbol-head"><span class="symbol-name">MeshPrimitiveJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPrimitiveJson { extensions?; attributes?; indices?; material?; mode?; targets? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>extensions</code></td><td>no</td><td><code>{ readonly KHR_draco_mesh_compression?: DracoCompressionJson }</code></td></tr>
+<tr><td><code>attributes</code></td><td>no</td><td><code>Record&lt;string, number&gt;</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>material</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>mode</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>targets</code></td><td>no</td><td><code>ReadonlyArray&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsubmeshpod">
+<div class="symbol-head"><span class="symbol-name">MeshSubmeshPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshSubmeshPod { vertexCount; indexCount; indexOffset; materialIndex; topology }</div>
+<p>Per-submesh descriptor within a MeshPod.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>indexOffset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>materialIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>topology</code></td><td>yes</td><td><code>&#39;triangle-list&#39; | &#39;line-list&#39; | &#39;line-strip&#39; | &#39;point-list&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nodeinstancingir">
+<div class="symbol-head"><span class="symbol-name">NodeInstancingIr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NodeInstancingIr { count; transforms }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>transforms</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nodetransformjson">
+<div class="symbol-head"><span class="symbol-name">NodeTransformJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NodeTransformJson { matrix?; translation?; rotation?; scale? }</div>
+<p>Minimal node JSON shape touched by the decomposer.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>matrix</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>translation</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>rotation</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>scale</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-parseglb">
+<div class="symbol-head"><span class="symbol-name">parseGlb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(buffer: ArrayBuffer, filePath: string, options?: GltfParseOptions) =&gt; Promise&lt;Result&lt;GltfDoc, GltfParseError&gt;&gt;</div>
+<p>Parse a GLB 2.0 binary container.</p>
+</section>
+<section class="symbol-entry" id="s-parseglbchunks">
+<div class="symbol-head"><span class="symbol-name">parseGlbChunks</span><span class="badge">function</span></div>
+<div class="symbol-sig">(buffer: ArrayBuffer, filePath: string) =&gt; Result&lt;GlbChunks, GltfError&gt;</div>
+<p>Split a GLB 2.0 binary container into its `JSON` chunk and optional `BIN` chunk.</p>
+</section>
+<section class="symbol-entry" id="s-parsegltf">
+<div class="symbol-head"><span class="symbol-name">parseGltf</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: unknown, externalLoader: ExternalLoader, filePath: string, options?: GltfParseOptions) =&gt; Promise&lt;Result&lt;GltfDoc, GltfParseError&gt;&gt;</div>
+<p>Parse a glTF 2.0 JSON document.</p>
+</section>
+<section class="symbol-entry" id="s-parsegltfheader">
+<div class="symbol-head"><span class="symbol-name">parseGltfHeader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: unknown, filePath: string) =&gt; Result&lt;GltfHeaderJson, GltfError&gt;</div>
+<p>Validate the top-level `asset.version` field of a parsed glTF document.</p>
+</section>
+<section class="symbol-entry" id="s-parsegltflodextension">
+<div class="symbol-head"><span class="symbol-name">parseGltfLodExtension</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: unknown) =&gt; Result&lt;GltfLodRelation, ReturnType&lt;typeof gltfErr&lt;&quot;gltf-lod-invalid&quot;&gt;&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projectdracoprimitives">
+<div class="symbol-head"><span class="symbol-name">projectDracoPrimitives</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceMeshes: readonly MeshJson[], sourceAccessors: readonly AccessorJson[], sourceViews: readonly BufferViewJson[], sourceBuffers: readonly Uint8Array[], required: readonly string[], capability?: G…</div>
+<p>Project compressed primitives onto the ordinary accessor path, without mutating source facts.</p>
+</section>
+<section class="symbol-entry" id="s-reimportreusemeta">
+<div class="symbol-head"><span class="symbol-name">reimportReuseMeta</span><span class="badge">function</span></div>
+<div class="symbol-sig">(items: readonly GltfDocItem[], existingMeta: GltfMetaJson | undefined) =&gt; ReimportReuseResult</div>
+<p>Apply the two-stage reuse algorithm to a freshly parsed item list.</p>
+</section>
+<section class="symbol-entry" id="s-reimportreuseresult">
+<div class="symbol-head"><span class="symbol-name">ReimportReuseResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ReimportReuseResult = Result&lt;ReimportReuseValue, GltfSourceKeyError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-reimportreusevalue">
+<div class="symbol-head"><span class="symbol-name">ReimportReuseValue</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReimportReuseValue { subAssets }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>subAssets</code></td><td>yes</td><td><code>readonly ImportSubAsset[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-sceneentitypod">
+<div class="symbol-head"><span class="symbol-name">SceneEntityPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneEntityPod { name; transform; meshIndex; children }</div>
+<p>A single entity node within a ScenePod hierarchy.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>{ readonly translation: readonly [number, number, number]; readonly rotation: readonly [number, num…</code></td></tr>
+<tr><td><code>meshIndex</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>children</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenepod">
+<div class="symbol-head"><span class="symbol-name">ScenePod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScenePod { name?; entities; rootEntityIndex }</div>
+<p>ScenePod: entity hierarchy IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>entities</code></td><td>yes</td><td><code>readonly SceneEntityPod[]</code></td></tr>
+<tr><td><code>rootEntityIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skeletonpod">
+<div class="symbol-head"><span class="symbol-name">SkeletonPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkeletonPod { jointPaths }</div>
+<p>SkeletonPod: skeleton joint data IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>jointPaths</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skinpod">
+<div class="symbol-head"><span class="symbol-name">SkinPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkinPod { jointPaths; vertexCount; influences }</div>
+<p>SkinPod: vertex skinning data IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>jointPaths</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>influences</code></td><td>yes</td><td><code>readonly SkinVertexInfluencePod[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skinvertexinfluencepod">
+<div class="symbol-head"><span class="symbol-name">SkinVertexInfluencePod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkinVertexInfluencePod { jointIndices; jointWeights }</div>
+<p>Per-vertex joint influence descriptor.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>jointIndices</code></td><td>yes</td><td><code>Uint16Array</code></td></tr>
+<tr><td><code>jointWeights</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sourcekeyforgltfoutput">
+<div class="symbol-head"><span class="symbol-name">sourceKeyForGltfOutput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(item: Pick&lt;GltfDocItem, &quot;kind&quot; | &quot;name&quot;&gt;) =&gt; string | undefined</div>
+<p>Derive a semantic glTF key; sourceIndex and source path are never inputs.</p>
+</section>
+<section class="symbol-entry" id="s-subassetkey">
+<div class="symbol-head"><span class="symbol-name">subAssetKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(item: GltfDocItem) =&gt; SubAssetKey</div>
+</section>
+<section class="symbol-entry" id="s-subassetkey">
+<div class="symbol-head"><span class="symbol-name">SubAssetKey</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SubAssetKey { kind; name; indexFallback }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>indexFallback</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturepod">
+<div class="symbol-head"><span class="symbol-name">TexturePod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePod { name?; filePath; relativeFilePath?; absoluteFilePath?; embeddedBytes?; type?; sourceIndex }</div>
+<p>TexturePod: external texture reference IR shared across importers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>filePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>relativeFilePath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>absoluteFilePath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>embeddedBytes</code></td><td>no</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>type</code></td><td>no</td><td><code>&#39;file&#39; | &#39;layered&#39; | &#39;procedural&#39; | &#39;shader&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toassetpack">
+<div class="symbol-head"><span class="symbol-name">toAssetPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: GltfDoc, existingMeta: GltfMetaJson | undefined, source: string) =&gt; GltfAssetPackResult</div>
+<p>Project a parsed `GltfDoc` into the disk-shape `&lt;source&gt;.meta.json` plus `subAssets[]`.</p>
+</section>
+<section class="symbol-entry" id="s-tomaterialasset">
+<div class="symbol-head"><span class="symbol-name">toMaterialAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mat: GltfMaterialIr, ctx?: MaterialBridgeContext) =&gt; MaterialAsset</div>
+<p>Convert a parsed GltfMaterialIr into a self-contained root MaterialAsset.</p>
+</section>
+<section class="symbol-entry" id="s-transformdiagnostics">
+<div class="symbol-head"><span class="symbol-name">TransformDiagnostics</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TransformDiagnostics { matrixTrsCoexistNodes }</div>
+<p>Mutable diagnostics accumulator (writes to .matrixTrsCoexistNodes only).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>matrixTrsCoexistNodes</code></td><td>yes</td><td><code>number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validatematerialtangentinputs">
+<div class="symbol-head"><span class="symbol-name">validateMaterialTangentInputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mat: GltfMaterialIr, mesh: GltfMeshIr, layer?: string) =&gt; Result&lt;void, MaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatematerialuvsets">
+<div class="symbol-head"><span class="symbol-name">validateMaterialUvSets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mat: GltfMaterialIr, primitive: string, availableSets: readonly number[]) =&gt; Result&lt;void, MaterialError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-vec3tuple">
+<div class="symbol-head"><span class="symbol-name">Vec3Tuple</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec3Tuple = readonly [number, number, number]</div>
+<p>glTF VEC3 literal accepted by node.translation / node.scale.</p>
+</section>
+<section class="symbol-entry" id="s-vec4tuple">
+<div class="symbol-head"><span class="symbol-name">Vec4Tuple</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec4Tuple = readonly [number, number, number, number]</div>
+<p>glTF VEC4 quaternion literal accepted by node.rotation.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/gltf.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

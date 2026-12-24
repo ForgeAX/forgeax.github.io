@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/water/render — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/water--render.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/water--render.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>water/render</span></nav>
+      <h1>@forgeax/engine/water/render</h1>
+      <p class="summary">共 11 个公开导出（game 层级）</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="water--render.md">复制 Markdown</button>
+  <a class="pill-btn" href="water--render.md">查看 .md</a>
+</div>
+      <div class="body">
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/water/render';</code></pre>
+<h2 id="exports">导出符号 (11)</h2>
+<section class="symbol-entry" id="s-inspectwaterrendercapabilities">
+<div class="symbol-head"><span class="symbol-name">inspectWaterRenderCapabilities</span><span class="badge">function</span></div>
+<div class="symbol-sig">(inspection: WaterRenderCapabilityInput) =&gt; WaterRenderCapabilities</div>
+<p>Classifies hardware RHI facts into four deterministic Water rendering capability tiers.</p>
+</section>
+<section class="symbol-entry" id="s-kernelwater">
+<div class="symbol-head"><span class="symbol-name">kernelWater</span><span class="badge">const</span></div>
+<div class="symbol-sig">CreateKernelWater</div>
+<p>The water a kernel host renders, for `KernelRenderHostOptions.water`.</p>
+</section>
+<section class="symbol-entry" id="s-kernelwatersystems">
+<div class="symbol-head"><span class="symbol-name">KernelWaterSystems</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KernelWaterSystems { enableInfo(), enableOceanFft(), enableFluid(), fluidField(), syncFeatures(), syncDraws(), syncOpaqueDepth(), bodyWaves() }</div>
+</section>
+<section class="symbol-entry" id="s-water-ocean-fft-kernel-feature">
+<div class="symbol-head"><span class="symbol-name">WATER_OCEAN_FFT_KERNEL_FEATURE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;kernel.water-ocean-fft&quot;</div>
+</section>
+<section class="symbol-entry" id="s-water-ocean-fft-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_OCEAN_FFT_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterOceanFftWorldState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watergpuexecutionmode">
+<div class="symbol-head"><span class="symbol-name">WaterGpuExecutionMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterGpuExecutionMode = &#39;compute&#39; | &#39;raster&#39; | &#39;disabled&#39;</div>
+</section>
+<section class="symbol-entry" id="s-wateroceanfftconfig">
+<div class="symbol-head"><span class="symbol-name">WaterOceanFftConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterOceanFftConfig { fftResolution; domainLengthM; normalDomainSizeM; gravityMPerSec2; phillipsAmplitude; windAngleDegrees; windSpeedMPerSec; windAlignment, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fftResolution</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>domainLengthM</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>normalDomainSizeM</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gravityMPerSec2</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>phillipsAmplitude</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>windAngleDegrees</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>windSpeedMPerSec</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>windAlignment</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>timeScale</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-wateroceanfftworldstate">
+<div class="symbol-head"><span class="symbol-name">WaterOceanFftWorldState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterOceanFftWorldState { enabled?; config; displacementScale?; timeSeconds; revision?; noiseTextureGuid?; paused?; outputNames? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>enabled</code></td><td>否</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>config</code></td><td>是</td><td><code>WaterOceanFftConfig</code></td></tr>
+<tr><td><code>displacementScale</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>timeSeconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>noiseTextureGuid</code></td><td>否</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>paused</code></td><td>否</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>outputNames</code></td><td>否</td><td><code>readonly string[] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterrendercapabilities">
+<div class="symbol-head"><span class="symbol-name">WaterRenderCapabilities</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterRenderCapabilities { tier; ready; singleLayerOptics; waterInfoExecutionMode; fluidExecutionMode; waterSurfaceTiledClassification; waterSurfaceSsr; oceanFft, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tier</code></td><td>是</td><td><code>WaterRenderCapabilityTier</code></td></tr>
+<tr><td><code>ready</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>singleLayerOptics</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>waterInfoExecutionMode</code></td><td>是</td><td><code>WaterGpuExecutionMode</code></td></tr>
+<tr><td><code>fluidExecutionMode</code></td><td>是</td><td><code>WaterGpuExecutionMode</code></td></tr>
+<tr><td><code>waterSurfaceTiledClassification</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>waterSurfaceSsr</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>oceanFft</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>underwaterPostProcess</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterrendercapabilityinput">
+<div class="symbol-head"><span class="symbol-name">WaterRenderCapabilityInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRenderCapabilityInput = Pick&lt;RenderInspection, &#39;state&#39; | &#39;capabilities&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterrendercapabilitytier">
+<div class="symbol-head"><span class="symbol-name">WaterRenderCapabilityTier</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRenderCapabilityTier = &#39;high&#39; | &#39;medium&#39; | &#39;low&#39; | &#39;disabled&#39;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/water--render.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

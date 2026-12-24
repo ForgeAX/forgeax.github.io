@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime/internal/publication — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/runtime--internal--publication.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/runtime--internal--publication.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>runtime/internal/publication</span></nav>
+      <h1>@forgeax/engine/runtime/internal/publication</h1>
+      <p class="summary">47 public exports (game tier) — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime--internal--publication.md">Copy Markdown</button>
+  <a class="pill-btn" href="runtime--internal--publication.md">View .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime/internal/publication';</code></pre>
+<h2 id="exports">Exports (47)</h2>
+<section class="symbol-entry" id="s-adoptworkerpublicationmaterials">
+<div class="symbol-head"><span class="symbol-name">adoptWorkerPublicationMaterials</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; RenderPublicationMessage</div>
+</section>
+<section class="symbol-entry" id="s-applyreceivedactivecamera">
+<div class="symbol-head"><span class="symbol-name">applyReceivedActiveCamera</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, active: ActiveCamera | undefined, local: (source: number) =&gt; number | undefined) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-applyreceivedassetpatch">
+<div class="symbol-head"><span class="symbol-name">applyReceivedAssetPatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, patch: PublishedAssetPatch, local: LocalHandles, targetSources?: ReceivedTargetSources, absent?: AbsentReference, materialProjection?: ReturnType&lt;AssetRegistry[&quot;materialPayloa…</div>
+</section>
+<section class="symbol-entry" id="s-applyreceivedscene">
+<div class="symbol-head"><span class="symbol-name">applyReceivedScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, replica: WorldReplica, packet: RenderPublication, referencesChanged: () =&gt; boolean) =&gt; Result&lt;void, RenderPublicationError&gt;</div>
+<p>Apply a packet&#39;s render World delta and the World settings it carries.</p>
+</section>
+<section class="symbol-entry" id="s-bindreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">bindReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targets: ReceivedCameraTargets, packet: RenderPublication, local: (published: RenderTarget) =&gt; RenderTarget | undefined) =&gt; void</div>
+<p>A camera, planar reflection, or cube camera names its output by the publisher&#39;s target; `local` gives this side&#39;s copy of it.</p>
+</section>
+<section class="symbol-entry" id="s-capturelevelmaterialprograms">
+<div class="symbol-head"><span class="symbol-name">captureLevelMaterialPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, rows: readonly RenderableSnapshot[], acknowledged: (key: string) =&gt; boolean) =&gt; RenderPublication[&quot;programs&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-capturemeshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">captureMeshPipelinePreparation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly world: World; readonly entity: number; readonly meshHandle: AssetHandle&lt;&quot;mesh&quot;&gt;; readonly mesh: MeshAsset; readonly assets: AssetRegistry; readonly capabilities: RhiCaps; readonly …</div>
+</section>
+<section class="symbol-entry" id="s-clearreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">clearReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targets: ReceivedCameraTargets) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassethold">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetHold</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClosedLevelAssetHold { value; isCurrent; release }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>yes</td><td><code>Asset</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpayload">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPayload</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPayload = PublishedAssetVersion &amp; { readonly guid?: string }</div>
+</section>
+<section class="symbol-entry" id="s-closedlevelassetpublication">
+<div class="symbol-head"><span class="symbol-name">ClosedLevelAssetPublication</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClosedLevelAssetPublication = | ClosedLevelAssetPayload | Pick&lt;PublishedAssetVersion, &#39;handle&#39; | &#39;revision&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-collectpublicationdependencies">
+<div class="symbol-head"><span class="symbol-name">collectPublicationDependencies</span><span class="badge">function</span></div>
+<div class="symbol-sig">(row: DependencyRow, handles: Set&lt;number&gt;, exactVersionAvailable?: (handle: number, revision: number) =&gt; boolean) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-createdynamicgeometrysourcehost">
+<div class="symbol-head"><span class="symbol-name">createDynamicGeometrySourceHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: Omit&lt;DynamicGeometryHostOptions, &quot;currentGeneration&quot;&gt; &amp; { readonly currentGeneration: () =&gt; number | undefined; readonly residency: DynamicGeometryResidencyPort; }) =&gt; AsyncDynamicGeometryH…</div>
+<p>Use the same candidate/World owner with an asynchronous physical residency port.</p>
+</section>
+<section class="symbol-entry" id="s-createreceivedassettable">
+<div class="symbol-head"><span class="symbol-name">createReceivedAssetTable</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ReceivedAssetTableOptions) =&gt; ReceivedAssetTable</div>
+</section>
+<section class="symbol-entry" id="s-createreceivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">createReceivedCameraTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; ReceivedCameraTargets</div>
+</section>
+<section class="symbol-entry" id="s-createreceivedreplica">
+<div class="symbol-head"><span class="symbol-name">createReceivedReplica</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, targets: ReceivedCameraTargets, localAsset: (sourceHandle: number) =&gt; number | undefined) =&gt; WorldReplica</div>
+<p>The replica of the source World&#39;s render components in a receiver World.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">decodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(chunk: RenderPublicationRows) =&gt; Result&lt;readonly RenderableSnapshot[], RenderPublicationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">decodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, accepted: RenderPublicationMetadata | undefined) =&gt; Result&lt;RenderPublication, RenderPublicationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-dynamicgeometryresidencyport">
+<div class="symbol-head"><span class="symbol-name">DynamicGeometryResidencyPort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DynamicGeometryResidencyPort { maxConcurrentPreparations; currentnessToken?; prepare }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxConcurrentPreparations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>currentnessToken</code></td><td>no</td><td><code>() =&gt; object | undefined</code></td></tr>
+<tr><td><code>prepare</code></td><td>yes</td><td><code>(input: { readonly world: World; readonly entity?: number; readonly meshHandle: …) =&gt; Promise&lt;Result&lt;DynamicGeometryResidency &amp; { isCurrent(): bo…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodeclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">encodeClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: Pick&lt;PreparedMeshSource, &quot;renderables&quot; | &quot;dispatch&quot; | &quot;isCurrent&quot;&gt;, rowsPerChunk: number) =&gt; Generator&lt;{ upserts: Uint32Array&lt;ArrayBuffer&gt;; transformEntities: Uint32Array&lt;ArrayBuffer&gt;; transf…</div>
+</section>
+<section class="symbol-entry" id="s-encoderenderpublication">
+<div class="symbol-head"><span class="symbol-name">encodeRenderPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packet: RenderPublication, accepted?: RenderPublicationMetadata) =&gt; RenderPublicationMessage</div>
+</section>
+<section class="symbol-entry" id="s-installpublicationprograms">
+<div class="symbol-head"><span class="symbol-name">installPublicationPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, programs: RenderPublication[&quot;programs&quot;]) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-localmeshsource">
+<div class="symbol-head"><span class="symbol-name">LocalMeshSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class LocalMeshSource { assertCurrent(), isCurrent(), extract(), advance(), stopped(), dispose() }</div>
+</section>
+<section class="symbol-entry" id="s-meshpipelinepreparation">
+<div class="symbol-head"><span class="symbol-name">MeshPipelinePreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshPipelinePreparation { materials; entity; transform; template; programs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materials</code></td><td>yes</td><td><code>RenderPublication[&#39;materials&#39;]</code></td></tr>
+<tr><td><code>entity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>RenderableSnapshot[&#39;transform&#39;]</code></td></tr>
+<tr><td><code>template</code></td><td>yes</td><td><code>RenderPublicationTemplate</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>RenderPublication[&#39;programs&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshsourcecomponents">
+<div class="symbol-head"><span class="symbol-name">meshSourceComponents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; (Component&lt;&quot;Transform&quot;, { readonly pos: &quot;array&lt;f32, 3&gt;&quot;; readonly quat: &quot;array&lt;f32, 4&gt;&quot;; readonly scale: &quot;array&lt;f32, 3&gt;&quot;; }&gt; | Component&lt;&quot;MeshFilter&quot;, { readonly assetHandle: &quot;asset…</div>
+</section>
+<section class="symbol-entry" id="s-meshtransfers">
+<div class="symbol-head"><span class="symbol-name">meshTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset) =&gt; ArrayBuffer[]</div>
+<p>Only detached snapshot storage is transferred; retained version data stays with assets.</p>
+</section>
+<section class="symbol-entry" id="s-preparedmeshsource">
+<div class="symbol-head"><span class="symbol-name">PreparedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedMeshSource { world; renderables; dispatch; hiddenEntities; materialSnapshots; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>world</code></td><td>yes</td><td><code>World</code></td></tr>
+<tr><td><code>renderables</code></td><td>yes</td><td><code>readonly RenderableSnapshot[]</code></td></tr>
+<tr><td><code>dispatch</code></td><td>yes</td><td><code>readonly DispatchEntry[]</code></td></tr>
+<tr><td><code>hiddenEntities</code></td><td>yes</td><td><code>ReadonlySet&lt;EntityHandle&gt;</code></td></tr>
+<tr><td><code>materialSnapshots</code></td><td>yes</td><td><code>MaterialSnapshotContexts</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prepareextractcontext">
+<div class="symbol-head"><span class="symbol-name">prepareExtractContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(_world: World, options?: ExtractContextOptions) =&gt; PreparedExtractContext</div>
+</section>
+<section class="symbol-entry" id="s-preparemeshsourcesteps">
+<div class="symbol-head"><span class="symbol-name">prepareMeshSourceSteps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, context: PreparedExtractContext, input: MeshSourcePreparation) =&gt; Generator&lt;void, Result&lt;PreparedMeshSource, Error&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-preparerenderpublicationtransfer">
+<div class="symbol-head"><span class="symbol-name">prepareRenderPublicationTransfer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage, budget: number) =&gt; { message: RenderPublicationMessage; transfers: ArrayBuffer[]; bytes: number; }</div>
+</section>
+<section class="symbol-entry" id="s-preparesourcemeshprograms">
+<div class="symbol-head"><span class="symbol-name">prepareSourceMeshPrograms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(_world: World, _options: Pick&lt;ExtractContextOptions, &quot;assets&quot; | &quot;materialContext&quot; | &quot;materialProgramDemand&quot;&gt;) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-publicationassetpayloadtransfers">
+<div class="symbol-head"><span class="symbol-name">publicationAssetPayloadTransfers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: Asset) =&gt; ArrayBuffer[]</div>
+</section>
+<section class="symbol-entry" id="s-publishedlevelmeshinput">
+<div class="symbol-head"><span class="symbol-name">PublishedLevelMeshInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishedLevelMeshInput { members; chunks; content; isCurrent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>members</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>chunks</code></td><td>yes</td><td><code>readonly (readonly RenderableSnapshot[])[]</code></td></tr>
+<tr><td><code>content</code></td><td>yes</td><td><code>MeshSourceContent</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-receivedassetrank">
+<div class="symbol-head"><span class="symbol-name">receivedAssetRank</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: pkg0.Asset) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-receivedassettable">
+<div class="symbol-head"><span class="symbol-name">ReceivedAssetTable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReceivedAssetTable { handles; sourceOf; sourceRevisionOf; value; version; mesh; refused; awaited, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>handles</code></td><td>yes</td><td><code>ReadonlyMap&lt;number, AssetHandle&gt;</code></td></tr>
+<tr><td><code>sourceOf</code></td><td>yes</td><td><code>(local: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>sourceRevisionOf</code></td><td>yes</td><td><code>(local: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>(sourceHandle: number) =&gt; Asset | undefined</code></td></tr>
+<tr><td><code>version</code></td><td>yes</td><td><code>(handle: number, revision: number) =&gt; Asset | undefined</code></td></tr>
+<tr><td><code>mesh</code></td><td>yes</td><td><code>(handle: number, revision?: number) =&gt; MeshAsset | undefined</code></td></tr>
+<tr><td><code>refused</code></td><td>yes</td><td><code>() =&gt; readonly ReceivedAssetRefusal[]</code></td></tr>
+<tr><td><code>awaited</code></td><td>yes</td><td><code>(sourceHandle: number) =&gt; boolean</code></td></tr>
+<tr><td><code>upsert</code></td><td>yes</td><td><code>(sourceHandle: number, value: Asset, guid?: string) =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(sourceHandle: number) =&gt; void</code></td></tr>
+<tr><td><code>accept</code></td><td>yes</td><td><code>(packet: RenderPublication, patchHandles?: { get(sourceHandle: number): AssetHan…) =&gt; Result&lt;void, RenderPublicationError&gt;</code></td></tr>
+<tr><td><code>rebindTargetMaterials</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>takeMappingChange</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-receivedassettableoptions">
+<div class="symbol-head"><span class="symbol-name">ReceivedAssetTableOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReceivedAssetTableOptions { assets; targetSource; preparedMesh?; localHandle?; onPreparedMeshAdopted?; onChanged? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>assets</code></td><td>yes</td><td><code>AssetRegistry</code></td></tr>
+<tr><td><code>targetSource</code></td><td>yes</td><td><code>ReceivedTargetSources</code></td></tr>
+<tr><td><code>preparedMesh</code></td><td>no</td><td><code>| ((handle: number, revision: number, retained: boolean) =&gt; MeshAsset | undefined) | undefined</code></td></tr>
+<tr><td><code>localHandle</code></td><td>no</td><td><code>((sourceHandle: number) =&gt; AssetHandle | undefined) | undefined</code></td></tr>
+<tr><td><code>onPreparedMeshAdopted</code></td><td>no</td><td><code>((handle: number, revision: number) =&gt; void) | undefined</code></td></tr>
+<tr><td><code>onChanged</code></td><td>no</td><td><code>((sourceHandle: number, value: Asset | undefined) =&gt; void) | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-receivedcameratargets">
+<div class="symbol-head"><span class="symbol-name">ReceivedCameraTargets</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReceivedCameraTargets { camera; planarReflection; cubeCamera }</div>
+<p>This side&#39;s target for each source entity whose component names one.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>camera</code></td><td>yes</td><td><code>Map&lt;number, RenderTarget&gt;</code></td></tr>
+<tr><td><code>planarReflection</code></td><td>yes</td><td><code>Map&lt;number, RenderTarget&gt;</code></td></tr>
+<tr><td><code>cubeCamera</code></td><td>yes</td><td><code>Map&lt;number, RenderTarget&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-remapreceivedasset">
+<div class="symbol-head"><span class="symbol-name">remapReceivedAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, value: pkg0.Asset, local: LocalHandles, targetSources?: ReceivedTargetSources, absent?: AbsentReference) =&gt; pkg0.Asset</div>
+</section>
+<section class="symbol-entry" id="s-render-world-components">
+<div class="symbol-head"><span class="symbol-name">RENDER_WORLD_COMPONENTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly Component&lt;string, ComponentSchema&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-rendermaterialcontext">
+<div class="symbol-head"><span class="symbol-name">renderMaterialContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(caps: Pick&lt;RhiCaps, &quot;backendKind&quot; | &quot;storageBuffer&quot;&gt;, limits?: Readonly&lt;{ maxSampledTexturesPerShaderStage?: number; }&gt;, visibleSurface?: boolean) =&gt; { readonly materialContext?: MaterialCookRasterC…</div>
+</section>
+<section class="symbol-entry" id="s-renderpublicationrows">
+<div class="symbol-head"><span class="symbol-name">RenderPublicationRows</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RenderPublicationRows = Pick&lt; RenderPublication, &#39;materials&#39; | &#39;templates&#39; | &#39;upserts&#39; | &#39;transformEntities&#39; | &#39;transforms&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-renderpublicationtiming">
+<div class="symbol-head"><span class="symbol-name">renderPublicationTiming</span><span class="badge">function</span></div>
+<div class="symbol-sig">(message: RenderPublicationMessage) =&gt; { readonly sampleTimeSeconds: number; readonly temporalReset: boolean; }</div>
+</section>
+<section class="symbol-entry" id="s-sameclosedlevelrows">
+<div class="symbol-head"><span class="symbol-name">sameClosedLevelRows</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: RenderPublicationRows, right: RenderPublicationRows) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-samplesreceivedtarget">
+<div class="symbol-head"><span class="symbol-name">samplesReceivedTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: pkg0.Asset) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsource">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedMeshSource { group; hasRasterRows; step; acceptSource; setActive; isCurrent; retireStep; inspect }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>hasRasterRows</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>step</code></td><td>yes</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>acceptSource</code></td><td>yes</td><td><code>(next: SceneRosterObservation) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>setActive</code></td><td>yes</td><td><code>(active: boolean) =&gt; Result&lt;void, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>isCurrent</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>retireStep</code></td><td>yes</td><td><code>() =&gt; Result&lt;StagedMeshSourceStatus, StagedMeshSourceError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>yes</td><td><code>() =&gt; StagedMeshSourceStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourceerror">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StagedMeshSourceError</div>
+</section>
+<section class="symbol-entry" id="s-stagedmeshsourcestatus">
+<div class="symbol-head"><span class="symbol-name">StagedMeshSourceStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StagedMeshSourceStatus = Readonly&lt; Record&lt;&#39;members&#39; | &#39;admitted&#39; | &#39;reserved&#39;, number&gt; &gt; &amp; { readonly phase: | &#39;extracting&#39; | &#39;reserving-rows&#39; | &#39;preparing-resources&#39; | &#39;admitting&#39; | &#39;resident-i…</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/runtime--internal--publication.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

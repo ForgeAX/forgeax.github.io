@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/types/inspector-client — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/types--inspector-client.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/types--inspector-client.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>types/inspector-client</span></nav>
+      <h1>@forgeax/engine/types/inspector-client</h1>
+      <p class="summary">5 public exports (game tier) — POD types, union aliases, and the project-wide Result&lt;T, E&gt; SSOT (with `ok` / `err` factories) shared by ecs / naga / image / gltf / console / render-graph / shader / future renderer packages (math-free).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="types--inspector-client.md">Copy Markdown</button>
+  <a class="pill-btn" href="types--inspector-client.md">View .md</a>
+</div>
+      <div class="body">
+<p>POD types, union aliases, and the project-wide Result&lt;T, E&gt; SSOT (with `ok` / `err` factories) shared by ecs / naga / image / gltf / console / render-graph / shader / future renderer packages (math-free).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/types/inspector-client';</code></pre>
+<h2 id="exports">Exports (5)</h2>
+<section class="symbol-entry" id="s-connectfn">
+<div class="symbol-head"><span class="symbol-name">ConnectFn</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ConnectFn = (url: string) =&gt; Promise&lt;InspectorClientResult&gt;</div>
+<p>Function alias for the connect entry point.</p>
+</section>
+<section class="symbol-entry" id="s-defaultconnect">
+<div class="symbol-head"><span class="symbol-name">defaultConnect</span><span class="badge">const</span></div>
+<div class="symbol-sig">ConnectFn</div>
+<p>Default WS-JSON-RPC 2.0 client factory.</p>
+</section>
+<section class="symbol-entry" id="s-inspector-default-port">
+<div class="symbol-head"><span class="symbol-name">INSPECTOR_DEFAULT_PORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">5732</div>
+<p>Default inspector listener target used by the Node-only CLI clients.</p>
+</section>
+<section class="symbol-entry" id="s-inspectorclient">
+<div class="symbol-head"><span class="symbol-name">InspectorClient</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InspectorClient { eval; dispose }</div>
+<p>Client connection produced by {@link defaultConnect}.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>eval</code></td><td>yes</td><td><code>(script: string) =&gt; Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inspectorclientresult">
+<div class="symbol-head"><span class="symbol-name">InspectorClientResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type InspectorClientResult = | { ok: true; value: InspectorClient } | { ok: false; error: RemoteError }</div>
+<p>Connect-time result alias.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/types--inspector-client.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+# @forgeax/engine/render/debug-draw
+
+> ForgeAX Engine 0.7.2 · Tier: `game` · 9 exports
+
+Canonical ECS render schemas and renderer boundary.
+
+```ts
+import { ... } from '@forgeax/engine/render/debug-draw';
+```
+
+## Exports
+
+### createDebugDrawSource
+
+- **Kind**: `function`
+- **Signature**: `(options?: DebugDrawSourceOptions) => DebugDrawSource`
+
+### DEBUG_OVERLAY_SHADER
+
+- **Kind**: `const`
+- **Signature**: `Readonly<{ vertexWgsl: "\nstruct VertexInput { @location(0) position: vec3<f32>, @location(1) color: vec4<f32>, }\nstruct VertexOutput { @builtin(position) position: vec4<f32>, @location(0) color: ve…`
+
+### DebugDrawShapes
+
+- **Kind**: `interface`
+- **Signature**: `interface DebugDrawShapes { line; aabb; sphere; frustum; arrow; axes }`
+
+| Member | Required | Type |
+|---|---|---|
+| `line` | yes | `(a: pkg0.Vec3, b: pkg0.Vec3, color: pkg0.ColorLike) => void` |
+| `aabb` | yes | `(min: pkg0.Vec3, max: pkg0.Vec3, color: pkg0.ColorLike) => void` |
+| `sphere` | yes | `(center: pkg0.Vec3, radius: number, color: pkg0.ColorLike, segments?: number) => void` |
+| `frustum` | yes | `(viewProj: pkg0.Mat4, color: pkg0.ColorLike) => void` |
+| `arrow` | yes | `(start: pkg0.Vec3, end: pkg0.Vec3, color: pkg0.ColorLike, tipLength?: number) => void` |
+| `axes` | yes | `(worldMat: pkg0.Mat4, length: number) => void` |
+
+### DebugDrawSource
+
+- **Kind**: `class`
+- **Signature**: `class DebugDrawSource { hasPending(), take(), discard(), destroy(), canDraw(), pushVertex(), ensureCapacity(), stage() }`
+
+### DebugDrawSourceOptions
+
+- **Kind**: `type`
+- **Signature**: `type DebugDrawSourceOptions = { readonly [K in 'initialVertexCapacity' | 'maxVertexCapacity']?: number | undefined; }`
+
+### DebugOverlayBatch
+
+- **Kind**: `interface`
+- **Signature**: `interface DebugOverlayBatch { bytes; vertexCount; truncated }`
+
+| Member | Required | Type |
+|---|---|---|
+| `bytes` | yes | `Uint8Array` |
+| `vertexCount` | yes | `number` |
+| `truncated` | yes | `boolean` |
+
+### INITIAL_VERTEX_CAPACITY
+
+- **Kind**: `const`
+- **Signature**: `1024`
+
+### MAX_VERTEX_CAPACITY
+
+- **Kind**: `const`
+- **Signature**: `1000000`
+
+### VERTEX_STRIDE_BYTES
+
+- **Kind**: `const`
+- **Signature**: `16`

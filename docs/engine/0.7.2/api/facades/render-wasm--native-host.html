@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render-wasm/native-host — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/render-wasm--native-host.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/render-wasm--native-host.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>render-wasm/native-host</span></nav>
+      <h1>@forgeax/engine/render-wasm/native-host</h1>
+      <p class="summary">6 public exports (game tier) — Merged wgpu 30 + naga 30 wasm-bindgen crate exposing the render kernel and shader-pipeline raw bindings to JS; consumed by @forgeax/engine-render-kernel and @forgeax/engine-naga. AI engine users do not import this package directly.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render-wasm--native-host.md">Copy Markdown</button>
+  <a class="pill-btn" href="render-wasm--native-host.md">View .md</a>
+</div>
+      <div class="body">
+<p>Merged wgpu 30 + naga 30 wasm-bindgen crate exposing the render kernel and shader-pipeline raw bindings to JS; consumed by @forgeax/engine-render-kernel and @forgeax/engine-naga. AI engine users do not import this package directly.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render-wasm/native-host';</code></pre>
+<h2 id="exports">Exports (6)</h2>
+<section class="symbol-entry" id="s-nativewgpucanvas">
+<div class="symbol-head"><span class="symbol-name">NativeWgpuCanvas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWgpuCanvas { getContext }</div>
+<p>Native objects remain in the current realm.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>getContext</code></td><td>yes</td><td><code>(kind: &#39;webgl2&#39;, options?: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; { readonly VERSION: number; getParameter(parameter: number)…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewgpuhost">
+<div class="symbol-head"><span class="symbol-name">NativeWgpuHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWgpuHost { surfaces; readWasm; instantiate }</div>
+<p>The package path is supplied by the build owner; instantiate reads that same immutable file.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>surfaces</code></td><td>yes</td><td><code>readonly NativeWgpuCanvas[]</code></td></tr>
+<tr><td><code>readWasm</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>instantiate</code></td><td>yes</td><td><code>(imports: NativeWgpuImports) =&gt; Promise&lt;NativeWgpuInstance&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewgpuimports">
+<div class="symbol-head"><span class="symbol-name">NativeWgpuImports</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeWgpuImports = Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-nativewgpuinitializer">
+<div class="symbol-head"><span class="symbol-name">NativeWgpuInitializer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWgpuInitializer { initializeNativeWgpu }</div>
+<p>Export implemented by the producer-derived binding, alongside the original raw classes.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>initializeNativeWgpu</code></td><td>yes</td><td><code>(host: NativeWgpuHost) =&gt; Promise&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativewgpuinstance">
+<div class="symbol-head"><span class="symbol-name">NativeWgpuInstance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeWgpuInstance { instance; module? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instance</code></td><td>yes</td><td><code>{ readonly exports: Record&lt;string, unknown&gt; }</code></td></tr>
+<tr><td><code>module</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sha256">
+<div class="symbol-head"><span class="symbol-name">sha256</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/render-wasm--native-host.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

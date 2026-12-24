@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/native-cooker — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/pack--native-cooker.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/pack--native-cooker.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>pack/native-cooker</span></nav>
+      <h1>@forgeax/engine/pack/native-cooker</h1>
+      <p class="summary">共 10 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--native-cooker.md">复制 Markdown</button>
+  <a class="pill-btn" href="pack--native-cooker.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/native-cooker';</code></pre>
+<h2 id="exports">导出符号 (10)</h2>
+<section class="symbol-entry" id="s-nativecookartifact">
+<div class="symbol-head"><span class="symbol-name">NativeCookArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookArtifact { mediaType; assetCodec?; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mediaType</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>assetCodec</code></td><td>否</td><td><code>AssetCodec</code></td></tr>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecookcontext">
+<div class="symbol-head"><span class="symbol-name">NativeCookContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookContext { cache? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>cache</code></td><td>否</td><td><code>ByteCache</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecookdraft">
+<div class="symbol-head"><span class="symbol-name">NativeCookDraft</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookDraft { guid; payload; refs; artifacts; inputFingerprint; sourceDependencies? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>是</td><td><code>P</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, NativeCookArtifact&gt;&gt;</code></td></tr>
+<tr><td><code>inputFingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDependencies</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecooker">
+<div class="symbol-head"><span class="symbol-name">NativeCooker</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCooker { key; concurrency?; publicationGeneration?; timeoutMs?; cacheIdentity?; cacheScope?; discover?; cook }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>concurrency</code></td><td>否</td><td><code>&#39;parallel&#39;</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>否</td><td><code>&#39;metadata-only&#39;</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>cacheIdentity</code></td><td>否</td><td><code>() =&gt; string | Promise&lt;string&gt;</code></td></tr>
+<tr><td><code>cacheScope</code></td><td>否</td><td><code>{ readonly of: ( outputs: readonly Pick&lt;NativeCookDraft, &#39;payload&#39; | &#39;artifacts&#39;&gt;[], ) =&gt; readonly …</code></td></tr>
+<tr><td><code>discover</code></td><td>否</td><td><code>(input: unknown) =&gt; I | Promise&lt;I&gt;</code></td></tr>
+<tr><td><code>cook</code></td><td>是</td><td><code>(input: I, context?: NativeCookContext) =&gt; NativeCookDraft&lt;P&gt; | Promise&lt;NativeCookDraft&lt;P&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecookerregistry">
+<div class="symbol-head"><span class="symbol-name">NativeCookerRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeCookerRegistry { register(), get(), registeredCookers(), runDraft(), draft(), run(), runTransaction() }</div>
+<p>Injectable build-time table for native authored Pack producers.</p>
+</section>
+<section class="symbol-entry" id="s-nativecookerregistryoptions">
+<div class="symbol-head"><span class="symbol-name">NativeCookerRegistryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookerRegistryOptions { cache? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>cache</code></td><td>否</td><td><code>(cookerKey: string) =&gt; ByteCache | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecookfailure">
+<div class="symbol-head"><span class="symbol-name">NativeCookFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookFailure { stage; code; expected; hint; detail; recovery }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>是</td><td><code>&#39;native-cook&#39;</code></td></tr>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;native-cook-failed&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly guid: string; readonly producer: string }</code></td></tr>
+<tr><td><code>recovery</code></td><td>是</td><td><code>{ readonly action: string; readonly command?: string; readonly retryable: boolean; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecooktransactionoptions">
+<div class="symbol-head"><span class="symbol-name">NativeCookTransactionOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookTransactionOptions { key; input; previous?; validate?; publish? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>input</code></td><td>是</td><td><code>I</code></td></tr>
+<tr><td><code>previous</code></td><td>否</td><td><code>NativeCookTransactionSnapshot&lt;P&gt;</code></td></tr>
+<tr><td><code>validate</code></td><td>否</td><td><code>(draft: NativeCookDraft&lt;P&gt;) =&gt; string | undefined</code></td></tr>
+<tr><td><code>publish</code></td><td>否</td><td><code>(draft: NativeCookDraft&lt;P&gt;, generation: number) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecooktransactionresult">
+<div class="symbol-head"><span class="symbol-name">NativeCookTransactionResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NativeCookTransactionResult = NativeCookTransactionSnapshot&lt;P&gt; &amp; ( | { readonly status: &#39;committed&#39; } | { readonly status: &#39;recovered&#39;; readonly recoveryHint: string } )</div>
+<p>The accepted draft and generation are the sole snapshot, including after recovery.</p>
+</section>
+<section class="symbol-entry" id="s-nativecooktransactionsnapshot">
+<div class="symbol-head"><span class="symbol-name">NativeCookTransactionSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookTransactionSnapshot { draft; generation }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>draft</code></td><td>是</td><td><code>NativeCookDraft&lt;P&gt;</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/pack--native-cooker.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/physics-rapier3d — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/physics-rapier3d.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/physics-rapier3d.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>physics-rapier3d</span></nav>
+      <h1>@forgeax/engine/physics-rapier3d</h1>
+      <p class="summary">共 15 个公开导出（game 层级） — Rapier 3D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="physics-rapier3d.md">复制 Markdown</button>
+  <a class="pill-btn" href="physics-rapier3d.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Rapier 3D WASM backend for forgeax-engine — compat WASM loader, three-phase tick pipeline (syncBackend / stepSimulation / writeback), transform sync, collision event translation, raycast, teleport, despawn cleanup.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/physics-rapier3d';</code></pre>
+<h2 id="exports">导出符号 (15)</h2>
+<section class="symbol-entry" id="s-createrapier3dphysicsworld">
+<div class="symbol-head"><span class="symbol-name">createRapier3DPhysicsWorld</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rapier: Rapier3DModule, options?: PhysicsOptions) =&gt; RapierPhysicsWorld3D</div>
+</section>
+<section class="symbol-entry" id="s-loadrapier3d">
+<div class="symbol-head"><span class="symbol-name">loadRapier3D</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Rapier3DModule | PhysicsError&gt;</div>
+<p>Load the Rapier 3D WASM module and initialise it.</p>
+</section>
+<section class="symbol-entry" id="s-physicscollisionsync">
+<div class="symbol-head"><span class="symbol-name">PhysicsCollisionSync</span><span class="badge">const</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-physicsstepsimulation">
+<div class="symbol-head"><span class="symbol-name">PhysicsStepSimulation</span><span class="badge">const</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-physicssyncbackend">
+<div class="symbol-head"><span class="symbol-name">PhysicsSyncBackend</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-rapier3dcollisionevent">
+<div class="symbol-head"><span class="symbol-name">Rapier3DCollisionEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Rapier3DCollisionEvent { fixedStep?; shapeA?; shapeB? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fixedStep</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>shapeA</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>shapeB</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rapier3dmodule">
+<div class="symbol-head"><span class="symbol-name">Rapier3DModule</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Rapier3DModule = any</div>
+<p>The RAPIER module namespace — all constructors, types, and helpers exposed by the pinned, locally rebuilt Rapier bindings after init().</p>
+</section>
+<section class="symbol-entry" id="s-rapierphysicsworld3d">
+<div class="symbol-head"><span class="symbol-name">RapierPhysicsWorld3D</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RapierPhysicsWorld3D { beginStaticResidency(), inspectStaticResidency(), resetFfiCallCount(), getNativeCapabilities(), takeNativeSnapshot(), restoreNativeSnapshot(), observeNativeStepTiming(), publishNativeStepTiming() }</div>
+</section>
+<section class="symbol-entry" id="s-registerphysicssystems">
+<div class="symbol-head"><span class="symbol-name">registerPhysicsSystems</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; () =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-runrapiersolverworker">
+<div class="symbol-head"><span class="symbol-name">runRapierSolverWorker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(preSimulate: NonNullable&lt;PhysicsSolverParticipantInput[&quot;preSimulate&quot;]&gt;) =&gt; Promise&lt;void&gt;</div>
+<p>Install backend code inside a module Worker.</p>
+</section>
+<section class="symbol-entry" id="s-staticphysicsgroup">
+<div class="symbol-head"><span class="symbol-name">StaticPhysicsGroup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StaticPhysicsGroup { isCurrent; prepareStep; accept; retireStep; inspect }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>isCurrent</code></td><td>是</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>prepareStep</code></td><td>是</td><td><code>() =&gt; Result&lt;StaticResidencyStatus, StaticResidencyError&gt;</code></td></tr>
+<tr><td><code>accept</code></td><td>是</td><td><code>(active: boolean, acceptSource: () =&gt; Result&lt;void, unknown&gt;) =&gt; Result&lt;void, StaticResidencyError&gt;</code></td></tr>
+<tr><td><code>retireStep</code></td><td>是</td><td><code>() =&gt; Result&lt;StaticResidencyStatus, StaticResidencyError&gt;</code></td></tr>
+<tr><td><code>inspect</code></td><td>是</td><td><code>() =&gt; StaticResidencyStatus</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-staticresidencyerror">
+<div class="symbol-head"><span class="symbol-name">StaticResidencyError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class StaticResidencyError</div>
+</section>
+<section class="symbol-entry" id="s-staticresidencyerrorcode">
+<div class="symbol-head"><span class="symbol-name">StaticResidencyErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StaticResidencyErrorCode = | &#39;static-residency-invalid&#39; | &#39;static-residency-stale&#39; | &#39;static-residency-closed&#39; | &#39;static-residency-fault&#39;</div>
+</section>
+<section class="symbol-entry" id="s-staticresidencystatus">
+<div class="symbol-head"><span class="symbol-name">StaticResidencyStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StaticResidencyStatus { phase; participation; prepared; remaining }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>是</td><td><code>| &#39;preparing&#39; | &#39;prepared&#39; | &#39;active&#39; | &#39;retiring&#39; | &#39;retired&#39; | &#39;closed&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>participation</code></td><td>是</td><td><code>&#39;inactive&#39; | &#39;active&#39; | &#39;unconfirmed&#39;</code></td></tr>
+<tr><td><code>prepared</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>remaining</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-staticresidentmember">
+<div class="symbol-head"><span class="symbol-name">StaticResidentMember</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StaticResidentMember { entity; participates }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>participates</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/physics-rapier3d.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

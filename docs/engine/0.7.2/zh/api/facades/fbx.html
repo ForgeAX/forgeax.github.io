@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/fbx — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/fbx.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/fbx.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>fbx</span></nav>
+      <h1>@forgeax/engine/fbx</h1>
+      <p class="summary">共 51 个公开导出（game 层级） — FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="fbx.md">复制 Markdown</button>
+  <a class="pill-btn" href="fbx.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>FBX importer for the forgeax engine via ufbx compiled to WebAssembly. Single parser for both browser and Node; no Autodesk FBX SDK or native addon. Emits the engine FBX POD schema (meshes, nodes, materials, skeletons, skins, clips).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/fbx';</code></pre>
+<h2 id="exports">导出符号 (51)</h2>
+<section class="symbol-entry" id="s-derivefbxsourcekeys">
+<div class="symbol-head"><span class="symbol-name">deriveFbxSourceKeys</span><span class="badge">function</span></div>
+<div class="symbol-sig">(outputs: readonly FbxSourceKeyOutput[]) =&gt; FbxSourceKeyResult</div>
+</section>
+<section class="symbol-entry" id="s-extractfbxmaterialfacts">
+<div class="symbol-head"><span class="symbol-name">extractFbxMaterialFacts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawMaterial, options?: Omit&lt;ParseFbxMaterialOptions, &quot;materialReplacements&quot;&gt;) =&gt; FbxMaterialFacts</div>
+<p>Extract truthful FBX source material facts and loss diagnostics without inferring or fitting DCC appearance parameters into PBR values.</p>
+</section>
+<section class="symbol-entry" id="s-fbx-error-hints">
+<div class="symbol-head"><span class="symbol-name">FBX_ERROR_HINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;keyof DetailFor, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-fbx-material-facts-artifact">
+<div class="symbol-head"><span class="symbol-name">FBX_MATERIAL_FACTS_ARTIFACT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;fbx-material-facts&quot;</div>
+<p>Local artifact key carrying serialized FbxMaterialFacts on imported FBX materials.</p>
+</section>
+<section class="symbol-entry" id="s-fbx-neutral-base-color">
+<div class="symbol-head"><span class="symbol-name">FBX_NEUTRAL_BASE_COLOR</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [0.5, 0.5, 0.5, 1]</div>
+<p>Explicit neutral placeholders used only when a PBR channel is absent from source facts.</p>
+</section>
+<section class="symbol-entry" id="s-fbx-neutral-metallic">
+<div class="symbol-head"><span class="symbol-name">FBX_NEUTRAL_METALLIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">0</div>
+</section>
+<section class="symbol-entry" id="s-fbx-neutral-roughness">
+<div class="symbol-head"><span class="symbol-name">FBX_NEUTRAL_ROUGHNESS</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fbxerr">
+<div class="symbol-head"><span class="symbol-name">fbxErr</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends FbxErrorCode&gt;(code: C, detail: DetailFor[C]) =&gt; Extract&lt;FbxError, { readonly code: C; }&gt;</div>
+<p>Build a fully-typed FbxError.</p>
+</section>
+<section class="symbol-entry" id="s-fbxerror">
+<div class="symbol-head"><span class="symbol-name">FbxError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxError = { readonly [C in FbxErrorCode]: { readonly code: C; readonly expected: string; readonly hint: string; readonly detail: DetailFor[C]; }; }[FbxErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-fbxerrorcode">
+<div class="symbol-head"><span class="symbol-name">FbxErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxErrorCode = keyof DetailFor</div>
+<p>Closed `FbxErrorCode` union derived from the private `DetailFor` map below.</p>
+</section>
+<section class="symbol-entry" id="s-fbxerrordetail">
+<div class="symbol-head"><span class="symbol-name">FbxErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxErrorDetail = DetailFor[FbxErrorCode]</div>
+<p>Discriminated detail family unifying all FbxError variants.</p>
+</section>
+<section class="symbol-entry" id="s-fbximporter">
+<div class="symbol-head"><span class="symbol-name">fbxImporter</span><span class="badge">const</span></div>
+<div class="symbol-sig">Importer</div>
+</section>
+<section class="symbol-entry" id="s-fbxlodgroupinput">
+<div class="symbol-head"><span class="symbol-name">FbxLodGroupInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxLodGroupInput { children?; threshold?; mode?; relative?; displayMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>children</code></td><td>否</td><td><code>readonly { readonly meshIndex?: unknown; readonly distance?: unknown; readonly display?: unknown; }…</code></td></tr>
+<tr><td><code>threshold</code></td><td>否</td><td><code>unknown</code></td></tr>
+<tr><td><code>mode</code></td><td>否</td><td><code>unknown</code></td></tr>
+<tr><td><code>relative</code></td><td>否</td><td><code>unknown</code></td></tr>
+<tr><td><code>displayMode</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxlodgrouppod">
+<div class="symbol-head"><span class="symbol-name">FbxLodGroupPod</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxLodGroupPod { childMeshIndices; nativeThreshold?; nativeMode?; nativeDistances?; nativeDisplays?; relativeDistances?; displayMode? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>childMeshIndices</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>nativeThreshold</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>nativeMode</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>nativeDistances</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>nativeDisplays</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>relativeDistances</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>displayMode</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialdiagnostic">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxMaterialDiagnostic { code; slotIndex; materialName?; property?; detail }</div>
+<p>Structured loss or unmapped-property diagnostic for one FBX material slot.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>FbxMaterialLossCode</code></td></tr>
+<tr><td><code>slotIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>materialName</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>property</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialfacts">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxMaterialFacts { slotIndex; name?; sourceKind; shadingModel; properties; textures; uvSets; diagnostics, … (+1) }</div>
+<p>Complete truthful source facts for one FBX material slot.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>slotIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKind</code></td><td>是</td><td><code>FbxRawMaterial[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>shadingModel</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>properties</code></td><td>是</td><td><code>FbxMaterialSourceProperties</code></td></tr>
+<tr><td><code>textures</code></td><td>是</td><td><code>readonly FbxMaterialTextureRef[]</code></td></tr>
+<tr><td><code>uvSets</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>readonly FbxMaterialDiagnostic[]</code></td></tr>
+<tr><td><code>replaced</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxmateriallosscode">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialLossCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxMaterialLossCode = | &#39;fbx-material-shading-model-unmapped&#39; | &#39;fbx-material-property-unmapped&#39; | &#39;fbx-material-pbr-channel-missing&#39; | &#39;fbx-material-texture-unmapped&#39; | &#39;fbx-material-fallback-p…</div>
+<p>Closed union of material translation loss/unmapped diagnostics.</p>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialreplacement">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialReplacement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxMaterialReplacement { name?; baseColorFactor?; metallicFactor?; roughnessFactor?; textureBindings?; materialAsset?; materialGuid? }</div>
+<p>Explicit caller/project replacement for an FBX material slot.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>baseColorFactor</code></td><td>否</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>metallicFactor</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>roughnessFactor</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>textureBindings</code></td><td>否</td><td><code>readonly MaterialTextureBindingPod[]</code></td></tr>
+<tr><td><code>materialAsset</code></td><td>否</td><td><code>MaterialAsset</code></td></tr>
+<tr><td><code>materialGuid</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialreplacementresolver">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialReplacementResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxMaterialReplacementResolver = ( facts: FbxMaterialFacts, ) =&gt; FbxMaterialReplacement | undefined</div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialreplacements">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialReplacements</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FbxMaterialReplacements = | Readonly&lt;Record&lt;string, FbxMaterialReplacement&gt;&gt; | FbxMaterialReplacementResolver</div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialsourceproperties">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialSourceProperties</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxMaterialSourceProperties { baseColor?; diffuse?; specular?; shininess?; metallic?; roughness?; emissive?; extra? }</div>
+<p>Unmodified DCC source properties preserved for caller/project material mapping.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>baseColor</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>diffuse</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>specular</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>shininess</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>metallic</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>roughness</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>emissive</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>extra</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxmaterialtextureref">
+<div class="symbol-head"><span class="symbol-name">FbxMaterialTextureRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxMaterialTextureRef { channel; textureIndex?; filePath?; uvSet; uvSetName? }</div>
+<p>Truthful source texture reference extracted from an FBX material.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>textureIndex</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>filePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>uvSet</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uvSetName</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxparsedmaterial">
+<div class="symbol-head"><span class="symbol-name">FbxParsedMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxParsedMaterial { facts; diagnostics; replacement? }</div>
+<p>MaterialPod augmented with truthful FBX source facts, diagnostics, and explicit replacement.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>facts</code></td><td>是</td><td><code>FbxMaterialFacts</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>readonly FbxMaterialDiagnostic[]</code></td></tr>
+<tr><td><code>replacement</code></td><td>否</td><td><code>FbxMaterialReplacement</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawanimdoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawAnimDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawAnimDoc { clips? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>clips</code></td><td>否</td><td><code>readonly FbxRawClip[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawclip">
+<div class="symbol-head"><span class="symbol-name">FbxRawClip</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawClip { name?; duration; channels }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>duration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>channels</code></td><td>是</td><td><code>readonly FbxRawAnimChannel[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawdocument">
+<div class="symbol-head"><span class="symbol-name">FbxRawDocument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawDocument { meshes? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>meshes</code></td><td>否</td><td><code>readonly FbxRawMesh[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawmaterial">
+<div class="symbol-head"><span class="symbol-name">FbxRawMaterial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawMaterial { name?; sourceIndex?; kind; shadingModel?; baseColor?; diffuse?; shininess?; specular?, … (+5) }</div>
+<p>JSON shape emitted by bridge.c write_materials (plus optional extended source facts).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;stingray-pbs&#39; | &#39;phong&#39; | &#39;lambert&#39; | &#39;fallback&#39;</code></td></tr>
+<tr><td><code>shadingModel</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>baseColor</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>diffuse</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>shininess</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>specular</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>emissive</code></td><td>否</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>stingrayProps</code></td><td>否</td><td><code>{ readonly baseColor?: readonly [number, number, number]; readonly metallic?: number; readonly roug…</code></td></tr>
+<tr><td><code>textures</code></td><td>否</td><td><code>readonly FbxRawMaterialTextureRef[]</code></td></tr>
+<tr><td><code>uvSets</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>properties</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawmaterialtextureref">
+<div class="symbol-head"><span class="symbol-name">FbxRawMaterialTextureRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawMaterialTextureRef { channel; textureIndex?; filePath?; uvSet?; uvSetName? }</div>
+<p>Raw texture binding reported on an FBX material node.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>channel</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>textureIndex</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>filePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>uvSet</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>uvSetName</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawmesh">
+<div class="symbol-head"><span class="symbol-name">FbxRawMesh</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawMesh { name?; vertices; indices?; attributes; polygonCount; sourceIndex; materialIndex; morphTargets?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number[]</code></td></tr>
+<tr><td><code>indices</code></td><td>否</td><td><code>number[]</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>Record&lt;string, number[]&gt;</code></td></tr>
+<tr><td><code>polygonCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>materialIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>否</td><td><code>readonly { readonly position?: number[]; readonly normal?: number[]; readonly tangent?: number[]; }…</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>否</td><td><code>number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawnode">
+<div class="symbol-head"><span class="symbol-name">FbxRawNode</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawNode { name; transform; meshIndex; children }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>transform</code></td><td>是</td><td><code>{ readonly translation: [number, number, number]; readonly rotation: [number, number, number, numbe…</code></td></tr>
+<tr><td><code>meshIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>children</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawnodes">
+<div class="symbol-head"><span class="symbol-name">FbxRawNodes</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawNodes { nodes?; lodGroups? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>nodes</code></td><td>否</td><td><code>readonly FbxRawNode[]</code></td></tr>
+<tr><td><code>lodGroups</code></td><td>否</td><td><code>readonly FbxLodGroupInput[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawskeletondoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawSkeletonDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawSkeletonDoc { skeletons? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>skeletons</code></td><td>否</td><td><code>readonly FbxRawSkeleton[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawskindoc">
+<div class="symbol-head"><span class="symbol-name">FbxRawSkinDoc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawSkinDoc { skins? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>skins</code></td><td>否</td><td><code>readonly FbxRawSkin[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawtexture">
+<div class="symbol-head"><span class="symbol-name">FbxRawTexture</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawTexture { name?; filePath; sourceIndex }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>filePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceIndex</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fbxrawtextures">
+<div class="symbol-head"><span class="symbol-name">FbxRawTextures</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FbxRawTextures { textures? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>textures</code></td><td>否</td><td><code>readonly FbxRawTexture[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-initfbxwasm">
+<div class="symbol-head"><span class="symbol-name">initFbxWasm</span><span class="badge">function</span></div>
+<div class="symbol-sig">(wasmUrl?: string) =&gt; Promise&lt;void&gt;</div>
+<p>Initialize the WASM module.</p>
+</section>
+<section class="symbol-entry" id="s-isfbxparsedmaterial">
+<div class="symbol-head"><span class="symbol-name">isFbxParsedMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: MaterialPod) =&gt; value is FbxParsedMaterial</div>
+<p>Type guard for FBX parsed materials carrying source facts and diagnostics.</p>
+</section>
+<section class="symbol-entry" id="s-isfbxwasmready">
+<div class="symbol-head"><span class="symbol-name">isFbxWasmReady</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; boolean</div>
+<p>Check if the WASM module is ready.</p>
+</section>
+<section class="symbol-entry" id="s-parseanimationclips">
+<div class="symbol-head"><span class="symbol-name">parseAnimationClips</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawAnimDoc) =&gt; AnimationClipPod[]</div>
+<p>Parse animation clips from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbx">
+<div class="symbol-head"><span class="symbol-name">parseFbx</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fbxBytes: Uint8Array) =&gt; string</div>
+<p>Parse an FBX file in-memory and return the JSON POD string.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbxlodgroup">
+<div class="symbol-head"><span class="symbol-name">parseFbxLodGroup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: FbxLodGroupInput) =&gt; Result&lt;FbxLodGroupPod, Extract&lt;FbxError, { readonly code: &quot;fbx-lod-display-mode-unsupported&quot;; }&gt;&gt;</div>
+<p>Project one native FbxLODGroup without inventing distance semantics.</p>
+</section>
+<section class="symbol-entry" id="s-parsefbxmaterialoptions">
+<div class="symbol-head"><span class="symbol-name">ParseFbxMaterialOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParseFbxMaterialOptions { slotIndex?; textures?; materialReplacements? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>slotIndex</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>textures</code></td><td>否</td><td><code>readonly TexturePod[]</code></td></tr>
+<tr><td><code>materialReplacements</code></td><td>否</td><td><code>FbxMaterialReplacements</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsefbxtoobject">
+<div class="symbol-head"><span class="symbol-name">parseFbxToObject</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fbxBytes: Uint8Array) =&gt; Record&lt;string, unknown&gt;</div>
+<p>Convenience: parse FBX bytes and return the parsed POD object.</p>
+</section>
+<section class="symbol-entry" id="s-parsematerial">
+<div class="symbol-head"><span class="symbol-name">parseMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawMaterial, options?: ParseFbxMaterialOptions) =&gt; FbxParsedMaterial</div>
+<p>Project one FBX raw material node into truthful source facts, explicit loss diagnostics, and either direct authored channels or a caller-supplied replacement material.</p>
+</section>
+<section class="symbol-entry" id="s-parsemesh">
+<div class="symbol-head"><span class="symbol-name">parseMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawMesh, sourceIndex: number) =&gt; MeshPod</div>
+</section>
+<section class="symbol-entry" id="s-parsescene">
+<div class="symbol-head"><span class="symbol-name">parseScene</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rawNodes: FbxRawNodes) =&gt; ScenePod</div>
+</section>
+<section class="symbol-entry" id="s-parseskeleton">
+<div class="symbol-head"><span class="symbol-name">parseSkeleton</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawSkeletonDoc) =&gt; SkeletonPod</div>
+<p>Parse the first skeleton from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parseskin">
+<div class="symbol-head"><span class="symbol-name">parseSkin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(doc: FbxRawSkinDoc) =&gt; SkinPod</div>
+<p>Parse the first skin from a C++ JSON POD document.</p>
+</section>
+<section class="symbol-entry" id="s-parsetextures">
+<div class="symbol-head"><span class="symbol-name">parseTextures</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: FbxRawTextures) =&gt; TexturePod[]</div>
+</section>
+<section class="symbol-entry" id="s-sourcekeyforfbxoutput">
+<div class="symbol-head"><span class="symbol-name">sourceKeyForFbxOutput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(output: FbxSourceKeyOutput) =&gt; string | undefined</div>
+<p>Derive FBX output identity from producer semantics, never from sourceIndex.</p>
+</section>
+<section class="symbol-entry" id="s-toassetpack">
+<div class="symbol-head"><span class="symbol-name">toAssetPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(params: FbxAssetPackInput) =&gt; readonly ImportedAsset&lt;unknown&gt;[]</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/fbx.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

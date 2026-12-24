@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/quad — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/modeling--quad.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/modeling--quad.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>modeling/quad</span></nav>
+      <h1>@forgeax/engine/modeling/quad</h1>
+      <p class="summary">共 13 个公开导出（game 层级） — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--quad.md">复制 Markdown</button>
+  <a class="pill-btn" href="modeling--quad.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/quad';</code></pre>
+<h2 id="exports">导出符号 (13)</h2>
+<section class="symbol-entry" id="s-featureconstraint">
+<div class="symbol-head"><span class="symbol-name">FeatureConstraint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FeatureConstraint { id; polyline; tolerance }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>polyline</code></td><td>是</td><td><code>readonly Tuple3[]</code></td></tr>
+<tr><td><code>tolerance</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-featuredeviation">
+<div class="symbol-head"><span class="symbol-name">FeatureDeviation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FeatureDeviation { max; byConstraint; unresolved }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byConstraint</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>unresolved</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-integeredgeoffset">
+<div class="symbol-head"><span class="symbol-name">IntegerEdgeOffset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntegerEdgeOffset { vertices; offset }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertices</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>offset</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-integerflowoptions">
+<div class="symbol-head"><span class="symbol-name">IntegerFlowOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntegerFlowOptions { flowDisabled?; maxCapacity?; maxPhases? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>flowDisabled</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxCapacity</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxPhases</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-integerflowreport">
+<div class="symbol-head"><span class="symbol-name">IntegerFlowReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntegerFlowReport { faces; edges; boundaryEdges; initialSingularities; finalSingularities; initialChargeL1; finalChargeL1; changedEdges, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boundaryEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>initialSingularities</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>finalSingularities</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>initialChargeL1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>finalChargeL1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>changedEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>changeL1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>capacity</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>flowDisabled</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-integerflowresult">
+<div class="symbol-head"><span class="symbol-name">IntegerFlowResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IntegerFlowResult { offsets; report }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offsets</code></td><td>是</td><td><code>readonly IntegerEdgeOffset[]</code></td></tr>
+<tr><td><code>report</code></td><td>是</td><td><code>IntegerFlowReport</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadfaceprovenance">
+<div class="symbol-head"><span class="symbol-name">QuadFaceProvenance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadFaceProvenance { face; sources; kind }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;quad&#39; | &#39;residual&#39; | &#39;passthrough&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadquality">
+<div class="symbol-head"><span class="symbol-name">QuadQuality</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadQuality { quadRatio; scaledJacobian; interiorNon4Valence; boundaryEdges; nonQuadFaces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>quadRatio</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>scaledJacobian</code></td><td>是</td><td><code>{ readonly min: number; readonly mean: number }</code></td></tr>
+<tr><td><code>interiorNon4Valence</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boundaryEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nonQuadFaces</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadremesh">
+<div class="symbol-head"><span class="symbol-name">quadRemesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: EditMesh, faces: readonly number[], options?: QuadRemeshOptions) =&gt; Result&lt;QuadRemeshResult, ModelingError&gt;</div>
+<p>Pair selected triangles into quads across non-protected edges, then verify each constraint against the output.</p>
+</section>
+<section class="symbol-entry" id="s-quadremeshoptions">
+<div class="symbol-head"><span class="symbol-name">QuadRemeshOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadRemeshOptions { constraints?; sharpDegrees?; maxAngle?; maxPlanarity? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>constraints</code></td><td>否</td><td><code>readonly FeatureConstraint[]</code></td></tr>
+<tr><td><code>sharpDegrees</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxPlanarity</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadremeshreport">
+<div class="symbol-head"><span class="symbol-name">QuadRemeshReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadRemeshReport { quality; featureDeviation; unresolvedFeatures; residualTriangles; scope; measuredFaces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>quality</code></td><td>是</td><td><code>QuadQuality</code></td></tr>
+<tr><td><code>featureDeviation</code></td><td>是</td><td><code>{ readonly max: number; readonly byConstraint: Readonly&lt;Record&lt;string, number&gt;&gt;; }</code></td></tr>
+<tr><td><code>unresolvedFeatures</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>residualTriangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>scope</code></td><td>是</td><td><code>&#39;selected-faces&#39;</code></td></tr>
+<tr><td><code>measuredFaces</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-quadremeshresult">
+<div class="symbol-head"><span class="symbol-name">QuadRemeshResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface QuadRemeshResult { mesh; provenance; report }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mesh</code></td><td>是</td><td><code>EditMesh</code></td></tr>
+<tr><td><code>provenance</code></td><td>是</td><td><code>readonly QuadFaceProvenance[]</code></td></tr>
+<tr><td><code>report</code></td><td>是</td><td><code>QuadRemeshReport</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-solveintegeroffsets">
+<div class="symbol-head"><span class="symbol-name">solveIntegerOffsets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: PositionField, options?: IntegerFlowOptions) =&gt; Result&lt;IntegerFlowResult, ModelingError&gt;</div>
+<p>Minimum-L1 offset correction; invalid or bounded-infeasible fields return a structured error.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/modeling--quad.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

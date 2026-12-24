@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/assets-runtime — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/assets-runtime.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/assets-runtime.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>assets-runtime</span></nav>
+      <h1>@forgeax/engine/assets-runtime</h1>
+      <p class="summary">125 public exports (game tier) — Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="assets-runtime.md">Copy Markdown</button>
+  <a class="pill-btn" href="assets-runtime.md">View .md</a>
+</div>
+      <div class="body">
+<p>Asset registry, loader registry, GUID resolution, and default loader wiring for forgeax-engine (Tier 2.1 -- extracted from @forgeax/engine-runtime).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/assets-runtime';</code></pre>
+<h2 id="exports">Exports (125)</h2>
+<section class="symbol-entry" id="s-animationgraph">
+<div class="symbol-head"><span class="symbol-name">AnimationGraph</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationGraph { kind; nodes; root }</div>
+<p>AnimationGraph asset POD — a Clip/Blend/Add DAG with per-node static weights.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;animation-graph&#39;</code></td></tr>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>readonly AnimationGraphNode[]</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assertmaterialstaticselection">
+<div class="symbol-head"><span class="symbol-name">assertMaterialStaticSelection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(switches: MaterialStaticSwitches | undefined, projection: MaterialRenderProjection | undefined, material?: string, asset?: BuiltinStandardSurfaceCandidate) =&gt; void</div>
+<p>Static author choices require their exact admitted publication, including children.</p>
+</section>
+<section class="symbol-entry" id="s-assetbatchloadoptions">
+<div class="symbol-head"><span class="symbol-name">AssetBatchLoadOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetBatchLoadOptions { onProgress? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onProgress</code></td><td>no</td><td><code>(completed: number, total: number) =&gt; void | Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetdecoderplugin">
+<div class="symbol-head"><span class="symbol-name">assetDecoderPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P, K extends string&gt;(contribution: AssetDecoderContribution&lt;P, K&gt;) =&gt; Plugin</div>
+<p>Lease one owner decoder for the current Cordis Fiber.</p>
+</section>
+<section class="symbol-entry" id="s-assetlimits">
+<div class="symbol-head"><span class="symbol-name">AssetLimits</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetLimits { maxAssets?; maxBytes?; maxSnapshots?; maxRanges?; maxObservers?; maxDependencies? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxAssets</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxBytes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxSnapshots</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxRanges</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxObservers</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxDependencies</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetregistry">
+<div class="symbol-head"><span class="symbol-name">AssetRegistry</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AssetRegistry { attach(), validate(), retain(), release(), unload(), create(), create(), create() }</div>
+</section>
+<section class="symbol-entry" id="s-assetregistryoptions">
+<div class="symbol-head"><span class="symbol-name">AssetRegistryOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetRegistryOptions { shaderRegistry?; importTransport?; postSpawnHook?; runtimeBinding?; components?; limits?; terrainBuilder? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>shaderRegistry</code></td><td>no</td><td><code>ShaderRegistry | undefined</code></td></tr>
+<tr><td><code>importTransport</code></td><td>no</td><td><code>ImportTransport | undefined</code></td></tr>
+<tr><td><code>postSpawnHook</code></td><td>no</td><td><code>PostSpawnHook | undefined</code></td></tr>
+<tr><td><code>runtimeBinding</code></td><td>no</td><td><code>RuntimeAssetBinding | undefined</code></td></tr>
+<tr><td><code>components</code></td><td>no</td><td><code>ReadonlyMap&lt;string, Component&gt;</code></td></tr>
+<tr><td><code>limits</code></td><td>no</td><td><code>AssetLimits</code></td></tr>
+<tr><td><code>terrainBuilder</code></td><td>no</td><td><code>TerrainOutputsBuilder | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetreloadoptions">
+<div class="symbol-head"><span class="symbol-name">AssetReloadOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetReloadOptions { conflict }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>conflict</code></td><td>yes</td><td><code>&#39;reject&#39; | &#39;overwrite&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetruntimeerror">
+<div class="symbol-head"><span class="symbol-name">AssetRuntimeError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AssetRuntimeError = | MeshSsboCeilingReachedError | SceneCollectEntityRefOutOfClosureError | SceneCollectAssetGuidUnresolvedError</div>
+<p>Closed union of the asset-cluster structured error classes, each carrying an `AssetRuntimeErrorCode` discriminant on `.code`.</p>
+</section>
+<section class="symbol-entry" id="s-assetruntimeerrorcode">
+<div class="symbol-head"><span class="symbol-name">AssetRuntimeErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AssetRuntimeErrorCode = AssetRuntimeError[&#39;code&#39;]</div>
+<p>Closed union of asset-cluster error codes.</p>
+</section>
+<section class="symbol-entry" id="s-assetsplugin">
+<div class="symbol-head"><span class="symbol-name">assetsPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry) =&gt; Plugin</div>
+<p>Provide the gameplay asset owner to the current Cordis realm.</p>
+</section>
+<section class="symbol-entry" id="s-audioclipasset">
+<div class="symbol-head"><span class="symbol-name">AudioClipAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AudioClipAsset = { readonly kind: &#39;audio&#39;; readonly sourceKey: string; readonly mediaType: `audio/${string}`; } &amp; ( | { readonly bytes: Uint8Array; readonly stream?: never } | { readonly bytes?:…</div>
+</section>
+<section class="symbol-entry" id="s-buildscenechildcontext">
+<div class="symbol-head"><span class="symbol-name">buildSceneChildContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, scene: Asset &amp; { kind: &quot;scene&quot;; }, subGuidKey: string, sceneGuidKey?: string) =&gt; { sceneEntityKey?: string; componentField?: string; sourceField?: { componentName?: string; …</div>
+<p>Derive child error provenance from the Scene fields and its source reference table.</p>
+</section>
+<section class="symbol-entry" id="s-captureassetpublication">
+<div class="symbol-head"><span class="symbol-name">captureAssetPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(selected: CatalogEntry, entries: readonly CatalogEntry[], source: CatalogSource, fetcher: PackageFetcher, options?: { readonly registry?: AssetRegistry; readonly executions?: readonly { readonly tar…</div>
+<p>Capture one complete publication; replay must still pass the normal domain loaders.</p>
+</section>
+<section class="symbol-entry" id="s-cataloghotchannel">
+<div class="symbol-head"><span class="symbol-name">CatalogHotChannel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CatalogHotChannel { on; off }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>on</code></td><td>yes</td><td><code>(event: string, listener: (data: unknown) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>off</code></td><td>yes</td><td><code>(event: string, listener: (data: unknown) =&gt; void) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cataloglistener">
+<div class="symbol-head"><span class="symbol-name">CatalogListener</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CatalogListener = (delta: CatalogDelta) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-catalogreconcileerror">
+<div class="symbol-head"><span class="symbol-name">CatalogReconcileError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CatalogReconcileError = AssetError</div>
+</section>
+<section class="symbol-entry" id="s-catalogreconcileresult">
+<div class="symbol-head"><span class="symbol-name">CatalogReconcileResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CatalogReconcileResult = Result&lt;CatalogReplicaSnapshot, CatalogReconcileError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-catalogreplica">
+<div class="symbol-head"><span class="symbol-name">CatalogReplica</span><span class="badge">class</span></div>
+<div class="symbol-sig">class CatalogReplica { subscribe(), snapshot(), get(), discontinuity(), require(), resolveRow(), sourceError(), superseded() }</div>
+<p>One authoritative catalog read model owned by AssetRegistry.</p>
+</section>
+<section class="symbol-entry" id="s-catalogreplicasnapshot">
+<div class="symbol-head"><span class="symbol-name">CatalogReplicaSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CatalogReplicaSnapshot { version; entries; stale; diagnostics; revisions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>entries</code></td><td>yes</td><td><code>readonly CatalogEntry[]</code></td></tr>
+<tr><td><code>stale</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly CatalogDiagnostic[]</code></td></tr>
+<tr><td><code>revisions</code></td><td>yes</td><td><code>readonly CatalogRevisionPoint[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-catalogsource">
+<div class="symbol-head"><span class="symbol-name">CatalogSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CatalogSource { enumerate; get?; subscribe; openPackage?; retainArtifact?; url?; expectedRevision?; expectedScope? }</div>
+<p>Read-only catalog source backed by static entries or a canonical URL.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>enumerate</code></td><td>yes</td><td><code>() =&gt; Promise&lt; Result&lt;readonly CatalogEntry[], AssetError&gt; &amp; { re…</code></td></tr>
+<tr><td><code>get</code></td><td>no</td><td><code>(guid: string) =&gt; Promise&lt;Result&lt;readonly CatalogEntry[], AssetError&gt;&gt;</code></td></tr>
+<tr><td><code>subscribe</code></td><td>yes</td><td><code>(listener: CatalogListener) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>openPackage</code></td><td>no</td><td><code>(packageUrl: string) =&gt; PackageFetcher | undefined</code></td></tr>
+<tr><td><code>retainArtifact</code></td><td>no</td><td><code>(packageUrl: string, artifactPath: string) =&gt; PackageFetcher | undefined</code></td></tr>
+<tr><td><code>url</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedRevision</code></td><td>no</td><td><code>ResourceRevision</code></td></tr>
+<tr><td><code>expectedScope</code></td><td>no</td><td><code>Pick&lt;RuntimeAssetBinding, &#39;scopeId&#39; | &#39;generation&#39;&gt; | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-closeframesource">
+<div class="symbol-head"><span class="symbol-name">closeFrameSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: VideoFrame | ImageBitmap) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-comparescenepublicationfences">
+<div class="symbol-head"><span class="symbol-name">compareScenePublicationFences</span><span class="badge">function</span></div>
+<div class="symbol-sig">(expected: ScenePublicationFence, actual: ScenePublicationFence, lastKnownGood?: ScenePublicationFence) =&gt; Result&lt;ScenePublicationFence, ScenePublicationFenceError&gt;</div>
+<p>Compare all fence fields; no single generation or GUID may stand in for it.</p>
+</section>
+<section class="symbol-entry" id="s-createcataloghotsubscription">
+<div class="symbol-head"><span class="symbol-name">createCatalogHotSubscription</span><span class="badge">function</span></div>
+<div class="symbol-sig">(hot: CatalogHotChannel | undefined, onInvalid?: () =&gt; void) =&gt; (listener: CatalogListener) =&gt; () =&gt; void</div>
+<p>Fold `forgeax:catalog-delta` into an open catalog source.</p>
+</section>
+<section class="symbol-entry" id="s-createcatalogsource">
+<div class="symbol-head"><span class="symbol-name">createCatalogSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: { readonly url?: string; readonly entries?: readonly CatalogEntry[]; readonly fetch?: PackageFetcher; readonly expectedRevision?: ResourceRevision; readonly expectedScope?: Pick&lt;RuntimeAsse…</div>
+<p>Create a read-only catalog source while preserving the schema SSOT.</p>
+</section>
+<section class="symbol-entry" id="s-creatematerialloader">
+<div class="symbol-head"><span class="symbol-name">createMaterialLoader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: MaterialLoaderOptions) =&gt; { load(request: MaterialLoadRequest): Promise&lt;MaterialReady | MaterialLoadError&gt;; }</div>
+</section>
+<section class="symbol-entry" id="s-createscenepublicationfence">
+<div class="symbol-head"><span class="symbol-name">createScenePublicationFence</span><span class="badge">function</span></div>
+<div class="symbol-sig">(publication: AssetPublicationEnvelope) =&gt; Result&lt;ScenePublicationFence, ScenePublicationFenceError&gt;</div>
+<p>Convert one complete Engine publication into the serializable Scene fence.</p>
+</section>
+<section class="symbol-entry" id="s-createvideoframeendpoint">
+<div class="symbol-head"><span class="symbol-name">createVideoFrameEndpoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: VideoFramePort) =&gt; VideoFrameEndpoint</div>
+<p>Wrap the Worker end of a page `MessagePort`.</p>
+</section>
+<section class="symbol-entry" id="s-createvideoframehost">
+<div class="symbol-head"><span class="symbol-name">createVideoFrameHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(port: VideoFramePort, options?: VideoFrameHostOptions) =&gt; VideoFrameHost</div>
+<p>Serve an Engine Worker&#39;s video demand from the page.</p>
+</section>
+<section class="symbol-entry" id="s-decodeimagebytes">
+<div class="symbol-head"><span class="symbol-name">decodeImageBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array | ArrayBuffer, mime: string, opts?: { colorSpace?: &quot;srgb&quot; | &quot;linear&quot;; mipmap?: boolean; }) =&gt; Promise&lt;Result&lt;TextureAsset, ImageError&gt;&gt;</div>
+<p>Decode a PNG / JPEG byte stream into a `TextureAsset` POD.</p>
+</section>
+<section class="symbol-entry" id="s-default-asset-budget-bytes">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_ASSET_BUDGET_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Default content byte budget of one AssetRegistry: a runaway-growth guard, not a scene cap.</p>
+</section>
+<section class="symbol-entry" id="s-defineassetkind">
+<div class="symbol-head"><span class="symbol-name">defineAssetKind</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P, K extends string = string&gt;(kind: K) =&gt; AssetKind&lt;P, K&gt;</div>
+<p>Create the type witness shared by one custom decoder lease and its loads.</p>
+</section>
+<section class="symbol-entry" id="s-domvideosourceoptions">
+<div class="symbol-head"><span class="symbol-name">DomVideoSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DomVideoSourceOptions { document?; muted?; crossOrigin? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>document</code></td><td>no</td><td><code>Pick&lt;Document, &#39;createElement&#39;&gt;</code></td></tr>
+<tr><td><code>muted</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>crossOrigin</code></td><td>no</td><td><code>&#39;&#39; | &#39;anonymous&#39; | &#39;use-credentials&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-domvideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">DomVideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DomVideoSourceProvider { element; release; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>element</code></td><td>yes</td><td><code>(entity: EntityHandle, clip: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; HTMLVideoElement | undefined</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-findmaterialpassprogram">
+<div class="symbol-head"><span class="symbol-name">findMaterialPassProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: MaterialRenderProjection, passName: string, context: MaterialCookProgramContext, address?: MaterialProgramAddress, vertexColorAvailable?: boolean) =&gt; MaterialRenderPassProjection[&quot;progra…</div>
+<p>Optional exact lookup.</p>
+</section>
+<section class="symbol-entry" id="s-gputexturecontribution">
+<div class="symbol-head"><span class="symbol-name">gpuTextureContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;GpuTextureAsset, &quot;gpu-texture&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-iesprofilecontribution">
+<div class="symbol-head"><span class="symbol-name">iesProfileContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;IesProfileAsset, &quot;ies-profile&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-inspectmaterialruntime">
+<div class="symbol-head"><span class="symbol-name">inspectMaterialRuntime</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (ready: MaterialReady): MaterialRuntimeInfo; (input: MaterialRuntimeInput): MaterialRuntimeInspection; }</div>
+<p>Project only the producer&#39;s material lifecycle result into a detached, bounded inspection POD.</p>
+</section>
+<section class="symbol-entry" id="s-installdomvideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">installDomVideoSourceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: DomVideoSourceOptions) =&gt; Result&lt;DomVideoSourceProvider, VideoDomUnavailableError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-installmaterialreadyshaders">
+<div class="symbol-head"><span class="symbol-name">installMaterialReadyShaders</span><span class="badge">function</span></div>
+<div class="symbol-sig">(shaderRegistry: ShaderRegistry, readiness: MaterialReady | SourceMaterialReady, artifactRegistry: MaterialArtifactRegistry) =&gt; MaterialRenderProjection</div>
+<p>Preflight the complete set before mutating either runtime registry.</p>
+</section>
+<section class="symbol-entry" id="s-installworkervideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">installWorkerVideoSourceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, endpoint: VideoFrameEndpoint, options?: WorkerVideoSourceOptions) =&gt; Result&lt;WorkerVideoSourceProvider, VideoFrameBridgeError&gt;</div>
+<p>Install the Engine Worker `VideoSourceProvider`.</p>
+</section>
+<section class="symbol-entry" id="s-isbrowserresolvablevideourl">
+<div class="symbol-head"><span class="symbol-name">isBrowserResolvableVideoUrl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is string</div>
+</section>
+<section class="symbol-entry" id="s-isvideoframenotice">
+<div class="symbol-head"><span class="symbol-name">isVideoFrameNotice</span><span class="badge">function</span></div>
+<div class="symbol-sig">(v: unknown) =&gt; v is VideoFrameNotice</div>
+</section>
+<section class="symbol-entry" id="s-isvideoframerequest">
+<div class="symbol-head"><span class="symbol-name">isVideoFrameRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(v: unknown) =&gt; v is VideoFrameRequest</div>
+</section>
+<section class="symbol-entry" id="s-materialasset">
+<div class="symbol-head"><span class="symbol-name">MaterialAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialAsset = MaterialRootAsset</div>
+<p>One authored material subject.</p>
+</section>
+<section class="symbol-entry" id="s-materialloaderoptions">
+<div class="symbol-head"><span class="symbol-name">MaterialLoaderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialLoaderOptions { loadPublication; loadReference? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>loadPublication</code></td><td>yes</td><td><code>( guid: string, specializationKey: string, ) =&gt; Promise&lt;MaterialPublication | undefined&gt;</code></td></tr>
+<tr><td><code>loadReference</code></td><td>no</td><td><code>(guid: string) =&gt; Promise&lt;boolean&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialloaderror">
+<div class="symbol-head"><span class="symbol-name">MaterialLoadError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialLoadError { status; error }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Error&#39;</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>{ readonly code: MaterialLoadErrorCode; readonly expected: string; readonly hint: string; readonly …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialloaderrorcode">
+<div class="symbol-head"><span class="symbol-name">MaterialLoadErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialLoadErrorCode = | &#39;material-specialization-not-cooked&#39; | &#39;asset-artifact-missing&#39; | &#39;asset-artifact-integrity-mismatch&#39; | &#39;material-cook-record-invalid&#39; | &#39;material-reference-not-ready&#39;</div>
+</section>
+<section class="symbol-entry" id="s-materialloaderrordetail">
+<div class="symbol-head"><span class="symbol-name">MaterialLoadErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialLoadErrorDetail { guid; specializationKey; publicationGeneration?; field?; pass?; context?; address?; matches?, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>field</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>pass</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>context</code></td><td>no</td><td><code>MaterialCookProgramContext</code></td></tr>
+<tr><td><code>address</code></td><td>no</td><td><code>MaterialProgramAddress</code></td></tr>
+<tr><td><code>matches</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>vertexColorAvailable</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>missing</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>expected</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialloadrequest">
+<div class="symbol-head"><span class="symbol-name">MaterialLoadRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialLoadRequest { guid; specializationKey }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialparameterstoparamschema">
+<div class="symbol-head"><span class="symbol-name">materialParametersToParamSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameters: readonly MaterialParameter[], material?: string) =&gt; readonly ParamSchemaEntry[]</div>
+<p>Project authored MaterialAsset parameters into the runtime shader schema.</p>
+</section>
+<section class="symbol-entry" id="s-materialpassownsprogram">
+<div class="symbol-head"><span class="symbol-name">materialPassOwnsProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: MaterialRenderProjection, passName: string, key: string) =&gt; boolean</div>
+<p>Prove the accepted pass owns the selected program, without compiling a program.</p>
+</section>
+<section class="symbol-entry" id="s-materialpublication">
+<div class="symbol-head"><span class="symbol-name">MaterialPublication</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPublication { guid; record; artifactError?; artifacts? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>artifactError</code></td><td>no</td><td><code>{ readonly code: &#39;asset-artifact-missing&#39; | &#39;asset-artifact-integrity-mismatch&#39;; readonly expected:…</code></td></tr>
+<tr><td><code>artifacts</code></td><td>no</td><td><code>Readonly&lt; Record&lt;string, { readonly bytes: Uint8Array; readonly digest?: string }&gt; &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialready">
+<div class="symbol-head"><span class="symbol-name">MaterialReady</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialReady { status; record }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Ready&#39;</code></td></tr>
+<tr><td><code>record</code></td><td>yes</td><td><code>CompleteMaterialRecord&lt;CookedMaterialRecord&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialrenderpassprojection">
+<div class="symbol-head"><span class="symbol-name">MaterialRenderPassProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRenderPassProjection { name; templatePass?; module; outputs?; vertexEntry?; fragmentEntry?; moduleSlots?; renderState?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>templatePass</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>outputs</code></td><td>no</td><td><code>MaterialPass[&#39;outputs&#39;]</code></td></tr>
+<tr><td><code>vertexEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>fragmentEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>moduleSlots</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>renderState</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>readonly { readonly context: MaterialCookProgramContext; readonly specializationKey: string; readon…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialrenderprojection">
+<div class="symbol-head"><span class="symbol-name">MaterialRenderProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRenderProjection { materialGuid; publicationGeneration; specializationKey; artifactHash; passes; runtimeValues; domain?; surface?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>artifactHash</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly MaterialRenderPassProjection[]</code></td></tr>
+<tr><td><code>runtimeValues</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, MaterialValue | null&gt;&gt;</code></td></tr>
+<tr><td><code>domain</code></td><td>no</td><td><code>MaterialRootDomain</code></td></tr>
+<tr><td><code>surface</code></td><td>no</td><td><code>MaterialSurfaceDeclaration</code></td></tr>
+<tr><td><code>staticSelection</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sourceTemplate</code></td><td>no</td><td><code>DecodedMaterialTemplate</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimefailureinfo">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeFailureInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeFailureInfo { materialGuid; readiness; specializationKey; publicationGeneration; preparationFailure; status }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>readiness</code></td><td>yes</td><td><code>&#39;failed&#39;</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>yes</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>preparationFailure</code></td><td>yes</td><td><code>MaterialLoadError[&#39;error&#39;]</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Error&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimeinfo">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeInfo { materialGuid; readiness; publicationGeneration; specializationKey; artifactDigest; layoutIdentity; programs; dependencies, … (+9) }</div>
+<p>Read-only facts for one GUID after the MaterialReady gate succeeds.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>readiness</code></td><td>yes</td><td><code>&#39;ready&#39;</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>readonly { readonly specializationKey: string; readonly artifactDigest: string; readonly byteLength…</code></td></tr>
+<tr><td><code>dependencies</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>profile</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>parameterContract</code></td><td>yes</td><td><code>MaterialReady[&#39;record&#39;][&#39;parameterContract&#39;]</code></td></tr>
+<tr><td><code>refs</code></td><td>yes</td><td><code>MaterialReady[&#39;record&#39;][&#39;refs&#39;]</code></td></tr>
+<tr><td><code>receipt</code></td><td>yes</td><td><code>MaterialReady[&#39;record&#39;][&#39;receipt&#39;]</code></td></tr>
+<tr><td><code>standard</code></td><td>no</td><td><code>MaterialRuntimeStandardInfo</code></td></tr>
+<tr><td><code>domain</code></td><td>no</td><td><code>MaterialRootDomain</code></td></tr>
+<tr><td><code>surface</code></td><td>no</td><td><code>MaterialSurfaceDeclaration</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Ready&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimeinput">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialRuntimeInput = | MaterialReady | MaterialLoadError | MaterialRuntimePendingInput | MaterialRuntimeLastKnownGoodInput</div>
+</section>
+<section class="symbol-entry" id="s-materialruntimeinspection">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeInspection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialRuntimeInspection = | MaterialRuntimeInfo | MaterialRuntimeFailureInfo | MaterialRuntimePendingInfo | MaterialRuntimeLastKnownGoodInfo</div>
+</section>
+<section class="symbol-entry" id="s-materialruntimelastknowngoodinfo">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeLastKnownGoodInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeLastKnownGoodInfo { materialGuid; readiness; specializationKey; lastKnownGood; preparationFailure; status }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>readiness</code></td><td>yes</td><td><code>&#39;last-known-good&#39;</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>lastKnownGood</code></td><td>yes</td><td><code>MaterialRuntimeInfo</code></td></tr>
+<tr><td><code>preparationFailure</code></td><td>yes</td><td><code>MaterialLoadError[&#39;error&#39;]</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;LastKnownGood&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimelastknowngoodinput">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeLastKnownGoodInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeLastKnownGoodInput { status; ready; failure }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;LastKnownGood&#39;</code></td></tr>
+<tr><td><code>ready</code></td><td>yes</td><td><code>MaterialReady</code></td></tr>
+<tr><td><code>failure</code></td><td>yes</td><td><code>MaterialLoadError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimependinginfo">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimePendingInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimePendingInfo { materialGuid; readiness; specializationKey; reason; status }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>readiness</code></td><td>yes</td><td><code>&#39;pending&#39;</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Pending&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimependinginput">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimePendingInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimePendingInput { status; guid; specializationKey; reason? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;Pending&#39;</code></td></tr>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialruntimestandardinfo">
+<div class="symbol-head"><span class="symbol-name">MaterialRuntimeStandardInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialRuntimeStandardInfo { mode; layers; passFamily; layerPlanIdentity; passNames }</div>
+<p>JSON-safe Standard projection carried by the runtime material inspection.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>StandardLayerPlan[&#39;mode&#39;]</code></td></tr>
+<tr><td><code>layers</code></td><td>yes</td><td><code>StandardLayerPlan[&#39;layers&#39;]</code></td></tr>
+<tr><td><code>passFamily</code></td><td>yes</td><td><code>StandardLayerPlan[&#39;passFamily&#39;]</code></td></tr>
+<tr><td><code>layerPlanIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>passNames</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbinasseterror">
+<div class="symbol-head"><span class="symbol-name">MeshBinAssetError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MeshBinAssetError</div>
+</section>
+<section class="symbol-entry" id="s-meshcpuretentionreason">
+<div class="symbol-head"><span class="symbol-name">MeshCpuRetentionReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshCpuRetentionReason = &#39;not-requested&#39; | MeshCpuRequirement | MeshCpuFallback</div>
+</section>
+<section class="symbol-entry" id="s-meshgeometry">
+<div class="symbol-head"><span class="symbol-name">MeshGeometry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshGeometry = Pick&lt; MeshAsset, &#39;vertices&#39; | &#39;attributes&#39; | &#39;attributeStorage&#39; | &#39;indices&#39; | &#39;submeshes&#39; | &#39;aabb&#39; &gt;</div>
+<p>Published base geometry for CPU processing, not a render Asset or Ready receipt.</p>
+</section>
+<section class="symbol-entry" id="s-meshrange">
+<div class="symbol-head"><span class="symbol-name">MeshRange</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshRange = | { readonly attribute: Exclude&lt; keyof VertexAttributeMap, &#39;skinIndex&#39; | &#39;tangentFrame&#39; &gt;; readonly first: number; readonly values: Float32Array; } | { readonly attribute: &#39;skinIndex…</div>
+</section>
+<section class="symbol-entry" id="s-meshssboceilingreachederror">
+<div class="symbol-head"><span class="symbol-name">MeshSsboCeilingReachedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MeshSsboCeilingReachedError</div>
+<p>Structured error for mesh-SSBO grow refused because the request exceeds `device.limits.maxStorageBufferBindingSize`.</p>
+</section>
+<section class="symbol-entry" id="s-packagefetcher">
+<div class="symbol-head"><span class="symbol-name">PackageFetcher</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackageFetcher = (url: string, init?: PackageRequest) =&gt; Promise&lt;PackageResponse&gt;</div>
+<p>Browser fetch satisfies this contract; native hosts need no DOM Request/Response objects.</p>
+</section>
+<section class="symbol-entry" id="s-parsescenepayload">
+<div class="symbol-head"><span class="symbol-name">parseScenePayload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: Record&lt;string, unknown&gt;, refs?: string[]) =&gt; SceneAsset | undefined</div>
+<p>Reconstruct a keyed SceneAsset.</p>
+</section>
+<section class="symbol-entry" id="s-particleeffectasset">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectAsset { kind; schemaVersion; programFingerprint; emitters; program }</div>
+<p>Cooked particle effect payload shared by asset and ECS consumers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;particle-effect&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>programFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>emitters</code></td><td>yes</td><td><code>readonly ParticleEmitterDefinition[]</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>ParticleEffectProgram</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-postspawnhook">
+<div class="symbol-head"><span class="symbol-name">PostSpawnHook</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PostSpawnHook = ( world: World, resolver: SkinJointResolver, root: EntityHandle, ) =&gt; { ok: true } | { ok: false; error: SkinError }</div>
+<p>Post-spawn hook contract (D-1).</p>
+</section>
+<section class="symbol-entry" id="s-probevideohighperfupload">
+<div class="symbol-head"><span class="symbol-name">probeVideoHighPerfUpload</span><span class="badge">function</span></div>
+<div class="symbol-sig">(device: VideoCapabilityDevice | undefined) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-projectmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">projectMaterialRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: CookedMaterialRecord | SourceCookedMaterialRecord) =&gt; MaterialRenderProjection</div>
+</section>
+<section class="symbol-entry" id="s-retainassetpublications">
+<div class="symbol-head"><span class="symbol-name">retainAssetPublications</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, requested: ReadonlyMap&lt;string, string&gt;, entries: readonly CatalogEntry[], source: CatalogSource, fetcher: PackageFetcher, options?: Omit&lt;NonNullable&lt;Parameters&lt;typeof captur…</div>
+<p>Retain fixed bytes once; domain data is prepared only when a generator actually reads it.</p>
+</section>
+<section class="symbol-entry" id="s-runtimeasseterror">
+<div class="symbol-head"><span class="symbol-name">RuntimeAssetError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RuntimeAssetError = AssetError | AssetLoadError | ImageError | RhiError | MaterialError</div>
+</section>
+<section class="symbol-entry" id="s-runtimeevidencesource">
+<div class="symbol-head"><span class="symbol-name">RuntimeEvidenceSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimeEvidenceSource { evidence }</div>
+<p>Runtime evidence supplied by the host.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>evidence</code></td><td>yes</td><td><code>( guid: string, ) =&gt; Promise&lt;AssetEvidenceInputs | Result&lt;AssetEvidenceInputs, AssetEvidenceError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-runtimematerialshaderid">
+<div class="symbol-head"><span class="symbol-name">runtimeMaterialShaderId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(module: string | undefined, passName?: string) =&gt; string | undefined</div>
+<p>Project authored pass module ids onto the renderer&#39;s canonical ids.</p>
+</section>
+<section class="symbol-entry" id="s-samematerialcontext">
+<div class="symbol-head"><span class="symbol-name">sameMaterialContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: MaterialCookProgramContext, right: MaterialCookProgramContext) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-samplerasset">
+<div class="symbol-head"><span class="symbol-name">SamplerAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SamplerAsset { kind; magFilter?; minFilter?; mipmapFilter?; addressModeU?; addressModeV?; addressModeW?; lodMinClamp?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;sampler&#39;</code></td></tr>
+<tr><td><code>magFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>minFilter</code></td><td>no</td><td><code>GPUFilterMode</code></td></tr>
+<tr><td><code>mipmapFilter</code></td><td>no</td><td><code>GPUMipmapFilterMode</code></td></tr>
+<tr><td><code>addressModeU</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeV</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>addressModeW</code></td><td>no</td><td><code>GPUAddressMode</code></td></tr>
+<tr><td><code>lodMinClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lodMaxClamp</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>compare</code></td><td>no</td><td><code>GPUCompareFunction</code></td></tr>
+<tr><td><code>maxAnisotropy</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scene-publication-fence-schema">
+<div class="symbol-head"><span class="symbol-name">SCENE_PUBLICATION_FENCE_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;scene-publication-fence/1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-scene-publication-recovery-actions">
+<div class="symbol-head"><span class="symbol-name">SCENE_PUBLICATION_RECOVERY_ACTIONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;continue-last-known-good&quot;, &quot;retry-rebuild&quot;, &quot;fresh-reopen&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-scenecollectassetguidunresolveddetail">
+<div class="symbol-head"><span class="symbol-name">SceneCollectAssetGuidUnresolvedDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneCollectAssetGuidUnresolvedDetail { field; handle?; guid? }</div>
+<p>Detail for `AssetRuntimeErrorCode &#39;scene-collect-asset-guid-unresolved&#39;`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>field</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>handle</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>guid</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenecollectassetguidunresolvederror">
+<div class="symbol-head"><span class="symbol-name">SceneCollectAssetGuidUnresolvedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneCollectAssetGuidUnresolvedError</div>
+<p>Structured error for a shared asset reference whose GUID cannot be resolved.</p>
+</section>
+<section class="symbol-entry" id="s-scenecollectentityrefoutofclosuredetail">
+<div class="symbol-head"><span class="symbol-name">SceneCollectEntityRefOutOfClosureDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneCollectEntityRefOutOfClosureDetail { entity; field; target }</div>
+<p>Detail for `AssetRuntimeErrorCode &#39;scene-collect-entity-ref-out-of-closure&#39;`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>field</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenecollectentityrefoutofclosureerror">
+<div class="symbol-head"><span class="symbol-name">SceneCollectEntityRefOutOfClosureError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneCollectEntityRefOutOfClosureError</div>
+<p>Structured error for entity ref pointing outside the forest closure.</p>
+</section>
+<section class="symbol-entry" id="s-sceneinstantiateerror">
+<div class="symbol-head"><span class="symbol-name">SceneInstantiateError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneInstantiateError = | AssetError | PackError | EcsError | ScenePublicationFenceError | SkinError</div>
+<p>All structured failures produced by either public Scene spawn shape.</p>
+</section>
+<section class="symbol-entry" id="s-scenepublicationfence">
+<div class="symbol-head"><span class="symbol-name">ScenePublicationFence</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScenePublicationFence = EngineScenePublicationFence</div>
+</section>
+<section class="symbol-entry" id="s-scenepublicationfenceerror">
+<div class="symbol-head"><span class="symbol-name">ScenePublicationFenceError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScenePublicationFenceError { code; phase; hint; sourcePath?; sourceRevision?; expected?; actual?; currentGeneration?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;asset-generation-fence-mismatch&#39;</code></td></tr>
+<tr><td><code>phase</code></td><td>yes</td><td><code>ScenePublicationFencePhase</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>no</td><td><code>ScenePublicationFence</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>ScenePublicationFence</code></td></tr>
+<tr><td><code>currentGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lastKnownGood</code></td><td>no</td><td><code>ScenePublicationFence</code></td></tr>
+<tr><td><code>retryable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>recoveryActions</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenepublicationfencefromcatalog">
+<div class="symbol-head"><span class="symbol-name">scenePublicationFenceFromCatalog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: readonly CatalogEntry[], outputGuid: string) =&gt; Result&lt;ScenePublicationFence, ScenePublicationFenceError&gt;</div>
+<p>Derive a fence only when every Catalog row for the source publication is present and aligned.</p>
+</section>
+<section class="symbol-entry" id="s-scenepublicationfencefromregistry">
+<div class="symbol-head"><span class="symbol-name">scenePublicationFenceFromRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(registry: AssetRegistry, outputGuid: string) =&gt; Result&lt;ScenePublicationFence, ScenePublicationFenceError&gt;</div>
+<p>Derive a publication fence from the registry&#39;s unified live projections.</p>
+</section>
+<section class="symbol-entry" id="s-scenepublicationfencephase">
+<div class="symbol-head"><span class="symbol-name">ScenePublicationFencePhase</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScenePublicationFencePhase = &#39;publication&#39; | &#39;catalog&#39; | &#39;observation&#39; | &#39;instantiate&#39;</div>
+</section>
+<section class="symbol-entry" id="s-selectmaterialpassprogram">
+<div class="symbol-head"><span class="symbol-name">selectMaterialPassProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projection: MaterialRenderProjection, passName: string, context: MaterialCookProgramContext, address?: MaterialProgramAddress, vertexColorAvailable?: boolean) =&gt; MaterialRenderPassProjection[&quot;progra…</div>
+<p>Exact Pass/context lookup; the renderer supplies all domain-owned axes.</p>
+</section>
+<section class="symbol-entry" id="s-skinjointresolver">
+<div class="symbol-head"><span class="symbol-name">SkinJointResolver</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkinJointResolver { resolveSkinAsset }</div>
+<p>Resolver contract consumed by {@link postSpawnResolveJoints } (D-1: relocated here from scene-instances/post-spawn-resolve-joints.ts so the hook contract travels with the instantiate cluster into</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resolveSkinAsset</code></td><td>yes</td><td><code>(skeletonHandleRaw: number) =&gt; SkinAsset | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-subsurfaceprofilecontribution">
+<div class="symbol-head"><span class="symbol-name">subsurfaceProfileContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;SubsurfaceProfileAsset, &quot;subsurface-profile&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-terraincontribution">
+<div class="symbol-head"><span class="symbol-name">terrainContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;TerrainAsset, &quot;terrain&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-terrainheightrange">
+<div class="symbol-head"><span class="symbol-name">TerrainHeightRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TerrainHeightRange { origin; size; heights }</div>
+<p>A packed, X-fast rectangle in the existing Terrain author sample grid.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>yes</td><td><code>{ readonly x: number; readonly z: number }</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>{ readonly columns: number; readonly rows: number }</code></td></tr>
+<tr><td><code>heights</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-terrainoutputsbuilder">
+<div class="symbol-head"><span class="symbol-name">TerrainOutputsBuilder</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TerrainOutputsBuilder = ( source: TerrainSource, guid: (key: string) =&gt; string, assets: Readonly&lt;Record&lt;string, Asset&gt;&gt;, materialEncoding?: TerrainMaterialEncoding, ) =&gt; Result&lt;Readonly&lt;Record&lt;s…</div>
+<p>Optional synchronous terrain cooker supplied by `@forgeax/engine-assets-runtime/terrain`.</p>
+</section>
+<section class="symbol-entry" id="s-textureasset">
+<div class="symbol-head"><span class="symbol-name">TextureAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureAsset { kind; shape; format; data; encoding?; colorSpace; mips; skippableMips? }</div>
+<p>One logical texture identity; shape and mips are the only dimension facts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39;</code></td></tr>
+<tr><td><code>shape</code></td><td>yes</td><td><code>TextureShape</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>encoding</code></td><td>no</td><td><code>&#39;basis&#39; | &#39;ktx2&#39;</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mips</code></td><td>yes</td><td><code>TextureMipPolicy</code></td></tr>
+<tr><td><code>skippableMips</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturegeneratorcontribution">
+<div class="symbol-head"><span class="symbol-name">textureGeneratorContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;TextureGeneratorAsset, &quot;texture-generator&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-textureregion">
+<div class="symbol-head"><span class="symbol-name">TextureRegion</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureRegion { mipLevel?; origin; size; data }</div>
+<p>Tightly packed texels/blocks for one region; z addresses an array layer or depth slice.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mipLevel</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>{ readonly x: number; readonly y: number; readonly z?: number }</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>{ readonly width: number; readonly height: number; readonly depthOrArrayLayers?: number; }</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unpackedmeshbin">
+<div class="symbol-head"><span class="symbol-name">UnpackedMeshBin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UnpackedMeshBin { version; projection; vertices; attributes; attributeStorage?; indices?; submeshes; cardLayout?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>MeshBinHeader[&#39;version&#39;]</code></td></tr>
+<tr><td><code>projection</code></td><td>yes</td><td><code>VertexLayoutProjection</code></td></tr>
+<tr><td><code>vertices</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>attributes</code></td><td>yes</td><td><code>VertexAttributeMap</code></td></tr>
+<tr><td><code>attributeStorage</code></td><td>no</td><td><code>&#39;interleaved&#39; | &#39;static-streams&#39;</code></td></tr>
+<tr><td><code>indices</code></td><td>no</td><td><code>Uint16Array | Uint32Array</code></td></tr>
+<tr><td><code>submeshes</code></td><td>yes</td><td><code>ReadonlyArray&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>cardLayout</code></td><td>no</td><td><code>MeshCardLayout</code></td></tr>
+<tr><td><code>collision</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>yes</td><td><code>readonly { readonly slotName: string; readonly sourceKey?: string; readonly defaultMaterialRef?: nu…</code></td></tr>
+<tr><td><code>aabb</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>morphTargets</code></td><td>no</td><td><code>ReadonlyArray&lt;Record&lt;string, Float32Array&gt;&gt;</code></td></tr>
+<tr><td><code>morphWeights</code></td><td>no</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>lods</code></td><td>no</td><td><code>readonly MeshBinLod[]</code></td></tr>
+<tr><td><code>lodHysteresis</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-unpackmeshbin">
+<div class="symbol-head"><span class="symbol-name">unpackMeshBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, sourceKey?: string, storage?: &quot;channels&quot; | &quot;interleaved&quot;) =&gt; Result&lt;UnpackedMeshBin, MeshBinAssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validateassetbudgetbytes">
+<div class="symbol-head"><span class="symbol-name">validateAssetBudgetBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: unknown) =&gt; asserts bytes is number</div>
+<p>Shared admission check for public content byte budgets, before any registry is created.</p>
+</section>
+<section class="symbol-entry" id="s-validateassetpublication">
+<div class="symbol-head"><span class="symbol-name">validateAssetPublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rows: readonly CatalogEntry[], fetcher: PackageFetcher, external?: { readonly catalog: CatalogSource; readonly fetcher: PackageFetcher; }, services?: PublicationPreparationServices) =&gt; Promise&lt;Resul…</div>
+<p>Adapter for producer injection.</p>
+</section>
+<section class="symbol-entry" id="s-video-source-provider-key">
+<div class="symbol-head"><span class="symbol-name">VIDEO_SOURCE_PROVIDER_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;VideoSourceProvider&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videocontribution">
+<div class="symbol-head"><span class="symbol-name">videoContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;VideoAsset, &quot;video&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videodomunavailableerror">
+<div class="symbol-head"><span class="symbol-name">VideoDomUnavailableError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoDomUnavailableError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;video-dom-unavailable&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly realm: &#39;worker&#39; | &#39;non-browser&#39; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerror">
+<div class="symbol-head"><span class="symbol-name">videoFrameBridgeError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(code: VideoFrameBridgeErrorCode, detail?: VideoFrameBridgeError[&quot;detail&quot;]) =&gt; VideoFrameBridgeError</div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerror">
+<div class="symbol-head"><span class="symbol-name">VideoFrameBridgeError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameBridgeError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>VideoFrameBridgeErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>{ readonly url?: string; readonly reason?: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframebridgeerrorcode">
+<div class="symbol-head"><span class="symbol-name">VideoFrameBridgeErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameBridgeErrorCode = | &#39;video-autoplay-blocked&#39; | &#39;video-load-failed&#39; | &#39;video-frame-unsupported&#39; | &#39;video-frame-capture-failed&#39;</div>
+<p>Expected bridge failures.</p>
+</section>
+<section class="symbol-entry" id="s-videoframeconsumerstatus">
+<div class="symbol-head"><span class="symbol-name">VideoFrameConsumerStatus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameConsumerStatus { id; hasFrame; received; dropped }</div>
+<p>Observable bridge state for one consumer.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>hasFrame</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>received</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dropped</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframeendpoint">
+<div class="symbol-head"><span class="symbol-name">VideoFrameEndpoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameEndpoint { send; claim; drop; nextId; close }</div>
+<p>Worker end of one page port: id allocation and notice routing for every provider on it.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>send</code></td><td>yes</td><td><code>(request: VideoFrameRequest) =&gt; void</code></td></tr>
+<tr><td><code>claim</code></td><td>yes</td><td><code>(id: number, sink: (notice: VideoFrameNotice) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>drop</code></td><td>yes</td><td><code>(id: number) =&gt; void</code></td></tr>
+<tr><td><code>nextId</code></td><td>yes</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframehost">
+<div class="symbol-head"><span class="symbol-name">VideoFrameHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameHost { resume; size; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resume</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframehostoptions">
+<div class="symbol-head"><span class="symbol-name">VideoFrameHostOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFrameHostOptions { document?; muted?; crossOrigin?; gestureTarget?; capture?; requestAnimationFrame?; cancelAnimationFrame? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>document</code></td><td>no</td><td><code>Pick&lt;Document, &#39;createElement&#39;&gt;</code></td></tr>
+<tr><td><code>muted</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>crossOrigin</code></td><td>no</td><td><code>&#39;&#39; | &#39;anonymous&#39; | &#39;use-credentials&#39;</code></td></tr>
+<tr><td><code>gestureTarget</code></td><td>no</td><td><code>Pick&lt;EventTarget, &#39;addEventListener&#39; | &#39;removeEventListener&#39;&gt;</code></td></tr>
+<tr><td><code>capture</code></td><td>no</td><td><code>FrameCapture</code></td></tr>
+<tr><td><code>requestAnimationFrame</code></td><td>no</td><td><code>(callback: () =&gt; void) =&gt; number</code></td></tr>
+<tr><td><code>cancelAnimationFrame</code></td><td>no</td><td><code>(handle: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframenotice">
+<div class="symbol-head"><span class="symbol-name">VideoFrameNotice</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameNotice = | { readonly kind: &#39;video-frame&#39;; readonly id: number; readonly frame: VideoFrame | ImageBitmap; readonly timestamp: number; } | { readonly kind: &#39;video-status&#39;; readonly id: …</div>
+</section>
+<section class="symbol-entry" id="s-videoframeport">
+<div class="symbol-head"><span class="symbol-name">VideoFramePort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoFramePort { postMessage; addEventListener; removeEventListener; start?; close }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>postMessage</code></td><td>yes</td><td><code>(message: unknown, transfer?: Transferable[]) =&gt; void</code></td></tr>
+<tr><td><code>addEventListener</code></td><td>yes</td><td><code>(type: &#39;message&#39;, listener: (event: MessageEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>removeEventListener</code></td><td>yes</td><td><code>(type: &#39;message&#39;, listener: (event: MessageEvent) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>start</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>close</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-videoframerequest">
+<div class="symbol-head"><span class="symbol-name">VideoFrameRequest</span><span class="badge">type</span></div>
+<div class="symbol-sig">type VideoFrameRequest = | { readonly kind: &#39;video-open&#39;; readonly id: number; readonly url: string; readonly playing: boolean; readonly loop: boolean; } | { readonly kind: &#39;video-state&#39;; readonly id…</div>
+</section>
+<section class="symbol-entry" id="s-videoplayer">
+<div class="symbol-head"><span class="symbol-name">VideoPlayer</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;VideoPlayer&quot;, { readonly clip: &quot;asset&lt;video&gt;&quot;; readonly playing: &quot;bool&quot;; readonly loop: &quot;bool&quot;; readonly currentTime: &quot;f32&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-videosourceextent">
+<div class="symbol-head"><span class="symbol-name">videoSourceExtent</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: HTMLVideoElement | VideoFrame) =&gt; { width: number; height: number; } | undefined</div>
+<p>A video element can have dimensions before a decoded frame is available.</p>
+</section>
+<section class="symbol-entry" id="s-videosourceprovider">
+<div class="symbol-head"><span class="symbol-name">VideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VideoSourceProvider { getSource }</div>
+<p>Host owns decoding and lifetime.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>getSource</code></td><td>yes</td><td><code>(entity: EntityHandle, clipHandle: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; HTMLVideoElement | VideoFrame | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workervideosourceoptions">
+<div class="symbol-head"><span class="symbol-name">WorkerVideoSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkerVideoSourceOptions { videoFrame? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>videoFrame</code></td><td>no</td><td><code>typeof VideoFrame</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workervideosourceprovider">
+<div class="symbol-head"><span class="symbol-name">WorkerVideoSourceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkerVideoSourceProvider { status; resume; sync; release; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>yes</td><td><code>(entity: EntityHandle, clip: AssetHandle&lt;&#39;video&#39;&gt;) =&gt; Result&lt;VideoFrameConsumerStatus | undefined, VideoFrameBrid…</code></td></tr>
+<tr><td><code>resume</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>sync</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>release</code></td><td>yes</td><td><code>(entity: EntityHandle) =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/assets-runtime.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

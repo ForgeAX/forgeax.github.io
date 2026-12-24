@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/tool-runtime — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/tool-runtime.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/tool-runtime.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>tool-runtime</span></nav>
+      <h1>@forgeax/engine/tool-runtime</h1>
+      <p class="summary">98 public exports (game tier) — Realm-neutral typed tool contributions and terminal contracts for AI authoring.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="tool-runtime.md">Copy Markdown</button>
+  <a class="pill-btn" href="tool-runtime.md">View .md</a>
+</div>
+      <div class="body">
+<p>Realm-neutral typed tool contributions and terminal contracts for AI authoring.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/tool-runtime';</code></pre>
+<h2 id="exports">Exports (98)</h2>
+<section class="symbol-entry" id="s-artifactincompleteerror">
+<div class="symbol-head"><span class="symbol-name">artifactIncompleteError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(missing: readonly ToolEvidenceKind[], runId: string) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-artifactref">
+<div class="symbol-head"><span class="symbol-name">ArtifactRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ArtifactRef { kind; digest; uri?; mediaType?; sizeBytes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>ToolEvidenceKind | &#39;tool-result&#39; | &#39;receipt&#39;</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>uri</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>mediaType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sizeBytes</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cancellationerror">
+<div class="symbol-head"><span class="symbol-name">cancellationError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(reason: string) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-capabilityunavailableerror">
+<div class="symbol-head"><span class="symbol-name">capabilityUnavailableError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(capability: string, realm: ToolRealm) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-cleanuperror">
+<div class="symbol-head"><span class="symbol-name">cleanupError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(runId: string, message: string) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-commandcontribution">
+<div class="symbol-head"><span class="symbol-name">commandContribution</span><span class="badge">function</span></div>
+<div class="symbol-sig">(declaration: ToolCommandDeclaration, load?: () =&gt; Promise&lt;ToolExecutor&lt;unknown, unknown&gt;&gt;) =&gt; ToolContribution&lt;unknown, unknown&gt;</div>
+<p>One descriptor projection for discovery and delivered native registration.</p>
+</section>
+<section class="symbol-entry" id="s-commandpath">
+<div class="symbol-head"><span class="symbol-name">commandPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(descriptor: ToolDescriptor) =&gt; ToolCommandPath</div>
+</section>
+<section class="symbol-entry" id="s-createartifactref">
+<div class="symbol-head"><span class="symbol-name">createArtifactRef</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: ArtifactRef) =&gt; ArtifactRef</div>
+</section>
+<section class="symbol-entry" id="s-createcapabilityresolver">
+<div class="symbol-head"><span class="symbol-name">createCapabilityResolver</span><span class="badge">function</span></div>
+<div class="symbol-sig">(resolve: &lt;T&gt;(capability: ToolCapability&lt;T&gt;) =&gt; T | undefined) =&gt; ToolCapabilityResolver</div>
+</section>
+<section class="symbol-entry" id="s-createpreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">createPreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest) =&gt; PreviewArtifactManifest</div>
+</section>
+<section class="symbol-entry" id="s-createsnapshotref">
+<div class="symbol-head"><span class="symbol-name">createSnapshotRef</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SnapshotRef) =&gt; SnapshotRef</div>
+</section>
+<section class="symbol-entry" id="s-createtoolapi">
+<div class="symbol-head"><span class="symbol-name">createToolApi</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; ToolApi</div>
+<p>Create the one effective Tool API capability for a Context/owner.</p>
+</section>
+<section class="symbol-entry" id="s-createtoolcommandregistry">
+<div class="symbol-head"><span class="symbol-name">createToolCommandRegistry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(contributions: readonly ToolContribution[]) =&gt; ToolCommandRegistry</div>
+</section>
+<section class="symbol-entry" id="s-createtoolruntime">
+<div class="symbol-head"><span class="symbol-name">createToolRuntime</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ &lt;TArgs, TResult&gt;(contributions: readonly ToolContribution&lt;TArgs, TResult&gt;[]): ToolRuntime; (contributions: readonly unknown[]): ToolRuntime; }</div>
+</section>
+<section class="symbol-entry" id="s-definecommand">
+<div class="symbol-head"><span class="symbol-name">defineCommand</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TArgs, TResult&gt;(descriptor: Omit&lt;ToolCommandDescriptor&lt;TArgs, TResult&gt;, &quot;id&quot;&gt; &amp; { readonly id?: string; }, execute: ToolExecutor&lt;TArgs, TResult&gt;) =&gt; ToolContribution&lt;TArgs, TResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-definetool">
+<div class="symbol-head"><span class="symbol-name">defineTool</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TArgs, TResult&gt;(descriptor: ToolDescriptor&lt;TArgs, TResult&gt;, execute: ToolExecutor&lt;TArgs, TResult&gt;) =&gt; ToolContribution&lt;TArgs, TResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-definetoolcapability">
+<div class="symbol-head"><span class="symbol-name">defineToolCapability</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(id: string) =&gt; ToolCapability&lt;T&gt;</div>
+<p>A static service identity.</p>
+</section>
+<section class="symbol-entry" id="s-definetoolcommandcontract">
+<div class="symbol-head"><span class="symbol-name">defineToolCommandContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(commands: readonly ToolCommandDeclaration[]) =&gt; ToolCommandContract</div>
+</section>
+<section class="symbol-entry" id="s-disconnectederror">
+<div class="symbol-head"><span class="symbol-name">disconnectedError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(transport: string) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-domainfailureerror">
+<div class="symbol-head"><span class="symbol-name">domainFailureError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(code: string, expected?: string, hint?: string, payload?: JsonValue) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-invalidargserror">
+<div class="symbol-head"><span class="symbol-name">invalidArgsError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(message: string, value: JsonValue) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-ispreviewartifactrole">
+<div class="symbol-head"><span class="symbol-name">isPreviewArtifactRole</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is PreviewArtifactRole</div>
+</section>
+<section class="symbol-entry" id="s-isserializablevalue">
+<div class="symbol-head"><span class="symbol-name">isSerializableValue</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, ancestors?: Set&lt;object&gt;) =&gt; value is JsonValue</div>
+</section>
+<section class="symbol-entry" id="s-issnapshotref">
+<div class="symbol-head"><span class="symbol-name">isSnapshotRef</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is SnapshotRef</div>
+</section>
+<section class="symbol-entry" id="s-istoolcommandcontract">
+<div class="symbol-head"><span class="symbol-name">isToolCommandContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is ToolCommandContract</div>
+</section>
+<section class="symbol-entry" id="s-istoolevidencekind">
+<div class="symbol-head"><span class="symbol-name">isToolEvidenceKind</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is ToolEvidenceKind</div>
+</section>
+<section class="symbol-entry" id="s-jsonprimitive">
+<div class="symbol-head"><span class="symbol-name">JsonPrimitive</span><span class="badge">type</span></div>
+<div class="symbol-sig">type JsonPrimitive = string | number | boolean | null</div>
+</section>
+<section class="symbol-entry" id="s-jsonvalue">
+<div class="symbol-head"><span class="symbol-name">JsonValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type JsonValue = | JsonPrimitive | readonly JsonValue[] | { readonly [key: string]: JsonValue }</div>
+</section>
+<section class="symbol-entry" id="s-operationcommandpath">
+<div class="symbol-head"><span class="symbol-name">operationCommandPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(id: string) =&gt; readonly string[]</div>
+<p>Transport spellings of one public domain operation ID.</p>
+</section>
+<section class="symbol-entry" id="s-operationmcpname">
+<div class="symbol-head"><span class="symbol-name">operationMcpName</span><span class="badge">function</span></div>
+<div class="symbol-sig">(id: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-parsetooljsonschema">
+<div class="symbol-head"><span class="symbol-name">parseToolJsonSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T = unknown&gt;(value: unknown, schema: ToolJsonSchema) =&gt; ToolSchemaResult&lt;T&gt;</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactidentity">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactIdentity { runId; snapshotDigest; subjectDigest; presentationDigest; captureId; frameId }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>snapshotDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>subjectDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>presentationDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactkind">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactKind = (typeof PREVIEW_ROLE_KINDS)[PreviewArtifactRole]</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifest { schemaVersion; identity; artifacts }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>identity</code></td><td>yes</td><td><code>PreviewArtifactIdentity</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>readonly PreviewArtifactManifestEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestentry">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreviewArtifactManifestEntry { owner; kind; role; uri; digest; byteLength; mediaType; derivedFrom }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>owner</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>PreviewArtifactKind</code></td></tr>
+<tr><td><code>role</code></td><td>yes</td><td><code>PreviewArtifactRole</code></td></tr>
+<tr><td><code>uri</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>derivedFrom</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-previewartifactmanifestvalidation">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactManifestValidation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactManifestValidation = | { readonly ok: true; readonly value: PreviewArtifactManifest } | { readonly ok: false; readonly error: ReturnType&lt;typeof artifactManifestError&gt; }</div>
+</section>
+<section class="symbol-entry" id="s-previewartifactrole">
+<div class="symbol-head"><span class="symbol-name">PreviewArtifactRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PreviewArtifactRole = keyof typeof PREVIEW_ROLE_KINDS</div>
+</section>
+<section class="symbol-entry" id="s-snapshotref">
+<div class="symbol-head"><span class="symbol-name">SnapshotRef</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SnapshotRef { revision; digest }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>revision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-snapshotstaleerror">
+<div class="symbol-head"><span class="symbol-name">snapshotStaleError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(expectedDigest: string, actualDigest: string) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-terminalerror">
+<div class="symbol-head"><span class="symbol-name">terminalError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(runId: string, outcome: &quot;succeeded&quot; | &quot;failed&quot;) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-terminalsnapshot">
+<div class="symbol-head"><span class="symbol-name">terminalSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TResult&gt;(terminal: ToolTerminal&lt;TResult&gt;) =&gt; SnapshotRef | undefined</div>
+</section>
+<section class="symbol-entry" id="s-timeouterror">
+<div class="symbol-head"><span class="symbol-name">timeoutError</span><span class="badge">const</span></div>
+<div class="symbol-sig">(deadlineMs: number) =&gt; ToolRuntimeError</div>
+</section>
+<section class="symbol-entry" id="s-tool-evidence-kinds">
+<div class="symbol-head"><span class="symbol-name">TOOL_EVIDENCE_KINDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;rhi-tape&quot;, &quot;profile-capture&quot;, &quot;png&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-tool-realms">
+<div class="symbol-head"><span class="symbol-name">TOOL_REALMS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;build&quot;, &quot;host&quot;, &quot;engine&quot;, &quot;frontend&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-toolapi">
+<div class="symbol-head"><span class="symbol-name">ToolApi</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApi { snapshot; list; describe; registerProvider; run; subscribe; dispose }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>() =&gt; ToolApiSnapshot</code></td></tr>
+<tr><td><code>list</code></td><td>yes</td><td><code>() =&gt; readonly ToolApiRecord[]</code></td></tr>
+<tr><td><code>describe</code></td><td>yes</td><td><code>(id: string, sourceId?: string) =&gt; readonly ToolApiRecord[]</code></td></tr>
+<tr><td><code>registerProvider</code></td><td>yes</td><td><code>(input: ToolApiProviderInput) =&gt; ToolApiProviderHandle</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>&lt;TResult = unknown&gt;( id: string, args: unknown, options?: ToolApiRunOptions, ) =&gt; ToolRun&lt;TResult&gt;</code></td></tr>
+<tr><td><code>subscribe</code></td><td>yes</td><td><code>(listener: (snapshot: ToolApiSnapshot) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolapiproviderhandle">
+<div class="symbol-head"><span class="symbol-name">ToolApiProviderHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApiProviderHandle { owner; snapshot; activate; fail; revoke }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>owner</code></td><td>yes</td><td><code>ToolExecutionOwner</code></td></tr>
+<tr><td><code>snapshot</code></td><td>yes</td><td><code>() =&gt; ToolApiProviderSnapshot</code></td></tr>
+<tr><td><code>activate</code></td><td>yes</td><td><code>(fiberState?: string) =&gt; void</code></td></tr>
+<tr><td><code>fail</code></td><td>yes</td><td><code>(reason?: string, fiberState?: string) =&gt; void</code></td></tr>
+<tr><td><code>revoke</code></td><td>yes</td><td><code>(reason?: string) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolapiproviderinput">
+<div class="symbol-head"><span class="symbol-name">ToolApiProviderInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApiProviderInput { generation?; fiberState?; initialState?; tools; authorize? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>no</td><td><code>ToolExecutionOwner[&#39;generation&#39;]</code></td></tr>
+<tr><td><code>fiberState</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>initialState</code></td><td>no</td><td><code>&#39;pending&#39; | &#39;active&#39;</code></td></tr>
+<tr><td><code>tools</code></td><td>yes</td><td><code>readonly ToolContribution[]</code></td></tr>
+<tr><td><code>authorize</code></td><td>no</td><td><code>( caller: ToolCallerIdentity | undefined, operation: ToolDescriptor, ) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolapiprovidersnapshot">
+<div class="symbol-head"><span class="symbol-name">ToolApiProviderSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApiProviderSnapshot { owner; state; fiberState?; callable; operationIds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>owner</code></td><td>yes</td><td><code>ToolExecutionOwner</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>ToolApiProviderState</code></td></tr>
+<tr><td><code>fiberState</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>callable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>operationIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolapiproviderstate">
+<div class="symbol-head"><span class="symbol-name">ToolApiProviderState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolApiProviderState = &#39;pending&#39; | &#39;active&#39; | &#39;revoking&#39; | &#39;revoked&#39; | &#39;failed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-toolapirecord">
+<div class="symbol-head"><span class="symbol-name">ToolApiRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApiRecord { descriptor; owner; providerState; declared; callable; fiberState? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>descriptor</code></td><td>yes</td><td><code>ToolDescriptor</code></td></tr>
+<tr><td><code>owner</code></td><td>yes</td><td><code>ToolExecutionOwner</code></td></tr>
+<tr><td><code>providerState</code></td><td>yes</td><td><code>ToolApiProviderState</code></td></tr>
+<tr><td><code>declared</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>callable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>fiberState</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolapirunoptions">
+<div class="symbol-head"><span class="symbol-name">ToolApiRunOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolApiRunOptions = Omit&lt;ToolRunOptions, &#39;owner&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-toolapisnapshot">
+<div class="symbol-head"><span class="symbol-name">ToolApiSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolApiSnapshot { providers; operations }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>providers</code></td><td>yes</td><td><code>readonly ToolApiProviderSnapshot[]</code></td></tr>
+<tr><td><code>operations</code></td><td>yes</td><td><code>readonly ToolApiRecord[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcalleridentity">
+<div class="symbol-head"><span class="symbol-name">ToolCallerIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCallerIdentity { connectionId; kind?; sourceId?; sourceGeneration? }</div>
+<p>Identity attached by a Host connection, rather than supplied in payload.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>connectionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>no</td><td><code>&#39;in-process&#39; | &#39;websocket&#39; | &#39;cli&#39; | &#39;frontend&#39; | &#39;unknown&#39;</code></td></tr>
+<tr><td><code>sourceId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcapability">
+<div class="symbol-head"><span class="symbol-name">ToolCapability</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCapability { id; __toolCapability? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>__toolCapability</code></td><td>no</td><td><code>T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcapabilityresolver">
+<div class="symbol-head"><span class="symbol-name">ToolCapabilityResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolCapabilityResolver = &lt;T&gt;( capability: ToolCapability&lt;T&gt;, ) =&gt; ToolCapabilityResult&lt;T&gt; | undefined</div>
+</section>
+<section class="symbol-entry" id="s-toolcapabilityresult">
+<div class="symbol-head"><span class="symbol-name">ToolCapabilityResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolCapabilityResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: ToolRuntimeError }</div>
+</section>
+<section class="symbol-entry" id="s-toolcleanupcensus">
+<div class="symbol-head"><span class="symbol-name">ToolCleanupCensus</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCleanupCensus { worlds; renderers; canvases; leases }</div>
+<p>Resource census captured after a lexical ToolRun lease has terminated.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>worlds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>renderers</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>canvases</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>leases</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcleanupfailure">
+<div class="symbol-head"><span class="symbol-name">toolCleanupFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(report: ToolCleanupReport) =&gt; string | undefined</div>
+<p>First cleanup failure, including a non-zero post-disposal resource census.</p>
+</section>
+<section class="symbol-entry" id="s-toolcleanupreport">
+<div class="symbol-head"><span class="symbol-name">ToolCleanupReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCleanupReport { census; failures }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>census</code></td><td>yes</td><td><code>ToolCleanupCensus</code></td></tr>
+<tr><td><code>failures</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommandcontract">
+<div class="symbol-head"><span class="symbol-name">ToolCommandContract</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandContract { schemaVersion; commands }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>&#39;1.0.0&#39;</code></td></tr>
+<tr><td><code>commands</code></td><td>yes</td><td><code>readonly ToolCommandDeclaration[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommanddeclaration">
+<div class="symbol-head"><span class="symbol-name">ToolCommandDeclaration</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandDeclaration { argsSchema?; resultSchema?; evidence?; executor?; exportName? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>argsSchema</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>resultSchema</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>evidence</code></td><td>no</td><td><code>readonly ToolEvidenceKind[]</code></td></tr>
+<tr><td><code>executor</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>exportName</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommanddescriptor">
+<div class="symbol-head"><span class="symbol-name">ToolCommandDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandDescriptor { path }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>ToolCommandPath</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommanderror">
+<div class="symbol-head"><span class="symbol-name">ToolCommandError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ToolCommandError</div>
+</section>
+<section class="symbol-entry" id="s-toolcommanderrorcode">
+<div class="symbol-head"><span class="symbol-name">ToolCommandErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolCommandErrorCode = | &#39;tool-command-invalid-path&#39; | &#39;tool-command-conflict&#39; | &#39;tool-command-not-found&#39;</div>
+</section>
+<section class="symbol-entry" id="s-toolcommandhelp">
+<div class="symbol-head"><span class="symbol-name">ToolCommandHelp</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandHelp { path; summary?; nodes; leaf? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>summary</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>nodes</code></td><td>yes</td><td><code>readonly ToolCommandNode[]</code></td></tr>
+<tr><td><code>leaf</code></td><td>no</td><td><code>ToolCommandNode[&#39;leaf&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommandnode">
+<div class="symbol-head"><span class="symbol-name">ToolCommandNode</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandNode { name; path; summary; children?; leaf? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>summary</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>children</code></td><td>no</td><td><code>readonly ToolCommandNode[]</code></td></tr>
+<tr><td><code>leaf</code></td><td>no</td><td><code>Pick&lt; ToolDescriptor, &#39;title&#39; | &#39;realm&#39; | &#39;inputSchema&#39; | &#39;outputSchema&#39; | &#39;example&#39; &gt; &amp; { readonly…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcommandpath">
+<div class="symbol-head"><span class="symbol-name">ToolCommandPath</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolCommandPath = readonly string[]</div>
+</section>
+<section class="symbol-entry" id="s-toolcommandregistry">
+<div class="symbol-head"><span class="symbol-name">ToolCommandRegistry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolCommandRegistry { contributions; list; tree; describe; help; get; run }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>contributions</code></td><td>yes</td><td><code>readonly ToolContribution[]</code></td></tr>
+<tr><td><code>list</code></td><td>yes</td><td><code>(path?: ToolCommandPath) =&gt; readonly ToolCommandNode[]</code></td></tr>
+<tr><td><code>tree</code></td><td>yes</td><td><code>(path?: ToolCommandPath | string) =&gt; readonly ToolCommandNode[]</code></td></tr>
+<tr><td><code>describe</code></td><td>yes</td><td><code>(path: ToolCommandPath | string) =&gt; ToolCommandDescriptor | undefined</code></td></tr>
+<tr><td><code>help</code></td><td>yes</td><td><code>(path?: ToolCommandPath | string, tree?: boolean) =&gt; ToolCommandHelp</code></td></tr>
+<tr><td><code>get</code></td><td>yes</td><td><code>(path: ToolCommandPath | string) =&gt; ToolContribution | undefined</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>&lt;TResult = unknown&gt;( path: ToolCommandPath | string, args: unknown, options?: ToolRunOptions, ) =&gt; …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolcontribution">
+<div class="symbol-head"><span class="symbol-name">ToolContribution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolContribution { descriptor; execute }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>descriptor</code></td><td>yes</td><td><code>ToolDescriptor&lt;TArgs, TResult&gt;</code></td></tr>
+<tr><td><code>execute</code></td><td>yes</td><td><code>ToolExecutor&lt;TArgs, TResult&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tooldescriptor">
+<div class="symbol-head"><span class="symbol-name">ToolDescriptor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolDescriptor { id; path?; title; summary; realm; argsSchema; resultSchema; evidence, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>title</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>summary</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>realm</code></td><td>yes</td><td><code>ToolRealm</code></td></tr>
+<tr><td><code>argsSchema</code></td><td>yes</td><td><code>ToolSchema&lt;TArgs&gt;</code></td></tr>
+<tr><td><code>resultSchema</code></td><td>yes</td><td><code>ToolSchema&lt;TResult&gt;</code></td></tr>
+<tr><td><code>evidence</code></td><td>yes</td><td><code>readonly ToolEvidenceKind[]</code></td></tr>
+<tr><td><code>inputSchema</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>outputSchema</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>capabilities</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>errors</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>example</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tooldomainfailure">
+<div class="symbol-head"><span class="symbol-name">ToolDomainFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolDomainFailure = { readonly code: string; readonly expected?: string; readonly hint?: string; readonly detail?: JsonValue; }</div>
+</section>
+<section class="symbol-entry" id="s-toolevidencekind">
+<div class="symbol-head"><span class="symbol-name">ToolEvidenceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolEvidenceKind = (typeof TOOL_EVIDENCE_KINDS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-toolexecutioncontext">
+<div class="symbol-head"><span class="symbol-name">ToolExecutionContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolExecutionContext { runId; signal; owner?; caller?; snapshot?; emit; addCleanup; setCleanupReport, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>runId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>signal</code></td><td>yes</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>owner</code></td><td>no</td><td><code>ToolExecutionOwner</code></td></tr>
+<tr><td><code>caller</code></td><td>no</td><td><code>ToolCallerIdentity</code></td></tr>
+<tr><td><code>snapshot</code></td><td>no</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>emit</code></td><td>yes</td><td><code>(event: ToolRunEvent) =&gt; void</code></td></tr>
+<tr><td><code>addCleanup</code></td><td>yes</td><td><code>(cleanup: () =&gt; void | Promise&lt;void&gt;) =&gt; void</code></td></tr>
+<tr><td><code>setCleanupReport</code></td><td>yes</td><td><code>(report: ToolCleanupReport) =&gt; void</code></td></tr>
+<tr><td><code>require</code></td><td>yes</td><td><code>&lt;T&gt;(capability: ToolCapability&lt;T&gt;) =&gt; ToolCapabilityResult&lt;T&gt;</code></td></tr>
+<tr><td><code>runChild</code></td><td>yes</td><td><code>&lt;TChildArgs, TChildResult&gt;( contribution: ToolContribution&lt;TChildArgs, TChildResult&gt;, args: TChildA…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolexecutionowner">
+<div class="symbol-head"><span class="symbol-name">ToolExecutionOwner</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolExecutionOwner { providerId; sourceId; generation; realm; fiberId?; module? }</div>
+<p>Trusted identity of the plugin fiber that owns a callable contribution.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>providerId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>realm</code></td><td>yes</td><td><code>ToolRealm</code></td></tr>
+<tr><td><code>fiberId</code></td><td>no</td><td><code>string | number</code></td></tr>
+<tr><td><code>module</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolexecutor">
+<div class="symbol-head"><span class="symbol-name">ToolExecutor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolExecutor = ( args: TArgs, context: ToolExecutionContext, ) =&gt; ToolExecutorResult&lt;TResult&gt;</div>
+</section>
+<section class="symbol-entry" id="s-toolexecutorresult">
+<div class="symbol-head"><span class="symbol-name">ToolExecutorResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolExecutorResult = | ToolExecutorValue&lt;TResult&gt; | Promise&lt;ToolExecutorValue&lt;TResult&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-tooljsonschema">
+<div class="symbol-head"><span class="symbol-name">toolJsonSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T = unknown&gt;(schema: ToolJsonSchema) =&gt; ToolSchema&lt;T&gt;</div>
+</section>
+<section class="symbol-entry" id="s-tooljsonschema">
+<div class="symbol-head"><span class="symbol-name">ToolJsonSchema</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolJsonSchema { type?; properties?; required?; additionalProperties?; items?; enum?; const?; minLength?, … (+6) }</div>
+<p>The small JSON Schema vocabulary shared by command contracts.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>no</td><td><code>JsonSchemaType | readonly JsonSchemaType[]</code></td></tr>
+<tr><td><code>properties</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, ToolJsonSchema&gt;&gt;</code></td></tr>
+<tr><td><code>required</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>additionalProperties</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>items</code></td><td>no</td><td><code>ToolJsonSchema</code></td></tr>
+<tr><td><code>enum</code></td><td>no</td><td><code>readonly JsonValue[]</code></td></tr>
+<tr><td><code>const</code></td><td>no</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>minLength</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>minItems</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxItems</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>uniqueItems</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>minimum</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maximum</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>description</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolphaseobservation">
+<div class="symbol-head"><span class="symbol-name">ToolPhaseObservation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolPhaseObservation = | { readonly status: &#39;observed&#39;; readonly durationMs: number; readonly workUnits?: number } | { readonly status: &#39;not-applicable&#39; } | { readonly status: &#39;unavailable&#39;; rea…</div>
+</section>
+<section class="symbol-entry" id="s-toolrealm">
+<div class="symbol-head"><span class="symbol-name">ToolRealm</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolRealm = (typeof TOOL_REALMS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-toolrecoveryaction">
+<div class="symbol-head"><span class="symbol-name">ToolRecoveryAction</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolRecoveryAction { action; hint; operation? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td>yes</td><td><code>&#39;retry&#39; | &#39;switch-operation&#39; | &#39;repair-owner&#39; | &#39;inspect-evidence&#39; | &#39;stop&#39;</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>operation</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolresourcekind">
+<div class="symbol-head"><span class="symbol-name">ToolResourceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolResourceKind = &#39;node-rss&#39; | &#39;browser-js-heap&#39; | &#39;artifact-bytes&#39; | &#39;gpu-memory&#39;</div>
+</section>
+<section class="symbol-entry" id="s-toolresourceobservation">
+<div class="symbol-head"><span class="symbol-name">ToolResourceObservation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolResourceObservation = | { readonly status: &#39;observed&#39;; readonly bytes: number; readonly source: string } | { readonly status: &#39;not-applicable&#39; } | { readonly status: &#39;unavailable&#39;; readonly …</div>
+</section>
+<section class="symbol-entry" id="s-toolrun">
+<div class="symbol-head"><span class="symbol-name">ToolRun</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolRun { id; events; terminal; executorExited; cancel; disconnect; providerExit }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>events</code></td><td>yes</td><td><code>AsyncIterable&lt;ToolRunEvent&gt;</code></td></tr>
+<tr><td><code>terminal</code></td><td>yes</td><td><code>Promise&lt;ToolTerminal&lt;TResult&gt;&gt;</code></td></tr>
+<tr><td><code>executorExited</code></td><td>yes</td><td><code>Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>cancel</code></td><td>yes</td><td><code>(reason?: string) =&gt; void</code></td></tr>
+<tr><td><code>disconnect</code></td><td>yes</td><td><code>(transport?: string) =&gt; void</code></td></tr>
+<tr><td><code>providerExit</code></td><td>yes</td><td><code>(provider?: string) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolrunevent">
+<div class="symbol-head"><span class="symbol-name">ToolRunEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolRunEvent = | { readonly kind: &#39;started&#39;; readonly runId: string; readonly atMs: number } | { readonly kind: &#39;progress&#39;; readonly runId: string; readonly message: string; readonly atMs: numbe…</div>
+</section>
+<section class="symbol-entry" id="s-toolrunoptions">
+<div class="symbol-head"><span class="symbol-name">ToolRunOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolRunOptions { signal?; deadlineMs?; evidence?; capabilityResolver?; providerId?; sourceId?; generation?; owner?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>deadlineMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>evidence</code></td><td>no</td><td><code>readonly ToolEvidenceKind[]</code></td></tr>
+<tr><td><code>capabilityResolver</code></td><td>no</td><td><code>ToolCapabilityResolver</code></td></tr>
+<tr><td><code>providerId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>owner</code></td><td>no</td><td><code>ToolExecutionOwner</code></td></tr>
+<tr><td><code>caller</code></td><td>no</td><td><code>ToolCallerIdentity</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolruntime">
+<div class="symbol-head"><span class="symbol-name">ToolRuntime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolRuntime { list; describe; get; run }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>list</code></td><td>yes</td><td><code>() =&gt; readonly ToolDescriptor[]</code></td></tr>
+<tr><td><code>describe</code></td><td>yes</td><td><code>(id: string) =&gt; ToolDescriptor | undefined</code></td></tr>
+<tr><td><code>get</code></td><td>yes</td><td><code>(id: string) =&gt; ToolContribution&lt;unknown, unknown&gt; | undefined</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>&lt;TArgs, TResult&gt;( contribution: ToolContribution&lt;TArgs, TResult&gt;, args: TArgs, options?: ToolRunOpt…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolruntimeerror">
+<div class="symbol-head"><span class="symbol-name">ToolRuntimeError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolRuntimeError = | ToolFailure&lt;&#39;tool-invalid-args&#39;, { readonly message: string; readonly value: JsonValue }&gt; | ToolFailure&lt; &#39;tool-capability-unavailable&#39;, { readonly capability: string; readon…</div>
+</section>
+<section class="symbol-entry" id="s-toolruntimeerrorcode">
+<div class="symbol-head"><span class="symbol-name">ToolRuntimeErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolRuntimeErrorCode = ToolRuntimeError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-toolschema">
+<div class="symbol-head"><span class="symbol-name">ToolSchema</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolSchema { parse; describe? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>parse</code></td><td>yes</td><td><code>(value: unknown) =&gt; ToolSchemaResult&lt;T&gt;</code></td></tr>
+<tr><td><code>describe</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolschemafailure">
+<div class="symbol-head"><span class="symbol-name">ToolSchemaFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolSchemaFailure { path; message }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolschemaresult">
+<div class="symbol-head"><span class="symbol-name">ToolSchemaResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolSchemaResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: string }</div>
+</section>
+<section class="symbol-entry" id="s-toolsnapshotinput">
+<div class="symbol-head"><span class="symbol-name">ToolSnapshotInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolSnapshotInput { snapshot?; projectRoot? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>snapshot</code></td><td>no</td><td><code>SnapshotRef</code></td></tr>
+<tr><td><code>projectRoot</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toolterminal">
+<div class="symbol-head"><span class="symbol-name">ToolTerminal</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolTerminal = | { readonly outcome: &#39;succeeded&#39;; readonly result: TResult; readonly snapshotAfter?: SnapshotRef; readonly artifacts: readonly ArtifactRef[]; readonly cleanup?: ToolCleanupReport…</div>
+</section>
+<section class="symbol-entry" id="s-tooltiming">
+<div class="symbol-head"><span class="symbol-name">ToolTiming</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ToolTiming { startedAtMs; endedAtMs; durationMs; phases?; unattributedMs?; resources? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>startedAtMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>endedAtMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>durationMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phases</code></td><td>no</td><td><code>Readonly&lt;Record&lt;ToolTimingPhase, ToolPhaseObservation&gt;&gt;</code></td></tr>
+<tr><td><code>unattributedMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>resources</code></td><td>no</td><td><code>Readonly&lt;Partial&lt;Record&lt;ToolResourceKind, ToolResourceObservation&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tooltimingphase">
+<div class="symbol-head"><span class="symbol-name">ToolTimingPhase</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolTimingPhase = | &#39;lookup&#39; | &#39;lease&#39; | &#39;transport&#39; | &#39;execute&#39; | &#39;capture&#39; | &#39;finalize&#39; | &#39;analyze&#39;</div>
+</section>
+<section class="symbol-entry" id="s-validateartifactrefs">
+<div class="symbol-head"><span class="symbol-name">validateArtifactRefs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is readonly ArtifactRef[]</div>
+</section>
+<section class="symbol-entry" id="s-validatepreviewartifactmanifest">
+<div class="symbol-head"><span class="symbol-name">validatePreviewArtifactManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(manifest: PreviewArtifactManifest, requiredRoles: readonly PreviewArtifactRole[]) =&gt; PreviewArtifactManifestValidation</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/tool-runtime.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/surface — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/modeling--surface.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/modeling--surface.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>modeling/surface</span></nav>
+      <h1>@forgeax/engine/modeling/surface</h1>
+      <p class="summary">共 98 个公开导出（game 层级） — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--surface.md">复制 Markdown</button>
+  <a class="pill-btn" href="modeling--surface.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/surface';</code></pre>
+<h2 id="exports">导出符号 (98)</h2>
+<section class="symbol-entry" id="s-birailoptions">
+<div class="symbol-head"><span class="symbol-name">BirailOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BirailOptions { scale? }</div>
+<p>Options for a two-rail sweep.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>scale</code></td><td>否</td><td><code>&#39;uniform&#39; | &#39;width&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-birailresult">
+<div class="symbol-head"><span class="symbol-name">BirailResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BirailResult { railGap }</div>
+<p>A two-rail sweep and the maximum sampled mismatch at each rail.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>railGap</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blendoptions">
+<div class="symbol-head"><span class="symbol-name">BlendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendOptions { radius; continuity?; sides?; stations?; controlPoints?; tolerance? }</div>
+<p>Surface fillet and blend: a rolling-ball blend between two patches that meet at a crease along a shared side.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number | readonly (readonly [number, number])[]</code></td></tr>
+<tr><td><code>continuity</code></td><td>否</td><td><code>&#39;G1&#39; | &#39;G2&#39;</code></td></tr>
+<tr><td><code>sides</code></td><td>否</td><td><code>readonly [PatchSide, PatchSide]</code></td></tr>
+<tr><td><code>stations</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>controlPoints</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blendresult">
+<div class="symbol-head"><span class="symbol-name">BlendResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendResult { trimA; trimB; blend; setback; gap; sides }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>trimA</code></td><td>是</td><td><code>readonly Point2[]</code></td></tr>
+<tr><td><code>trimB</code></td><td>是</td><td><code>readonly Point2[]</code></td></tr>
+<tr><td><code>blend</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>setback</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sides</code></td><td>是</td><td><code>readonly [PatchSide, PatchSide]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blendsurfaces">
+<div class="symbol-head"><span class="symbol-name">blendSurfaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: NurbsSurface, b: NurbsSurface, options: BlendOptions) =&gt; Result&lt;BlendResult, ModelingError&gt;</div>
+<p>Fillet the crease where `a` and `b` share a side (see the module comment).</p>
+</section>
+<section class="symbol-entry" id="s-checkedgeflow">
+<div class="symbol-head"><span class="symbol-name">checkEdgeFlow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, lines: readonly FeatureLine[], options?: EdgeFlowOptions) =&gt; Result&lt;EdgeFlowReport, ModelingError&gt;</div>
+<p>Measure edge flow on `faces` of `mesh` against the given feature lines.</p>
+</section>
+<section class="symbol-entry" id="s-checklayout">
+<div class="symbol-head"><span class="symbol-name">checkLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(layout: ResolvedLayout, lines: readonly FeatureLine[], options?: LayoutCheckOptions, state?: LayoutState) =&gt; Issue&lt;LayoutCode&gt;[]</div>
+<p>Check a layout: the plan (rows each side needs, primary nets, matched degrees, placed feature lines) and, for built patches, every declared side as measured: shared and mirror sides against their cont</p>
+</section>
+<section class="symbol-entry" id="s-checksurfacequality">
+<div class="symbol-head"><span class="symbol-name">checkSurfaceQuality</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SurfaceQualityInput, options?: SurfaceQualityOptions) =&gt; Result&lt;SurfaceQualityReport, ModelingError&gt;</div>
+<p>Check a surface model: control-net density of every patch, continuity along every shared edge (G0 gap, G1 kink, G2 cross-edge curvature jump, against what the edge requires), and the fairness of every</p>
+</section>
+<section class="symbol-entry" id="s-comboptions">
+<div class="symbol-head"><span class="symbol-name">CombOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CombOptions { samples?; scale? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>scale</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-continuity">
+<div class="symbol-head"><span class="symbol-name">Continuity</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Continuity = keyof typeof CONTINUITY_ORDER</div>
+</section>
+<section class="symbol-entry" id="s-continuityedge">
+<div class="symbol-head"><span class="symbol-name">ContinuityEdge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ContinuityEdge { a; sideA; trim?; b; sideB; range; samples; skipped, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sideA</code></td><td>是</td><td><code>PatchSide | &#39;trim&#39;</code></td></tr>
+<tr><td><code>trim</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sideB</code></td><td>是</td><td><code>PatchSide</code></td></tr>
+<tr><td><code>range</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>skipped</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gap</code></td><td>是</td><td><code>Worst</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>Worst</code></td></tr>
+<tr><td><code>curvature</code></td><td>是</td><td><code>Worst</code></td></tr>
+<tr><td><code>rate</code></td><td>否</td><td><code>Worst</code></td></tr>
+<tr><td><code>class</code></td><td>是</td><td><code>EdgeClass</code></td></tr>
+<tr><td><code>achieved</code></td><td>是</td><td><code>Continuity | &#39;none&#39;</code></td></tr>
+<tr><td><code>required</code></td><td>否</td><td><code>Continuity</code></td></tr>
+<tr><td><code>feature</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>designedBreak</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-curvaturecomb">
+<div class="symbol-head"><span class="symbol-name">curvatureComb</span><span class="badge">function</span></div>
+<div class="symbol-sig">(curve: NurbsCurve, options?: CombOptions) =&gt; Result&lt;CurvatureComb, ModelingError&gt;</div>
+<p>Curvature comb of a curve: at each sample a tooth from the curve away from its center of curvature, of length curvature x `scale`, and the envelope through the tooth tips.</p>
+</section>
+<section class="symbol-entry" id="s-curvaturecomb">
+<div class="symbol-head"><span class="symbol-name">CurvatureComb</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurvatureComb { positions; colors; scale; maxCurvature }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>colors</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>scale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxCurvature</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-curvaturekind">
+<div class="symbol-head"><span class="symbol-name">CurvatureKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CurvatureKind = &#39;gaussian&#39; | &#39;mean&#39;</div>
+</section>
+<section class="symbol-entry" id="s-curvatureshading">
+<div class="symbol-head"><span class="symbol-name">curvatureShading</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: SurfaceField, options: CurvatureShadingOptions) =&gt; Result&lt;ColoredTriangles &amp; { readonly range: number; readonly kind: CurvatureKind; }, ModelingError&gt;</div>
+<p>Curvature-shaded triangles and the range the colors span.</p>
+</section>
+<section class="symbol-entry" id="s-curvatureshadingoptions">
+<div class="symbol-head"><span class="symbol-name">CurvatureShadingOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurvatureShadingOptions { kind; range? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>CurvatureKind</code></td></tr>
+<tr><td><code>range</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-curvefairness">
+<div class="symbol-head"><span class="symbol-name">curveFairness</span><span class="badge">function</span></div>
+<div class="symbol-sig">(line: FeatureLine, options?: FairnessOptions) =&gt; Result&lt;CurveFairness, ModelingError&gt;</div>
+<p>Arc length, curvature and fairness facts of one feature curve.</p>
+</section>
+<section class="symbol-entry" id="s-curvefairness">
+<div class="symbol-head"><span class="symbol-name">CurveFairness</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurveFairness { name; length; maxCurvature; inflections; designed; spikes; curvatureRate; rateRatio, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>length</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxCurvature</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inflections</code></td><td>是</td><td><code>readonly CurvePlace[]</code></td></tr>
+<tr><td><code>designed</code></td><td>是</td><td><code>readonly CurvePlace[]</code></td></tr>
+<tr><td><code>spikes</code></td><td>是</td><td><code>readonly (CurvePlace &amp; { readonly curvature: number; readonly prominence: number; })[]</code></td></tr>
+<tr><td><code>curvatureRate</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rateRatio</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rateAt</code></td><td>是</td><td><code>CurvePlace</code></td></tr>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-curveplace">
+<div class="symbol-head"><span class="symbol-name">CurvePlace</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CurvePlace { t; point }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>t</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-d09-classes">
+<div class="symbol-head"><span class="symbol-name">D09_CLASSES</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;EdgeClass, Required&lt;EdgeLimits&gt;&gt;&gt;</div>
+<p>Surface-quality limits: G2 edges between primary and secondary surfaces 0.01 mm / 0.1 degree / 2 % (G3 rate within 10 %), fillet edges 5 % with no G3 requirement, trim edges as primary.</p>
+</section>
+<section class="symbol-entry" id="s-distribution">
+<div class="symbol-head"><span class="symbol-name">Distribution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Distribution { max; p50; p95; over?; limit? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>p50</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>p95</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>over</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>limit</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-divergingcolor">
+<div class="symbol-head"><span class="symbol-name">divergingColor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(x: number) =&gt; Tuple3</div>
+<p>Diverging blue-white-red color of `x` in [-1, 1], as linear RGB for a vertex-color material: the display color is interpolated, then squared (gamma 2 into linear).</p>
+</section>
+<section class="symbol-entry" id="s-draft">
+<div class="symbol-head"><span class="symbol-name">draft</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: { readonly editMesh: EditMesh; readonly poisoned?: ModelingError | undefined; }, options: DraftOptions) =&gt; Result&lt;DraftReport, ModelingError&gt;</div>
+<p>Draft against a pull direction: each face&#39;s angle to the direction and its class, and the faces a ray along the direction finds hidden behind other faces.</p>
+</section>
+<section class="symbol-entry" id="s-draftclass">
+<div class="symbol-head"><span class="symbol-name">DraftClass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DraftClass = &#39;safe&#39; | &#39;critical&#39; | &#39;undercut&#39;</div>
+<p>Stamping within `warn` of the direction is safe, up to 90 critical, beyond an undercut.</p>
+</section>
+<section class="symbol-entry" id="s-draftface">
+<div class="symbol-head"><span class="symbol-name">DraftFace</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DraftFace { face; angle; class }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>class</code></td><td>是</td><td><code>DraftClass</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-draftoptions">
+<div class="symbol-head"><span class="symbol-name">DraftOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DraftOptions { direction; faces?; warn? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>direction</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>faces</code></td><td>否</td><td><code>FaceSelector</code></td></tr>
+<tr><td><code>warn</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-draftreport">
+<div class="symbol-head"><span class="symbol-name">DraftReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DraftReport { faces; critical; undercut; shadowed }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly DraftFace[]</code></td></tr>
+<tr><td><code>critical</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>undercut</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>shadowed</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgeclass">
+<div class="symbol-head"><span class="symbol-name">EdgeClass</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EdgeClass = &#39;primary&#39; | &#39;blend&#39; | &#39;trim&#39;</div>
+<p>Which limits an edge is judged by: patch sides, edges of a transition patch, trim edges.</p>
+</section>
+<section class="symbol-entry" id="s-edgeflowcode">
+<div class="symbol-head"><span class="symbol-name">EdgeFlowCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EdgeFlowCode = &#39;feature-loop&#39; | &#39;aspect&#39; | &#39;size-ratio&#39; | &#39;triangles&#39; | &#39;poles&#39;</div>
+</section>
+<section class="symbol-entry" id="s-edgeflowoptions">
+<div class="symbol-head"><span class="symbol-name">EdgeFlowOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeFlowOptions { faces?; tolerance?; coverage?; maxAspect?; maxSizeRatio?; limit? }</div>
+<p>Edge-flow measurements: how mesh edges follow given feature lines, face aspect and size-ratio distributions, triangles, and poles on the editable n-gon mesh.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxAspect</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxSizeRatio</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>limit</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgeflowreport">
+<div class="symbol-head"><span class="symbol-name">EdgeFlowReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeFlowReport { pass?; faces; quads; triangles; ngons; aspect; sizeRatio; poles, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>quads</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ngons</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>aspect</code></td><td>是</td><td><code>Distribution</code></td></tr>
+<tr><td><code>sizeRatio</code></td><td>是</td><td><code>Distribution</code></td></tr>
+<tr><td><code>poles</code></td><td>是</td><td><code>{ readonly count: number; readonly byValence: Readonly&lt;Record&lt;string, number&gt;&gt; }</code></td></tr>
+<tr><td><code>featureLoops</code></td><td>是</td><td><code>readonly FeatureLoop[]</code></td></tr>
+<tr><td><code>issues</code></td><td>是</td><td><code>readonly Issue&lt;EdgeFlowCode&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgelimits">
+<div class="symbol-head"><span class="symbol-name">EdgeLimits</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeLimits { position?; angle?; curvatureRatio?; rateRatio? }</div>
+<p>Per-class limits: gap (m), kink (degrees), curvature and curvature-rate jumps relative to the larger side.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureRatio</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>rateRatio</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edgeresidual">
+<div class="symbol-head"><span class="symbol-name">EdgeResidual</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EdgeResidual { gap; angle; curvature; curvatureRatio; rate; rateRatio; samples }</div>
+<p>Worst cross-edge deviations along one known pair of sides (`measureEdge`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>curvature</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureRatio</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rate</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rateRatio</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extendoptions">
+<div class="symbol-head"><span class="symbol-name">ExtendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtendOptions { continuity? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>continuity</code></td><td>否</td><td><code>&#39;G1&#39; | &#39;G2&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-faceaspect">
+<div class="symbol-head"><span class="symbol-name">faceAspect</span><span class="badge">function</span></div>
+<div class="symbol-sig">(points: readonly Tuple3[], normal: Tuple3) =&gt; number</div>
+<p>Aspect ratio of a face: the ratio of the principal extents of its corners in its plane.</p>
+</section>
+<section class="symbol-entry" id="s-fairnessoptions">
+<div class="symbol-head"><span class="symbol-name">FairnessOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FairnessOptions { samples?; maxInflections?; spike?; maxCurvatureRate?; maxRateRatio? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxInflections</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>spike</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxCurvatureRate</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxRateRatio</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fairsurfaceoptions">
+<div class="symbol-head"><span class="symbol-name">FairSurfaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FairSurfaceOptions { fair; keep? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fair</code></td><td>是</td><td><code>{ readonly stretch?: number; readonly bend?: number; readonly rate?: number }</code></td></tr>
+<tr><td><code>keep</code></td><td>否</td><td><code>&#39;boundary&#39; | &#39;none&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-featureloop">
+<div class="symbol-head"><span class="symbol-name">FeatureLoop</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FeatureLoop { name; length; coverage; edges; chains; gaps; pass? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>length</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>chains</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gaps</code></td><td>是</td><td><code>readonly { readonly range: readonly [number, number]; readonly point: Tuple3 }[]</code></td></tr>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fillboundary">
+<div class="symbol-head"><span class="symbol-name">FillBoundary</span><span class="badge">type</span></div>
+<div class="symbol-sig">type FillBoundary = | { readonly surface: NurbsSurface; readonly side: PatchSide; readonly range?: readonly [number, number]; } | { readonly curve: NurbsCurve }</div>
+<p>N-sided hole filling by the midpoint scheme, solved as one plate: the center O sits on the boundary&#39;s normal, n quads [O, e(k-1), c(k), e(k)] join the side midpoints e and hole corners c, and all quad</p>
+</section>
+<section class="symbol-entry" id="s-fillresidual">
+<div class="symbol-head"><span class="symbol-name">FillResidual</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FillResidual { edge; index }</div>
+<p>Residual of one outer side (against its neighbours) or spoke (between two quads).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>edge</code></td><td>是</td><td><code>&#39;side&#39; | &#39;spoke&#39;</code></td></tr>
+<tr><td><code>index</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fitsurfaceoptions">
+<div class="symbol-head"><span class="symbol-name">FitSurfaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FitSurfaceOptions { degree?; net; maxError?; maxNet?; fair?; boundaries?; parametrization?; parameters? }</div>
+<p>Least-squares surface fitting with variational fairing terms: a grid of points is approximated by a control net much smaller than the grid, optionally with fixed boundary curves, and the net can grow </p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>degree</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>net</code></td><td>是</td><td><code>readonly [number, number] | &#39;auto&#39;</code></td></tr>
+<tr><td><code>maxError</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxNet</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>fair</code></td><td>否</td><td><code>{ readonly stretch?: number; readonly bend?: number; readonly rate?: number }</code></td></tr>
+<tr><td><code>boundaries</code></td><td>否</td><td><code>Partial&lt;Readonly&lt;Record&lt;PatchSide, NurbsCurve&gt;&gt;&gt;</code></td></tr>
+<tr><td><code>parametrization</code></td><td>否</td><td><code>Parametrization</code></td></tr>
+<tr><td><code>parameters</code></td><td>否</td><td><code>{ readonly u: readonly number[]; readonly v: readonly number[] }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fitsurfaceresult">
+<div class="symbol-head"><span class="symbol-name">FitSurfaceResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FitSurfaceResult { surface; rms; max; at; net; converged }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>rms</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>{ readonly i: number; readonly j: number; readonly point: Tuple3 }</code></td></tr>
+<tr><td><code>net</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>converged</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-highlightline">
+<div class="symbol-head"><span class="symbol-name">HighlightLine</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HighlightLine { curve; level; patches }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>curve</code></td><td>是</td><td><code>NurbsCurve</code></td></tr>
+<tr><td><code>level</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>patches</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-highlightlines">
+<div class="symbol-head"><span class="symbol-name">highlightLines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(surfaces: readonly NurbsSurface[], options: HighlightOptions) =&gt; Result&lt;{ readonly lines: readonly HighlightLine[]; }, ModelingError&gt;</div>
+<p>Extract the highlight lines of `surfaces` as fitted curves (see `HighlightOptions`).</p>
+</section>
+<section class="symbol-entry" id="s-highlightoptions">
+<div class="symbol-head"><span class="symbol-name">HighlightOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type HighlightOptions = ( | ({ readonly field: &#39;reflection&#39; } &amp; ZebraOptions) | { readonly field: &#39;isophote&#39;; readonly direction: Tuple3; readonly step: number; } | { readonly field: &#39;section&#39;; reado…</div>
+<p>Which highlight lines to extract.</p>
+</section>
+<section class="symbol-entry" id="s-interpolateoptions">
+<div class="symbol-head"><span class="symbol-name">InterpolateOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InterpolateOptions { degree?; parametrization?; parameters? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>degree</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>parametrization</code></td><td>否</td><td><code>Parametrization</code></td></tr>
+<tr><td><code>parameters</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isoparm">
+<div class="symbol-head"><span class="symbol-name">isoparm</span><span class="badge">function</span></div>
+<div class="symbol-sig">(s: NurbsSurface, along: &quot;u&quot; | &quot;v&quot;, f: number) =&gt; NurbsCurve</div>
+<p>The exact isoparm of `s` at normalized `f` across direction `along` (&#39;u&#39; runs along u, v fixed).</p>
+</section>
+<section class="symbol-entry" id="s-layoutcheckoptions">
+<div class="symbol-head"><span class="symbol-name">LayoutCheckOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LayoutCheckOptions { position?; angle?; curvature?; transitionCurvature?; rate?; featureTolerance?; fitTolerance?; highlight?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>curvature</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>transitionCurvature</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>rate</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>featureTolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>fitTolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>highlight</code></td><td>否</td><td><code>{ readonly parallel?: number; readonly across?: number }</code></td></tr>
+<tr><td><code>cornerAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>shortSide</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-layoutcode">
+<div class="symbol-head"><span class="symbol-name">LayoutCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LayoutCode = | &#39;layout-unbuilt&#39; | &#39;layout-fit&#39; | &#39;layout-rows&#39; | &#39;layout-net&#39; | &#39;layout-degree&#39; | &#39;layout-feature-unplaced&#39; | &#39;layout-continuity&#39; | &#39;layout-highlight&#39; | &#39;layout-degenerate-corner&#39;</div>
+</section>
+<section class="symbol-entry" id="s-layoutedge">
+<div class="symbol-head"><span class="symbol-name">LayoutEdge</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LayoutEdge { a; sideA; b; sideB; continuity; partial }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sideA</code></td><td>是</td><td><code>PatchSide</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sideB</code></td><td>是</td><td><code>PatchSide</code></td></tr>
+<tr><td><code>continuity</code></td><td>是</td><td><code>MatchLevel</code></td></tr>
+<tr><td><code>partial</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-layoutfit">
+<div class="symbol-head"><span class="symbol-name">LayoutFit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LayoutFit { rms; max; converged; maxError? }</div>
+<p>How a fitted layout patch matches its points.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rms</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>converged</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxError</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-layoutpatch">
+<div class="symbol-head"><span class="symbol-name">LayoutPatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LayoutPatch { id; role; degree?; net?; panel?; surface?; fit?; sides? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>是</td><td><code>PatchRole</code></td></tr>
+<tr><td><code>degree</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>net</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>panel</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>surface</code></td><td>否</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>fit</code></td><td>否</td><td><code>{ readonly points: readonly (readonly Tuple3[])[] } &amp; Omit&lt; FitSurfaceOptions, &#39;degree&#39; | &#39;net&#39; &gt;</code></td></tr>
+<tr><td><code>sides</code></td><td>否</td><td><code>Partial&lt;Readonly&lt;Record&lt;PatchSide, LayoutSide&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-layoutside">
+<div class="symbol-head"><span class="symbol-name">LayoutSide</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LayoutSide = | { readonly to: SideRef | readonly SideRef[]; readonly continuity: MatchLevel; readonly feature?: string; } | { readonly feature: string } | { readonly mirror: &#39;x&#39; | &#39;y&#39; | &#39;z&#39;; rea…</div>
+</section>
+<section class="symbol-entry" id="s-layoutstate">
+<div class="symbol-head"><span class="symbol-name">LayoutState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LayoutState { built?; fits?; corners? }</div>
+<p>What a built layout holds for its checks.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>built</code></td><td>否</td><td><code>ReadonlyMap&lt;string, NurbsSurface&gt;</code></td></tr>
+<tr><td><code>fits</code></td><td>否</td><td><code>ReadonlyMap&lt;string, LayoutFit&gt;</code></td></tr>
+<tr><td><code>corners</code></td><td>否</td><td><code>ReadonlyMap&lt;string, readonly NurbsSurface[]&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lookupsurfacedomain">
+<div class="symbol-head"><span class="symbol-name">lookupSurfaceDomain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, sidecar: DomainLookupSidecar, u: number, v: number, options?: { readonly patchId?: number; readonly role?: string; }) =&gt; Result&lt;DomainAttachmentMatch, ModelingError&gt;</div>
+<p>Recover the 3D position and normal on an exported surface mesh at normalized domain coordinates `(u, v)` by barycentric interpolation inside the tracked `(patchId, u, v)` corner-domain triangle (invar</p>
+</section>
+<section class="symbol-entry" id="s-matchlevel">
+<div class="symbol-head"><span class="symbol-name">MatchLevel</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MatchLevel = Continuity</div>
+<p>Boundary matching (G0 to G3 matching): move the control rows of patch `a` next to `sideA` so it meets `b`&#39;s `sideB` with G0 to G3 continuity.</p>
+</section>
+<section class="symbol-entry" id="s-matchoptions">
+<div class="symbol-head"><span class="symbol-name">MatchOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MatchOptions { level; modify?; lockPosition?; opposite?; influence?; samples?; scale? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>level</code></td><td>是</td><td><code>MatchLevel</code></td></tr>
+<tr><td><code>modify</code></td><td>否</td><td><code>&#39;a&#39; | &#39;both&#39;</code></td></tr>
+<tr><td><code>lockPosition</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>opposite</code></td><td>否</td><td><code>MatchLevel | &#39;none&#39;</code></td></tr>
+<tr><td><code>influence</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>scale</code></td><td>否</td><td><code>&#39;fit&#39; | &#39;ends&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-matchresult">
+<div class="symbol-head"><span class="symbol-name">MatchResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MatchResult { a; b; residual; rows }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>residual</code></td><td>是</td><td><code>EdgeResidual</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-measureedge">
+<div class="symbol-head"><span class="symbol-name">measureEdge</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: NurbsSurface, sideA: PatchSide, b: NurbsSurface, sideB: PatchSide, samples?: number) =&gt; Result&lt;EdgeResidual, ModelingError&gt;</div>
+<p>Measure the edge between `a`&#39;s `sideA` and `b`&#39;s `sideB`: each sample of `a`&#39;s side is paired with the closest point of `b`&#39;s side (no adjacency guess), and the worst gap, kink, curvature jump and cur</p>
+</section>
+<section class="symbol-entry" id="s-networkoptions">
+<div class="symbol-head"><span class="symbol-name">NetworkOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NetworkOptions { degree?; samples?; tolerance? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>degree</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nurbs">
+<div class="symbol-head"><span class="symbol-name">nurbs</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ check: (curve: NurbsCurve) =&gt; Result&lt;NurbsCurve, ModelingError&gt;; checkSurface: (s: NurbsSurface) =&gt; Result&lt;NurbsSurface, ModelingError&gt;; point: (curve: NurbsCurve, t: number) =&gt; Tuple3; derivatives…</div>
+<p>Builders and evaluators; everything here is pure.</p>
+</section>
+<section class="symbol-entry" id="s-nurbscurve">
+<div class="symbol-head"><span class="symbol-name">NurbsCurve</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NurbsCurve { degree; points; weights?; knots }</div>
+<p>NURBS curves and tensor-product surfaces (The NURBS Book, Piegl and Tiller): basis functions, rational points and derivatives, knot insertion and refinement, degree elevation, and construction by inte</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>degree</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly Tuple3[]</code></td></tr>
+<tr><td><code>weights</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>knots</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nurbssurface">
+<div class="symbol-head"><span class="symbol-name">NurbsSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NurbsSurface { degreeU; degreeV; points; weights?; knotsU; knotsV }</div>
+<p>Control net `points[i][j]`: i runs along u, j along v.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>degreeU</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>degreeV</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly (readonly Tuple3[])[]</code></td></tr>
+<tr><td><code>weights</code></td><td>否</td><td><code>readonly (readonly number[])[]</code></td></tr>
+<tr><td><code>knotsU</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>knotsV</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-offsetsurfaceoptions">
+<div class="symbol-head"><span class="symbol-name">OffsetSurfaceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OffsetSurfaceOptions { tolerance?; maxNet? }</div>
+<p>Approximation controls for a free-form surface offset.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxNet</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-offsetsurfaceresult">
+<div class="symbol-head"><span class="symbol-name">OffsetSurfaceResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OffsetSurfaceResult { surface; max; rms; net; converged; minRadius }</div>
+<p>Fitted offset and independently measured geometric error.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rms</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>net</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>converged</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>minRadius</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parametrization">
+<div class="symbol-head"><span class="symbol-name">Parametrization</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Parametrization = &#39;uniform&#39; | &#39;chord&#39; | &#39;centripetal&#39;</div>
+</section>
+<section class="symbol-entry" id="s-patchrole">
+<div class="symbol-head"><span class="symbol-name">PatchRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PatchRole = &#39;primary&#39; | &#39;secondary&#39; | &#39;transition&#39; | &#39;corner&#39; | &#39;glass&#39;</div>
+<p>Patch layout: the plan of a surface before it is built, as data.</p>
+</section>
+<section class="symbol-entry" id="s-patchside">
+<div class="symbol-head"><span class="symbol-name">PatchSide</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PatchSide = (typeof PATCH_SIDES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-patchtransition">
+<div class="symbol-head"><span class="symbol-name">PatchTransition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PatchTransition { kind; continuity; gap? }</div>
+<p>What makes a patch a transition: `kind` &#39;blend&#39; a fillet or blend band, &#39;corner&#39; a quad of a setback corner fill; `continuity` what it holds at its contact edges (the blend&#39;s or corner&#39;s continuity op</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;blend&#39; | &#39;corner&#39;</code></td></tr>
+<tr><td><code>continuity</code></td><td>是</td><td><code>&#39;G1&#39; | &#39;G2&#39;</code></td></tr>
+<tr><td><code>gap</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-railsweepoptions">
+<div class="symbol-head"><span class="symbol-name">RailSweepOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RailSweepOptions { parameters?; frame?; tolerance?; maxStations?; degree? }</div>
+<p>Options for an arc-length rail sweep.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parameters</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>frame</code></td><td>否</td><td><code>&#39;rmf&#39; | { readonly up: Tuple3 }</code></td></tr>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxStations</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>degree</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-railsweepresult">
+<div class="symbol-head"><span class="symbol-name">RailSweepResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RailSweepResult { surface; stations; deviation; converged }</div>
+<p>A rail-sweep surface and its between-station convergence evidence.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surface</code></td><td>是</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>stations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>deviation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>converged</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvedlayout">
+<div class="symbol-head"><span class="symbol-name">ResolvedLayout</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedLayout { name; spec; edges }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>spec</code></td><td>是</td><td><code>PatchLayoutSpec</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly LayoutEdge[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvelayout">
+<div class="symbol-head"><span class="symbol-name">resolveLayout</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: PatchLayoutSpec) =&gt; Result&lt;ResolvedLayout, ModelingError&gt;</div>
+<p>Check a layout&#39;s structure: ids, roles, side declarations and references.</p>
+</section>
+<section class="symbol-entry" id="s-shell-wall-roles">
+<div class="symbol-head"><span class="symbol-name">SHELL_WALL_ROLES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;inner&quot;, &quot;rim&quot;, &quot;flange&quot;]</div>
+<p>Roles of the faces a shell adds: its wall, never part of the panel&#39;s skin.</p>
+</section>
+<section class="symbol-entry" id="s-sideref">
+<div class="symbol-head"><span class="symbol-name">SideRef</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SideRef = `${string}:${PatchSide}`</div>
+<p>`&#39;P02:u0&#39;`: side `u0` of patch `P02`.</p>
+</section>
+<section class="symbol-entry" id="s-splitalong">
+<div class="symbol-head"><span class="symbol-name">splitAlong</span><span class="badge">function</span></div>
+<div class="symbol-sig">(patch: SurfacePatch, cut: SplitCut, options: SplitAlongOptions) =&gt; Result&lt;SplitAlongResult, ModelingError&gt;</div>
+<p>Split a patch along a shut line into two named patches with a constant gap: an isoparm cut splits the surface exactly and trims each half back by gap / 2; a curve cut keeps the whole surface in each h</p>
+</section>
+<section class="symbol-entry" id="s-splitalongoptions">
+<div class="symbol-head"><span class="symbol-name">SplitAlongOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SplitAlongOptions { gap; names; ring? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>gap</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>names</code></td><td>是</td><td><code>readonly [string, string]</code></td></tr>
+<tr><td><code>ring</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-splitalongresult">
+<div class="symbol-head"><span class="symbol-name">SplitAlongResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SplitAlongResult { a; b; deviation }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>是</td><td><code>SurfacePatch</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>SurfacePatch</code></td></tr>
+<tr><td><code>deviation</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-splitcut">
+<div class="symbol-head"><span class="symbol-name">SplitCut</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SplitCut = | { readonly iso: &#39;u&#39; | &#39;v&#39;; readonly t: number } | { readonly curve: NurbsCurve; readonly tolerance?: number }</div>
+<p>Where `splitAlong` cuts: an isoparm (`t` in the surface&#39;s own parameters) or a 3D curve on the patch.</p>
+</section>
+<section class="symbol-entry" id="s-subdivisionlimit">
+<div class="symbol-head"><span class="symbol-name">subdivisionLimit</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options?: LimitOptions) =&gt; Result&lt;LimitSurface, ModelingError&gt;</div>
+<p>Closed-form Catmull-Clark limit positions and normals at the requested vertices (or every vertex used by a face), backed by the Rust modeling kernel.</p>
+</section>
+<section class="symbol-entry" id="s-surface-checks">
+<div class="symbol-head"><span class="symbol-name">SURFACE_CHECKS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;color-range&quot;, &quot;channel-missing&quot;, &quot;zone-straddle&quot;, &quot;zone-unknown&quot;, &quot;uv0-range&quot;, &quot;uv1-range&quot;, &quot;uv1-overlap&quot;]</div>
+<p>P2-S1 SurfaceContract: what the exported game mesh carries per corner.</p>
+</section>
+<section class="symbol-entry" id="s-surfaceblend">
+<div class="symbol-head"><span class="symbol-name">SurfaceBlend</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceBlend { between; name? }</div>
+<p>A fillet between two named patches of one `m.surface` call.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>between</code></td><td>是</td><td><code>readonly [string, string]</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacecorner">
+<div class="symbol-head"><span class="symbol-name">SurfaceCorner</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceCorner { blends; setback; continuity?; name? }</div>
+<p>A setback corner: the named blends (n &gt;= 3) meet at one vertex.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>blends</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>setback</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>continuity</code></td><td>否</td><td><code>&#39;G1&#39; | &#39;G2&#39;</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacecurvature">
+<div class="symbol-head"><span class="symbol-name">SurfaceCurvature</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceCurvature { point; su; sv; normal; first; second; gaussian; mean, … (+2) }</div>
+<p>Differential geometry of a surface point (Do Carmo 3.3): unit normal along Su x Sv.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>point</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>su</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>sv</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>normal</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>first</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>second</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>gaussian</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mean</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>k1</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>k2</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacedensity">
+<div class="symbol-head"><span class="symbol-name">SurfaceDensity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceDensity { name; net; pass? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>net</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacedirection">
+<div class="symbol-head"><span class="symbol-name">SurfaceDirection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceDirection = &#39;u&#39; | &#39;v&#39;</div>
+<p>Surface algebra (The NURBS Book chapter 5 applied per direction): knot insertion, refinement, degree elevation, isoparametric split, extension and compatibility.</p>
+</section>
+<section class="symbol-entry" id="s-surfacefield">
+<div class="symbol-head"><span class="symbol-name">surfaceField</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: MeshAsset, surfaces?: readonly NurbsSurface[], options?: SurfaceFieldOptions) =&gt; Result&lt;SurfaceField, ModelingError&gt;</div>
+<p>Normals and curvatures of every render vertex.</p>
+</section>
+<section class="symbol-entry" id="s-surfacefield">
+<div class="symbol-head"><span class="symbol-name">SurfaceField</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceField { positions; normals; indices; gaussian; mean; patch; parameters; exactVertices }</div>
+<p>Surface-quality views: zebra stripes, Gaussian and mean curvature shading and curvature combs.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>是</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>normals</code></td><td>是</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>gaussian</code></td><td>是</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>mean</code></td><td>是</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>patch</code></td><td>是</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>exactVertices</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacefieldoptions">
+<div class="symbol-head"><span class="symbol-name">SurfaceFieldOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceFieldOptions { tolerance?; domain? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>domain</code></td><td>否</td><td><code>Float32Array | &#39;uv1&#39; | &#39;uv2&#39; | &#39;uv3&#39; | &#39;uv4&#39; | &#39;uv5&#39; | &#39;uv6&#39; | &#39;uv7&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacepoint">
+<div class="symbol-head"><span class="symbol-name">SurfacePoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfacePoint { point; normal; distance; face }</div>
+<p>A surface point with its interpolated outward unit normal and the face it lies on.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>point</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>normal</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacequalitycode">
+<div class="symbol-head"><span class="symbol-name">SurfaceQualityCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SurfaceQualityCode = | &#39;surface-density&#39; | &#39;surface-continuity&#39; | &#39;curve-inflection&#39; | &#39;curve-spike&#39; | &#39;curve-curvature-rate&#39; | &#39;surface-fairness&#39; | &#39;highlight&#39; | &#39;nothing-checked&#39;</div>
+</section>
+<section class="symbol-entry" id="s-surfacequalityinput">
+<div class="symbol-head"><span class="symbol-name">SurfaceQualityInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceQualityInput { surfaces?; curves? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>surfaces</code></td><td>否</td><td><code>readonly NamedSurface[]</code></td></tr>
+<tr><td><code>curves</code></td><td>否</td><td><code>readonly FeatureLine[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacequalityoptions">
+<div class="symbol-head"><span class="symbol-name">SurfaceQualityOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceQualityOptions { position?; angle?; curvature?; curvatureFloor?; rate?; classes?; continuity?; adjacency?, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>curvature</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureFloor</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>rate</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>classes</code></td><td>否</td><td><code>Partial&lt;Readonly&lt;Record&lt;EdgeClass, EdgeLimits&gt;&gt;&gt;</code></td></tr>
+<tr><td><code>continuity</code></td><td>否</td><td><code>Continuity</code></td></tr>
+<tr><td><code>adjacency</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>reach</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxNet</code></td><td>否</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>fairness</code></td><td>否</td><td><code>FairnessOptions</code></td></tr>
+<tr><td><code>isoparms</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>highlights</code></td><td>否</td><td><code>HighlightOptions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacequalityreport">
+<div class="symbol-head"><span class="symbol-name">SurfaceQualityReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceQualityReport { pass?; thresholds; surfaces; edges; curves; issues; coverage }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>thresholds</code></td><td>是</td><td><code>{ readonly position: number; readonly angle: number; readonly curvature?: number; readonly rate: nu…</code></td></tr>
+<tr><td><code>surfaces</code></td><td>是</td><td><code>readonly SurfaceDensity[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly ContinuityEdge[]</code></td></tr>
+<tr><td><code>curves</code></td><td>是</td><td><code>readonly CurveFairness[]</code></td></tr>
+<tr><td><code>issues</code></td><td>是</td><td><code>readonly Issue&lt;SurfaceQualityCode&gt;[]</code></td></tr>
+<tr><td><code>coverage</code></td><td>是</td><td><code>Coverage&lt;SurfaceQualityCode&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacequery">
+<div class="symbol-head"><span class="symbol-name">SurfaceQuery</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SurfaceQuery { dispose(), [Symbol.dispose](), surfaceNormals(), of(), surfacePoint(), occluded(), occludedBatch(), nearestBatch() }</div>
+<p>Closest-point and ray queries against faces of a mesh: the faces&#39; export triangulation in a Rust SAH `TriangleBvh`, with angle-weighted vertex normals interpolated barycentrically, so offsets follow a</p>
+</section>
+<section class="symbol-entry" id="s-worst">
+<div class="symbol-head"><span class="symbol-name">Worst</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Worst { value; t; point }</div>
+<p>Where the largest deviation of one measure occurs: side parameter (normalized) and point.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-zebraoptions">
+<div class="symbol-head"><span class="symbol-name">ZebraOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ZebraOptions { eye?; direction?; right; up; width?; orientation?; refine? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>eye</code></td><td>否</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>direction</code></td><td>否</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>right</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>up</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>width</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>orientation</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>refine</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-zebrastripes">
+<div class="symbol-head"><span class="symbol-name">zebraStripes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(field: SurfaceField, surfaces: readonly NurbsSurface[], options: ZebraOptions) =&gt; Result&lt;ColoredTriangles, ModelingError&gt;</div>
+<p>Zebra stripes: each point reflects the view ray about its normal, and the reflected direction&#39;s angle around the stripe axis picks a stripe of a cylinder of parallel light tubes.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/modeling--surface.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

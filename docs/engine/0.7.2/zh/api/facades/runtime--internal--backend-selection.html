@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/runtime/internal/backend-selection — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/runtime--internal--backend-selection.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/runtime--internal--backend-selection.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>runtime/internal/backend-selection</span></nav>
+      <h1>@forgeax/engine/runtime/internal/backend-selection</h1>
+      <p class="summary">共 4 个公开导出（game 层级） — Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="runtime--internal--backend-selection.md">复制 Markdown</button>
+  <a class="pill-btn" href="runtime--internal--backend-selection.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Renderer + Backend (WebGPU/WebGL2) async factory entry for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/runtime/internal/backend-selection';</code></pre>
+<h2 id="exports">导出符号 (4)</h2>
+<section class="symbol-entry" id="s-loadkernelwasmmodule">
+<div class="symbol-head"><span class="symbol-name">loadKernelWasmModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;{ readonly ok: true; readonly module: unknown; } | { readonly ok: false; readonly reason: string; }&gt;</div>
+<p>The initialized render-wasm module that contains the device-owning kernel, or why this host could not load it.</p>
+</section>
+<section class="symbol-entry" id="s-mayretrykernelonwebgl2">
+<div class="symbol-head"><span class="symbol-name">mayRetryKernelOnWebGl2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderBackend: RendererOptions[&quot;renderBackend&quot;] | undefined, attempted: &quot;webgpu&quot; | &quot;webgl2&quot;, failure: string) =&gt; boolean</div>
+<p>Whether a failed kernel creation may be retried on WebGL2: only for `&#39;auto&#39;`, and only when WebGPU failed at its adapter or device, which is before the kernel binds the canvas.</p>
+</section>
+<section class="symbol-entry" id="s-rendererbackendkind">
+<div class="symbol-head"><span class="symbol-name">RendererBackendKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RendererBackendKind = &#39;webgpu&#39; | &#39;wgpu-webgl2&#39;</div>
+<p>Which host API the renderer&#39;s device runs on.</p>
+</section>
+<section class="symbol-entry" id="s-selectkerneldevicebackend">
+<div class="symbol-head"><span class="symbol-name">selectKernelDeviceBackend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: { readonly renderBackend?: RendererOptions[&quot;renderBackend&quot;] | undefined; readonly androidBackendPolicy?: RendererOptions[&quot;androidBackendPolicy&quot;] | undefined; }) =&gt; Promise&lt;KernelDeviceBack…</div>
+<p>The browser GPU implementation a kernel that owns its device is created on.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/runtime--internal--backend-selection.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

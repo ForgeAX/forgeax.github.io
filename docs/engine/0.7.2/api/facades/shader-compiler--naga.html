@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/shader-compiler/naga — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/shader-compiler--naga.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/shader-compiler--naga.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>shader-compiler/naga</span></nav>
+      <h1>@forgeax/engine/shader-compiler/naga</h1>
+      <p class="summary">36 public exports (game tier) — Build-time WGSL → wgsl/glsl/bindings 三件套 + reflection 派生 (BindGroupLayoutDescriptor[]) — 纯函数 compileShader API，AI 用户独立可复用。</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="shader-compiler--naga.md">Copy Markdown</button>
+  <a class="pill-btn" href="shader-compiler--naga.md">View .md</a>
+</div>
+      <div class="body">
+<p>Build-time WGSL → wgsl/glsl/bindings 三件套 + reflection 派生 (BindGroupLayoutDescriptor[]) — 纯函数 compileShader API，AI 用户独立可复用。</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/shader-compiler/naga';</code></pre>
+<h2 id="exports">Exports (36)</h2>
+<section class="symbol-entry" id="s-compilefailed">
+<div class="symbol-head"><span class="symbol-name">compileFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly lineNum?: number | undefined; readonly linePos?: number | undefined; readonly compilerMessages?: readonly GPUCompilationMessage[] | …</div>
+<p>`shader-compile-failed`: naga parse_str or Validator::validate failure.</p>
+</section>
+<section class="symbol-entry" id="s-composeshader">
+<div class="symbol-head"><span class="symbol-name">composeShader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: string, imports: Record&lt;string, string&gt;, defines: Record&lt;string, boolean&gt;, normalize?: (source: string) =&gt; string) =&gt; Promise&lt;string&gt;</div>
+<p>naga_oil Composer passthrough — `#import` + `#ifdef` composition over WGSL.</p>
+</section>
+<section class="symbol-entry" id="s-emit-reflection">
+<div class="symbol-head"><span class="symbol-name">emit_reflection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(validated: ValidatedModule, options_json: string) =&gt; Promise&lt;Result&lt;string, ShaderError&gt;&gt;</div>
+<p>`ValidatedModule` + options JSON -&gt; `BindGroupLayoutDescriptor[]` JSON string.</p>
+</section>
+<section class="symbol-entry" id="s-err">
+<div class="symbol-head"><span class="symbol-name">err</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E&gt;(error: E) =&gt; ResultErr&lt;E&gt;</div>
+<p>Construct a failure branch.</p>
+</section>
+<section class="symbol-entry" id="s-getcompilerfingerprint">
+<div class="symbol-head"><span class="symbol-name">getCompilerFingerprint</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Result&lt;string, ShaderErrorType&gt;&gt;</div>
+<p>The same verified native execution owner used by parse/validate/compose.</p>
+</section>
+<section class="symbol-entry" id="s-glslprogramoptions">
+<div class="symbol-head"><span class="symbol-name">GlslProgramOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslProgramOptions { defines?; webgl; fragmentEntry?; external? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>webgl</code></td><td>yes</td><td><code>WebGlDialectOptions</code></td></tr>
+<tr><td><code>fragmentEntry</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>external</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glslstageargument">
+<div class="symbol-head"><span class="symbol-name">GlslStageArgument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslStageArgument { name; type; location }</div>
+<p>One input of a hosted stage function; a built-in has no location and is named by `name`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>location</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-glslstageoptions">
+<div class="symbol-head"><span class="symbol-name">GlslStageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlslStageOptions { stage; defines?; webgl?; entryPoint? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stage</code></td><td>yes</td><td><code>&#39;vertex&#39; | &#39;fragment&#39;</code></td></tr>
+<tr><td><code>defines</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+<tr><td><code>webgl</code></td><td>no</td><td><code>WebGlDialectOptions</code></td></tr>
+<tr><td><code>entryPoint</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-initfailed">
+<div class="symbol-head"><span class="symbol-name">initFailed</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly message: string; readonly hint: string; readonly reason?: string | undefined; }) =&gt; ShaderError</div>
+<p>`compiler-init-failed`: wasm loading or init() failure (cold start / missing wasm artifact).</p>
+</section>
+<section class="symbol-entry" id="s-ok">
+<div class="symbol-head"><span class="symbol-name">ok</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T) =&gt; ResultOk&lt;T&gt;</div>
+<p>Construct a success branch.</p>
+</section>
+<section class="symbol-entry" id="s-parse">
+<div class="symbol-head"><span class="symbol-name">parse</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Promise&lt;Result&lt;ParsedModule, ShaderError&gt;&gt;</div>
+<p>WGSL source -&gt; `ParsedModule`.</p>
+</section>
+<section class="symbol-entry" id="s-parsedmodule">
+<div class="symbol-head"><span class="symbol-name">ParsedModule</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParsedModule = ModuleHandle</div>
+<p>Handle for the `parse` output.</p>
+</section>
+<section class="symbol-entry" id="s-parsereflectionwire">
+<div class="symbol-head"><span class="symbol-name">parseReflectionWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: string) =&gt; ShaderReflection</div>
+</section>
+<section class="symbol-entry" id="s-parsereflectionwithbindings">
+<div class="symbol-head"><span class="symbol-name">parseReflectionWithBindings</span><span class="badge">function</span></div>
+<div class="symbol-sig">(json: string) =&gt; { wire: ShaderReflection; bindings: readonly BindGroupLayoutDescriptor[]; }</div>
+<p>Read both the wire and the optional native BGL projection from the same input.</p>
+</section>
+<section class="symbol-entry" id="s-preparednagacompiler">
+<div class="symbol-head"><span class="symbol-name">PreparedNagaCompiler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedNagaCompiler { composeShader; composeProgram; parse; validate; validateRenderEntries; specializeComputeEntries; emitReflection }</div>
+<p>Initialized native phases.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>composeShader</code></td><td>yes</td><td><code>(entry: string, imports: Record&lt;string, string&gt;, defines: Record&lt;string, boolean&gt;) =&gt; string</code></td></tr>
+<tr><td><code>composeProgram</code></td><td>yes</td><td><code>(entry: string, imports: Record&lt;string, string&gt;, defines: Record&lt;string, boolean…) =&gt; { readonly source: string; readonly module: ValidatedModule…</code></td></tr>
+<tr><td><code>parse</code></td><td>yes</td><td><code>(source: string) =&gt; Result&lt;ParsedModule, ShaderError&gt;</code></td></tr>
+<tr><td><code>validate</code></td><td>yes</td><td><code>(module: ParsedModule) =&gt; Result&lt;ValidatedModule, ShaderError&gt;</code></td></tr>
+<tr><td><code>validateRenderEntries</code></td><td>yes</td><td><code>(module: ValidatedModule, vertex: string, fragment?: string, colorFormats?: read…) =&gt; Result&lt;void, ShaderError&gt;</code></td></tr>
+<tr><td><code>specializeComputeEntries</code></td><td>yes</td><td><code>(source: string, entries: readonly string[]) =&gt; Result&lt; readonly { readonly entryPoint: string; readonly so…</code></td></tr>
+<tr><td><code>emitReflection</code></td><td>yes</td><td><code>(module: ValidatedModule, options: string) =&gt; Result&lt;string, ShaderError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparenagacompiler">
+<div class="symbol-head"><span class="symbol-name">prepareNagaCompiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Promise&lt;Result&lt;PreparedNagaCompiler, ShaderError&gt;&gt;</div>
+<p>Initialize once before a program consumer needs synchronous composition/reflection.</p>
+</section>
+<section class="symbol-entry" id="s-result">
+<div class="symbol-head"><span class="symbol-name">Result</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Result = ResultOk&lt;T&gt; | ResultErr&lt;E&gt;</div>
+<p>Discriminated union: either `ResultOk&lt;T&gt;` or `ResultErr&lt;E&gt;`.</p>
+</section>
+<section class="symbol-entry" id="s-resulterr">
+<div class="symbol-head"><span class="symbol-name">ResultErr</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultErr { ok; error; unwrap; unwrapOr }</div>
+<p>Failure branch — plain field access (`.ok === false`, `.error: E`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>false</code></td></tr>
+<tr><td><code>error</code></td><td>yes</td><td><code>E</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; never</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resultok">
+<div class="symbol-head"><span class="symbol-name">ResultOk</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResultOk { ok; value; unwrap; unwrapOr }</div>
+<p>Success branch — plain field access (`.ok === true`, `.value: T`) plus method chain (`.unwrap()` / `.unwrapOr(default)`).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ok</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>T</code></td></tr>
+<tr><td><code>unwrap</code></td><td>yes</td><td><code>() =&gt; T</code></td></tr>
+<tr><td><code>unwrapOr</code></td><td>yes</td><td><code>(defaultValue: T) =&gt; T</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shadererror">
+<div class="symbol-head"><span class="symbol-name">ShaderError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ShaderError</div>
+<p>Structured shader error, shared by runtime lookup and build-time compilation.</p>
+</section>
+<section class="symbol-entry" id="s-shadererrorcode">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorCode = | &#39;shader-compile-failed&#39; | &#39;compiler-init-failed&#39; | &#39;manifest-malformed&#39; | &#39;shader-not-found&#39; | &#39;shader-import-not-found&#39; | &#39;shader-circular-import&#39; | &#39;shader-define-conflict&#39;…</div>
+<p>Shader compile-time error-code closed union — 7 members.</p>
+</section>
+<section class="symbol-entry" id="s-shadererrordetail">
+<div class="symbol-head"><span class="symbol-name">ShaderErrorDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderErrorDetail = | ShaderImportNotFoundDetail | ShaderCircularImportDetail | ShaderDefineConflictDetail | ShaderCompileFailedDetail | ShaderInitFailedDetail | ShaderManifestMalformedDetail | …</div>
+<p>Discriminated union of the 6 typed `.detail` variants keyed on `code`.</p>
+</section>
+<section class="symbol-entry" id="s-shaderreflection">
+<div class="symbol-head"><span class="symbol-name">ShaderReflection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderReflection = ReflectionContract</div>
+</section>
+<section class="symbol-entry" id="s-shaderreflectionarraysize">
+<div class="symbol-head"><span class="symbol-name">ShaderReflectionArraySize</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderReflectionArraySize = | { readonly kind: &#39;constant&#39;; readonly count: number } | { readonly kind: &#39;pending&#39;; readonly overrideId: number } | { readonly kind: &#39;dynamic&#39; }</div>
+</section>
+<section class="symbol-entry" id="s-shaderreflectionboundglobal">
+<div class="symbol-head"><span class="symbol-name">ShaderReflectionBoundGlobal</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShaderReflectionBoundGlobal { group; binding; addressSpace; resourceKind; resourceAccess?; textureClass?; sampleType?; viewDimension?, … (+11) }</div>
+<p>Naga-derived layout facts for one bound global in a compiled shader.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>addressSpace</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resourceKind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resourceAccess</code></td><td>no</td><td><code>ShaderResourceAccess</code></td></tr>
+<tr><td><code>textureClass</code></td><td>no</td><td><code>ShaderTextureClass</code></td></tr>
+<tr><td><code>sampleType</code></td><td>no</td><td><code>ShaderTextureSampleType</code></td></tr>
+<tr><td><code>viewDimension</code></td><td>no</td><td><code>ShaderTextureViewDimension</code></td></tr>
+<tr><td><code>multisampled</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>storageFormat</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>samplerType</code></td><td>no</td><td><code>&#39;filtering&#39; | &#39;non-filtering&#39; | &#39;comparison&#39;</code></td></tr>
+<tr><td><code>visibility</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>members</code></td><td>no</td><td><code>readonly ShaderReflectionMember[]</code></td></tr>
+<tr><td><code>span</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>elementStride</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>elementType</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>arrayLength</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>typeDescriptor</code></td><td>no</td><td><code>ShaderReflectionTypeDescriptor</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shaderreflectionmember">
+<div class="symbol-head"><span class="symbol-name">ShaderReflectionMember</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderReflectionMember = ReflectionMember</div>
+</section>
+<section class="symbol-entry" id="s-shaderreflectiontypedescriptor">
+<div class="symbol-head"><span class="symbol-name">ShaderReflectionTypeDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderReflectionTypeDescriptor = { readonly byteSize: number; readonly alignment: number; } &amp; ( | { readonly kind: &#39;scalar&#39; | &#39;atomic&#39;; readonly scalarKind: string; readonly width: number; } | {…</div>
+</section>
+<section class="symbol-entry" id="s-specializecomputeentries">
+<div class="symbol-head"><span class="symbol-name">specializeComputeEntries</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, entryPoints: readonly string[]) =&gt; Promise&lt;Result&lt;readonly { readonly entryPoint: string; readonly source: string; }[], ShaderError&gt;&gt;</div>
+<p>Build-time Naga projection of the complete reachable closure of a compute entry.</p>
+</section>
+<section class="symbol-entry" id="s-translatedglslprogram">
+<div class="symbol-head"><span class="symbol-name">TranslatedGlslProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranslatedGlslProgram { wgsl; vertexInterface; fragmentInterface; vertexArguments; fragmentArguments; uniforms; reflection }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>vertexInterface</code></td><td>yes</td><td><code>TranslatedGlslStage[&#39;interface&#39;]</code></td></tr>
+<tr><td><code>fragmentInterface</code></td><td>yes</td><td><code>TranslatedGlslStage[&#39;interface&#39;]</code></td></tr>
+<tr><td><code>vertexArguments</code></td><td>yes</td><td><code>readonly GlslStageArgument[]</code></td></tr>
+<tr><td><code>fragmentArguments</code></td><td>yes</td><td><code>readonly GlslStageArgument[]</code></td></tr>
+<tr><td><code>uniforms</code></td><td>yes</td><td><code>readonly ShaderReflectionMember[]</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-translatedglslstage">
+<div class="symbol-head"><span class="symbol-name">TranslatedGlslStage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TranslatedGlslStage { wgsl; interface; reflection }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wgsl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>interface</code></td><td>yes</td><td><code>readonly { readonly name: string; readonly type: string; readonly location: number; readonly input:…</code></td></tr>
+<tr><td><code>reflection</code></td><td>yes</td><td><code>ShaderReflection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-translateglslprogram">
+<div class="symbol-head"><span class="symbol-name">translateGlslProgram</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertex: string, fragment: string, options: GlslProgramOptions) =&gt; Promise&lt;Result&lt;TranslatedGlslProgram, ShaderError&gt;&gt;</div>
+<p>Link a WebGL program&#39;s two stages into one WGSL module: uniforms are shared by name in one block, and the fragment stage reads the vertex stage&#39;s outputs by name.</p>
+</section>
+<section class="symbol-entry" id="s-translateglslstage">
+<div class="symbol-head"><span class="symbol-name">translateGlslStage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string, options: GlslStageOptions) =&gt; Promise&lt;Result&lt;TranslatedGlslStage, ShaderError&gt;&gt;</div>
+<p>One GLSL stage -&gt; validated WGSL, its located interface and its reflection.</p>
+</section>
+<section class="symbol-entry" id="s-validate">
+<div class="symbol-head"><span class="symbol-name">validate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parsed: ParsedModule) =&gt; Promise&lt;Result&lt;ValidatedModule, ShaderError&gt;&gt;</div>
+<p>`ParsedModule` -&gt; `ValidatedModule` (Module + ModuleInfo).</p>
+</section>
+<section class="symbol-entry" id="s-validatedmodule">
+<div class="symbol-head"><span class="symbol-name">ValidatedModule</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ValidatedModule = ModuleHandle</div>
+<p>Handle for the `validate` output (Module + ModuleInfo); pass through to `emit_reflection` for the reflection JSON emit.</p>
+</section>
+<section class="symbol-entry" id="s-validaterenderentries">
+<div class="symbol-head"><span class="symbol-name">validateRenderEntries</span><span class="badge">function</span></div>
+<div class="symbol-sig">(module: ValidatedModule, vertex: string, fragment?: string, colorFormats?: readonly string[]) =&gt; Promise&lt;Result&lt;void, ShaderError&gt;&gt;</div>
+<p>Validate a selected vertex/fragment pair against the validated Naga module.</p>
+</section>
+<section class="symbol-entry" id="s-webgldialectoptions">
+<div class="symbol-head"><span class="symbol-name">WebGlDialectOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WebGlDialectOptions { group; uniformBinding; nextBinding; samplerBindings?; inputLocations?; flippedSamplers?; reversedDepthSamplers?; hostUniforms?, … (+5) }</div>
+<p>The WebGL dialect (GLSL ES 1.00 / 3.00).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>group</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uniformBinding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nextBinding</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samplerBindings</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>inputLocations</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>flippedSamplers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>reversedDepthSamplers</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>hostUniforms</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>renderHeightUniform</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>samplerFirst</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>vertexFunction</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>fragmentFunction</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>uniformRows</code></td><td>no</td><td><code>{ readonly variable: string; readonly type: string; readonly prefix: string; readonly trailing?: re…</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/shader-compiler--naga.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

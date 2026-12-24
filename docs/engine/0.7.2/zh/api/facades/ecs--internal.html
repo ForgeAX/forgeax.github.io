@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ecs/internal — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/ecs--internal.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/ecs--internal.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>ecs/internal</span></nav>
+      <h1>@forgeax/engine/ecs/internal</h1>
+      <p class="summary">共 18 个公开导出（game 层级） — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ecs--internal.md">复制 Markdown</button>
+  <a class="pill-btn" href="ecs--internal.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ecs/internal';</code></pre>
+<h2 id="exports">导出符号 (18)</h2>
+<section class="symbol-entry" id="s-arraystore">
+<div class="symbol-head"><span class="symbol-name">ArrayStore</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ArrayStore { u32(), view(), buffer(), capacity(), alloc(), reserve(), release(), trim() }</div>
+<p>Component columns retain direct block/offset access; raw backing owns no typed views.</p>
+</section>
+<section class="symbol-entry" id="s-componentdefinition">
+<div class="symbol-head"><span class="symbol-name">componentDefinition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(component: Component) =&gt; ComponentDefinition</div>
+<p>Read the definition-time schema/policy projection for a component token.</p>
+</section>
+<section class="symbol-entry" id="s-componentid">
+<div class="symbol-head"><span class="symbol-name">componentId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(component: Component) =&gt; ComponentId</div>
+</section>
+<section class="symbol-entry" id="s-componentschema">
+<div class="symbol-head"><span class="symbol-name">componentSchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;const C extends Component&gt;(component: C) =&gt; Readonly&lt;SchemaOf&lt;C&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createentitylookup">
+<div class="symbol-head"><span class="symbol-name">createEntityLookup</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, components: readonly Component[], fields: readonly (readonly [component: number, field: string])[]) =&gt; EntityLookup</div>
+</section>
+<section class="symbol-entry" id="s-derived-writer">
+<div class="symbol-head"><span class="symbol-name">DERIVED_WRITER</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof DERIVED_WRITER</div>
+<p>Internal identity for the ECS-owned derived range writer accessor.</p>
+</section>
+<section class="symbol-entry" id="s-derivedcolumnbinding">
+<div class="symbol-head"><span class="symbol-name">DerivedColumnBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DerivedColumnBinding { tableId; entities; read; write; rowCapacity }</div>
+<p>Package-internal whole-column storage owned by one dense query table.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tableId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>entities</code></td><td>是</td><td><code>Readonly&lt;Uint32Array&gt;</code></td></tr>
+<tr><td><code>read</code></td><td>是</td><td><code>ReadonlyColumnShape&lt;R&gt;</code></td></tr>
+<tr><td><code>write</code></td><td>是</td><td><code>MutableColumnShape&lt;C&gt;</code></td></tr>
+<tr><td><code>rowCapacity</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-derivedrangecursor">
+<div class="symbol-head"><span class="symbol-name">DerivedRangeCursor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DerivedRangeCursor { bindingIndex; row }</div>
+<p>Reusable identity cursor for O(1) dense-table lookup without a row facade.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bindingIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>row</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-derivedrangewriter">
+<div class="symbol-head"><span class="symbol-name">DerivedRangeWriter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DerivedRangeWriter { bindings; locateEntity; bindingOfTable; writeRows; writeRange }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bindings</code></td><td>是</td><td><code>readonly DerivedColumnBinding&lt;R, C&gt;[]</code></td></tr>
+<tr><td><code>locateEntity</code></td><td>是</td><td><code>(entity: EntityHandle, cursor: DerivedRangeCursor) =&gt; boolean</code></td></tr>
+<tr><td><code>bindingOfTable</code></td><td>是</td><td><code>(tableId: number) =&gt; number</code></td></tr>
+<tr><td><code>writeRows</code></td><td>是</td><td><code>(rows: number[], produce: () =&gt; void) =&gt; Result&lt;number, EcsError&gt;</code></td></tr>
+<tr><td><code>writeRange</code></td><td>是</td><td><code>(bindingIndex: number, base: number, start: number, count: number, kernel: Deriv…) =&gt; Result&lt;void, EcsError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-entitylookup">
+<div class="symbol-head"><span class="symbol-name">EntityLookup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EntityLookup { get; slot; tableId; row; columns; arrays; at; arrayLength, … (+3) }</div>
+<p>Random access to a fixed set of components by entity: one location lookup, then direct column reads on the entity&#39;s table.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>get</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; boolean</code></td></tr>
+<tr><td><code>slot</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tableId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>row</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>columns</code></td><td>是</td><td><code>EntityLookupColumns</code></td></tr>
+<tr><td><code>arrays</code></td><td>是</td><td><code>ArrayStore</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>(tableId: number, row: number) =&gt; boolean</code></td></tr>
+<tr><td><code>arrayLength</code></td><td>是</td><td><code>(field: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>copyArray</code></td><td>是</td><td><code>(field: number, target: Parameters&lt;WorldRead[&#39;copyArray&#39;]&gt;[3]) =&gt; number | undefined</code></td></tr>
+<tr><td><code>markChanged</code></td><td>是</td><td><code>(component: number, epoch?: number) =&gt; boolean</code></td></tr>
+<tr><td><code>nextEpoch</code></td><td>是</td><td><code>() =&gt; Result&lt;number, EcsError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-entitylookupcolumns">
+<div class="symbol-head"><span class="symbol-name">EntityLookupColumns</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EntityLookupColumns { fields; added; changed }</div>
+<p>One table&#39;s storage for the looked-up components, in request order.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>fields</code></td><td>是</td><td><code>readonly (Column | undefined)[]</code></td></tr>
+<tr><td><code>added</code></td><td>是</td><td><code>readonly (Float64Array | undefined)[]</code></td></tr>
+<tr><td><code>changed</code></td><td>是</td><td><code>readonly (ChangeColumn | undefined)[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-getderivedwriter">
+<div class="symbol-head"><span class="symbol-name">getDerivedWriter</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;R extends readonly Component[], W extends readonly Component[], O extends readonly Component[], C extends W[number]&gt;(query: Query&lt;R, W, O&gt;, component: C) =&gt; Result&lt;DerivedRangeWriter&lt;R[number], C&gt;, …</div>
+<p>Resolve the ECS-owned derived writer through its internal symbol seam.</p>
+</section>
+<section class="symbol-entry" id="s-isqueryiterating">
+<div class="symbol-head"><span class="symbol-name">isQueryIterating</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;R extends readonly Component[], W extends readonly Component[], O extends readonly Component[]&gt;(query: Query&lt;R, W, O&gt;) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-markcomponentchanged">
+<div class="symbol-head"><span class="symbol-name">markComponentChanged</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, component: Component) =&gt; boolean</div>
+<p>Flag one entity&#39;s component as changed without writing its value, so `changed` queries and change epochs observe it.</p>
+</section>
+<section class="symbol-entry" id="s-parsemanagedarrayschema">
+<div class="symbol-head"><span class="symbol-name">parseManagedArraySchema</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fieldType: string) =&gt; { readonly elementType: ManagedArrayElementType; readonly length: number | undefined; } | null</div>
+<p>Parse a valid array element and optional positive fixed length.</p>
+</section>
+<section class="symbol-entry" id="s-preparedisabledbatch">
+<div class="symbol-head"><span class="symbol-name">prepareDisabledBatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, members: readonly EntityHandle[]) =&gt; (disabled: boolean) =&gt; any</div>
+<p>Capture one fixed Scene roster for ordinary table-tag transitions.</p>
+</section>
+<section class="symbol-entry" id="s-query-iterating">
+<div class="symbol-head"><span class="symbol-name">QUERY_ITERATING</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof QUERY_ITERATING</div>
+<p>Read-only owner observation; the Query remains the cursor authority.</p>
+</section>
+<section class="symbol-entry" id="s-releaseunadopteduniqueref">
+<div class="symbol-head"><span class="symbol-name">releaseUnadoptedUniqueRef</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, handle: Handle&lt;string, &quot;unique&quot;&gt;) =&gt; Result&lt;void, EcsError&gt;</div>
+<p>Producer-only cancellation after an allocation was never adopted by a component.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/ecs--internal.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/xr — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/xr.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/xr.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>xr</span></nav>
+      <h1>@forgeax/engine/xr</h1>
+      <p class="summary">共 97 个公开导出（game 层级） — Vendor-neutral OpenXR 1.1 Full-Space ECS core, FXR1 zero-allocation binary frame codec, spatial UI ray bridge, and Tier 1 mock XR transport.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="xr.md">复制 Markdown</button>
+  <a class="pill-btn" href="xr.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Vendor-neutral OpenXR 1.1 Full-Space ECS core, FXR1 zero-allocation binary frame codec, spatial UI ray bridge, and Tier 1 mock XR transport.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/xr';</code></pre>
+<h2 id="exports">导出符号 (97)</h2>
+<section class="symbol-entry" id="s-computeiso9241throughput">
+<div class="symbol-head"><span class="symbol-name">computeIso9241Throughput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(trials: readonly FittsLawTrial[]) =&gt; Iso9241Summary</div>
+<p>Computes ISO 9241-9 Index of Difficulty (`log2(D/W + 1)`) and Throughput (`bits/s`).</p>
+</section>
+<section class="symbol-entry" id="s-createfxr1framestate">
+<div class="symbol-head"><span class="symbol-name">createFxr1FrameState</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Fxr1FrameState</div>
+</section>
+<section class="symbol-entry" id="s-createnativexrtransport">
+<div class="symbol-head"><span class="symbol-name">createNativeXrTransport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: ForgeaxNativeXrHost, options?: NativeXrTransportOptions) =&gt; Result&lt;NativeXrTransport, XrError&gt;</div>
+<p>Probes capabilities and opens a Layer 1 native XR session (`&#39;openxr&#39;` or Tier 1 `&#39;simulated&#39;`) returning a ready `NativeXrTransport` or a structured `XrError`.</p>
+</section>
+<section class="symbol-entry" id="s-createxrplugin">
+<div class="symbol-head"><span class="symbol-name">createXrPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(transport: XrTransport) =&gt; XrWorldPlugin</div>
+<p>Creates the vendor-neutral `@forgeax/engine-xr` plugin registering frame ingestion and tracking-space rig synchronization on the ECS `Update` schedule.</p>
+</section>
+<section class="symbol-entry" id="s-createxrstereocamerapair">
+<div class="symbol-head"><span class="symbol-name">createXrStereoCameraPair</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; XrStereoCameraPairMutable</div>
+</section>
+<section class="symbol-entry" id="s-decodefxr1frame">
+<div class="symbol-head"><span class="symbol-name">decodeFxr1Frame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, out: Fxr1FrameState) =&gt; Result&lt;Fxr1FrameState, XrError&lt;&quot;xr-abi-version-mismatch&quot;&gt;&gt;</div>
+<p>Decodes an `FXR1` binary packet into a pre-allocated `Fxr1FrameState` with zero heap allocation.</p>
+</section>
+<section class="symbol-entry" id="s-encodefxr1frame">
+<div class="symbol-head"><span class="symbol-name">encodeFxr1Frame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: Fxr1FrameState, out: Uint8Array) =&gt; Result&lt;number, XrError&lt;&quot;xr-abi-version-mismatch&quot;&gt;&gt;</div>
+<p>Encodes an `Fxr1FrameState` into a pre-allocated byte buffer (`length &gt;= FXR1_TOTAL_BYTES`).</p>
+</section>
+<section class="symbol-entry" id="s-encodefxs1submit">
+<div class="symbol-head"><span class="symbol-name">encodeFxs1Submit</span><span class="badge">function</span></div>
+<div class="symbol-sig">(desc: Fxs1SubmitDesc, out: Uint8Array) =&gt; Result&lt;number, XrError&lt;&quot;xr-abi-version-mismatch&quot;&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-evaluatehandpinch">
+<div class="symbol-head"><span class="symbol-name">evaluateHandPinch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(joints: Float32Array, tracked: boolean, prevPinching?: boolean) =&gt; XrHandPinchState</div>
+<p>Evaluates thumb-tip (`5`) to index-tip (`10`) pinch state from an `FXR1` 26-joint hand buffer (`8` floats per joint: `pos[3], quat[4], radius`).</p>
+</section>
+<section class="symbol-entry" id="s-fittslawtrial">
+<div class="symbol-head"><span class="symbol-name">FittsLawTrial</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FittsLawTrial { amplitudeMeters; targetWidthMeters; movementTimeSeconds; hit }</div>
+<p>One completed ISO 9241-9 3D Fitts&#39; Law target-selection trial.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>amplitudeMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>targetWidthMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>movementTimeSeconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>hit</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-forgeaxnativexrhost">
+<div class="symbol-head"><span class="symbol-name">ForgeaxNativeXrHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeaxNativeXrHost { xrProbeCapabilitiesJson?; xrSessionCreate?; xrSessionDispose?; xrWaitAndPollFrameFxr1?; xrSubmitFrameFxs1?; xrSetReferenceSpace?; xrSetPassthrough?; xrTriggerHaptics?, … (+2) }</div>
+<p>Minimal duck-typed subset of `ForgeaxNativeCAbiHost` (`@forgeax/engine-native-runtime`) required by `NativeXrTransport`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>xrProbeCapabilitiesJson</code></td><td>否</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>xrSessionCreate</code></td><td>否</td><td><code>(configJson: string) =&gt; bigint</code></td></tr>
+<tr><td><code>xrSessionDispose</code></td><td>否</td><td><code>(session: bigint) =&gt; void</code></td></tr>
+<tr><td><code>xrWaitAndPollFrameFxr1</code></td><td>否</td><td><code>(session: bigint) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>xrSubmitFrameFxs1</code></td><td>否</td><td><code>(session: bigint, submitBytes: Uint8Array) =&gt; number</code></td></tr>
+<tr><td><code>xrSetReferenceSpace</code></td><td>否</td><td><code>(session: bigint, spaceKind: number) =&gt; number</code></td></tr>
+<tr><td><code>xrSetPassthrough</code></td><td>否</td><td><code>(session: bigint, enabled: boolean) =&gt; number</code></td></tr>
+<tr><td><code>xrTriggerHaptics</code></td><td>否</td><td><code>( session: bigint, hand: number, amplitude: number, durationNs: bigint, frequencyHz: number, ) =&gt; n…</code></td></tr>
+<tr><td><code>xrUiLayerCreate</code></td><td>否</td><td><code>(session: bigint, width: number, height: number) =&gt; bigint</code></td></tr>
+<tr><td><code>xrUiLayerDestroy</code></td><td>否</td><td><code>(session: bigint, layer: bigint) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxr1-controller-active">
+<div class="symbol-head"><span class="symbol-name">FXR1_CONTROLLER_ACTIVE</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-controller-aim-valid">
+<div class="symbol-head"><span class="symbol-name">FXR1_CONTROLLER_AIM_VALID</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-controller-grip-valid">
+<div class="symbol-head"><span class="symbol-name">FXR1_CONTROLLER_GRIP_VALID</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-flag-left-hand-tracked">
+<div class="symbol-head"><span class="symbol-name">FXR1_FLAG_LEFT_HAND_TRACKED</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-flag-ref-space-reset">
+<div class="symbol-head"><span class="symbol-name">FXR1_FLAG_REF_SPACE_RESET</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-flag-right-hand-tracked">
+<div class="symbol-head"><span class="symbol-name">FXR1_FLAG_RIGHT_HAND_TRACKED</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-flag-should-render">
+<div class="symbol-head"><span class="symbol-name">FXR1_FLAG_SHOULD_RENDER</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-flag-views-valid">
+<div class="symbol-head"><span class="symbol-name">FXR1_FLAG_VIEWS_VALID</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-header-and-body-bytes">
+<div class="symbol-head"><span class="symbol-name">FXR1_HEADER_AND_BODY_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">348</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-magic">
+<div class="symbol-head"><span class="symbol-name">FXR1_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">827480134</div>
+<p>ASCII `&quot;FXR1&quot;` (`0x31525846`) little-endian magic for runtime -&gt; JS XR frame packets.</p>
+</section>
+<section class="symbol-entry" id="s-fxr1-total-bytes">
+<div class="symbol-head"><span class="symbol-name">FXR1_TOTAL_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxr1-version">
+<div class="symbol-head"><span class="symbol-name">FXR1_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxr1framestate">
+<div class="symbol-head"><span class="symbol-name">Fxr1FrameState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxr1FrameState { frameToken; predictedDisplayTimeNs; predictedDisplayPeriodNs; sessionState; flags; shouldRender; viewsValid; leftHandTracked, … (+8) }</div>
+<p>Reusable zero-allocation decoded view of one `FXR1` binary XR frame packet.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>frameToken</code></td><td>是</td><td><code>bigint</code></td></tr>
+<tr><td><code>predictedDisplayTimeNs</code></td><td>是</td><td><code>bigint</code></td></tr>
+<tr><td><code>predictedDisplayPeriodNs</code></td><td>是</td><td><code>bigint</code></td></tr>
+<tr><td><code>sessionState</code></td><td>是</td><td><code>XrSessionState</code></td></tr>
+<tr><td><code>flags</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>shouldRender</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>viewsValid</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>leftHandTracked</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>rightHandTracked</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>referenceSpaceReset</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>viewCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>head</code></td><td>是</td><td><code>XrPoseMutable</code></td></tr>
+<tr><td><code>views</code></td><td>是</td><td><code>readonly [XrEyeViewMutable, XrEyeViewMutable]</code></td></tr>
+<tr><td><code>controllers</code></td><td>是</td><td><code>readonly [XrControllerStateMutable, XrControllerStateMutable]</code></td></tr>
+<tr><td><code>leftHandJoints</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>rightHandJoints</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxs1-flag-alpha-blend">
+<div class="symbol-head"><span class="symbol-name">FXS1_FLAG_ALPHA_BLEND</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxs1-flag-submit-depth">
+<div class="symbol-head"><span class="symbol-name">FXS1_FLAG_SUBMIT_DEPTH</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-fxs1-header-bytes">
+<div class="symbol-head"><span class="symbol-name">FXS1_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">24</div>
+</section>
+<section class="symbol-entry" id="s-fxs1-magic">
+<div class="symbol-head"><span class="symbol-name">FXS1_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">827545670</div>
+<p>ASCII `&quot;FXS1&quot;` (`0x31535846`) little-endian magic for JS -&gt; runtime XR submit packets.</p>
+</section>
+<section class="symbol-entry" id="s-fxs1-ui-layer-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">FXS1_UI_LAYER_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">48</div>
+</section>
+<section class="symbol-entry" id="s-fxs1-version">
+<div class="symbol-head"><span class="symbol-name">FXS1_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxs1submitdesc">
+<div class="symbol-head"><span class="symbol-name">Fxs1SubmitDesc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxs1SubmitDesc { frameToken; submitDepth; alphaBlend; uiLayers }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>frameToken</code></td><td>是</td><td><code>bigint</code></td></tr>
+<tr><td><code>submitDepth</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>alphaBlend</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>uiLayers</code></td><td>是</td><td><code>readonly Fxs1UiQuadLayerDesc[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxs1uiquadlayerdesc">
+<div class="symbol-head"><span class="symbol-name">Fxs1UiQuadLayerDesc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxs1UiQuadLayerDesc { layerHandle; pos; quat; widthMeters; heightMeters; opacity }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>layerHandle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pos</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>quat</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>widthMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>heightMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>opacity</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-intersectrayxruipanel">
+<div class="symbol-head"><span class="symbol-name">intersectRayXrUiPanel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ray: XrRay3, panel: XrUiPanelHitTarget) =&gt; XrUiPanelRayHit | null</div>
+<p>Intersects a 3D world ray with an `XrUiPanel` centered at its entity origin on the local XY plane facing `+Z` (`+X` right, `+Y` up).</p>
+</section>
+<section class="symbol-entry" id="s-iso9241summary">
+<div class="symbol-head"><span class="symbol-name">Iso9241Summary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Iso9241Summary { trialCount; hitRate; meanIndexOfDifficultyBits; meanMovementTimeSeconds; throughputBitsPerSecond }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>trialCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>hitRate</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>meanIndexOfDifficultyBits</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>meanMovementTimeSeconds</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>throughputBitsPerSecond</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mockxrhapticsrecord">
+<div class="symbol-head"><span class="symbol-name">MockXrHapticsRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MockXrHapticsRecord { hand; intent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>hand</code></td><td>是</td><td><code>XrHandSide</code></td></tr>
+<tr><td><code>intent</code></td><td>是</td><td><code>XrHapticsIntent</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mockxrtransport">
+<div class="symbol-head"><span class="symbol-name">MockXrTransport</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MockXrTransport { pollFrame(), submitFrame(), setReferenceSpace(), setPassthrough(), triggerHaptics() }</div>
+<p>Tier 1 deterministic desktop/CI OpenXR transport.</p>
+</section>
+<section class="symbol-entry" id="s-mockxrtransportoptions">
+<div class="symbol-head"><span class="symbol-name">MockXrTransportOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MockXrTransportOptions { capabilities?; displayRefreshRateHz?; referenceSpace? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>capabilities</code></td><td>否</td><td><code>Partial&lt;XrCapabilities&gt;</code></td></tr>
+<tr><td><code>displayRefreshRateHz</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>referenceSpace</code></td><td>否</td><td><code>XrReferenceSpace</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativexrtransport">
+<div class="symbol-head"><span class="symbol-name">NativeXrTransport</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeXrTransport { pollFrame(), submitFrame(), setReferenceSpace(), setPassthrough(), triggerHaptics(), createUiLayer(), destroyUiLayer(), dispose() }</div>
+<p>Layer 1 C-ABI `XrTransport` backed by `@forgeax/engine-native-runtime`.</p>
+</section>
+<section class="symbol-entry" id="s-nativexrtransportoptions">
+<div class="symbol-head"><span class="symbol-name">NativeXrTransportOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeXrTransportOptions { mode?; referenceSpace?; displayRefreshRateHz? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>否</td><td><code>&#39;openxr&#39; | &#39;simulated&#39;</code></td></tr>
+<tr><td><code>referenceSpace</code></td><td>否</td><td><code>XrReferenceSpace</code></td></tr>
+<tr><td><code>displayRefreshRateHz</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-setfxr1handjoint">
+<div class="symbol-head"><span class="symbol-name">setFxr1HandJoint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(joints: Float32Array, jointIndex: number, pos: readonly [number, number, number], radius?: number) =&gt; void</div>
+<p>Writes one joint pose into a 26-joint `FXR1` hand buffer (helper for Tier 1 scripts).</p>
+</section>
+<section class="symbol-entry" id="s-setxrenvironmentblendmode">
+<div class="symbol-head"><span class="symbol-name">setXrEnvironmentBlendMode</span><span class="badge">function</span></div>
+<div class="symbol-sig">(session: XrSessionResource, mode: XrEnvironmentBlendMode) =&gt; Result&lt;XrEnvironmentBlendMode, XrError&gt;</div>
+<p>Capability-gated MR Passthrough blend mode helper (`XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND`).</p>
+</section>
+<section class="symbol-entry" id="s-spawnxrspatialsurfaceentity">
+<div class="symbol-head"><span class="symbol-name">spawnXrSpatialSurfaceEntity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, desc: XrSpatialPlaneDesc) =&gt; EntityHandle</div>
+<p>Spawns an ECS `XrSpatialMesh` entity representing a reconstructed real-world surface (e.g.</p>
+</section>
+<section class="symbol-entry" id="s-stepxruipointerrouting">
+<div class="symbol-head"><span class="symbol-name">stepXrUiPointerRouting</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, frame: Fxr1FrameState, tracker: XrUiPointerTracker) =&gt; XrUiPointerEvent[]</div>
+<p>Routes 6DoF controller aim rays onto all visible, interactive `XrUiPanel` entities in world space and produces structured logical-pixel pointer events consumable by headless `@forgeax/engine/ui-blitz`</p>
+</section>
+<section class="symbol-entry" id="s-syncxrstereocameras">
+<div class="symbol-head"><span class="symbol-name">syncXrStereoCameras</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, originEntity: EntityHandle, frame: Fxr1FrameState, out: XrStereoCameraPairMutable) =&gt; boolean</div>
+<p>Composes `XrOrigin.GlobalTransform.world × FXR1.views[0|1]` into reusable stereo world-space camera descriptors with zero heap allocation per frame.</p>
+</section>
+<section class="symbol-entry" id="s-xr-frame-resource-key">
+<div class="symbol-head"><span class="symbol-name">XR_FRAME_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;Fxr1FrameState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xr-hand-joint-count">
+<div class="symbol-head"><span class="symbol-name">XR_HAND_JOINT_COUNT</span><span class="badge">const</span></div>
+<div class="symbol-sig">26</div>
+</section>
+<section class="symbol-entry" id="s-xr-session-resource-key">
+<div class="symbol-head"><span class="symbol-name">XR_SESSION_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;XrSessionResource&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xr-transport-resource-key">
+<div class="symbol-head"><span class="symbol-name">XR_TRANSPORT_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;XrTransport&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrcapabilities">
+<div class="symbol-head"><span class="symbol-name">XrCapabilities</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrCapabilities { multiview; foveation; handTracking; depthLayer; passthrough; bodyTracking; maxLayerCount; supportedReferenceSpaces }</div>
+<p>Capability snapshot discovered dynamically from the active OpenXR 1.1 runtime.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>multiview</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>foveation</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>handTracking</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>depthLayer</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>passthrough</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>bodyTracking</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxLayerCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>supportedReferenceSpaces</code></td><td>是</td><td><code>readonly XrReferenceSpace[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrcontroller">
+<div class="symbol-head"><span class="symbol-name">XrController</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrController&quot;, { readonly hand: &quot;enum&quot;; readonly poseSpace: &quot;enum&quot;; }&gt;</div>
+<p>6DoF spatial controller anchor synced from `FXR1.controllers[hand]`.</p>
+</section>
+<section class="symbol-entry" id="s-xrcontrollerdata">
+<div class="symbol-head"><span class="symbol-name">XrControllerData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrControllerData = ShapeOf&lt;SchemaOf&lt;typeof XrController&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrcontrollerstatemutable">
+<div class="symbol-head"><span class="symbol-name">XrControllerStateMutable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrControllerStateMutable { flags; grip; aim; trigger; squeeze; thumbstickX; thumbstickY; buttonsPressed, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>flags</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>grip</code></td><td>是</td><td><code>XrPoseMutable</code></td></tr>
+<tr><td><code>aim</code></td><td>是</td><td><code>XrPoseMutable</code></td></tr>
+<tr><td><code>trigger</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>squeeze</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>thumbstickX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>thumbstickY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>buttonsPressed</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>buttonsTouched</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>linearVelocity</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrenvironmentblendmode">
+<div class="symbol-head"><span class="symbol-name">XrEnvironmentBlendMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrEnvironmentBlendMode = &#39;opaque&#39; | &#39;alpha-blend&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xrerr">
+<div class="symbol-head"><span class="symbol-name">xrErr</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;Code extends XrErrorCode&gt;(code: Code, expected: string, hint: string, detail?: XrErrorDetail) =&gt; Result&lt;never, XrError&lt;Code&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrerror">
+<div class="symbol-head"><span class="symbol-name">XrError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrError { code; expected; hint; detail? }</div>
+<p>Structured XR failure returned through `Result&lt;T, XrError&gt;`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>Code</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>XrErrorDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrerrorcode">
+<div class="symbol-head"><span class="symbol-name">XrErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrErrorCode = | &#39;xr-runtime-unavailable&#39; | &#39;xr-loader-init-failed&#39; | &#39;xr-vulkan-interop-failed&#39; | &#39;xr-session-lost&#39; | &#39;xr-session-not-running&#39; | &#39;xr-swapchain-acquire-failed&#39; | &#39;xr-swapchain-for…</div>
+<p>Closed XR error code union aligned with the Native OpenXR 1.1 ECS contract.</p>
+</section>
+<section class="symbol-entry" id="s-xreyecameraoutputmutable">
+<div class="symbol-head"><span class="symbol-name">XrEyeCameraOutputMutable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrEyeCameraOutputMutable { worldPos; worldQuat; tanLeft; tanRight; tanUp; tanDown }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>worldPos</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>worldQuat</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tanLeft</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanRight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanUp</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanDown</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xreyeviewmutable">
+<div class="symbol-head"><span class="symbol-name">XrEyeViewMutable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrEyeViewMutable { pose; tanLeft; tanRight; tanUp; tanDown }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pose</code></td><td>是</td><td><code>XrPoseMutable</code></td></tr>
+<tr><td><code>tanLeft</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanRight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanUp</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tanDown</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrhand">
+<div class="symbol-head"><span class="symbol-name">XrHand</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrHand&quot;, { readonly hand: &quot;enum&quot;; }&gt;</div>
+<p>26-joint articulated hand tracking marker synced from `FXR1.{left,right}HandJoints`.</p>
+</section>
+<section class="symbol-entry" id="s-xrhanddata">
+<div class="symbol-head"><span class="symbol-name">XrHandData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrHandData = ShapeOf&lt;SchemaOf&lt;typeof XrHand&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrhandjointindex">
+<div class="symbol-head"><span class="symbol-name">XrHandJointIndex</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly palm: 0; readonly wrist: 1; readonly thumbMetacarpal: 2; readonly thumbProximal: 3; readonly thumbDistal: 4; readonly thumbTip: 5; readonly indexMetacarpal: 6; readonly indexProxi…</div>
+<p>Standard Khronos `XR_EXT_hand_tracking` 26-joint indices (`XrHandJointEXT`).</p>
+</section>
+<section class="symbol-entry" id="s-xrhandpinchstate">
+<div class="symbol-head"><span class="symbol-name">XrHandPinchState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrHandPinchState { tracked; pinching; pinchStrength; distanceMeters; midpoint }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tracked</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pinching</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pinchStrength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>distanceMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>midpoint</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrhandpinchtracker">
+<div class="symbol-head"><span class="symbol-name">XrHandPinchTracker</span><span class="badge">class</span></div>
+<div class="symbol-sig">class XrHandPinchTracker</div>
+</section>
+<section class="symbol-entry" id="s-xrhandside">
+<div class="symbol-head"><span class="symbol-name">XrHandSide</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrHandSide = &#39;left&#39; | &#39;right&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xrhandvalue">
+<div class="symbol-head"><span class="symbol-name">XrHandValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly left: 0; readonly right: 1; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrhapticsintent">
+<div class="symbol-head"><span class="symbol-name">XrHapticsIntent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrHapticsIntent { amplitude; durationNs; frequencyHz }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>amplitude</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>durationNs</code></td><td>是</td><td><code>bigint</code></td></tr>
+<tr><td><code>frequencyHz</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrhead">
+<div class="symbol-head"><span class="symbol-name">XrHead</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrHead&quot;, { readonly active: &quot;bool&quot;; }&gt;</div>
+<p>Head-mounted display tracking anchor synced from `FXR1.head`.</p>
+</section>
+<section class="symbol-entry" id="s-xrheaddata">
+<div class="symbol-head"><span class="symbol-name">XrHeadData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrHeadData = ShapeOf&lt;SchemaOf&lt;typeof XrHead&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrorigin">
+<div class="symbol-head"><span class="symbol-name">XrOrigin</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrOrigin&quot;, { readonly trackingScale: &quot;f32&quot;; }&gt;</div>
+<p>Tracking-space root entity in the World.</p>
+</section>
+<section class="symbol-entry" id="s-xrorigindata">
+<div class="symbol-head"><span class="symbol-name">XrOriginData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrOriginData = ShapeOf&lt;SchemaOf&lt;typeof XrOrigin&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrposemutable">
+<div class="symbol-head"><span class="symbol-name">XrPoseMutable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrPoseMutable { pos; quat }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pos</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>quat</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrposespacevalue">
+<div class="symbol-head"><span class="symbol-name">XrPoseSpaceValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly grip: 0; readonly aim: 1; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrray3">
+<div class="symbol-head"><span class="symbol-name">XrRay3</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrRay3 { origin; direction }</div>
+<p>3D ray -&gt; oriented `XrUiPanel` intersection producing normalized UV and `@forgeax/engine/ui-blitz` logical viewport pixel coordinates (top-left origin).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>direction</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrreferencespace">
+<div class="symbol-head"><span class="symbol-name">XrReferenceSpace</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrReferenceSpace = &#39;local&#39; | &#39;local-floor&#39; | &#39;stage&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xrsessionresource">
+<div class="symbol-head"><span class="symbol-name">XrSessionResource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrSessionResource { state; capabilities; referenceSpace; displayRefreshRateHz; passthroughEnabled; historyInvalidatedThisFrame; setReferenceSpace; setPassthrough, … (+1) }</div>
+<p>Public session control resource inserted into the ECS `World`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>state</code></td><td>是</td><td><code>XrSessionState</code></td></tr>
+<tr><td><code>capabilities</code></td><td>是</td><td><code>XrCapabilities</code></td></tr>
+<tr><td><code>referenceSpace</code></td><td>是</td><td><code>XrReferenceSpace</code></td></tr>
+<tr><td><code>displayRefreshRateHz</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>passthroughEnabled</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>historyInvalidatedThisFrame</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>setReferenceSpace</code></td><td>是</td><td><code>(space: XrReferenceSpace) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+<tr><td><code>setPassthrough</code></td><td>是</td><td><code>(enabled: boolean) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+<tr><td><code>triggerHaptics</code></td><td>是</td><td><code>(hand: XrHandSide, intent: XrHapticsIntent) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrsessionstate">
+<div class="symbol-head"><span class="symbol-name">XrSessionState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrSessionState = | &#39;idle&#39; | &#39;ready&#39; | &#39;synchronized&#39; | &#39;visible&#39; | &#39;focused&#39; | &#39;stopping&#39; | &#39;loss-pending&#39; | &#39;exiting&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xrsessionstatefromu32">
+<div class="symbol-head"><span class="symbol-name">xrSessionStateFromU32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(code: number) =&gt; XrSessionState</div>
+</section>
+<section class="symbol-entry" id="s-xrsessionstatetou32">
+<div class="symbol-head"><span class="symbol-name">xrSessionStateToU32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(state: XrSessionState) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-xrspatialanchorrecord">
+<div class="symbol-head"><span class="symbol-name">XrSpatialAnchorRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrSpatialAnchorRecord { uuid; label; position; quaternion; createdAtMs }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>uuid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>position</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>quaternion</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>createdAtMs</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrspatialanchorstore">
+<div class="symbol-head"><span class="symbol-name">XrSpatialAnchorStore</span><span class="badge">class</span></div>
+<div class="symbol-sig">class XrSpatialAnchorStore { createAnchor(), getAnchor(), listAnchors(), deleteAnchor(), serializeJson(), loadFromJson() }</div>
+<p>Capability-gated persistent Spatial Anchor store (Tier 1 deterministic persistence and OpenXR `XR_FB_spatial_entity_storage` / `XR_EXT_spatial_anchor` contract).</p>
+</section>
+<section class="symbol-entry" id="s-xrspatialmesh">
+<div class="symbol-head"><span class="symbol-name">XrSpatialMesh</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrSpatialMesh&quot;, { readonly surfaceKind: &quot;enum&quot;; readonly meshVersion: &quot;u32&quot;; }&gt;</div>
+<p>Marks a world entity representing a reconstructed real-world MR spatial surface.</p>
+</section>
+<section class="symbol-entry" id="s-xrspatialmeshdata">
+<div class="symbol-head"><span class="symbol-name">XrSpatialMeshData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrSpatialMeshData = ShapeOf&lt;SchemaOf&lt;typeof XrSpatialMesh&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrspatialplanedesc">
+<div class="symbol-head"><span class="symbol-name">XrSpatialPlaneDesc</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrSpatialPlaneDesc { id; kind; center; halfExtents }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>XrSpatialSurfaceKind</code></td></tr>
+<tr><td><code>center</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>halfExtents</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrspatialsurfacekind">
+<div class="symbol-head"><span class="symbol-name">XrSpatialSurfaceKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrSpatialSurfaceKind = &#39;unknown&#39; | &#39;floor&#39; | &#39;ceiling&#39; | &#39;wall&#39; | &#39;table&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xrspatialsurfacekindvalue">
+<div class="symbol-head"><span class="symbol-name">XrSpatialSurfaceKindValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly unknown: 0; readonly floor: 1; readonly ceiling: 2; readonly wall: 3; readonly table: 4; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xrstereocamerapairmutable">
+<div class="symbol-head"><span class="symbol-name">XrStereoCameraPairMutable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrStereoCameraPairMutable { left; right }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>left</code></td><td>是</td><td><code>XrEyeCameraOutputMutable</code></td></tr>
+<tr><td><code>right</code></td><td>是</td><td><code>XrEyeCameraOutputMutable</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xrtransport">
+<div class="symbol-head"><span class="symbol-name">XrTransport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrTransport { capabilities; displayRefreshRateHz; referenceSpace; passthroughEnabled; pollFrame; submitFrame; setReferenceSpace; setPassthrough, … (+1) }</div>
+<p>Backend transport implemented by `native-runtime` OpenXR and Tier 1 `MockXrTransport`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>capabilities</code></td><td>是</td><td><code>XrCapabilities</code></td></tr>
+<tr><td><code>displayRefreshRateHz</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>referenceSpace</code></td><td>是</td><td><code>XrReferenceSpace</code></td></tr>
+<tr><td><code>passthroughEnabled</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>pollFrame</code></td><td>是</td><td><code>(outBytes: Uint8Array) =&gt; Result&lt;number, XrError&gt;</code></td></tr>
+<tr><td><code>submitFrame</code></td><td>是</td><td><code>(desc: Fxs1SubmitDesc) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+<tr><td><code>setReferenceSpace</code></td><td>是</td><td><code>(space: XrReferenceSpace) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+<tr><td><code>setPassthrough</code></td><td>是</td><td><code>(enabled: boolean) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+<tr><td><code>triggerHaptics</code></td><td>是</td><td><code>(hand: XrHandSide, intent: XrHapticsIntent) =&gt; Result&lt;void, XrError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xruipaintscheduler">
+<div class="symbol-head"><span class="symbol-name">XrUiPaintScheduler</span><span class="badge">class</span></div>
+<div class="symbol-sig">class XrUiPaintScheduler { markDirty(), getRasterCount(), stepPaint() }</div>
+<p>Tracks per-panel dirty state so `XrUiPaint` only triggers `vello_gpu` rasterization on dirty frames (`rasterCount` delta == `0` on static HUD frames).</p>
+</section>
+<section class="symbol-entry" id="s-xruipanel">
+<div class="symbol-head"><span class="symbol-name">XrUiPanel</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;XrUiPanel&quot;, { readonly widthMeters: &quot;f32&quot;; readonly heightMeters: &quot;f32&quot;; readonly pixelWidth: &quot;u32&quot;; readonly pixelHeight: &quot;u32&quot;; readonly mode: &quot;enum&quot;; readonly interactive: &quot;bool&quot;; reado…</div>
+<p>Spatial UI surface binding a headless `@forgeax/engine/ui-blitz` document to a physical-meter world panel (submitted as an OpenXR `XrCompositionLayerQuad` or world-space textured mesh).</p>
+</section>
+<section class="symbol-entry" id="s-xruipaneldata">
+<div class="symbol-head"><span class="symbol-name">XrUiPanelData</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrUiPanelData = ShapeOf&lt;SchemaOf&lt;typeof XrUiPanel&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xruipanelhittarget">
+<div class="symbol-head"><span class="symbol-name">XrUiPanelHitTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrUiPanelHitTarget { worldMatrix; widthMeters; heightMeters; pixelWidth; pixelHeight; doubleSided? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>worldMatrix</code></td><td>是</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>widthMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>heightMeters</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pixelWidth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pixelHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>doubleSided</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xruipanelmodevalue">
+<div class="symbol-head"><span class="symbol-name">XrUiPanelModeValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly &#39;compositor-quad&#39;: 0; readonly &#39;world-mesh&#39;: 1; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-xruipanelrayhit">
+<div class="symbol-head"><span class="symbol-name">XrUiPanelRayHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrUiPanelRayHit { distance; u; v; logicalX; logicalY }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>u</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>logicalX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>logicalY</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xruipointerevent">
+<div class="symbol-head"><span class="symbol-name">XrUiPointerEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrUiPointerEvent { kind; hand; panelEntity; logicalX; logicalY; distance; worldPoint }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>XrUiPointerEventKind</code></td></tr>
+<tr><td><code>hand</code></td><td>是</td><td><code>XrHandSide</code></td></tr>
+<tr><td><code>panelEntity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>logicalX</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>logicalY</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>worldPoint</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xruipointereventkind">
+<div class="symbol-head"><span class="symbol-name">XrUiPointerEventKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type XrUiPointerEventKind = &#39;hover&#39; | &#39;down&#39; | &#39;up&#39; | &#39;leave&#39;</div>
+</section>
+<section class="symbol-entry" id="s-xruipointertracker">
+<div class="symbol-head"><span class="symbol-name">XrUiPointerTracker</span><span class="badge">class</span></div>
+<div class="symbol-sig">class XrUiPointerTracker</div>
+</section>
+<section class="symbol-entry" id="s-xrworldplugin">
+<div class="symbol-head"><span class="symbol-name">XrWorldPlugin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface XrWorldPlugin { name; install }</div>
+<p>ECS world installer returned by `createXrPlugin`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>install</code></td><td>是</td><td><code>(world: World) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/xr.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

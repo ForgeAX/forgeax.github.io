@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/app/workspace — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/app--workspace.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/app--workspace.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>app/workspace</span></nav>
+      <h1>@forgeax/engine/app/workspace</h1>
+      <p class="summary">77 public exports (game tier) — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="app--workspace.md">Copy Markdown</button>
+  <a class="pill-btn" href="app--workspace.md">View .md</a>
+</div>
+      <div class="body">
+<p>Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/app/workspace';</code></pre>
+<h2 id="exports">Exports (77)</h2>
+<section class="symbol-entry" id="s-captureengineworkspaceassetbinding">
+<div class="symbol-head"><span class="symbol-name">captureEngineWorkspaceAssetBinding</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, handle: AssetHandle, options?: { readonly materialDomain?: MaterialDomain; }) =&gt; EngineWorkspaceAssetBinding</div>
+<p>Runtime content and its adopted provenance come from the same asset owner.</p>
+</section>
+<section class="symbol-entry" id="s-createengineworkspaceapppreview">
+<div class="symbol-head"><span class="symbol-name">createEngineWorkspaceAppPreview</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: EngineWorkspaceAppTargetOptions &amp; { readonly assets: AssetRegistry; readonly asset: EngineWorkspaceAsset; readonly project?: EngineWorkspaceProject; readonly openScenePreview?: OpenWorkspaceS…</div>
+</section>
+<section class="symbol-entry" id="s-createengineworkspaceapptarget">
+<div class="symbol-head"><span class="symbol-name">createEngineWorkspaceAppTarget</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: EngineWorkspaceAppTargetOptions &amp; { readonly initialCameraPivot?: readonly [number, number, number]; }) =&gt; EngineWorkspacePreview</div>
+<p>Camera transactions and tool access for an existing App; never instantiates a second scene.</p>
+</section>
+<section class="symbol-entry" id="s-createengineworkspaceprovider">
+<div class="symbol-head"><span class="symbol-name">createEngineWorkspaceProvider</span><span class="badge">function</span></div>
+<div class="symbol-sig">(factory: EngineWorkspaceProjectSessionFactory) =&gt; EngineWorkspaceProvider</div>
+</section>
+<section class="symbol-entry" id="s-createengineworkspaceruntime">
+<div class="symbol-head"><span class="symbol-name">createEngineWorkspaceRuntime</span><span class="badge">function</span></div>
+<div class="symbol-sig">(provider: EngineWorkspaceProvider) =&gt; EngineWorkspaceRuntime</div>
+<p>Build the Engine-owned project/asset/preview lifecycle used by external host clients.</p>
+</section>
+<section class="symbol-entry" id="s-createengineworkspacetools">
+<div class="symbol-head"><span class="symbol-name">createEngineWorkspaceTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runtime: EngineWorkspaceRuntime, changed?: () =&gt; void) =&gt; readonly ToolContribution[]</div>
+<p>CLI and browser adapters register these same Engine handlers.</p>
+</section>
+<section class="symbol-entry" id="s-createworkspacematerialpreview">
+<div class="symbol-head"><span class="symbol-name">createWorkspaceMaterialPreview</span><span class="badge">function</span></div>
+<div class="symbol-sig">(app: Pick&lt;App, &quot;world&quot; | &quot;assets&quot;&gt;, entity: EntityHandle, initialMesh?: MaterialPreviewMesh, companionEntities?: readonly EntityHandle[]) =&gt; Promise&lt;{ material: MaterialPreviewControl; close(): Prom…</div>
+</section>
+<section class="symbol-entry" id="s-createworkspacemeshdisplay">
+<div class="symbol-head"><span class="symbol-name">createWorkspaceMeshDisplay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(app: App, mesh: MeshAsset, entity: EntityHandle) =&gt; Promise&lt;{ display: any; close(): Promise&lt;void&gt;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-api-version">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_API_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.engine.workspace/2&quot;</div>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-command-topic">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_COMMAND_TOPIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;engine.workspace.command&quot;</div>
+<p>Host transport topic used to dispatch commands into the browser realm.</p>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-previewable-kinds">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_PREVIEWABLE_KINDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;scene&quot;, &quot;material&quot;, &quot;mesh&quot;, &quot;texture&quot;, &quot;texture-generator&quot;, &quot;gpu-texture&quot;, &quot;equirect&quot;, &quot;vfx&quot;]</div>
+<p>Built-in Engine type-preview owners available to the DevKit workspace.</p>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-state-topic">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_STATE_TOPIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;engine.workspace.state&quot;</div>
+</section>
+<section class="symbol-entry" id="s-engine-workspace-tool-source">
+<div class="symbol-head"><span class="symbol-name">ENGINE_WORKSPACE_TOOL_SOURCE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;engine-workspace&quot;</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceapptargetoptions">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAppTargetOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAppTargetOptions { resize?; app; tools?; target; presentation?; capture?; close?; applyInput? }</div>
+<p>Create a preview backed by a real App/World/AssetRegistry.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>resize</code></td><td>no</td><td><code>( input: Parameters&lt;NonNullable&lt;EngineWorkspacePreview[&#39;resize&#39;]&gt;&gt;[0], ) =&gt; Promise&lt;void&gt; | void</code></td></tr>
+<tr><td><code>app</code></td><td>yes</td><td><code>App</code></td></tr>
+<tr><td><code>tools</code></td><td>no</td><td><code>EngineWorkspaceTargetTools</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>EngineWorkspaceTarget</code></td></tr>
+<tr><td><code>presentation</code></td><td>no</td><td><code>EngineWorkspacePresentation</code></td></tr>
+<tr><td><code>capture</code></td><td>no</td><td><code>EngineWorkspacePreview[&#39;capture&#39;]</code></td></tr>
+<tr><td><code>close</code></td><td>no</td><td><code>EngineWorkspacePreview[&#39;close&#39;]</code></td></tr>
+<tr><td><code>applyInput</code></td><td>no</td><td><code>( input: EngineWorkspaceCameraInput &amp; { readonly world: World; readonly app: App }, ) =&gt; Promise&lt;un…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceasset">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAsset { guid; kind; name?; sourceKey?; packageId?; lifecycle?; path?; label?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>lifecycle</code></td><td>no</td><td><code>CatalogEntry[&#39;lifecycle&#39;]</code></td></tr>
+<tr><td><code>path</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>previewable</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassetbinding">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssetBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssetBinding { publication?; meta? }</div>
+<p>Facts captured by the consumer when it binds a payload, not a live Catalog query.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>publication</code></td><td>no</td><td><code>CatalogEntry[&#39;publication&#39;]</code></td></tr>
+<tr><td><code>meta</code></td><td>no</td><td><code>EngineWorkspaceAssetFacts</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassetfacts">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssetFacts</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceAssetFacts = | (Readonly&lt;Record&lt;string, unknown&gt;&gt; &amp; { readonly kind: &#39;texture-generator&#39;; readonly outputs: Extract&lt;Asset, { kind: &#39;texture-generator&#39; }&gt;[&#39;outputs&#39;]; readonly valu…</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassetinput">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssetInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssetInput { project; handle?; guid; signal? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>project</code></td><td>yes</td><td><code>EngineWorkspaceProject</code></td></tr>
+<tr><td><code>handle</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassetreference">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssetReference</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssetReference { key; component; field; index?; slotName?; origin; status; guid?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>component</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>field</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>index</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>slotName</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>origin</code></td><td>yes</td><td><code>&#39;component&#39; | &#39;mesh-default&#39; | &#39;engine-default&#39;</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>&#39;resolved&#39; | &#39;unbound&#39; | &#39;builtin&#39; | &#39;unregistered&#39; | &#39;stale&#39;</code></td></tr>
+<tr><td><code>guid</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>kind</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>handle</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassetreferences">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssetReferences</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssetReferences { references; truncated }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>references</code></td><td>yes</td><td><code>readonly EngineWorkspaceAssetReference[]</code></td></tr>
+<tr><td><code>truncated</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassistanceintent">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssistanceIntent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceAssistanceIntent = | { readonly kind: &#39;get&#39; } | { readonly kind: &#39;configure&#39;; readonly options: Partial&lt;Omit&lt;EditorAssistanceOptions, &#39;camera&#39;&gt;&gt;; }</div>
+<p>View controls derived presentation only; authored World values remain read-only.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassistancerequest">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssistanceRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssistanceRequest { intent; connectionId? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>intent</code></td><td>yes</td><td><code>EngineWorkspaceAssistanceIntent</code></td></tr>
+<tr><td><code>connectionId</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceassistancesnapshot">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceAssistanceSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceAssistanceSnapshot { options }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>options</code></td><td>yes</td><td><code>Partial&lt;EditorAssistanceOptions&gt; &amp; { readonly enabled: boolean }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacebrowseroptions">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceBrowserOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceBrowserOptions { input?; gameReads?; app; surface?; initialAsset?; createPreviewApp?; canvas; project, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>input</code></td><td>no</td><td><code>CanvasInputBoundary</code></td></tr>
+<tr><td><code>gameReads</code></td><td>no</td><td><code>() =&gt; Iterable&lt;GameReadDef&gt;</code></td></tr>
+<tr><td><code>app</code></td><td>yes</td><td><code>App</code></td></tr>
+<tr><td><code>surface</code></td><td>no</td><td><code>HTMLElement</code></td></tr>
+<tr><td><code>initialAsset</code></td><td>no</td><td><code>EngineWorkspaceAsset</code></td></tr>
+<tr><td><code>createPreviewApp</code></td><td>no</td><td><code>(input: { context: Context; canvas: HTMLCanvasElement; asset: EngineWorkspaceAsset; targetId: strin…</code></td></tr>
+<tr><td><code>canvas</code></td><td>yes</td><td><code>HTMLCanvasElement</code></td></tr>
+<tr><td><code>project</code></td><td>yes</td><td><code>EngineWorkspaceProject</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>EngineWorkspaceTarget</code></td></tr>
+<tr><td><code>transport</code></td><td>yes</td><td><code>{ request(service: string, payload: unknown): Promise&lt;unknown&gt;; subscribe(topic: string, listener: …</code></td></tr>
+<tr><td><code>openResourcePreview</code></td><td>no</td><td><code>( input: Parameters&lt; NonNullable&lt;Parameters&lt;typeof createEngineWorkspaceAppPreview&gt;[0][&#39;openResourc…</code></td></tr>
+<tr><td><code>openScenePreview</code></td><td>no</td><td><code>OpenWorkspaceScenePreview</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacebrowserplugin">
+<div class="symbol-head"><span class="symbol-name">engineWorkspaceBrowserPlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">Plugin.Object&lt;EngineWorkspaceBrowserOptions&gt;</div>
+<p>Native child Fibers publish tools before activating their command consumer.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspacecamerainput">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceCameraInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceCameraInput { targetId; interactionId?; operationId?; expectedVersion?; baseVersion?; camera?; input?; clientId?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>interactionId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>operationId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedVersion</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>baseVersion</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>camera</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>input</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>clientId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>connectionId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacecameraresult">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceCameraResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceCameraResult { camera; version?; committed?; interaction? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>camera</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>version</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>committed</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>interaction</code></td><td>no</td><td><code>{ readonly interactionId: string; readonly clientId: string; readonly baseVersion: number; } | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceentityinspection">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceEntityInspection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceEntityInspection = ReturnType&lt;Inspection[&#39;inspect&#39;]&gt; &amp; { readonly source?: EngineWorkspaceEntitySource; readonly gameObservations?: readonly WorkspaceGameObservation[]; readonly r…</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceerror">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EngineWorkspaceError</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceinputplugin">
+<div class="symbol-head"><span class="symbol-name">engineWorkspaceInputPlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">Plugin.Object&lt;{ canvas: HTMLCanvasElement; }&gt;</div>
+<p>Owns the one physical game input backend before App borrows its game view.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceplay">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePlay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePlay { target; phase; browserGeneration?; ready }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>target</code></td><td>yes</td><td><code>Omit&lt;EngineWorkspaceTarget, &#39;worldId&#39;&gt; &amp; { readonly worldId?: string }</code></td></tr>
+<tr><td><code>phase</code></td><td>yes</td><td><code>&#39;starting&#39; | &#39;running&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>browserGeneration</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>ready</code></td><td>yes</td><td><code>(signal?: AbortSignal) =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacepresentation">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePresentation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePresentation { surfacePlacement?; resolveTarget?; createSurface?; attach?; detach? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>surfacePlacement</code></td><td>no</td><td><code>&#39;owner&#39; | &#39;shell&#39;</code></td></tr>
+<tr><td><code>resolveTarget</code></td><td>no</td><td><code>(targetId: string) =&gt; EngineWorkspacePreview | undefined</code></td></tr>
+<tr><td><code>createSurface</code></td><td>no</td><td><code>(input: { readonly target: EngineWorkspaceTarget; readonly tabId?: string; readonly document?: unkn…</code></td></tr>
+<tr><td><code>attach</code></td><td>no</td><td><code>(input: { readonly target: EngineWorkspaceTarget; readonly element: unknown; readonly tabId?: strin…</code></td></tr>
+<tr><td><code>detach</code></td><td>no</td><td><code>(input: { readonly target: EngineWorkspaceTarget; readonly element: unknown; readonly tabId?: strin…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacepreview">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePreview</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePreview { lighting?; material?; writeAssetField?; prepareAssetContent?; commitAssetContent?; texture?; display?; resize?, … (+16) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lighting</code></td><td>no</td><td><code>ScenePreviewLightingControl</code></td></tr>
+<tr><td><code>material</code></td><td>no</td><td><code>MaterialPreviewControl</code></td></tr>
+<tr><td><code>writeAssetField</code></td><td>no</td><td><code>(input: WorkspaceAssetFieldWrite) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>prepareAssetContent</code></td><td>no</td><td><code>( content: RuntimePackContent, signal?: AbortSignal, ) =&gt; Promise&lt;number&gt;</code></td></tr>
+<tr><td><code>commitAssetContent</code></td><td>no</td><td><code>( preparation: number, fields: readonly WorkspaceAssetFieldWrite[], ) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureViewControl</code></td></tr>
+<tr><td><code>display</code></td><td>no</td><td><code>{ get(options?: { readonly signal?: AbortSignal; readonly uvChannel?: number; }): EngineWorkspacePr…</code></td></tr>
+<tr><td><code>resize</code></td><td>no</td><td><code>(input: { readonly targetId: string; readonly width: number; readonly height: number; readonly sign…</code></td></tr>
+<tr><td><code>setControl</code></td><td>no</td><td><code>( input: EngineWorkspaceCameraInput &amp; { mode: &#39;player&#39; | &#39;observer&#39; }, ) =&gt; unknown | Promise&lt;unkno…</code></td></tr>
+<tr><td><code>tools</code></td><td>no</td><td><code>EngineWorkspaceTargetTools</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>EngineWorkspaceTarget</code></td></tr>
+<tr><td><code>asset</code></td><td>no</td><td><code>EngineWorkspaceAsset</code></td></tr>
+<tr><td><code>assetBinding</code></td><td>no</td><td><code>EngineWorkspaceAssetBinding | undefined</code></td></tr>
+<tr><td><code>scene</code></td><td>no</td><td><code>SceneAsset | undefined</code></td></tr>
+<tr><td><code>presentation</code></td><td>no</td><td><code>EngineWorkspacePresentation</code></td></tr>
+<tr><td><code>handle</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>getCamera</code></td><td>yes</td><td><code>(input: { readonly targetId: string; readonly signal?: AbortSignal; }) =&gt; Promise&lt;EngineWorkspaceCa…</code></td></tr>
+<tr><td><code>beginCameraInteraction</code></td><td>no</td><td><code>( input: EngineWorkspaceCameraInput, ) =&gt; Promise&lt;unknown&gt; | unknown</code></td></tr>
+<tr><td><code>updateCameraDraft</code></td><td>no</td><td><code>(input: EngineWorkspaceCameraInput) =&gt; Promise&lt;unknown&gt; | unknown</code></td></tr>
+<tr><td><code>commitCamera</code></td><td>no</td><td><code>(input: EngineWorkspaceCameraInput) =&gt; Promise&lt;unknown&gt; | unknown</code></td></tr>
+<tr><td><code>abortCameraInteraction</code></td><td>no</td><td><code>( input: EngineWorkspaceCameraInput &amp; { readonly reason?: string }, ) =&gt; Promise&lt;unknown&gt; | unknown</code></td></tr>
+<tr><td><code>revokeConnection</code></td><td>no</td><td><code>(input: { readonly targetId: string; readonly connectionId: string; }) =&gt; Promise&lt;unknown&gt; | unknown</code></td></tr>
+<tr><td><code>capture</code></td><td>no</td><td><code>(input: { readonly targetId: string; readonly signal?: AbortSignal; readonly width?: number; readon…</code></td></tr>
+<tr><td><code>close</code></td><td>no</td><td><code>(input?: { readonly targetId?: string }) =&gt; Promise&lt;void&gt; | void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacepreviewdisplay">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePreviewDisplay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePreviewDisplay { mode; collision; bounds; overlays; uv?; capabilities }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;material&#39; | &#39;wireframe&#39;</code></td></tr>
+<tr><td><code>collision</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>overlays</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>uv</code></td><td>no</td><td><code>{ readonly channels: readonly number[]; readonly layout?: { readonly channel: number; readonly lod:…</code></td></tr>
+<tr><td><code>capabilities</code></td><td>yes</td><td><code>{ readonly wireframe: boolean; readonly collision: boolean; readonly bounds: boolean; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacepreviewdisplayoptions">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePreviewDisplayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePreviewDisplayOptions { mode?; collision?; bounds?; overlays? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>no</td><td><code>&#39;material&#39; | &#39;wireframe&#39;</code></td></tr>
+<tr><td><code>collision</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>bounds</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>overlays</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, EngineWorkspacePreviewOverlay | null&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacepreviewoverlay">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspacePreviewOverlay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspacePreviewOverlay { topology; positions; colors? }</div>
+<p>Caller-provided overlay geometry in JSON transport form: a vertex-colored triangle list or a line list in the subject&#39;s local space (for example the output of the `model.overlay` tool).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>topology</code></td><td>yes</td><td><code>&#39;triangle-list&#39; | &#39;line-list&#39;</code></td></tr>
+<tr><td><code>positions</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>colors</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceproject">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProject { id; root; assetRoots?; assetLibraries?; name?; revision? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>root</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>assetRoots</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>assetLibraries</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>name</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectdocument">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectDocument</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProjectDocument { sessionId; targetId; url; browserGeneration }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sessionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>url</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>browserGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectexpectation">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectExpectation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectExpectation = | { readonly kind: &#39;empty&#39; } | { readonly kind: &#39;session&#39;; readonly sessionId: string; readonly generation: number; readonly recovery?: &#39;lost&#39;; }</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectfailure">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProjectFailure { code; expected; hint; detail?; detailOmitted? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>detailOmitted</code></td><td>no</td><td><code>{ readonly reason: &#39;not-a-record&#39; | &#39;non-json-value&#39;; readonly summary: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojecthandle">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProjectHandle { project; status; subscribeStatus; handle? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>project</code></td><td>yes</td><td><code>EngineWorkspaceProject</code></td></tr>
+<tr><td><code>status</code></td><td>yes</td><td><code>EngineWorkspaceProjectLifecycle</code></td></tr>
+<tr><td><code>subscribeStatus</code></td><td>yes</td><td><code>(listener: () =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>handle</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectlifecycle">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectLifecycle</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectLifecycle = WorkspaceProjectState&lt;EngineWorkspaceTarget, unknown&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectpreparation">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectPreparation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProjectPreparation { generation; stage; operation?; startedAt; updatedAt; activeCount; active; recent }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>stage</code></td><td>yes</td><td><code>| &#39;project&#39; | &#39;vite&#39; | &#39;shader&#39; | &#39;inventory&#39; | &#39;produce&#39; | &#39;publish&#39; | &#39;ready&#39; | &#39;failed&#39; | &#39;cance…</code></td></tr>
+<tr><td><code>operation</code></td><td>no</td><td><code>| &#39;project-config&#39; | &#39;source-inventory&#39; | &#39;plugin-programs&#39; | &#39;project-cookers&#39; | &#39;host-files&#39; | &#39;v…</code></td></tr>
+<tr><td><code>startedAt</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>updatedAt</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>activeCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>active</code></td><td>yes</td><td><code>readonly { readonly source: string; readonly phase: &#39;cache&#39; | &#39;cook&#39; | &#39;persist&#39; | &#39;import&#39; | &#39;shad…</code></td></tr>
+<tr><td><code>recent</code></td><td>yes</td><td><code>readonly { readonly source: string; readonly cacheHit: boolean }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectreference">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectReference</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectReference = Pick&lt; EngineWorkspaceProjectHandle, &#39;project&#39; | &#39;handle&#39; &gt;</div>
+<p>Project/session identity passed to a domain operation; lifecycle stays with the owner.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectsession">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectSession</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectSession = EngineWorkspaceProjectHandle &amp; { readonly authorPack?: EngineWorkspaceProvider[&#39;authorPack&#39;]; readonly inspectAsset?: (input: { readonly guid: string; readonly si…</div>
+<p>The Engine Host&#39;s concrete project boundary.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectsessionfactory">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectSessionFactory</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProjectSessionFactory { openProjectSession }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>openProjectSession</code></td><td>yes</td><td><code>(input: { readonly root: string; readonly generation: number; readonly signal?: AbortSignal; }) =&gt; …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojectstatus">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectStatus = WorkspaceProjectState&lt; EngineWorkspaceProjectTargetIdentity, EngineWorkspaceProjectFailure &gt;</div>
+<p>Closed, serializable projection of an owner lifecycle snapshot.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprojecttargetidentity">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProjectTargetIdentity</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceProjectTargetIdentity = Omit&lt;EngineWorkspaceTarget, &#39;surface&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceprovider">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceProvider</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceProvider { authorPack?; runtimePack?; prepareRuntimePackProgram?; startPlay?; inspectAsset?; rebuildAssetSource?; openProject; closeProject, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>authorPack</code></td><td>no</td><td><code>( input: EngineWorkspaceProjectReference &amp; { readonly request: PackDraftRequest; readonly previewTa…</code></td></tr>
+<tr><td><code>runtimePack</code></td><td>no</td><td><code>(input: EngineWorkspaceRuntimePackInput) =&gt; Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>prepareRuntimePackProgram</code></td><td>no</td><td><code>( input: EngineWorkspaceProjectReference &amp; { readonly source: PackProgramSource; readonly signal?: …</code></td></tr>
+<tr><td><code>startPlay</code></td><td>no</td><td><code>( input: EngineWorkspaceProjectReference &amp; { readonly signal?: AbortSignal }, ) =&gt; Promise&lt;EngineWo…</code></td></tr>
+<tr><td><code>inspectAsset</code></td><td>no</td><td><code>(input: EngineWorkspaceAssetInput) =&gt; unknown | Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>rebuildAssetSource</code></td><td>no</td><td><code>( input: EngineWorkspaceAssetInput &amp; { readonly mode: &#39;rebuild&#39; | &#39;cold-cook&#39;; readonly requestId: …</code></td></tr>
+<tr><td><code>openProject</code></td><td>yes</td><td><code>(input: { readonly root: string; readonly generation: number; readonly signal?: AbortSignal; }) =&gt; …</code></td></tr>
+<tr><td><code>closeProject</code></td><td>yes</td><td><code>(input: { readonly project: EngineWorkspaceProject; readonly handle?: unknown; }) =&gt; Promise&lt;void&gt; …</code></td></tr>
+<tr><td><code>listAssets</code></td><td>yes</td><td><code>(input: { readonly project: EngineWorkspaceProject; readonly handle?: unknown; readonly signal?: Ab…</code></td></tr>
+<tr><td><code>openPreview</code></td><td>yes</td><td><code>(input: { readonly project: EngineWorkspaceProject; readonly projectHandle?: unknown; readonly asse…</code></td></tr>
+<tr><td><code>dispose</code></td><td>no</td><td><code>() =&gt; Promise&lt;void&gt; | void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceresourcepreviewowner">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceResourcePreviewOwner</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceResourcePreviewOwner { lighting?; initialCameraPivot?; refreshContent?; material?; texture?; assetBinding?; display?; close? }</div>
+<p>Engine-owned resources used by a non-Scene workspace preview.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lighting</code></td><td>no</td><td><code>ScenePreviewLightingControl</code></td></tr>
+<tr><td><code>initialCameraPivot</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>refreshContent</code></td><td>no</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>material</code></td><td>no</td><td><code>EngineWorkspacePreview[&#39;material&#39;]</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureViewControl</code></td></tr>
+<tr><td><code>assetBinding</code></td><td>no</td><td><code>EngineWorkspaceAssetBinding</code></td></tr>
+<tr><td><code>display</code></td><td>no</td><td><code>EngineWorkspacePreview[&#39;display&#39;]</code></td></tr>
+<tr><td><code>close</code></td><td>no</td><td><code>() =&gt; Promise&lt;void&gt; | void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceresultservice">
+<div class="symbol-head"><span class="symbol-name">engineWorkspaceResultService</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targetId: string) =&gt; string</div>
+<p>Host transport service used by the browser realm to return command results.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceruntime">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceRuntime</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceRuntime { authorPack?; runtimePack?; prepareRuntimePackProgram?; apiVersion; project; projectStatus; subscribeProjectStatus; preview, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>authorPack</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;authorPack&#39;]</code></td></tr>
+<tr><td><code>runtimePack</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;runtimePack&#39;]</code></td></tr>
+<tr><td><code>prepareRuntimePackProgram</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;prepareRuntimePackProgram&#39;]</code></td></tr>
+<tr><td><code>apiVersion</code></td><td>yes</td><td><code>typeof ENGINE_WORKSPACE_API_VERSION</code></td></tr>
+<tr><td><code>project</code></td><td>yes</td><td><code>EngineWorkspaceProjectHandle | undefined</code></td></tr>
+<tr><td><code>projectStatus</code></td><td>yes</td><td><code>EngineWorkspaceProjectStatus | undefined</code></td></tr>
+<tr><td><code>subscribeProjectStatus</code></td><td>yes</td><td><code>(listener: () =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>preview</code></td><td>yes</td><td><code>EngineWorkspacePreview | undefined</code></td></tr>
+<tr><td><code>previews</code></td><td>yes</td><td><code>readonly EngineWorkspacePreview[]</code></td></tr>
+<tr><td><code>play</code></td><td>no</td><td><code>EngineWorkspacePlay | undefined</code></td></tr>
+<tr><td><code>startPlay</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;startPlay&#39;]</code></td></tr>
+<tr><td><code>stopPlay</code></td><td>no</td><td><code>(play: EngineWorkspacePlay) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>inspectAsset</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;inspectAsset&#39;]</code></td></tr>
+<tr><td><code>rebuildAssetSource</code></td><td>no</td><td><code>EngineWorkspaceProvider[&#39;rebuildAssetSource&#39;]</code></td></tr>
+<tr><td><code>openProject</code></td><td>yes</td><td><code>(input: { readonly root: string; readonly expectedProject?: EngineWorkspaceProjectExpectation; read…</code></td></tr>
+<tr><td><code>closeProject</code></td><td>yes</td><td><code>EngineWorkspaceProvider[&#39;closeProject&#39;]</code></td></tr>
+<tr><td><code>listAssets</code></td><td>yes</td><td><code>EngineWorkspaceProvider[&#39;listAssets&#39;]</code></td></tr>
+<tr><td><code>openPreview</code></td><td>yes</td><td><code>EngineWorkspaceProvider[&#39;openPreview&#39;]</code></td></tr>
+<tr><td><code>closePreview</code></td><td>yes</td><td><code>(preview: EngineWorkspacePreview) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceruntimepackinput">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceRuntimePackInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceRuntimePackInput { targetId; worldId; request; connectionId?; signal? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>worldId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>request</code></td><td>yes</td><td><code>EngineWorkspaceRuntimePackRequest</code></td></tr>
+<tr><td><code>connectionId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspaceruntimepackrequest">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceRuntimePackRequest</span><span class="badge">type</span></div>
+<div class="symbol-sig">type EngineWorkspaceRuntimePackRequest = | { readonly operation: &#39;inspect&#39; | &#39;snapshot&#39; | &#39;plugin-inspect&#39; | &#39;release&#39; } | { readonly operation: &#39;admit&#39;; readonly content: RuntimePackContent } | { re…</div>
+<p>Serializable commands for the existing producer and native plugin lifecycle.</p>
+</section>
+<section class="symbol-entry" id="s-engineworkspacetarget">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceTarget { targetId; sessionId; worldId; generation?; headed; width; height; frameId?, … (+2) }</div>
+<p>A presentation target identifies a live Engine surface.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sessionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>worldId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>headed</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>frameId</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>url</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>surface</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacetargettools">
+<div class="symbol-head"><span class="symbol-name">EngineWorkspaceTargetTools</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineWorkspaceTargetTools { revokeConnection?; tree; inspect; focus; pick?; assistance?; highlight?; viewportOutput?, … (+1) }</div>
+<p>The same capability can be local or carried across a Host transport.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>revokeConnection</code></td><td>no</td><td><code>(connectionId: string) =&gt; void</code></td></tr>
+<tr><td><code>tree</code></td><td>yes</td><td><code>(input?: Parameters&lt;Inspection[&#39;tree&#39;]&gt;[0]) =&gt; ReturnType&lt;Inspection[&#39;tree&#39;]&gt; | Promise&lt;ReturnType&lt;Inspect…</code></td></tr>
+<tr><td><code>inspect</code></td><td>yes</td><td><code>(input: Parameters&lt;Inspection[&#39;inspect&#39;]&gt;[0] &amp; { readonly signal?: AbortSignal }) =&gt; EngineWorkspaceEntityInspection | Promise&lt;EngineWorkspaceEn…</code></td></tr>
+<tr><td><code>focus</code></td><td>yes</td><td><code>(input: { entityId: string }) =&gt; unknown | Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>pick</code></td><td>no</td><td><code>(input: { x: number; y: number; granularity?: EngineWorkspacePickGranularity; frameId?: number; dev…</code></td></tr>
+<tr><td><code>assistance</code></td><td>no</td><td><code>(input: EngineWorkspaceAssistanceRequest) =&gt; unknown | Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>highlight</code></td><td>no</td><td><code>(input: { entityId?: string }) =&gt; unknown | Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>viewportOutput</code></td><td>no</td><td><code>{ get(): ViewportOutputInspection | Promise&lt;ViewportOutputInspection&gt;; set(input: { mode: ViewportO…</code></td></tr>
+<tr><td><code>control</code></td><td>no</td><td><code>{ mode(): &#39;player&#39; | &#39;observer&#39;; set(input: { mode: &#39;player&#39; | &#39;observer&#39;; connectionId?: string })…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineworkspacetargettoolsplugin">
+<div class="symbol-head"><span class="symbol-name">engineWorkspaceTargetToolsPlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">Plugin.Object&lt;{ targetId: string; observation?: AppObservation; input?: CanvasInputBoundary; display?: { canvas: HTMLCanvasElement; app: App; }; gameReads?: () =&gt; Iterable&lt;GameReadDef&gt;; }&gt;</div>
+<p>Optional tools installed beside the real World, independent of its UI or carrier.</p>
+</section>
+<section class="symbol-entry" id="s-loadengineworkspacematerialslots">
+<div class="symbol-head"><span class="symbol-name">loadEngineWorkspaceMaterialSlots</span><span class="badge">function</span></div>
+<div class="symbol-sig">(assets: AssetRegistry, slots: MeshAsset[&quot;materialSlots&quot;]) =&gt; Promise&lt;readonly (AssetHandle&lt;&quot;material&quot;&gt; | 0)[]&gt;</div>
+<p>Acquire slot assets concurrently.</p>
+</section>
+<section class="symbol-entry" id="s-materialpreviewcontrol">
+<div class="symbol-head"><span class="symbol-name">MaterialPreviewControl</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPreviewControl { get; set; rotate; reset }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>get</code></td><td>yes</td><td><code>() =&gt; MaterialPreviewState | Promise&lt;MaterialPreviewState&gt;</code></td></tr>
+<tr><td><code>set</code></td><td>yes</td><td><code>(mesh: MaterialPreviewMesh) =&gt; MaterialPreviewState | Promise&lt;MaterialPreviewState&gt;</code></td></tr>
+<tr><td><code>rotate</code></td><td>yes</td><td><code>(input: { readonly yaw: number; readonly pitch: number; }) =&gt; MaterialPreviewState | Promise&lt;MaterialPreviewState&gt;</code></td></tr>
+<tr><td><code>reset</code></td><td>yes</td><td><code>() =&gt; MaterialPreviewState | Promise&lt;MaterialPreviewState&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialpreviewmesh">
+<div class="symbol-head"><span class="symbol-name">MaterialPreviewMesh</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialPreviewMesh = &#39;sphere&#39; | &#39;cylinder&#39; | &#39;plane&#39; | &#39;cube&#39;</div>
+</section>
+<section class="symbol-entry" id="s-materialpreviewstate">
+<div class="symbol-head"><span class="symbol-name">MaterialPreviewState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialPreviewState { mesh; rotation; center; radius }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mesh</code></td><td>yes</td><td><code>MaterialPreviewMesh</code></td></tr>
+<tr><td><code>rotation</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>center</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>radius</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packdraftfield">
+<div class="symbol-head"><span class="symbol-name">PackDraftField</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackDraftField { path }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packdraftreply">
+<div class="symbol-head"><span class="symbol-name">PackDraftReply</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackDraftReply = PackDraftSnapshot | PackDraftUpdate | { readonly closed: string }</div>
+</section>
+<section class="symbol-entry" id="s-packdraftrequest">
+<div class="symbol-head"><span class="symbol-name">PackDraftRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackDraftRequest { action; sourcePath?; draftId?; field?; value?; discard? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>action</code></td><td>yes</td><td><code>PackDraftAction</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>draftId</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>field</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>discard</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packdraftsnapshot">
+<div class="symbol-head"><span class="symbol-name">PackDraftSnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackDraftSnapshot { id; sequence; sourcePath; revision; packageId; format; fields; values, … (+8) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sequence</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>PackDraftDocument[&#39;format&#39;]</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly PackDraftField[]</code></td></tr>
+<tr><td><code>values</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, PackParameterValue&gt;&gt;</code></td></tr>
+<tr><td><code>unsaved</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>needsGeneration</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>generating</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>canUndo</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>canRedo</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>conflicts</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>preview</code></td><td>yes</td><td><code>&#39;ready&#39; | &#39;unavailable&#39; | &#39;pending&#39;</code></td></tr>
+<tr><td><code>error</code></td><td>no</td><td><code>PackAuthoringError</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectengineworkspaceassets">
+<div class="symbol-head"><span class="symbol-name">projectEngineWorkspaceAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entries: readonly CatalogEntry[]) =&gt; EngineWorkspaceAsset[]</div>
+<p>Convert Engine catalog entries into the consumer-neutral asset projection.</p>
+</section>
+<section class="symbol-entry" id="s-scenepreviewlightingsettings">
+<div class="symbol-head"><span class="symbol-name">ScenePreviewLightingSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScenePreviewLightingSettings { environment; intensity; color; rotation; groundColor; ambientIrradiance; keyIntensity; keyColor, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>environment</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>intensity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>color</code></td><td>yes</td><td><code>ScenePreviewLightingVector</code></td></tr>
+<tr><td><code>rotation</code></td><td>yes</td><td><code>ScenePreviewLightingVector</code></td></tr>
+<tr><td><code>groundColor</code></td><td>yes</td><td><code>ScenePreviewLightingVector</code></td></tr>
+<tr><td><code>ambientIrradiance</code></td><td>yes</td><td><code>ScenePreviewLightingVector</code></td></tr>
+<tr><td><code>keyIntensity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>keyColor</code></td><td>yes</td><td><code>ScenePreviewLightingVector</code></td></tr>
+<tr><td><code>keyAzimuth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>keyElevation</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenepreviewlightingstate">
+<div class="symbol-head"><span class="symbol-name">ScenePreviewLightingState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScenePreviewLightingState { available; enabled; builtInEnvironmentGuid; settings; error? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>available</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>enabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>builtInEnvironmentGuid</code></td><td>yes</td><td><code>string | null</code></td></tr>
+<tr><td><code>settings</code></td><td>yes</td><td><code>ScenePreviewLightingSettings</code></td></tr>
+<tr><td><code>error</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenepreviewlightingupdate">
+<div class="symbol-head"><span class="symbol-name">ScenePreviewLightingUpdate</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScenePreviewLightingUpdate = Partial&lt;ScenePreviewLightingSettings&gt; &amp; { readonly enabled?: boolean; readonly reset?: boolean; }</div>
+</section>
+<section class="symbol-entry" id="s-scenepreviewlightingvector">
+<div class="symbol-head"><span class="symbol-name">ScenePreviewLightingVector</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScenePreviewLightingVector = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-snapshotengineworkspace">
+<div class="symbol-head"><span class="symbol-name">snapshotEngineWorkspace</span><span class="badge">function</span></div>
+<div class="symbol-sig">(runtime: EngineWorkspaceRuntime, catalogEpoch?: number, preview?: EngineWorkspacePreview | undefined) =&gt; { play: { target: { targetId: string; sessionId: string; worldId: string; generation?: number…</div>
+<p>A serializable projection of existing owners, never a second state store.</p>
+</section>
+<section class="symbol-entry" id="s-workspacecloudmaterialinspection">
+<div class="symbol-head"><span class="symbol-name">WorkspaceCloudMaterialInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkspaceCloudMaterialInspection { publication?; meta }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>publication</code></td><td>no</td><td><code>EngineWorkspaceAssetBinding[&#39;publication&#39;]</code></td></tr>
+<tr><td><code>meta</code></td><td>yes</td><td><code>{ readonly kind: &#39;cloud-material&#39; | &#39;cloud-material-instance&#39;; readonly model: &#39;uniform&#39; | &#39;program…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workspacedisplaypick">
+<div class="symbol-head"><span class="symbol-name">WorkspaceDisplayPick</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkspaceDisplayPick { x; y; frameId?; deviceGeneration?; viewIdentity? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>frameId</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>viewIdentity</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workspacematerialfacts">
+<div class="symbol-head"><span class="symbol-name">WorkspaceMaterialFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkspaceMaterialFacts { kind; materialDomain; passCount; parameterCount; textureParameterCount; passes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;material&#39;</code></td></tr>
+<tr><td><code>materialDomain</code></td><td>yes</td><td><code>MaterialDomain</code></td></tr>
+<tr><td><code>passCount</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>parameterCount</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>textureParameterCount</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>passes</code></td><td>yes</td><td><code>readonly { readonly name: string; readonly program: string; readonly renderState: Readonly&lt;Record&lt;s…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workspacemeshdisplayplugin">
+<div class="symbol-head"><span class="symbol-name">workspaceMeshDisplayPlugin</span><span class="badge">const</span></div>
+<div class="symbol-sig">Plugin.Object&lt;Options&gt;</div>
+<p>Native child of the exact preview App; all generated geometry stays in this realm.</p>
+</section>
+<section class="symbol-entry" id="s-workspacemeshfacts">
+<div class="symbol-head"><span class="symbol-name">WorkspaceMeshFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkspaceMeshFacts { kind; vertexCount; indexCount; triangleCount; uvChannelCount; submeshes; materialSlots; aabb?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;mesh&#39;</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>indexCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>triangleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uvChannelCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>submeshes</code></td><td>yes</td><td><code>MeshAsset[&#39;submeshes&#39;]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>yes</td><td><code>MeshAsset[&#39;materialSlots&#39;]</code></td></tr>
+<tr><td><code>aabb</code></td><td>no</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>indexFormat</code></td><td>yes</td><td><code>&#39;uint16&#39; | &#39;uint32&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>attributes</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>geometryBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>lodCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skinned</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>morphTargetCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>collision</code></td><td>yes</td><td><code>{ readonly present: boolean; readonly vertexCount: number; readonly triangleCount: number; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-workspacetexturefacts">
+<div class="symbol-head"><span class="symbol-name">WorkspaceTextureFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorkspaceTextureFacts { kind; shape; format; colorSpace; mips; dataBytes; source? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;texture&#39; | &#39;gpu-texture&#39; | &#39;equirect&#39;</code></td></tr>
+<tr><td><code>shape</code></td><td>yes</td><td><code>Extract&lt;Asset, { kind: &#39;texture&#39; }&gt;[&#39;shape&#39;]</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>mips</code></td><td>yes</td><td><code>Extract&lt;Asset, { kind: &#39;texture&#39; | &#39;gpu-texture&#39; }&gt;[&#39;mips&#39;]</code></td></tr>
+<tr><td><code>dataBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>no</td><td><code>Extract&lt;Asset, { kind: &#39;gpu-texture&#39; }&gt;[&#39;source&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/app--workspace.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

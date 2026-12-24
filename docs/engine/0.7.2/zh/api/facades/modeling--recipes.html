@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/recipes — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/modeling--recipes.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/modeling--recipes.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>modeling/recipes</span></nav>
+      <h1>@forgeax/engine/modeling/recipes</h1>
+      <p class="summary">共 182 个公开导出（game 层级） — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--recipes.md">复制 Markdown</button>
+  <a class="pill-btn" href="modeling--recipes.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/recipes';</code></pre>
+<h2 id="exports">导出符号 (182)</h2>
+<section class="symbol-entry" id="s-addsupportloops">
+<div class="symbol-head"><span class="symbol-name">addSupportLoops</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, edges: EdgeSelector, options: SupportLoopOptions) =&gt; OpReport</div>
+<p>Cut parallel holding loops beside selected edges.</p>
+</section>
+<section class="symbol-entry" id="s-arraygeometry">
+<div class="symbol-head"><span class="symbol-name">arrayGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, target: FaceSelector | Model | Uint8Array, options: ArrayOptions &amp; { readonly label?: string; readonly tag?: string; }) =&gt; OpReport</div>
+<p>Linear, circular, or path array of selected faces, a peer Model, or an FXEM snapshot.</p>
+</section>
+<section class="symbol-entry" id="s-arrayoptions">
+<div class="symbol-head"><span class="symbol-name">ArrayOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ArrayOptions = | { readonly linear: { readonly count: number; readonly offset: Tuple3 } } | { readonly radial: { readonly count: number; readonly axis: Axis | Tuple3; readonly angle?: number; re…</div>
+<p>Copy placement.</p>
+</section>
+<section class="symbol-entry" id="s-attachdrawing">
+<div class="symbol-head"><span class="symbol-name">attachDrawing</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, d: Drawing) =&gt; OpReport</div>
+<p>Attach a design drawing to the session diagnostics for view overlays and dimension checks.</p>
+</section>
+<section class="symbol-entry" id="s-baseview">
+<div class="symbol-head"><span class="symbol-name">BaseView</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BaseView = | { readonly id: string; readonly ortho: OrthoView } | { readonly id: string; readonly section: { readonly axis: &#39;x&#39; | &#39;y&#39; | &#39;z&#39;; readonly at: number }; } | { readonly id: string; rea…</div>
+</section>
+<section class="symbol-entry" id="s-buildlowpoly">
+<div class="symbol-head"><span class="symbol-name">buildLowpoly</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, faces: FaceSelector | undefined, options: LowpolyOptions) =&gt; OpReport</div>
+<p>Build a low-poly shell recipe from faces (default all).</p>
+</section>
+<section class="symbol-entry" id="s-buildpipenetwork">
+<div class="symbol-head"><span class="symbol-name">buildPipeNetwork</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, options: PipeNetworkOptions) =&gt; OpReport</div>
+<p>Welded pipe network from a skeleton graph (`nodes`, `edges`, `radius`).</p>
+</section>
+<section class="symbol-entry" id="s-capturemodels">
+<div class="symbol-head"><span class="symbol-name">captureModels</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(body: () =&gt; T | Promise&lt;T&gt;, options?: CaptureOptions) =&gt; Promise&lt;Result&lt;{ readonly value: T; readonly sessions: readonly Model[]; readonly rigs: readonly Rig[]; }, ModelingError&gt;&gt;</div>
+<p>Run `body` (typically a Pack build) and return every modeling session and rig it created.</p>
+</section>
+<section class="symbol-entry" id="s-captureoptions">
+<div class="symbol-head"><span class="symbol-name">CaptureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureOptions { steps? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>steps</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-checkinvariants">
+<div class="symbol-head"><span class="symbol-name">checkInvariants</span><span class="badge">function</span></div>
+<div class="symbol-sig">(enabled: boolean) =&gt; void</div>
+<p>Make every session run `debugValidate` after each successful operation and throw on a violation (a kernel bug, never an author error).</p>
+</section>
+<section class="symbol-entry" id="s-coloredmesh">
+<div class="symbol-head"><span class="symbol-name">coloredMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(colored: ColoredTriangles) =&gt; Result&lt;MeshAsset, ModelingError&gt;</div>
+<p>Colored triangles as a MeshAsset (one `analysis` slot) for an unlit vertex-color material.</p>
+</section>
+<section class="symbol-entry" id="s-coloredtriangles">
+<div class="symbol-head"><span class="symbol-name">ColoredTriangles</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColoredTriangles { positions; colors; triangles }</div>
+<p>Triangles with per-vertex RGBA, ready for an unlit vertex-color material.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>positions</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>colors</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-comparelines">
+<div class="symbol-head"><span class="symbol-name">compareLines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(drawn: readonly Point2[], counterpart: readonly Point2[], options: { readonly reach: number; readonly inset?: number; }) =&gt; { readonly max: number; readonly back: number; readonly coverage: number; }</div>
+<p>A drawn open line against its realised counterpart in the same view, over the span both share: the largest drawn-to-counterpart and counterpart-to-drawn distances inside each other&#39;s span (within `rea</p>
+</section>
+<section class="symbol-entry" id="s-composematrices">
+<div class="symbol-head"><span class="symbol-name">composeMatrices</span><span class="badge">function</span></div>
+<div class="symbol-sig">(...matrices: readonly AffineMatrix[]) =&gt; readonly [number, number, number, number, number, number, number, number, number, number, number, number]</div>
+<p>Compose affine matrices in application order (`composeMatrices(first, second)` applies `first`, then `second`).</p>
+</section>
+<section class="symbol-entry" id="s-contour">
+<div class="symbol-head"><span class="symbol-name">Contour</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Contour { id; view }</div>
+<p>A curve item extruded or intersected by a session (`diagnostics().contours`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>view</code></td><td>是</td><td><code>OrthoView</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-corner-channel-dimensions">
+<div class="symbol-head"><span class="symbol-name">CORNER_CHANNEL_DIMENSIONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;CornerChannelName, number&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-crease-infinite">
+<div class="symbol-head"><span class="symbol-name">CREASE_INFINITE</span><span class="badge">const</span></div>
+<div class="symbol-sig">10</div>
+<p>Sharpness at or above this is infinite, as in OpenSubdiv.</p>
+</section>
+<section class="symbol-entry" id="s-crease-steps">
+<div class="symbol-head"><span class="symbol-name">CREASE_STEPS</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+<p>Half-sharp crease strength lives in the edge flag byte next to the intent bits: bit 0 is `EDGE_SHARP`, bit 1 the seam, bits 2..7 a level code `c`.</p>
+</section>
+<section class="symbol-entry" id="s-curvespec">
+<div class="symbol-head"><span class="symbol-name">CurveSpec</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CurveSpec = | (ContourKind &amp; { readonly points: readonly Point2[] }) | { readonly kind: &#39;arc&#39;; readonly center: Point2; readonly radius: number; readonly from: number; readonly to: number; } | {…</div>
+<p>A 2D curve (open or closed): points as a polyline, an interpolating spline or a fit of dense samples, a circular arc (radians, counter-clockwise from `from` to `to`), or a planar NURBS curve (z = 0).</p>
+</section>
+<section class="symbol-entry" id="s-customselector">
+<div class="symbol-head"><span class="symbol-name">customSelector</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;D extends Domain&gt;(domain: D, description: string, evaluate: (mesh: EditMesh) =&gt; number[]) =&gt; Selector&lt;D&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cutpanelline">
+<div class="symbol-head"><span class="symbol-name">cutPanelLine</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, path: EdgeSelector | { readonly faces: FaceSelector; readonly point: Tuple3; readonly normal: Tuple3; }, options: PanelLineOptions &amp; { readonly label?: string; readonly tag?: string; reado…</div>
+<p>Cut a groove or seam channel along selected edges or a plane intersection.</p>
+</section>
+<section class="symbol-entry" id="s-debugvalidate">
+<div class="symbol-head"><span class="symbol-name">debugValidate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, since?: Generations) =&gt; InvariantViolation[]</div>
+<p>Check the half-edge invariants of design 15 exhaustively: twin symmetry (`twin(h) = h ^ 1` joins the end of `h` to the start of `next(h)`), closed face loops of at least 3 distinct vertices with consi</p>
+</section>
+<section class="symbol-entry" id="s-decodesnapshot">
+<div class="symbol-head"><span class="symbol-name">decodeSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;EditMesh, ModelingError&gt;</div>
+<p>Decode a snapshot by replaying its faces, then restoring attributes, flags and corner values.</p>
+</section>
+<section class="symbol-entry" id="s-delta">
+<div class="symbol-head"><span class="symbol-name">Delta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Delta { a; b; delta }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>delta</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-designedseampair">
+<div class="symbol-head"><span class="symbol-name">DesignedSeamPair</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DesignedSeamPair { id; parts; zone?; maxVisualGap?; limits?; exception?; clearance? }</div>
+<p>Designed boundary pair used by watertightness checks.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parts</code></td><td>是</td><td><code>readonly [string, string]</code></td></tr>
+<tr><td><code>zone</code></td><td>否</td><td><code>&#39;A&#39; | &#39;B&#39; | &#39;C&#39;</code></td></tr>
+<tr><td><code>maxVisualGap</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>limits</code></td><td>否</td><td><code>{ readonly gap?: readonly [number, number]; readonly visualGap?: number }</code></td></tr>
+<tr><td><code>exception</code></td><td>否</td><td><code>{ readonly limits: { readonly gap?: readonly [number, number]; readonly visualGap?: number }; reado…</code></td></tr>
+<tr><td><code>clearance</code></td><td>否</td><td><code>{ readonly min: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-detailview">
+<div class="symbol-head"><span class="symbol-name">DetailView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DetailView { id; of; detail }</div>
+<p>An enlarged window of another view: `box` is [minU, minV, maxU, maxV] in the parent&#39;s coordinates (meters) and `scale` the sheet millimeters per meter the detail is drawn at (1:2 is 500).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>of</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly box: readonly [number, number, number, number]; readonly scale: number; readonly label?:…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-diffelement">
+<div class="symbol-head"><span class="symbol-name">DiffElement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffElement { face; centroid; label?; role? }</div>
+<p>A face of one side, located by its canonical (compacted) id.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>centroid</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-diffmeshes">
+<div class="symbol-head"><span class="symbol-name">diffMeshes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sideA: Side, sideB: Side, options?: DiffOptions) =&gt; Result&lt;MeshDiff, ModelingError&gt;</div>
+<p>Structured difference between two mesh states (sessions, checkpoints or FXEM snapshots; design 11.2 `model.diff`): counts, closedness, volume, area and bounds deltas, per-provenance face matching (unc</p>
+</section>
+<section class="symbol-entry" id="s-diffoptions">
+<div class="symbol-head"><span class="symbol-name">DiffOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffOptions { tolerance?; limit?; work? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>limit</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>work</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawing">
+<div class="symbol-head"><span class="symbol-name">Drawing</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Drawing { name; sources?; views; items }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sources</code></td><td>否</td><td><code>readonly DrawingSource[]</code></td></tr>
+<tr><td><code>views</code></td><td>是</td><td><code>readonly DrawingView[]</code></td></tr>
+<tr><td><code>items</code></td><td>是</td><td><code>readonly DrawingItem[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawing-roles">
+<div class="symbol-head"><span class="symbol-name">DRAWING_ROLES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly DrawingRole[]</div>
+</section>
+<section class="symbol-entry" id="s-drawingbaseview">
+<div class="symbol-head"><span class="symbol-name">drawingBaseView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: DrawingView, views: readonly DrawingView[]) =&gt; BaseView</div>
+<p>The view whose plane `view` shows: itself, or a detail&#39;s parent.</p>
+</section>
+<section class="symbol-entry" id="s-drawingcheck">
+<div class="symbol-head"><span class="symbol-name">DrawingCheck</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DrawingCheck = &#39;section&#39; | &#39;silhouette&#39; | &#39;feature&#39; | &#39;dimension&#39; | &#39;material&#39;</div>
+<p>3D against the session&#39;s design drawings (`validate({ drawing })`): drawn sections against the state cut at their station, closed silhouettes against the state&#39;s projection (IoU), feature curves again</p>
+</section>
+<section class="symbol-entry" id="s-drawingcheckoptions">
+<div class="symbol-head"><span class="symbol-name">DrawingCheckOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawingCheckOptions { reach?; coverage?; minIoU? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>reach</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>minIoU</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawingcurve3">
+<div class="symbol-head"><span class="symbol-name">drawingCurve3</span><span class="badge">function</span></div>
+<div class="symbol-sig">(d: ResolvedDrawing, link: string, options?: DrawingCurve3Options) =&gt; Result&lt;NurbsCurve, ModelingError&gt;</div>
+<p>The space curve of a link drawn in two ortho views that share one world axis (side and plan share z, front and side y, front and plan x): each view&#39;s curve is read along the shared axis, the third coo</p>
+</section>
+<section class="symbol-entry" id="s-drawingcurve3options">
+<div class="symbol-head"><span class="symbol-name">DrawingCurve3Options</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawingCurve3Options { tolerance?; controlPoints? }</div>
+<p>Options of `drawingCurve3`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>controlPoints</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawingfinding">
+<div class="symbol-head"><span class="symbol-name">DrawingFinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawingFinding { check; drawing; item; view; tolerance?; max?; back?; outside?, … (+6) }</div>
+<p>One failed drawing check, in the `detail` of a `drawing` validation warning.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>check</code></td><td>是</td><td><code>DrawingCheck</code></td></tr>
+<tr><td><code>drawing</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>item</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>view</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>tolerance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>back</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>outside</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>iou</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>measured</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>value</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>expected</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>found</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawingitem">
+<div class="symbol-head"><span class="symbol-name">DrawingItem</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DrawingItem = DrawnPoint | DrawnLine | DrawnDimension | DrawnNote | DrawnTable</div>
+</section>
+<section class="symbol-entry" id="s-drawingrole">
+<div class="symbol-head"><span class="symbol-name">DrawingRole</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DrawingRole = | &#39;package&#39; | &#39;silhouette&#39; | &#39;visible&#39; | &#39;hidden&#39; | &#39;feature&#39; | &#39;section&#39; | &#39;break&#39; | &#39;pivot&#39; | &#39;linkage&#39; | &#39;structure&#39; | &#39;guide&#39; | &#39;construction&#39; | &#39;material&#39;</div>
+<p>What an item is for; export layers and line types derive from it.</p>
+</section>
+<section class="symbol-entry" id="s-drawingsource">
+<div class="symbol-head"><span class="symbol-name">DrawingSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawingSource { title; url?; note? }</div>
+<p>Where a drawing fact comes from; drawings store links and notes, never images.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>url</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>note</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawingview">
+<div class="symbol-head"><span class="symbol-name">DrawingView</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DrawingView = BaseView | DetailView | ExplodeView</div>
+</section>
+<section class="symbol-entry" id="s-drawingviewframe">
+<div class="symbol-head"><span class="symbol-name">drawingViewFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: BaseView) =&gt; { readonly frame: ViewFrame; readonly depth: number; }</div>
+<p>The frame of a drawing view and the depth of its plane: section planes read like the matching ortho view and sit at their station along its toward axis, so `fromView(frame, p, depth)` is the world poi</p>
+</section>
+<section class="symbol-entry" id="s-drawndimension">
+<div class="symbol-head"><span class="symbol-name">DrawnDimension</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawnDimension { kind; measure; refs; value }</div>
+<p>A measured value.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;dimension&#39;</code></td></tr>
+<tr><td><code>measure</code></td><td>是</td><td><code>&#39;distance&#39; | &#39;dx&#39; | &#39;dy&#39; | &#39;angle&#39; | &#39;radius&#39;</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawnline">
+<div class="symbol-head"><span class="symbol-name">DrawnLine</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawnLine { kind; curve; closed?; continuity?; inset? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;curve&#39;</code></td></tr>
+<tr><td><code>curve</code></td><td>是</td><td><code>CurveSpec</code></td></tr>
+<tr><td><code>closed</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>continuity</code></td><td>否</td><td><code>&#39;G0&#39; | &#39;G1&#39; | &#39;G2&#39;</code></td></tr>
+<tr><td><code>inset</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawnnote">
+<div class="symbol-head"><span class="symbol-name">DrawnNote</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawnNote { kind; refs; text; at?; balloon?; deviation? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;note&#39;</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>text</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>at</code></td><td>否</td><td><code>Point2</code></td></tr>
+<tr><td><code>balloon</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>deviation</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawnpoint">
+<div class="symbol-head"><span class="symbol-name">DrawnPoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawnPoint { kind; at; depth? }</div>
+<p>A hard point or pivot; `depth` (along the view&#39;s toward axis) makes it a 3D point.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;point&#39;</code></td></tr>
+<tr><td><code>at</code></td><td>是</td><td><code>Point2</code></td></tr>
+<tr><td><code>depth</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-drawntable">
+<div class="symbol-head"><span class="symbol-name">DrawnTable</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DrawnTable { kind; columns; rows }</div>
+<p>A table listed under its view like notes.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;table&#39;</code></td></tr>
+<tr><td><code>columns</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>rows</code></td><td>是</td><td><code>readonly (readonly (string | number)[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-edge-kind">
+<div class="symbol-head"><span class="symbol-name">EDGE_KIND</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly boundary: 1; readonly seam: 2; readonly hard: 4; readonly crease: 8; readonly smooth: 16; }</div>
+<p>Bits of `edgeKinds`.</p>
+</section>
+<section class="symbol-entry" id="s-edge-seam">
+<div class="symbol-head"><span class="symbol-name">EDGE_SEAM</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+</section>
+<section class="symbol-entry" id="s-edge-sharp">
+<div class="symbol-head"><span class="symbol-name">EDGE_SHARP</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+<p>Edge intent flags.</p>
+</section>
+<section class="symbol-entry" id="s-edgekinds">
+<div class="symbol-head"><span class="symbol-name">edgeKinds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, normals: NormalMode) =&gt; Uint8Array</div>
+<p>The derived per-edge classification (`EDGE_KIND` bits, indexed by edge id) under the export normal mode, for inspection and tests: the export normal groups and the UV planners read its single-edge que</p>
+</section>
+<section class="symbol-entry" id="s-edgesharpness">
+<div class="symbol-head"><span class="symbol-name">edgeSharpness</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, e: number, fallback?: number) =&gt; number</div>
+<p>Crease strength of an edge: infinite on an open boundary, 0 when smooth.</p>
+</section>
+<section class="symbol-entry" id="s-editmesh">
+<div class="symbol-head"><span class="symbol-name">EditMesh</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EditMesh { reserve(), isVertexAlive(), isFaceAlive(), isEdgeAlive(), addVertex(), removeVertex(), setPosition(), findHalf() }</div>
+<p>Editable manifold polygon mesh: paired half-edges (twin = h ^ 1, edge = h &gt;&gt; 1), n-gon faces and per-corner channels.</p>
+</section>
+<section class="symbol-entry" id="s-encodesnapshot">
+<div class="symbol-head"><span class="symbol-name">encodeSnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: EditMesh) =&gt; Uint8Array</div>
+<p>Encode the canonical (compacted) form of a mesh.</p>
+</section>
+<section class="symbol-entry" id="s-evenoddfill">
+<div class="symbol-head"><span class="symbol-name">evenOddFill</span><span class="badge">function</span></div>
+<div class="symbol-sig">(segments: readonly Segment2[]) =&gt; Result&lt;Point2[], ModelingError&gt;</div>
+<p>Even-odd fill of a set of closed outlines given as unordered segments, as counter-clockwise triangles (flattened `[a, b, c, ...]`).</p>
+</section>
+<section class="symbol-entry" id="s-explodeview">
+<div class="symbol-head"><span class="symbol-name">ExplodeView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExplodeView { id; of; explode }</div>
+<p>The parent view&#39;s plane with its parts moved apart by `explodeDrawing`: the view&#39;s items are derived (outlines painted back to front, balloons, bill of materials) and it holds no hidden-line removal.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>of</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>explode</code></td><td>是</td><td><code>ExplodeOptions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-exportmesh">
+<div class="symbol-head"><span class="symbol-name">exportMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options?: ExportOptions) =&gt; Result&lt;ExportResult, ModelingError&gt;</div>
+<p>Export a compacted mesh to an immutable MeshAsset.</p>
+</section>
+<section class="symbol-entry" id="s-extrudecontouroptions">
+<div class="symbol-head"><span class="symbol-name">ExtrudeContourOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExtrudeContourOptions { depth; grow? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>depth</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>grow</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-extrudedrawingcontour">
+<div class="symbol-head"><span class="symbol-name">extrudeDrawingContour</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, d: Drawing, id: string, options: ExtrudeContourOptions &amp; { readonly label?: string; readonly tag?: string; readonly material?: string; }) =&gt; OpReport</div>
+<p>Extrude a closed curve item of a drawing along its ortho view axis.</p>
+</section>
+<section class="symbol-entry" id="s-face-edge-round">
+<div class="symbol-head"><span class="symbol-name">FACE_EDGE_ROUND</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+<p>Edge treatment (a bevel&#39;s round or chamfer, a surface blend band): not panel skin.</p>
+</section>
+<section class="symbol-entry" id="s-face-float">
+<div class="symbol-head"><span class="symbol-name">FACE_FLOAT</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+<p>A floating detail shell: booleans carry it untouched, the bake reads it as a floater.</p>
+</section>
+<section class="symbol-entry" id="s-face-mirrored">
+<div class="symbol-head"><span class="symbol-name">FACE_MIRRORED</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+<p>Face flags.</p>
+</section>
+<section class="symbol-entry" id="s-face-surface-trim">
+<div class="symbol-head"><span class="symbol-name">FACE_SURFACE_TRIM</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+<p>A cell `m.surface` cut along a trim loop.</p>
+</section>
+<section class="symbol-entry" id="s-facepick">
+<div class="symbol-head"><span class="symbol-name">FacePick</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface FacePick { faces?; rays?; boxes? }</div>
+<p>Element picks of a human: face ids, rays (clicks) and box selects; the result is their union.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faces</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>rays</code></td><td>否</td><td><code>readonly PickRay[]</code></td></tr>
+<tr><td><code>boxes</code></td><td>否</td><td><code>readonly PickBox[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fill-work-limit">
+<div class="symbol-head"><span class="symbol-name">FILL_WORK_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">4000000</div>
+<p>Work bound of the scanline fill (slabs x crossing segments).</p>
+</section>
+<section class="symbol-entry" id="s-flagsharpness">
+<div class="symbol-head"><span class="symbol-name">flagSharpness</span><span class="badge">function</span></div>
+<div class="symbol-sig">(flags: number, fallback?: number) =&gt; number</div>
+<p>The sharpness a flag byte stores (`fallback` for a flagged edge with no level, 0 for a smooth edge).</p>
+</section>
+<section class="symbol-entry" id="s-fromplane">
+<div class="symbol-head"><span class="symbol-name">fromPlane</span><span class="badge">function</span></div>
+<div class="symbol-sig">(frame: PlaneFrame, p: Point2, lift?: number) =&gt; Tuple3</div>
+</section>
+<section class="symbol-entry" id="s-fromview">
+<div class="symbol-head"><span class="symbol-name">fromView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: OrthoView | ViewFrame, uv: Point2, w: number) =&gt; Tuple3</div>
+<p>World point of view coordinates `(u, v)` at depth `w`.</p>
+</section>
+<section class="symbol-entry" id="s-fxem-version">
+<div class="symbol-head"><span class="symbol-name">FXEM_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+<p>FXEM snapshot format version written into the header.</p>
+</section>
+<section class="symbol-entry" id="s-generations">
+<div class="symbol-head"><span class="symbol-name">Generations</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Generations { vertices; faces; replaceEpoch }</div>
+<p>Slot allocation counts of a mesh at one point in time, for the monotonic check.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>vertices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>replaceEpoch</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-generationsof">
+<div class="symbol-head"><span class="symbol-name">generationsOf</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh) =&gt; Generations</div>
+</section>
+<section class="symbol-entry" id="s-growoutline">
+<div class="symbol-head"><span class="symbol-name">growOutline</span><span class="badge">function</span></div>
+<div class="symbol-sig">(points: readonly Point2[], distance: number) =&gt; Point2[]</div>
+<p>Offset a counter-clockwise outline outward by `distance` (miter joins, each miter limited to 4x the distance).</p>
+</section>
+<section class="symbol-entry" id="s-growstrands">
+<div class="symbol-head"><span class="symbol-name">growStrands</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, faces: FaceSelector, options: StrandsOptions &amp; { readonly label?: string; }) =&gt; OpReport</div>
+<p>Grow hair-card / strand array from a face region along an authored path.</p>
+</section>
+<section class="symbol-entry" id="s-intersectthreeview">
+<div class="symbol-head"><span class="symbol-name">intersectThreeView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(m: Model, d: Drawing, ids: readonly string[], options?: ThreeViewOptions) =&gt; OpReport</div>
+<p>Intersect two or three ortho-view contours of a drawing into a 3D hull blockout.</p>
+</section>
+<section class="symbol-entry" id="s-invariantcode">
+<div class="symbol-head"><span class="symbol-name">InvariantCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type InvariantCode = | &#39;twin&#39; | &#39;face-loop&#39; | &#39;edge-index&#39; | &#39;dead-reference&#39; | &#39;free-list&#39; | &#39;corner-storage&#39; | &#39;generation&#39;</div>
+<p>Kernel invariant families checked by `debugValidate` (design 15).</p>
+</section>
+<section class="symbol-entry" id="s-invariantviolation">
+<div class="symbol-head"><span class="symbol-name">InvariantViolation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface InvariantViolation { code; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>InvariantCode</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isorthoview">
+<div class="symbol-head"><span class="symbol-name">isOrthoView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is OrthoView</div>
+</section>
+<section class="symbol-entry" id="s-isselector">
+<div class="symbol-head"><span class="symbol-name">isSelector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is Selector&lt;Domain&gt;</div>
+</section>
+<section class="symbol-entry" id="s-jaccard">
+<div class="symbol-head"><span class="symbol-name">jaccard</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Iterable&lt;number&gt;, b: Iterable&lt;number&gt;) =&gt; number</div>
+<p>Jaccard index of two id sets; two empty sets are equal (1).</p>
+</section>
+<section class="symbol-entry" id="s-liftedfacetriangles">
+<div class="symbol-head"><span class="symbol-name">liftedFaceTriangles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, faces: readonly number[], lift: number) =&gt; number[]</div>
+<p>Triangle-list positions of the faces, lifted `lift` meters along each face normal so an overlay drawn over the mesh wins the depth test (selection highlights).</p>
+</section>
+<section class="symbol-entry" id="s-lodtopology">
+<div class="symbol-head"><span class="symbol-name">LodTopology</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LodTopology { lod; freeChains; nonManifoldEdges; boundarySetEqualsLod0 }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>lod</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>freeChains</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nonManifoldEdges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boundarySetEqualsLod0</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lodtopologyreport">
+<div class="symbol-head"><span class="symbol-name">lodTopologyReport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(lods: readonly MeshAsset[]) =&gt; LodTopology[]</div>
+<p>Topology of each LOD after welding bitwise-equal positions, so seams that only split vertices (normals, UVs, sections) stay closed.</p>
+</section>
+<section class="symbol-entry" id="s-lookframe">
+<div class="symbol-head"><span class="symbol-name">lookFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(toward: Tuple3, up?: Tuple3) =&gt; ViewFrame | undefined</div>
+<p>The right-handed frame of a viewer standing on the `toward` side of the subject, its image up as close to `up` (default +Y) as the direction allows; undefined when `toward` is zero, not finite or para</p>
+</section>
+<section class="symbol-entry" id="s-lowpolyissuecode">
+<div class="symbol-head"><span class="symbol-name">LowpolyIssueCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type LowpolyIssueCode = &#39;not-closed&#39; | &#39;over-budget&#39;</div>
+</section>
+<section class="symbol-entry" id="s-lowpolylost">
+<div class="symbol-head"><span class="symbol-name">LowpolyLost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LowpolyLost { labels; materials; corners; roles; seams; bySource }</div>
+<p>What the voxel union rebuilt away, as a net count (input minus rebuilt output).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>labels</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>materials</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>corners</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>roles</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>seams</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bySource</code></td><td>是</td><td><code>Readonly&lt; Record&lt; string, { readonly labels: number; readonly materials: number; readonly corners: …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lowpolyoptions">
+<div class="symbol-head"><span class="symbol-name">LowpolyOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LowpolyOptions { union?; targetFaces; hardAngle?; silhouette?; slivers?; quads?; uv?; tags?, … (+1) }</div>
+<p>`m.lowpoly`: one unioned, simplified, mostly-quad shell per rigid part set.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>union</code></td><td>否</td><td><code>{ readonly mode?: &#39;auto&#39; | &#39;exact&#39; | &#39;voxel&#39;; readonly voxelSize?: number }</code></td></tr>
+<tr><td><code>targetFaces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>hardAngle</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>silhouette</code></td><td>否</td><td><code>{ readonly views: readonly PerspectiveView[]; readonly weight?: number; }</code></td></tr>
+<tr><td><code>slivers</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>quads</code></td><td>否</td><td><code>QuadOptions | false</code></td></tr>
+<tr><td><code>uv</code></td><td>否</td><td><code>Omit&lt;AutoUvOptions, &#39;respectSharp&#39;&gt;</code></td></tr>
+<tr><td><code>tags</code></td><td>否</td><td><code>{ readonly groupPrefix: string; readonly preserveGroups?: boolean }</code></td></tr>
+<tr><td><code>roles</code></td><td>否</td><td><code>&#39;form&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-lowpolyslivers">
+<div class="symbol-head"><span class="symbol-name">LowpolySlivers</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface LowpolySlivers { width; found; removed; kept; maxMove; volumeChange }</div>
+<p>What the sliver pass did: found before, removed, left, the largest move and the volume change.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>found</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>removed</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>kept</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxMove</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>volumeChange</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-maskiou">
+<div class="symbol-head"><span class="symbol-name">maskIoU</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: Uint8Array, b: Uint8Array) =&gt; Result&lt;MaskIoU, ModelingError&gt;</div>
+<p>Intersection over union of two boolean masks of equal size; two empty masks score 1.</p>
+</section>
+<section class="symbol-entry" id="s-maskiou">
+<div class="symbol-head"><span class="symbol-name">MaskIoU</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaskIoU { iou; onlyA; onlyB }</div>
+<p>Overlap of two equal-size boolean masks (nonzero = inside): IoU and the cells only one holds.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>iou</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>onlyA</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>onlyB</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-massproperties">
+<div class="symbol-head"><span class="symbol-name">massProperties</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: { readonly editMesh: EditMesh; readonly poisoned?: ModelingError | undefined; }, options: { readonly density: number; readonly faces?: FaceSelector; }) =&gt; Result&lt;MassProperties, ModelingErro…</div>
+<p>Volume, mass, centre of mass and inertia (about the centre of mass) of a session&#39;s closed solid at uniform `density` (kg/m^3), or of the closed shells the `faces` select.</p>
+</section>
+<section class="symbol-entry" id="s-massproperties">
+<div class="symbol-head"><span class="symbol-name">MassProperties</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MassProperties { volume; area; mass; centroid; inertia; shells }</div>
+<p>Mass properties of a closed solid at uniform density.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>area</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mass</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>centroid</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>inertia</code></td><td>是</td><td><code>readonly [Tuple3, Tuple3, Tuple3]</code></td></tr>
+<tr><td><code>shells</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-max-checkpoints">
+<div class="symbol-head"><span class="symbol-name">MAX_CHECKPOINTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+<p>Checkpoints retained per captured session.</p>
+</section>
+<section class="symbol-entry" id="s-max-step-bytes">
+<div class="symbol-head"><span class="symbol-name">MAX_STEP_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Step snapshots retained per captured session, in FXEM bytes.</p>
+</section>
+<section class="symbol-entry" id="s-measureseamvisibility">
+<div class="symbol-head"><span class="symbol-name">measureSeamVisibility</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options?: SeamVisibilityOptions) =&gt; Result&lt;SeamVisibilityReport, ModelingError&gt;</div>
+<p>Proxy for how well the UV seams are hidden: for each seam edge (interior edge whose two sides disagree on a corner value of the channel) the share of the viewpoints that face it and cannot see its mid</p>
+</section>
+<section class="symbol-entry" id="s-measureshutlines">
+<div class="symbol-head"><span class="symbol-name">measureShutLines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: EditMesh | ShutLineMeshSource, options: ShutLineMeasureOptions, drawingsArg?: readonly ResolvedDrawing[]) =&gt; Result&lt;ShutLineMeasurementReport, ModelingError&gt;</div>
+<p>Pure geometric shut-line and clearance measurement: samples seam stations, measures theoretical and visual two-side gaps, signed/bisector flush step, parallelism, symmetry delta, curve break deviation</p>
+</section>
+<section class="symbol-entry" id="s-measureuv">
+<div class="symbol-head"><span class="symbol-name">measureUv</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, channel?: CornerChannelName) =&gt; Result&lt;UvMeasurement, ModelingError&gt;</div>
+<p>Measure a UV channel using the Rust WASM kernel.</p>
+</section>
+<section class="symbol-entry" id="s-meshdiff">
+<div class="symbol-head"><span class="symbol-name">MeshDiff</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDiff { identical; counts; closed; volume; area; bounds; hausdorff; faces, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>identical</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>counts</code></td><td>是</td><td><code>{ readonly faces: Delta; readonly edges: Delta; readonly vertices: Delta; readonly triangles: Delta…</code></td></tr>
+<tr><td><code>closed</code></td><td>是</td><td><code>{ readonly a: boolean; readonly b: boolean }</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>Delta</code></td></tr>
+<tr><td><code>area</code></td><td>是</td><td><code>Delta</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>{ readonly a: readonly number[]; readonly b: readonly number[]; readonly frame: readonly number[]; }</code></td></tr>
+<tr><td><code>hausdorff</code></td><td>是</td><td><code>{ readonly ab: number; readonly ba: number; readonly max: number; readonly sampled: boolean; }</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>{ readonly unchanged: number; readonly moved: number; readonly added: number; readonly removed: num…</code></td></tr>
+<tr><td><code>provenance</code></td><td>是</td><td><code>readonly ProvenanceDiff[]</code></td></tr>
+<tr><td><code>tags</code></td><td>是</td><td><code>readonly ({ readonly tag: string } &amp; Delta)[]</code></td></tr>
+<tr><td><code>materials</code></td><td>是</td><td><code>readonly ({ readonly material: string } &amp; Delta)[]</code></td></tr>
+<tr><td><code>differences</code></td><td>是</td><td><code>readonly MeshDifference[]</code></td></tr>
+<tr><td><code>differencesTotal</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshdifference">
+<div class="symbol-head"><span class="symbol-name">MeshDifference</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshDifference { reason; detail; elementA?; elementB? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>reason</code></td><td>是</td><td><code>MeshDiffReason</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>elementA</code></td><td>否</td><td><code>DiffElement</code></td></tr>
+<tr><td><code>elementB</code></td><td>否</td><td><code>DiffElement</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshdiffreason">
+<div class="symbol-head"><span class="symbol-name">MeshDiffReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshDiffReason = | &#39;count&#39; | &#39;closed&#39; | &#39;volume&#39; | &#39;bounds&#39; | &#39;group&#39; | &#39;tag&#39; | &#39;material&#39; | &#39;face-added&#39; | &#39;face-removed&#39; | &#39;face-moved&#39;</div>
+<p>Why two mesh states differ; one entry per fact.</p>
+</section>
+<section class="symbol-entry" id="s-meshquality">
+<div class="symbol-head"><span class="symbol-name">meshQuality</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, faces: readonly number[], limits?: Partial&lt;MeshQualityLimits&gt;, flow?: readonly ResolvedFlowGuide[]) =&gt; Result&lt;MeshQualityReport, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-meshvolume">
+<div class="symbol-head"><span class="symbol-name">meshVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh) =&gt; number</div>
+<p>Signed volume of a closed, consistently oriented mesh (outward normals give a positive value).</p>
+</section>
+<section class="symbol-entry" id="s-nearestpoint">
+<div class="symbol-head"><span class="symbol-name">NearestPoint</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NearestPoint { triangle; u; v; distanceSquared }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>triangle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>u</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>distanceSquared</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-none">
+<div class="symbol-head"><span class="symbol-name">NONE</span><span class="badge">const</span></div>
+<div class="symbol-sig">-1</div>
+<p>Absent element reference in every topology array.</p>
+</section>
+<section class="symbol-entry" id="s-ortho-view-names">
+<div class="symbol-head"><span class="symbol-name">ORTHO_VIEW_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly OrthoView[]</div>
+</section>
+<section class="symbol-entry" id="s-ortho-views">
+<div class="symbol-head"><span class="symbol-name">ORTHO_VIEWS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;OrthoView, ViewFrame&gt;&gt;</div>
+<p>Frames of the orthographic views; `model.render` orients its cameras with them.</p>
+</section>
+<section class="symbol-entry" id="s-orthoview">
+<div class="symbol-head"><span class="symbol-name">OrthoView</span><span class="badge">type</span></div>
+<div class="symbol-sig">type OrthoView = &#39;front&#39; | &#39;back&#39; | &#39;right&#39; | &#39;left&#39; | &#39;top&#39; | &#39;bottom&#39;</div>
+<p>The six orthographic views of a drawing sheet (Y up, the subject&#39;s front faces +Z).</p>
+</section>
+<section class="symbol-entry" id="s-outlinedeviation">
+<div class="symbol-head"><span class="symbol-name">outlineDeviation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(samples: readonly Point2[], outline: readonly Point2[], closed?: boolean) =&gt; number</div>
+<p>Largest distance from any sample to the outline (closed, default) or line (open).</p>
+</section>
+<section class="symbol-entry" id="s-overlay">
+<div class="symbol-head"><span class="symbol-name">Overlay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Overlay { kind; mesh; legend }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>OverlayKind</code></td></tr>
+<tr><td><code>mesh</code></td><td>是</td><td><code>MeshAsset</code></td></tr>
+<tr><td><code>legend</code></td><td>是</td><td><code>readonly OverlayLegendEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-overlay-kinds">
+<div class="symbol-head"><span class="symbol-name">OVERLAY_KINDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly OverlayKind[]</div>
+</section>
+<section class="symbol-entry" id="s-overlaykind">
+<div class="symbol-head"><span class="symbol-name">OverlayKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type OverlayKind = &#39;tags&#39; | &#39;roles&#39; | &#39;elementIds&#39; | &#39;sharp&#39; | &#39;seams&#39; | &#39;normals&#39; | &#39;edges&#39;</div>
+<p>Closed set of overlay projections derived from an editable mesh.</p>
+</section>
+<section class="symbol-entry" id="s-overlaylegendentry">
+<div class="symbol-head"><span class="symbol-name">OverlayLegendEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OverlayLegendEntry { label; color; faces }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>color</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-overlaymesh">
+<div class="symbol-head"><span class="symbol-name">overlayMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(attributes: VertexAttributeMap, topology: &quot;triangle-list&quot; | &quot;line-list&quot;, options?: { readonly indices?: readonly number[]; readonly slot?: string; }) =&gt; Result&lt;MeshAsset, ModelingError&gt;</div>
+<p>A vertex-colored overlay mesh in the Engine&#39;s canonical vertex layout: every attribute of Geometry&#39;s default map that the overlay lacks (normal, uv, tangent) is zero-filled from that map&#39;s projection,</p>
+</section>
+<section class="symbol-entry" id="s-panellineoptions">
+<div class="symbol-head"><span class="symbol-name">PanelLineOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PanelLineOptions { width; depth; profile? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>depth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>profile</code></td><td>否</td><td><code>PanelProfile</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-panelprofile">
+<div class="symbol-head"><span class="symbol-name">PanelProfile</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PanelProfile = &#39;square&#39; | &#39;v&#39; | &#39;u&#39;</div>
+<p>Cross-section of a panel line: flat floor and walls, a V, or a rounded U.</p>
+</section>
+<section class="symbol-entry" id="s-part-roles">
+<div class="symbol-head"><span class="symbol-name">PART_ROLES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly PartRole[]</div>
+</section>
+<section class="symbol-entry" id="s-partrole">
+<div class="symbol-head"><span class="symbol-name">partRole</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, f: number) =&gt; PartRole</div>
+</section>
+<section class="symbol-entry" id="s-perspectiveview">
+<div class="symbol-head"><span class="symbol-name">PerspectiveView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PerspectiveView { eye; target; up?; fovY?; pixels? }</div>
+<p>A pinhole camera at `eye` looking at `target` (gameplay views): `up` (default +Y) orients the image, `fovY` is the vertical field of view in degrees (default 50), and the image is `pixels` square (def</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>eye</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>target</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>up</code></td><td>否</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>fovY</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>pixels</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pickbox">
+<div class="symbol-head"><span class="symbol-name">PickBox</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PickBox { center; right; up; halfWidth; halfHeight; direction; visible? }</div>
+<p>A box select in a view: the rectangle `center +- right * halfWidth +- up * halfHeight` swept along the view `direction`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>center</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>right</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>up</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>halfWidth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>halfHeight</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>direction</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>visible</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pickfaces">
+<div class="symbol-head"><span class="symbol-name">pickFaces</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, pick: FacePick) =&gt; Result&lt;number[], ModelingError&gt;</div>
+<p>Resolve human picks to face ids of `mesh` (ascending): listed ids, the first face each ray hits, and the faces inside each box select.</p>
+</section>
+<section class="symbol-entry" id="s-pickray">
+<div class="symbol-head"><span class="symbol-name">PickRay</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PickRay { origin; direction }</div>
+<p>A world-space ray; the first face it hits is picked.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>origin</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>direction</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipebendoptions">
+<div class="symbol-head"><span class="symbol-name">PipeBendOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipeBendOptions { radius; segments?; nodes? }</div>
+<p>Circular elbows at the degree-two nodes of a pipe network.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>segments</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>nodes</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipenetworkoptions">
+<div class="symbol-head"><span class="symbol-name">PipeNetworkOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipeNetworkOptions { nodes; edges; radius; nodeRadius?; edgeRadius?; ringSegments?; strutSegments?; levels?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>nodes</code></td><td>是</td><td><code>readonly Tuple3[]</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>readonly (readonly [number, number])[]</code></td></tr>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>nodeRadius</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>edgeRadius</code></td><td>否</td><td><code>readonly (number | readonly [number, number])[]</code></td></tr>
+<tr><td><code>ringSegments</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>strutSegments</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>levels</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>weld</code></td><td>否</td><td><code>PipeWeldOptions</code></td></tr>
+<tr><td><code>bend</code></td><td>否</td><td><code>PipeBendOptions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pipeweldoptions">
+<div class="symbol-head"><span class="symbol-name">PipeWeldOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PipeWeldOptions { radius; segments?; end? }</div>
+<p>Hard joint: tubes unioned by exact boolean, rolling-ball fillet along each intersection curve.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>radius</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>segments</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>end</code></td><td>否</td><td><code>&#39;miter&#39; | &#39;cope&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-planeframe">
+<div class="symbol-head"><span class="symbol-name">planeFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(point: Tuple3, normal: Tuple3) =&gt; PlaneFrame</div>
+</section>
+<section class="symbol-entry" id="s-projectoverlay">
+<div class="symbol-head"><span class="symbol-name">projectOverlay</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, kind: OverlayKind, bounds?: readonly number[]) =&gt; Result&lt;Overlay, ModelingError&gt;</div>
+<p>Project author facts that a MeshAsset cannot carry (tags, roles, element ids, edge intent, face normals) into ordinary vertex-colored or line-list meshes a preview can draw over the exported mesh.</p>
+</section>
+<section class="symbol-entry" id="s-provenancediff">
+<div class="symbol-head"><span class="symbol-name">ProvenanceDiff</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProvenanceDiff { label; role; tags; a; b; unchanged; moved; added, … (+1) }</div>
+<p>Faces of one provenance (label and role, or tag set when unlabeled) on both sides.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>role</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>tags</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>a</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unchanged</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>moved</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>added</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>removed</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rayhit">
+<div class="symbol-head"><span class="symbol-name">RayHit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RayHit { triangle; t; u; v }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>triangle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>t</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>u</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>v</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-regen">
+<div class="symbol-head"><span class="symbol-name">regen</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P&gt;(job: (params: P) =&gt; Model, paramSets: readonly P[], options?: RegenOptions) =&gt; Result&lt;RegenReport, ModelingError&gt;</div>
+<p>Rebuild gate: run `job` once per parameter set and compare every run with the first.</p>
+</section>
+<section class="symbol-entry" id="s-regenfinding">
+<div class="symbol-head"><span class="symbol-name">RegenFinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RegenFinding { step; opIndex; op; label?; paramSet; reason; expected; actual, … (+1) }</div>
+<p>One unstable step: located by journal index, with the baseline and the observed fact.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>step</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>opIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>op</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>paramSet</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>RegenReason</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>message</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-regenoptions">
+<div class="symbol-head"><span class="symbol-name">RegenOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RegenOptions { scaling? }</div>
+<p>Optional declarations of what may legitimately change between parameter sets.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>scaling</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-regenreason">
+<div class="symbol-head"><span class="symbol-name">RegenReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RegenReason = | &#39;op-sequence&#39; | &#39;op-status&#39; | &#39;selector-text&#39; | &#39;selector-count&#39; | &#39;selector-provenance&#39; | &#39;selector-signature&#39; | &#39;selector-truncated&#39; | &#39;run-failed&#39; | &#39;diff-failed&#39; | &#39;provenanc…</div>
+<p>Why a step is named unstably between the baseline run and another parameter set.</p>
+</section>
+<section class="symbol-entry" id="s-regenreport">
+<div class="symbol-head"><span class="symbol-name">RegenReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RegenReport { pass; runs; selectorCounts; findings }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>runs</code></td><td>是</td><td><code>readonly RegenRun[]</code></td></tr>
+<tr><td><code>selectorCounts</code></td><td>是</td><td><code>readonly { readonly opIndex: number; readonly matched: readonly number[]; }[]</code></td></tr>
+<tr><td><code>findings</code></td><td>是</td><td><code>readonly RegenFinding[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-regenrun">
+<div class="symbol-head"><span class="symbol-name">RegenRun</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RegenRun { paramSet; operations; faces; poisoned? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>paramSet</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>operations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>poisoned</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvecurvespec">
+<div class="symbol-head"><span class="symbol-name">resolveCurveSpec</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: CurveSpec, options?: { readonly closed?: boolean; readonly tolerance?: number; }) =&gt; Result&lt;ResolvedCurve, ModelingError&gt;</div>
+<p>Resolve a curve spec to points, open or `closed`, within `tolerance` (default 2 mm): `polyline` keeps its points, `spline` samples the centripetal Catmull-Rom through them until the chord error is wit</p>
+</section>
+<section class="symbol-entry" id="s-resolvedcurve">
+<div class="symbol-head"><span class="symbol-name">ResolvedCurve</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedCurve { kind; closed; points; deviation; tolerance; bounds }</div>
+<p>A resolved curve: its points (counter-clockwise when closed) and how far they stay from the input.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>CurveSpec[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>closed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>points</code></td><td>是</td><td><code>readonly Point2[]</code></td></tr>
+<tr><td><code>deviation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tolerance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolveddrawing">
+<div class="symbol-head"><span class="symbol-name">ResolvedDrawing</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedDrawing { name; sources; views; items; curves; hatches; dimensions }</div>
+<p>A drawing with every curve sampled in its view and every dimension&#39;s drawn span.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sources</code></td><td>是</td><td><code>readonly DrawingSource[]</code></td></tr>
+<tr><td><code>views</code></td><td>是</td><td><code>readonly DrawingView[]</code></td></tr>
+<tr><td><code>items</code></td><td>是</td><td><code>readonly DrawingItem[]</code></td></tr>
+<tr><td><code>curves</code></td><td>是</td><td><code>readonly { readonly id: string; readonly view: string; readonly role: DrawingRole; readonly closed:…</code></td></tr>
+<tr><td><code>hatches</code></td><td>是</td><td><code>readonly { readonly view: string; readonly segments: readonly Segment2[] }[]</code></td></tr>
+<tr><td><code>dimensions</code></td><td>是</td><td><code>readonly { readonly id: string; readonly view: string; readonly measure: DrawnDimension[&#39;measure&#39;];…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvedrawing">
+<div class="symbol-head"><span class="symbol-name">resolveDrawing</span><span class="badge">function</span></div>
+<div class="symbol-sig">(d: Drawing) =&gt; Result&lt;ResolvedDrawing, ModelingError&gt;</div>
+<p>Validate a drawing (unique ids, known views and refs, links on distinct views, closed unions, finite geometry) and sample its curves.</p>
+</section>
+<section class="symbol-entry" id="s-rotatematrix">
+<div class="symbol-head"><span class="symbol-name">rotateMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(axis: Axis, degrees: number, pivot?: Tuple3) =&gt; readonly [number, number, number, number, number, number, number, number, number, number, number, number]</div>
+<p>Build a 12-element row-major right-handed axis rotation matrix (in degrees) around `pivot`.</p>
+</section>
+<section class="symbol-entry" id="s-scalematrix">
+<div class="symbol-head"><span class="symbol-name">scaleMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(factor: Tuple3, pivot?: Tuple3) =&gt; readonly [number, number, number, number, number, number, number, number, number, number, number, number]</div>
+<p>Build a 12-element row-major affine scaling matrix around `pivot` (default origin).</p>
+</section>
+<section class="symbol-entry" id="s-seampair">
+<div class="symbol-head"><span class="symbol-name">SeamPair</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SeamPair { id; parts; mirror?; break?; clearance? }</div>
+<p>Pure geometric seam specification between two panels (named by face tags).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parts</code></td><td>是</td><td><code>readonly [string, string]</code></td></tr>
+<tr><td><code>mirror</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>break</code></td><td>否</td><td><code>{ readonly drawing: string; readonly item: string }</code></td></tr>
+<tr><td><code>clearance</code></td><td>否</td><td><code>boolean | { readonly min?: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sectionsegments">
+<div class="symbol-head"><span class="symbol-name">sectionSegments</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, frame: PlaneFrame, tolerance: number) =&gt; Segment2[]</div>
+<p>Boundary edges of `mesh` that lie on the plane (both ends within `tolerance`), in plane coordinates: after a plane cut they outline the section.</p>
+</section>
+<section class="symbol-entry" id="s-segment2">
+<div class="symbol-head"><span class="symbol-name">Segment2</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Segment2 = readonly [Point2, Point2]</div>
+<p>A 2D segment `[a, b]`.</p>
+</section>
+<section class="symbol-entry" id="s-selectorsynthesis">
+<div class="symbol-head"><span class="symbol-name">SelectorSynthesis</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SelectorSynthesis { expression; jaccard; picked; matched; common; atoms; fallback; alternatives }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>expression</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>jaccard</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>picked</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>matched</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>common</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>atoms</code></td><td>是</td><td><code>readonly SynthesisAtom[]</code></td></tr>
+<tr><td><code>fallback</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>alternatives</code></td><td>是</td><td><code>readonly { readonly expression: string; readonly jaccard: number }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shutlinemeasurementreport">
+<div class="symbol-head"><span class="symbol-name">ShutLineMeasurementReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShutLineMeasurementReport { rows }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rows</code></td><td>是</td><td><code>readonly ShutLineMeasurementRow[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shutlinemeasurementrow">
+<div class="symbol-head"><span class="symbol-name">ShutLineMeasurementRow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShutLineMeasurementRow { id; parts; measured; unmeasuredReason?; samples; skipped; coverage; declaredLength?, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parts</code></td><td>是</td><td><code>readonly [string, string]</code></td></tr>
+<tr><td><code>measured</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>unmeasuredReason</code></td><td>否</td><td><code>UnmeasuredSeamReason</code></td></tr>
+<tr><td><code>samples</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>skipped</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>declaredLength</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>measuredLength</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>uncovered</code></td><td>否</td><td><code>readonly ShutLineUncovered[]</code></td></tr>
+<tr><td><code>gap</code></td><td>否</td><td><code>ShutLineStats</code></td></tr>
+<tr><td><code>visualGap</code></td><td>否</td><td><code>ShutLineStats</code></td></tr>
+<tr><td><code>flush</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>parallelism</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>symmetryDelta</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>worst</code></td><td>否</td><td><code>{ readonly at: Tuple3; readonly gap: number; readonly flush: number }</code></td></tr>
+<tr><td><code>break</code></td><td>否</td><td><code>{ readonly max: number; readonly back: number; readonly coverage: number }</code></td></tr>
+<tr><td><code>clearance</code></td><td>否</td><td><code>{ readonly distance: number; readonly at: Tuple3 }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shutlinemeasureoptions">
+<div class="symbol-head"><span class="symbol-name">ShutLineMeasureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShutLineMeasureOptions { table; step?; reach?; ends?; drawings? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>table</code></td><td>是</td><td><code>readonly SeamPair[]</code></td></tr>
+<tr><td><code>step</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>reach</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>ends</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>drawings</code></td><td>否</td><td><code>readonly ResolvedDrawing[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shutlinestats">
+<div class="symbol-head"><span class="symbol-name">ShutLineStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShutLineStats { min; max; mean; p10; median; p90 }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mean</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>p10</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>median</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>p90</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shutlineuncovered">
+<div class="symbol-head"><span class="symbol-name">ShutLineUncovered</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ShutLineUncovered { from; to; length }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>from</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>to</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>length</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-silhouetteiou">
+<div class="symbol-head"><span class="symbol-name">silhouetteIoU</span><span class="badge">function</span></div>
+<div class="symbol-sig">(subject: Model | Uint8Array, view: OrthoView | PerspectiveView, reference: readonly Point2[] | Model | Uint8Array, cell?: number) =&gt; Result&lt;MaskIoU, ModelingError&gt;</div>
+<p>Silhouette overlap of a session (or FXEM snapshot) with a reference: an outline drawn in an ortho view, or another session or snapshot (the high a low is checked against).</p>
+</section>
+<section class="symbol-entry" id="s-strandsoptions">
+<div class="symbol-head"><span class="symbol-name">StrandsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StrandsOptions { count; path; comb; combFrame?; rootFaces?; scale?; vary?; seed? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>readonly Tuple3[]</code></td></tr>
+<tr><td><code>comb</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>combFrame</code></td><td>否</td><td><code>&#39;surface&#39; | &#39;world&#39;</code></td></tr>
+<tr><td><code>rootFaces</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>scale</code></td><td>否</td><td><code>number | readonly number[]</code></td></tr>
+<tr><td><code>vary</code></td><td>否</td><td><code>{ readonly length?: readonly [number, number]; readonly turn?: number }</code></td></tr>
+<tr><td><code>seed</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-supportloopoptions">
+<div class="symbol-head"><span class="symbol-name">SupportLoopOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SupportLoopOptions { offset }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>是</td><td><code>number | readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sweepoverlap">
+<div class="symbol-head"><span class="symbol-name">sweepOverlap</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: SweptVolume, b: SweptVolume) =&gt; Result&lt;SweepOverlap, ModelingError&gt;</div>
+<p>The cells two sweeps of one voxel size share.</p>
+</section>
+<section class="symbol-entry" id="s-sweepoverlap">
+<div class="symbol-head"><span class="symbol-name">SweepOverlap</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SweepOverlap { count; volume; bounds; centroid }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>volume</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>readonly [Tuple3, Tuple3] | null</code></td></tr>
+<tr><td><code>centroid</code></td><td>是</td><td><code>Tuple3 | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sweptvolume">
+<div class="symbol-head"><span class="symbol-name">SweptVolume</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SweptVolume { has(), union(), sdf() }</div>
+<p>The space parts occupy along a motion: the cells of the world lattice of spacing `voxel` (cell (i, j, k) is the cube from (i, j, k) * voxel to (i + 1, j + 1, k + 1) * voxel).</p>
+</section>
+<section class="symbol-entry" id="s-synthesisatom">
+<div class="symbol-head"><span class="symbol-name">SynthesisAtom</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SynthesisAtom { kind; expression }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>SynthesisAtomKind</code></td></tr>
+<tr><td><code>expression</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-synthesisatomkind">
+<div class="symbol-head"><span class="symbol-name">SynthesisAtomKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SynthesisAtomKind = &#39;tag&#39; | &#39;role&#39; | &#39;material&#39; | &#39;mirrored&#39; | &#39;region&#39; | &#39;direction&#39;</div>
+<p>Stability class of an atom, cheapest first: the rank decides between equal results.</p>
+</section>
+<section class="symbol-entry" id="s-synthesisoptions">
+<div class="symbol-head"><span class="symbol-name">SynthesisOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SynthesisOptions { maxAtoms?; beam? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxAtoms</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>beam</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-synthesizeselector">
+<div class="symbol-head"><span class="symbol-name">synthesizeSelector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, faces: readonly number[], options?: SynthesisOptions) =&gt; Result&lt;SelectorSynthesis, ModelingError&gt;</div>
+<p>Synthesize the shortest `sel.*` expression whose result equals the picked faces (design 12): atoms are the picks&#39; tags, createdBy roles, materials, mirroring, direction extremes and facings, and sharp</p>
+</section>
+<section class="symbol-entry" id="s-table-cell-limit">
+<div class="symbol-head"><span class="symbol-name">TABLE_CELL_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">4000</div>
+<p>Cells (headers included) of all tables of one drawing.</p>
+</section>
+<section class="symbol-entry" id="s-text-characters">
+<div class="symbol-head"><span class="symbol-name">TEXT_CHARACTERS</span><span class="badge">const</span></div>
+<div class="symbol-sig">string</div>
+<p>Characters the stroke font draws (lowercase letters map to capitals).</p>
+</section>
+<section class="symbol-entry" id="s-textoptions">
+<div class="symbol-head"><span class="symbol-name">TextOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextOptions { height?; weight?; tracking?; align?; slant? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>height</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>weight</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>tracking</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>align</code></td><td>否</td><td><code>&#39;left&#39; | &#39;center&#39;</code></td></tr>
+<tr><td><code>slant</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textregion">
+<div class="symbol-head"><span class="symbol-name">textRegion</span><span class="badge">function</span></div>
+<div class="symbol-sig">(text: string, options?: TextOptions &amp; Pick&lt;OffsetOptions, &quot;tolerance&quot; | &quot;compute&quot; | &quot;arcTolerance&quot;&gt;) =&gt; Result&lt;RegionResult, ModelingError&gt;</div>
+<p>Filled outlines of one line of text (`region2d.stroke` of its strokes, round ends).</p>
+</section>
+<section class="symbol-entry" id="s-textstrokes">
+<div class="symbol-head"><span class="symbol-name">textStrokes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(text: string, options?: TextOptions) =&gt; Result&lt;Point2[][], ModelingError&gt;</div>
+<p>Stroke polylines of one line of text; the baseline is y = 0.</p>
+</section>
+<section class="symbol-entry" id="s-thinhole">
+<div class="symbol-head"><span class="symbol-name">thinHole</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ThinHoleOptions) =&gt; Result&lt;ThinHolePlan, ModelingError&gt;</div>
+<p>Plan a thin-hole tile: the perforated detail plate, the flat base quad with tile uv0 and the bake settings that follow the C-401 rule.</p>
+</section>
+<section class="symbol-entry" id="s-thinholecheck">
+<div class="symbol-head"><span class="symbol-name">thinHoleCheck</span><span class="badge">function</span></div>
+<div class="symbol-sig">(result: Pick&lt;BakeResult, &quot;textures&quot;&gt;, plan: ThinHolePlan, tolerance?: number) =&gt; ThinHoleReport</div>
+<p>Judge a thin-hole bake against its plan.</p>
+</section>
+<section class="symbol-entry" id="s-thinholeoptions">
+<div class="symbol-head"><span class="symbol-name">ThinHoleOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ThinHoleOptions { width; height; diameter; pitch; pattern?; thickness; mode?; depth?, … (+4) }</div>
+<p>Thin grille and vent holes as opacity or height recesses (C-401 rule): a hole in a plate a few millimeters thick is not worth real through-geometry in the runtime mesh.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>diameter</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pitch</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pattern</code></td><td>否</td><td><code>&#39;square&#39; | &#39;hex&#39;</code></td></tr>
+<tr><td><code>thickness</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mode</code></td><td>否</td><td><code>&#39;opacity&#39; | &#39;recess&#39;</code></td></tr>
+<tr><td><code>depth</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>segments</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>resolution</code></td><td>是</td><td><code>number | readonly [number, number]</code></td></tr>
+<tr><td><code>cutoff</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maps</code></td><td>否</td><td><code>readonly BakeMapKind[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-thinholeplan">
+<div class="symbol-head"><span class="symbol-name">ThinHolePlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ThinHolePlan { detail; base; settings; mode; width; height; holes; openFraction, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>detail</code></td><td>是</td><td><code>Model</code></td></tr>
+<tr><td><code>base</code></td><td>是</td><td><code>Model</code></td></tr>
+<tr><td><code>settings</code></td><td>是</td><td><code>BakeSettings &amp; { readonly maps: readonly BakeMapKind[] }</code></td></tr>
+<tr><td><code>mode</code></td><td>是</td><td><code>&#39;opacity&#39; | &#39;recess&#39;</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>holes</code></td><td>是</td><td><code>readonly (readonly Point2[])[]</code></td></tr>
+<tr><td><code>openFraction</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>cutoff</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-thinholereport">
+<div class="symbol-head"><span class="symbol-name">ThinHoleReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ThinHoleReport { pass; mode; expected; measured; maxError; tolerance }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pass</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>mode</code></td><td>是</td><td><code>&#39;opacity&#39; | &#39;recess&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>measured</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>maxError</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tolerance</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-threadgeometry">
+<div class="symbol-head"><span class="symbol-name">ThreadGeometry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ThreadGeometry = &#39;cosmetic&#39; | &#39;modeled&#39;</div>
+</section>
+<section class="symbol-entry" id="s-threadradii">
+<div class="symbol-head"><span class="symbol-name">threadRadii</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: ThreadSpec, segments: number) =&gt; { bore: number; major: number; root: number; crest: number; }</div>
+<p>Radii shared by a modeled hole and its bolt.</p>
+</section>
+<section class="symbol-entry" id="s-threadreach">
+<div class="symbol-head"><span class="symbol-name">threadReach</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: ThreadSpec, segments: number, kind: &quot;groove&quot; | &quot;ridge&quot;) =&gt; number</div>
+<p>Axial half extent of the groove or ridge section about its helix center line.</p>
+</section>
+<section class="symbol-entry" id="s-threadsweep">
+<div class="symbol-head"><span class="symbol-name">threadSweep</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: ThreadSpec, kind: &quot;groove&quot; | &quot;ridge&quot;, from: number, to: number, segments: number) =&gt; SweepOptions</div>
+<p>Sweep options for the helical groove of a tapped hole or the ridge of a bolt, about the +Y axis through the origin, right-handed, center line from `from` to `to`.</p>
+</section>
+<section class="symbol-entry" id="s-threeviewoptions">
+<div class="symbol-head"><span class="symbol-name">ThreeViewOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ThreeViewOptions { margin?; clearance?; label?; material? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>margin</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>clearance</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>material</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-toview">
+<div class="symbol-head"><span class="symbol-name">toView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(view: OrthoView | ViewFrame, p: readonly number[]) =&gt; Tuple3</div>
+<p>`[u, v, w]` of a world point in a view.</p>
+</section>
+<section class="symbol-entry" id="s-transferselection">
+<div class="symbol-head"><span class="symbol-name">transferSelection</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reference: EditMesh, faces: readonly number[], target: EditMesh) =&gt; { readonly faces: number[]; readonly lost: number; }</div>
+<p>Carry picked faces of a reference state to another build of the same Pack (other parameter values) for the stability check.</p>
+</section>
+<section class="symbol-entry" id="s-translatematrix">
+<div class="symbol-head"><span class="symbol-name">translateMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(offset: Tuple3) =&gt; readonly [number, number, number, number, number, number, number, number, number, number, number, number]</div>
+<p>Build a 12-element row-major affine translation matrix.</p>
+</section>
+<section class="symbol-entry" id="s-trianglebvh">
+<div class="symbol-head"><span class="symbol-name">TriangleBvh</span><span class="badge">class</span></div>
+<div class="symbol-sig">class TriangleBvh { resetVisits(), dispose(), [Symbol.dispose](), raycast(), nearest(), nearestFiltered() }</div>
+</section>
+<section class="symbol-entry" id="s-unmeasuredseamreason">
+<div class="symbol-head"><span class="symbol-name">UnmeasuredSeamReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type UnmeasuredSeamReason = &#39;missing-part&#39; | &#39;no-stations&#39;</div>
+</section>
+<section class="symbol-entry" id="s-uvmeasurement">
+<div class="symbol-head"><span class="symbol-name">UvMeasurement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UvMeasurement { faceIsland; faceStretch; faceDensity; islands; stretchL2; stretchLinf; areaDistortion; texelDensityDispersion, … (+2) }</div>
+<p>Distortion facts of a whole UV channel (islands from equal corner values).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>faceIsland</code></td><td>是</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>faceStretch</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>faceDensity</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>islands</code></td><td>是</td><td><code>readonly Omit&lt;UvIslandMetrics, &#39;iterations&#39; | &#39;residual&#39;&gt;[]</code></td></tr>
+<tr><td><code>stretchL2</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>stretchLinf</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>areaDistortion</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>texelDensityDispersion</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>flipped</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>zeroArea</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uvoverlappairs">
+<div class="symbol-head"><span class="symbol-name">uvOverlapPairs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, faces: readonly number[], channel?: CornerChannelName) =&gt; [number, number][]</div>
+<p>Pairs of different faces whose `channel` triangles overlap in their interiors (exact 2D predicates, sweep over u).</p>
+</section>
+<section class="symbol-entry" id="s-validatemesh">
+<div class="symbol-head"><span class="symbol-name">validateMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, tolerance: number, options?: ValidateOptions) =&gt; ValidationReport</div>
+<p>Check the half-edge invariants and the geometric facts that the modeling contract relies on, delegating core geometric validation to the Rust kernel.</p>
+</section>
+<section class="symbol-entry" id="s-viewframe">
+<div class="symbol-head"><span class="symbol-name">ViewFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ViewFrame { right; up; toward }</div>
+<p>Right-handed view frame: `right` and `up` span the drawing plane, `toward` points from the subject to the viewer (`right x up = toward`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>right</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>up</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>toward</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/modeling--recipes.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ui-blitz — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/ui-blitz.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/ui-blitz.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>ui-blitz</span></nav>
+      <h1>@forgeax/engine/ui-blitz</h1>
+      <p class="summary">44 public exports (game tier) — Persistent Blitz HTML/CSS binding and standard DOM facade for native hosts.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ui-blitz.md">Copy Markdown</button>
+  <a class="pill-btn" href="ui-blitz.md">View .md</a>
+</div>
+      <div class="body">
+<p>Persistent Blitz HTML/CSS binding and standard DOM facade for native hosts.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ui-blitz';</code></pre>
+<h2 id="exports">Exports (44)</h2>
+<section class="symbol-entry" id="s-blitzcanvaslayer">
+<div class="symbol-head"><span class="symbol-name">BlitzCanvasLayer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzCanvasLayer { texId; x; y; width; height; borderRadius; viewportRect; compositedInNativeUi? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>borderRadius</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>viewportRect</code></td><td>yes</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>compositedInNativeUi</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzdesktopinput">
+<div class="symbol-head"><span class="symbol-name">BlitzDesktopInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzDesktopInput { composition; focusedTextArea }</div>
+<p>Text composition handled by an operating system desktop IME.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>composition</code></td><td>yes</td><td><code>(event: { readonly kind: &#39;preedit&#39; | &#39;commit&#39; | &#39;cancel&#39;; readonly text?: string…) =&gt; void</code></td></tr>
+<tr><td><code>focusedTextArea</code></td><td>yes</td><td><code>() =&gt; readonly [number, number, number, number] | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzui">
+<div class="symbol-head"><span class="symbol-name">BlitzUi</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUi { document; customElements; ResizeObserver; Path2D; input; loadResources; setCanvasTexture; addFont, … (+14) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>document</code></td><td>yes</td><td><code>Document</code></td></tr>
+<tr><td><code>customElements</code></td><td>yes</td><td><code>BlitzDocument[&#39;customElements&#39;]</code></td></tr>
+<tr><td><code>ResizeObserver</code></td><td>yes</td><td><code>typeof ResizeObserver</code></td></tr>
+<tr><td><code>Path2D</code></td><td>yes</td><td><code>typeof NativePath2D</code></td></tr>
+<tr><td><code>input</code></td><td>yes</td><td><code>BlitzDesktopInput</code></td></tr>
+<tr><td><code>loadResources</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>setCanvasTexture</code></td><td>yes</td><td><code>(element: Element, texture: { id: number; width: number; height: number; dynamic…) =&gt; void</code></td></tr>
+<tr><td><code>addFont</code></td><td>yes</td><td><code>(bytes: Uint8Array, familyName?: string) =&gt; void</code></td></tr>
+<tr><td><code>paint</code></td><td>yes</td><td><code>(timeMs: number) =&gt; Uint8Array | null</code></td></tr>
+<tr><td><code>paintIntoKernel</code></td><td>yes</td><td><code>(timeMs: number, kernel: unknown, texId: number, revision: number, backdrop?: bo…) =&gt; boolean</code></td></tr>
+<tr><td><code>syncPromotedCanvases</code></td><td>yes</td><td><code>(kernel: unknown, allocateTexture: (width: number, height: number) =&gt; number, de…) =&gt; readonly BlitzCanvasLayer[]</code></td></tr>
+<tr><td><code>paintBackend</code></td><td>yes</td><td><code>() =&gt; string</code></td></tr>
+<tr><td><code>isCompositorActive</code></td><td>no</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>setCompositorEnabled</code></td><td>no</td><td><code>(enabled: boolean) =&gt; void</code></td></tr>
+<tr><td><code>paintProfile</code></td><td>no</td><td><code>() =&gt; { readonly resolveUs: number; readonly paintSceneUs: number…</code></td></tr>
+<tr><td><code>paintGpu</code></td><td>yes</td><td><code>(timeMs: number) =&gt; UiGpuFrame | null</code></td></tr>
+<tr><td><code>resize</code></td><td>yes</td><td><code>(width: number, height: number, pixelRatio?: number) =&gt; void</code></td></tr>
+<tr><td><code>setReducedMotion</code></td><td>yes</td><td><code>(reduce: boolean) =&gt; void</code></td></tr>
+<tr><td><code>setSafeAreaInsets</code></td><td>yes</td><td><code>(insets: UiSafeAreaInsets) =&gt; void</code></td></tr>
+<tr><td><code>elementFromPoint</code></td><td>yes</td><td><code>(x: number, y: number) =&gt; Element | null</code></td></tr>
+<tr><td><code>getComputedStyle</code></td><td>yes</td><td><code>(element: Element) =&gt; Pick&lt;CSSStyleDeclaration, &#39;getPropertyValue&#39;&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzuiinput">
+<div class="symbol-head"><span class="symbol-name">BlitzUiInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUiInput { pointer; wheel; key; text; commitText; confirm; cancel; focusedText, … (+3) }</div>
+<p>Native providers supply facts; the document owns defaults, focus, values and validation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pointer</code></td><td>yes</td><td><code>(event: UiPointerInput) =&gt; boolean</code></td></tr>
+<tr><td><code>wheel</code></td><td>yes</td><td><code>(event: UiWheelInput) =&gt; boolean</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>(event: UiKeyInput) =&gt; boolean</code></td></tr>
+<tr><td><code>text</code></td><td>yes</td><td><code>(value: string) =&gt; void</code></td></tr>
+<tr><td><code>commitText</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>confirm</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>cancel</code></td><td>yes</td><td><code>(options?: { readonly preserveFocus?: boolean; readonly silent?: boolean }) =&gt; void</code></td></tr>
+<tr><td><code>focusedText</code></td><td>yes</td><td><code>() =&gt; UiTextEditor | null</code></td></tr>
+<tr><td><code>subscribeFocus</code></td><td>yes</td><td><code>(listener: () =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>subscribeTextEdit</code></td><td>yes</td><td><code>(listener: () =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>ownsInput</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blitzuioptions">
+<div class="symbol-head"><span class="symbol-name">BlitzUiOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlitzUiOptions { wasm?; native?; nativeCanvas?; portableCheck?; html; width; height; pixelRatio?, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>wasm</code></td><td>no</td><td><code>UiWasmHost</code></td></tr>
+<tr><td><code>native</code></td><td>no</td><td><code>NativeUiDocumentBinding</code></td></tr>
+<tr><td><code>nativeCanvas</code></td><td>no</td><td><code>NativeCanvas2DConstructor</code></td></tr>
+<tr><td><code>portableCheck</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>html</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pixelRatio</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>reducedMotion</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>font</code></td><td>no</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>fontFamily</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>resources</code></td><td>no</td><td><code>UiResources</code></td></tr>
+<tr><td><code>onError</code></td><td>yes</td><td><code>(error: unknown) =&gt; void</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bumpcanvasmeasuretextfontepoch">
+<div class="symbol-head"><span class="symbol-name">bumpCanvasMeasureTextFontEpoch</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; void</div>
+<p>Invalidates all Canvas2D `measureText` caches after a custom font is registered.</p>
+</section>
+<section class="symbol-entry" id="s-cleardecodedimagecanvascache">
+<div class="symbol-head"><span class="symbol-name">clearDecodedImageCanvasCache</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; void</div>
+<p>Releases all cached Rust Canvas2D image-draw backings (used in tests and memory pressure trims).</p>
+</section>
+<section class="symbol-entry" id="s-createblitzui">
+<div class="symbol-head"><span class="symbol-name">createBlitzUi</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BlitzUiOptions) =&gt; Promise&lt;BlitzUi&gt;</div>
+<p>A document-local standard subset; it never replaces browser globals.</p>
+</section>
+<section class="symbol-entry" id="s-createnativecanvas">
+<div class="symbol-head"><span class="symbol-name">createNativeCanvas</span><span class="badge">function</span></div>
+<div class="symbol-sig">(Ctor: NativeCanvas2DConstructor, width?: number, height?: number) =&gt; NativeOffscreenCanvas</div>
+</section>
+<section class="symbol-entry" id="s-createnativedommatrix2d">
+<div class="symbol-head"><span class="symbol-name">createNativeDOMMatrix2D</span><span class="badge">function</span></div>
+<div class="symbol-sig">(a: number, b: number, c: number, d: number, e: number, f: number) =&gt; NativeDOMMatrix2D</div>
+</section>
+<section class="symbol-entry" id="s-createnativeimage">
+<div class="symbol-head"><span class="symbol-name">createNativeImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(load: (source: string) =&gt; Promise&lt;NativeImagePixels&gt;) =&gt; new (width?: number, height?: number) =&gt; NativeImageElement</div>
+<p>Creates an image constructor backed by the host&#39;s resource reader and decoder.</p>
+</section>
+<section class="symbol-entry" id="s-createsessionhistory">
+<div class="symbol-head"><span class="symbol-name">createSessionHistory</span><span class="badge">function</span></div>
+<div class="symbol-sig">(url: string, onTraverse: (state: unknown) =&gt; void) =&gt; { history: { readonly length: number; readonly state: unknown; pushState(state: unknown, _title: string, url?: string | URL | null): void; repla…</div>
+<p>Same-document session entries for a native window with a single document.</p>
+</section>
+<section class="symbol-entry" id="s-ensureglobalpath2d">
+<div class="symbol-head"><span class="symbol-name">ensureGlobalPath2D</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; typeof NativePath2D</div>
+<p>Installs `NativePath2D` as `globalThis.Path2D` when running in a native (non-browser) runtime where `Path2D` is not already provided by the host.</p>
+</section>
+<section class="symbol-entry" id="s-escapecssidentifier">
+<div class="symbol-head"><span class="symbol-name">escapeCssIdentifier</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-gpushaders">
+<div class="symbol-head"><span class="symbol-name">gpuShaders</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;Record&lt;&quot;filter&quot; | &quot;copy&quot; | &quot;blend&quot; | &quot;strip&quot; | &quot;clear&quot;, string&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-native-canvas-handle">
+<div class="symbol-head"><span class="symbol-name">NATIVE_CANVAS_HANDLE</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof NATIVE_CANVAS_HANDLE</div>
+</section>
+<section class="symbol-entry" id="s-nativecanvas2dconstructor">
+<div class="symbol-head"><span class="symbol-name">NativeCanvas2DConstructor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCanvas2DConstructor {  }</div>
+</section>
+<section class="symbol-entry" id="s-nativecanvas2dhandle">
+<div class="symbol-head"><span class="symbol-name">NativeCanvas2DHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCanvas2DHandle { width; height; revision; resize; dispose?; save; restore; setTransform, … (+50) }</div>
+</section>
+<section class="symbol-entry" id="s-nativecanvasgradient">
+<div class="symbol-head"><span class="symbol-name">NativeCanvasGradient</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeCanvasGradient { addColorStop() }</div>
+</section>
+<section class="symbol-entry" id="s-nativecanvasrenderingcontext2d">
+<div class="symbol-head"><span class="symbol-name">NativeCanvasRenderingContext2D</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativeCanvasRenderingContext2D { flushStyles(), setLineDash(), getLineDash(), save(), restore(), getTransform(), applyTransformValues(), setTransform() }</div>
+</section>
+<section class="symbol-entry" id="s-nativedommatrix2d">
+<div class="symbol-head"><span class="symbol-name">NativeDOMMatrix2D</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeDOMMatrix2D { a; b; c; d; e; f; m11; m12, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>a</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>b</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>c</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>d</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>e</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>f</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m11</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m12</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m21</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m22</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m41</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>m42</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>is2D</code></td><td>yes</td><td><code>true</code></td></tr>
+<tr><td><code>isIdentity</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeimagedata">
+<div class="symbol-head"><span class="symbol-name">NativeImageData</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeImageData { width; height; data }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8ClampedArray</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeimagepixels">
+<div class="symbol-head"><span class="symbol-name">NativeImagePixels</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeImagePixels { width; height; data }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>data</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativeoffscreencanvas">
+<div class="symbol-head"><span class="symbol-name">NativeOffscreenCanvas</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeOffscreenCanvas { width; height; [NATIVE_CANVAS_HANDLE]; getContext; getContext }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>[NATIVE_CANVAS_HANDLE]</code></td><td>yes</td><td><code>NativeCanvas2DHandle</code></td></tr>
+<tr><td><code>getContext</code></td><td>yes</td><td><code>(kind: &#39;2d&#39;, opts?: unknown) =&gt; NativeCanvasRenderingContext2D | null</code></td></tr>
+<tr><td><code>getContext</code></td><td>yes</td><td><code>(kind: string, opts?: unknown) =&gt; NativeCanvasRenderingContext2D | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativepath2d">
+<div class="symbol-head"><span class="symbol-name">NativePath2D</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NativePath2D { addPath(), closePath(), moveTo(), lineTo(), quadraticCurveTo(), bezierCurveTo(), rect(), roundRect() }</div>
+</section>
+<section class="symbol-entry" id="s-nativeuidocumentbinding">
+<div class="symbol-head"><span class="symbol-name">NativeUiDocumentBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeUiDocumentBinding { with_resources }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>with_resources</code></td><td>yes</td><td><code>(html: string, width: number, height: number, scale: number, font: Uint8Array, f…) =&gt; unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-path2dtarget">
+<div class="symbol-head"><span class="symbol-name">Path2DTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Path2DTarget { save; restore; transform; closePath; moveTo; lineTo; quadraticCurveTo; bezierCurveTo, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>save</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>restore</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>(a: number, b: number, c: number, d: number, e: number, f: number) =&gt; void</code></td></tr>
+<tr><td><code>closePath</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+<tr><td><code>moveTo</code></td><td>yes</td><td><code>(x: number, y: number) =&gt; void</code></td></tr>
+<tr><td><code>lineTo</code></td><td>yes</td><td><code>(x: number, y: number) =&gt; void</code></td></tr>
+<tr><td><code>quadraticCurveTo</code></td><td>yes</td><td><code>(cpx: number, cpy: number, x: number, y: number) =&gt; void</code></td></tr>
+<tr><td><code>bezierCurveTo</code></td><td>yes</td><td><code>(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: number) =&gt; void</code></td></tr>
+<tr><td><code>rect</code></td><td>yes</td><td><code>(x: number, y: number, w: number, h: number) =&gt; void</code></td></tr>
+<tr><td><code>roundRect</code></td><td>yes</td><td><code>(x: number, y: number, w: number, h: number, radius: number) =&gt; void</code></td></tr>
+<tr><td><code>arc</code></td><td>yes</td><td><code>(cx: number, cy: number, radius: number, start: number, end: number, ccw: boolean) =&gt; void</code></td></tr>
+<tr><td><code>ellipse</code></td><td>yes</td><td><code>(cx: number, cy: number, rx: number, ry: number, rotation: number, start: number…) =&gt; void</code></td></tr>
+<tr><td><code>arcTo</code></td><td>yes</td><td><code>(x1: number, y1: number, x2: number, y2: number, radius: number) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uicomment">
+<div class="symbol-head"><span class="symbol-name">UiComment</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiComment { setCommentParent(), cloneNode(), remove() }</div>
+</section>
+<section class="symbol-entry" id="s-uidomerror">
+<div class="symbol-head"><span class="symbol-name">UiDomError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiDomError</div>
+</section>
+<section class="symbol-entry" id="s-uielement">
+<div class="symbol-head"><span class="symbol-name">UiElement</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiElement { getClassTokens(), commitClassTokens(), clearReplacedImportantStyle(), restoreIfImportantReplacementRejected(), bumpStyleMutationEpoch(), recordStyleCacheWrite(), setStyleFast(), getStyleFast() }</div>
+</section>
+<section class="symbol-entry" id="s-uievent">
+<div class="symbol-head"><span class="symbol-name">UiEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiEvent { preventDefault(), stopPropagation(), stopImmediatePropagation(), composedPath() }</div>
+</section>
+<section class="symbol-entry" id="s-uikeyinput">
+<div class="symbol-head"><span class="symbol-name">UiKeyInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiKeyInput { type; key; code?; repeat?; shiftKey?; ctrlKey?; altKey?; metaKey?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>&#39;keydown&#39; | &#39;keyup&#39;</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>code</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>repeat</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>nativeText</code></td><td>no</td><td><code>{ readonly text?: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uinode">
+<div class="symbol-head"><span class="symbol-name">UiNode</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiNode { bumpSubtreeStructEpoch(), clearAncestorTextCaches(), setCachedParentId(), invalidateLeafTextState(), clearLocalTextCache(), read(), primeNodeType(), checkPortableTextContent() }</div>
+</section>
+<section class="symbol-entry" id="s-uinodefilter">
+<div class="symbol-head"><span class="symbol-name">UiNodeFilter</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly FILTER_ACCEPT: 1; readonly FILTER_REJECT: 2; readonly FILTER_SKIP: 3; readonly SHOW_ALL: 4294967295; readonly SHOW_ELEMENT: 1; readonly SHOW_TEXT: 4; readonly SHOW_COMMENT: 128; readonly S…</div>
+</section>
+<section class="symbol-entry" id="s-uipointerinput">
+<div class="symbol-head"><span class="symbol-name">UiPointerInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiPointerInput { phase; pointerId; x; y; pointerType?; pressure? }</div>
+<p>Logical viewport coordinates, independent of the display drawing-buffer scale.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>phase</code></td><td>yes</td><td><code>&#39;down&#39; | &#39;move&#39; | &#39;up&#39; | &#39;cancel&#39;</code></td></tr>
+<tr><td><code>pointerId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pointerType</code></td><td>no</td><td><code>&#39;touch&#39; | &#39;mouse&#39; | &#39;pen&#39;</code></td></tr>
+<tr><td><code>pressure</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiresourceerror">
+<div class="symbol-head"><span class="symbol-name">UiResourceError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiResourceError</div>
+</section>
+<section class="symbol-entry" id="s-uiresources">
+<div class="symbol-head"><span class="symbol-name">UiResources</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiResources { baseUrl; read }</div>
+<p>The host owns transport and package policy; Blitz owns URL discovery and decoding.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>baseUrl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>(url: string, signal: AbortSignal) =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uisafeareainsets">
+<div class="symbol-head"><span class="symbol-name">UiSafeAreaInsets</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiSafeAreaInsets { top; right; bottom; left }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>top</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>right</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bottom</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>left</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uishadowroot">
+<div class="symbol-head"><span class="symbol-name">UiShadowRoot</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiShadowRoot { setCachedHostId(), elementFromPoint() }</div>
+</section>
+<section class="symbol-entry" id="s-uistylesheet">
+<div class="symbol-head"><span class="symbol-name">UiStyleSheet</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiStyleSheet { replaceSync(), adopt() }</div>
+<p>Constructed sheets share their CSS with each document or shadow root that adopts them.</p>
+</section>
+<section class="symbol-entry" id="s-uitexteditor">
+<div class="symbol-head"><span class="symbol-name">UiTextEditor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiTextEditor { value; type; multiline; maxLength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>value</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>multiline</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxLength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiwasmhost">
+<div class="symbol-head"><span class="symbol-name">UiWasmHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiWasmHost { readWasm; instantiate }</div>
+<p>One immutable module per realm.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>readWasm</code></td><td>yes</td><td><code>() =&gt; Promise&lt;Uint8Array&gt;</code></td></tr>
+<tr><td><code>instantiate</code></td><td>yes</td><td><code>(imports: Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;&gt;) =&gt; Promise&lt;{ readonly instance: { readonly exports: Record&lt;str…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uiwheelevent">
+<div class="symbol-head"><span class="symbol-name">UiWheelEvent</span><span class="badge">class</span></div>
+<div class="symbol-sig">class UiWheelEvent</div>
+<p>A wheel event for native DOM hosts, with deltas expressed in CSS pixels by default.</p>
+</section>
+<section class="symbol-entry" id="s-uiwheelinput">
+<div class="symbol-head"><span class="symbol-name">UiWheelInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UiWheelInput { x; y; deltaX; deltaY; shiftKey?; ctrlKey?; altKey?; metaKey? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deltaX</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deltaY</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>shiftKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>ctrlKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>altKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>metaKey</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/ui-blitz.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

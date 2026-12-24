@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack/ddc — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/pack--ddc.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/pack--ddc.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>pack/ddc</span></nav>
+      <h1>@forgeax/engine/pack/ddc</h1>
+      <p class="summary">41 public exports (game tier) — Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack--ddc.md">Copy Markdown</button>
+  <a class="pill-btn" href="pack--ddc.md">View .md</a>
+</div>
+      <div class="body">
+<p>Disk schema, GUID tools, scanner, and fail-fast error chain for the ForgeAX asset package system. The unified ForgeAX asset command owns the public producer entry.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack/ddc';</code></pre>
+<h2 id="exports">Exports (41)</h2>
+<section class="symbol-entry" id="s-browserddcrecoveryaction">
+<div class="symbol-head"><span class="symbol-name">BrowserDdcRecoveryAction</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BrowserDdcRecoveryAction = Omit&lt;DdcRecoveryAction, &#39;exactTarget&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildddcinput">
+<div class="symbol-head"><span class="symbol-name">BuildDdcInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildDdcInput { schemaVersion; importerVersion; codecVersion; sourceDependencies; settings; declaredGuids; cookProfile; sourceOverrides?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>importerVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>codecVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceDependencies</code></td><td>yes</td><td><code>readonly ( | string | { readonly path: string; readonly digest: string } )[]</code></td></tr>
+<tr><td><code>settings</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>declaredGuids</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>cookProfile</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourceOverrides</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>publish</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-collectnativecookgarbage">
+<div class="symbol-head"><span class="symbol-name">collectNativeCookGarbage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(buildCacheRoot: string, options: { readonly maxBytes: number; readonly keep?: string; }) =&gt; NativeCookGcResult</div>
+</section>
+<section class="symbol-entry" id="s-createnativecookcache">
+<div class="symbol-head"><span class="symbol-name">createNativeCookCache</span><span class="badge">function</span></div>
+<div class="symbol-sig">(buildCacheRoot: string, namespace: string, options?: NativeCookCacheOptions) =&gt; ByteCache</div>
+</section>
+<section class="symbol-entry" id="s-ddc-error-codes">
+<div class="symbol-head"><span class="symbol-name">DDC_ERROR_CODES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;ddc-project-root-required&quot;, &quot;ddc-object-conflict&quot;, &quot;ddc-head-conflict&quot;, &quot;ddc-generation-conflict&quot;, &quot;ddc-scope-mismatch&quot;, &quot;ddc-lease-expired&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-ddcartifact">
+<div class="symbol-head"><span class="symbol-name">DdcArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcArtifact { mediaType; bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mediaType</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bytes</code></td><td>yes</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcbeginresult">
+<div class="symbol-head"><span class="symbol-name">DdcBeginResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcBeginResult { lease; previousHead }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>lease</code></td><td>yes</td><td><code>DdcLease</code></td></tr>
+<tr><td><code>previousHead</code></td><td>yes</td><td><code>DdcRollbackSnapshot</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcbrowsererror">
+<div class="symbol-head"><span class="symbol-name">DdcBrowserError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcBrowserError { hint; expected; recoveryActions }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>recoveryActions</code></td><td>yes</td><td><code>readonly BrowserDdcRecoveryAction[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddccommitresult">
+<div class="symbol-head"><span class="symbol-name">DdcCommitResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcCommitResult = | { readonly result: &#39;current&#39;; readonly head: DdcHead; readonly restoreFence: DdcRestoreFence; } | { readonly result: &#39;invalid&#39;; readonly key: string; readonly revision: numbe…</div>
+</section>
+<section class="symbol-entry" id="s-ddccontracterrorcode">
+<div class="symbol-head"><span class="symbol-name">DdcContractErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcContractErrorCode = (typeof DDC_ERROR_CODES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-ddccurrententry">
+<div class="symbol-head"><span class="symbol-name">DdcCurrentEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcCurrentEntry { head; entry }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>head</code></td><td>yes</td><td><code>DdcHead</code></td></tr>
+<tr><td><code>entry</code></td><td>yes</td><td><code>DdcEntry | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcentry">
+<div class="symbol-head"><span class="symbol-name">DdcEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcEntry { key; guid; payload; refs; artifacts; receipt }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>refs</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, DdcArtifact&gt;&gt;</code></td></tr>
+<tr><td><code>receipt</code></td><td>yes</td><td><code>DdcReceipt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcentryerrorcode">
+<div class="symbol-head"><span class="symbol-name">DdcEntryErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcEntryErrorCode = &#39;ddc-entry-incomplete&#39; | &#39;ddc-entry-invalid&#39; | &#39;ddc-entry-conflict&#39;</div>
+</section>
+<section class="symbol-entry" id="s-ddcentryinput">
+<div class="symbol-head"><span class="symbol-name">DdcEntryInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcEntryInput = Omit&lt;DdcEntry, &#39;receipt&#39;&gt; &amp; { readonly receipt: Omit&lt;DdcReceipt, &#39;outputDigest&#39;&gt; &amp; { readonly outputDigest?: string }; }</div>
+<p>Producers may let staging derive the digest from its one private capture.</p>
+</section>
+<section class="symbol-entry" id="s-ddcentrystore">
+<div class="symbol-head"><span class="symbol-name">DdcEntryStore</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DdcEntryStore { stage(), publish(), publishForCommit(), publishValidated(), discard(), write(), read(), readPayloadCandidate() }</div>
+</section>
+<section class="symbol-entry" id="s-ddcerrorcode">
+<div class="symbol-head"><span class="symbol-name">DdcErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcErrorCode = DdcContractErrorCode | DdcEntryErrorCode</div>
+</section>
+<section class="symbol-entry" id="s-ddcerrorrootkind">
+<div class="symbol-head"><span class="symbol-name">DdcErrorRootKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcErrorRootKind = &#39;build-cache&#39; | &#39;project-ddc&#39; | &#39;runtime&#39;</div>
+</section>
+<section class="symbol-entry" id="s-ddchead">
+<div class="symbol-head"><span class="symbol-name">DdcHead</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcHead { guid; desiredKey; state; currentKey; lastKnownGoodKey; revision?; generation?; activeLease?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>desiredKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>DdcLifecycleState</code></td></tr>
+<tr><td><code>currentKey</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>lastKnownGoodKey</code></td><td>yes</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>revision</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>activeLease</code></td><td>no</td><td><code>DdcLease</code></td></tr>
+<tr><td><code>failure</code></td><td>no</td><td><code>{ readonly code: string; readonly detail: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddclease">
+<div class="symbol-head"><span class="symbol-name">DdcLease</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcLease { guid; desiredKey; attempt; generation; expectedRevision; instanceId; expiresAt }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>desiredKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>attempt</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>expectedRevision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>instanceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expiresAt</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddclifecycle">
+<div class="symbol-head"><span class="symbol-name">DdcLifecycle</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DdcLifecycle { withHeadLock(), inspect(), readCurrentEntry(), stagePublication(), beginWithSnapshot(), begin(), commit(), fail() }</div>
+</section>
+<section class="symbol-entry" id="s-ddclifecyclestate">
+<div class="symbol-head"><span class="symbol-name">DdcLifecycleState</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcLifecycleState = &#39;missing&#39; | &#39;cooking&#39; | &#39;current&#39; | &#39;stale&#39; | &#39;failed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-ddcoutputdigest">
+<div class="symbol-head"><span class="symbol-name">ddcOutputDigest</span><span class="badge">const</span></div>
+<div class="symbol-sig">(entry: Pick&lt;DdcEntry, &quot;guid&quot; | &quot;payload&quot; | &quot;refs&quot; | &quot;artifacts&quot;&gt;) =&gt; string</div>
+<p>The one output identity shared by receipt validation and DDC publication.</p>
+</section>
+<section class="symbol-entry" id="s-ddcpublicationattempt">
+<div class="symbol-head"><span class="symbol-name">DdcPublicationAttempt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcPublicationAttempt { commit; discard; restore }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>commit</code></td><td>yes</td><td><code>() =&gt; Promise&lt;DdcCommitResult&gt;</code></td></tr>
+<tr><td><code>discard</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>restore</code></td><td>yes</td><td><code>() =&gt; Promise&lt;DdcRestoreResult&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcreceipt">
+<div class="symbol-head"><span class="symbol-name">DdcReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcReceipt { guid; key; producer; inputFingerprint; outputDigest; publicationGeneration? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>producer</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>inputFingerprint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>outputDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcrecoveryaction">
+<div class="symbol-head"><span class="symbol-name">DdcRecoveryAction</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcRecoveryAction { kind; executable; exactTarget?; reason? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>| &#39;inspect&#39; | &#39;allocate-generation&#39; | &#39;retry&#39; | &#39;cold-rebuild&#39; | &#39;prune&#39; | &#39;release-lease&#39;</code></td></tr>
+<tr><td><code>executable</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>exactTarget</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcrestorefence">
+<div class="symbol-head"><span class="symbol-name">DdcRestoreFence</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcRestoreFence { attempt; generation; revision; desiredKey; outcome; key?; currentKey?; lastKnownGoodKey?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>attempt</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>desiredKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>outcome</code></td><td>yes</td><td><code>&#39;current&#39; | &#39;invalid&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>currentKey</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>lastKnownGoodKey</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>failure</code></td><td>no</td><td><code>{ readonly code: string; readonly detail: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcrestoreresult">
+<div class="symbol-head"><span class="symbol-name">DdcRestoreResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcRestoreResult { result; revision; generation? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>result</code></td><td>yes</td><td><code>&#39;restored&#39; | &#39;not-owner&#39;</code></td></tr>
+<tr><td><code>revision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ddcrollbacksnapshot">
+<div class="symbol-head"><span class="symbol-name">DdcRollbackSnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DdcRollbackSnapshot = Omit&lt;DdcHead, &#39;activeLease&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-ddcstoreerror">
+<div class="symbol-head"><span class="symbol-name">DdcStoreError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class DdcStoreError { toBrowserProjection() }</div>
+</section>
+<section class="symbol-entry" id="s-ddcstoreerrorinit">
+<div class="symbol-head"><span class="symbol-name">DdcStoreErrorInit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DdcStoreErrorInit { code; detail; hint?; expected?; actual?; owner?; rootKind?; scope?, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>DdcErrorCode</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>actual</code></td><td>no</td><td><code>unknown</code></td></tr>
+<tr><td><code>owner</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>rootKind</code></td><td>no</td><td><code>DdcErrorRootKind</code></td></tr>
+<tr><td><code>scope</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>generation</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lease</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>recoveryActions</code></td><td>no</td><td><code>readonly DdcRecoveryAction[]</code></td></tr>
+<tr><td><code>hostPath</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-defaultbuildcacheroot">
+<div class="symbol-head"><span class="symbol-name">defaultBuildCacheRoot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, sharedRoot?: string) =&gt; string</div>
+<p>Build-cache root used when the host names none.</p>
+</section>
+<section class="symbol-entry" id="s-native-cook-cache-max-bytes">
+<div class="symbol-head"><span class="symbol-name">NATIVE_COOK_CACHE_MAX_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Default bound of `&lt;buildCacheRoot&gt;/native-cook`: a few full-scene sets of baked maps.</p>
+</section>
+<section class="symbol-entry" id="s-nativecookcacheoptions">
+<div class="symbol-head"><span class="symbol-name">NativeCookCacheOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookCacheOptions { maxBytes? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maxBytes</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativecookgcresult">
+<div class="symbol-head"><span class="symbol-name">NativeCookGcResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativeCookGcResult { deleted; retainedBytes }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>deleted</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>retainedBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-publishddcentryresult">
+<div class="symbol-head"><span class="symbol-name">PublishDdcEntryResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PublishDdcEntryResult { result; key }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>result</code></td><td>yes</td><td><code>&#39;published&#39; | &#39;existing&#39; | &#39;conflict&#39;</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolveddcroot">
+<div class="symbol-head"><span class="symbol-name">resolveDdcRoot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(cwd: string) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-resolveruntimeddcroot">
+<div class="symbol-head"><span class="symbol-name">resolveRuntimeDdcRoot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectDdcRoot: string, binding?: { readonly scopeId: string; readonly generation: number; }) =&gt; string</div>
+<p>Keep existing lowercase names; use a reserved namespace for other scope IDs.</p>
+</section>
+<section class="symbol-entry" id="s-semanticbuildkey">
+<div class="symbol-head"><span class="symbol-name">semanticBuildKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: BuildDdcInput) =&gt; string</div>
+<p>Derive the build key while keeping publish URLs out of the semantic identity.</p>
+</section>
+<section class="symbol-entry" id="s-semanticddckey">
+<div class="symbol-head"><span class="symbol-name">semanticDdcKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: SemanticDdcInput) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-stagedddcentry">
+<div class="symbol-head"><span class="symbol-name">StagedDdcEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StagedDdcEntry { key; path; existing? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>existing</code></td><td>no</td><td><code>Pick&lt;DdcEntry, &#39;key&#39; | &#39;guid&#39; | &#39;receipt&#39;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-withddclock">
+<div class="symbol-head"><span class="symbol-name">withDdcLock</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(root: string, name: string, operation: () =&gt; Promise&lt;T&gt;) =&gt; Promise&lt;T&gt;</div>
+<p>Cross-process mkdir lock; a lock owned by a dead PID is reclaimable.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/pack--ddc.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

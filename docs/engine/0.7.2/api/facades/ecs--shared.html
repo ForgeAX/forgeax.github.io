@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ecs/shared — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/ecs--shared.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/ecs--shared.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>ecs/shared</span></nav>
+      <h1>@forgeax/engine/ecs/shared</h1>
+      <p class="summary">19 public exports (game tier) — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ecs--shared.md">Copy Markdown</button>
+  <a class="pill-btn" href="ecs--shared.md">View .md</a>
+</div>
+      <div class="body">
+<p>Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ecs/shared';</code></pre>
+<h2 id="exports">Exports (19)</h2>
+<section class="symbol-entry" id="s-bindsharedspan">
+<div class="symbol-head"><span class="symbol-name">bindSharedSpan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(kernel: SharedKernelDispatch, span: QuerySpan, queryIndex: number) =&gt; SharedSpanBinding</div>
+</section>
+<section class="symbol-entry" id="s-definesharedkernel">
+<div class="symbol-head"><span class="symbol-name">defineSharedKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;const Qs extends readonly QueryDescriptor[]&gt;(moduleUrl: string, definition: SharedKernelDefinition&lt;Qs&gt;) =&gt; SharedKernelHandle&lt;Qs&gt;</div>
+</section>
+<section class="symbol-entry" id="s-iskerneldispatchfailure">
+<div class="symbol-head"><span class="symbol-name">isKernelDispatchFailure</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: KernelDispatchResult | KernelDispatchFailure) =&gt; value is KernelDispatchFailure</div>
+</section>
+<section class="symbol-entry" id="s-issharedspan">
+<div class="symbol-head"><span class="symbol-name">isSharedSpan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding: SharedSpanBinding) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-kerneldispatchfailure">
+<div class="symbol-head"><span class="symbol-name">KernelDispatchFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelDispatchFailure { cause; dispatched; completed; partialWrite }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>cause</code></td><td>yes</td><td><code>unknown</code></td></tr>
+<tr><td><code>dispatched</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>completed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>partialWrite</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kerneldispatchresult">
+<div class="symbol-head"><span class="symbol-name">KernelDispatchResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelDispatchResult { mode; dispatched; completed; waitMs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;forced-inline&#39; | &#39;shared&#39;</code></td></tr>
+<tr><td><code>dispatched</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>completed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>waitMs</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kerneldispatchspan">
+<div class="symbol-head"><span class="symbol-name">KernelDispatchSpan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelDispatchSpan { queryIndex; span }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>queryIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>span</code></td><td>yes</td><td><code>QuerySpan</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shared-kernel-eligibility-reasons">
+<div class="symbol-head"><span class="symbol-name">SHARED_KERNEL_ELIGIBILITY_REASONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;callback-not-module-function&quot;, &quot;dom-access&quot;, &quot;missing-access-declaration&quot;, &quot;descriptor-conflict&quot;, &quot;object-field&quot;, &quot;span-unavailable&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-shared-kernel-executor-resource-key">
+<div class="symbol-head"><span class="symbol-name">SHARED_KERNEL_EXECUTOR_RESOURCE_KEY</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;SharedKernelExecutor&gt;</div>
+</section>
+<section class="symbol-entry" id="s-sharedfieldview">
+<div class="symbol-head"><span class="symbol-name">SharedFieldView</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SharedFieldView = | Float32Array | Float64Array | Int32Array | Uint32Array | Int16Array | Uint16Array | Int8Array | Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-sharedkerneldefinition">
+<div class="symbol-head"><span class="symbol-name">SharedKernelDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SharedKernelDefinition { name; sets?; queries; run; minimumRows?; before?; after? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sets</code></td><td>no</td><td><code>readonly SystemSet[]</code></td></tr>
+<tr><td><code>queries</code></td><td>yes</td><td><code>Qs</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>(spans: readonly QuerySpan[]) =&gt; void</code></td></tr>
+<tr><td><code>minimumRows</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>before</code></td><td>no</td><td><code>readonly SystemOrderReference[]</code></td></tr>
+<tr><td><code>after</code></td><td>no</td><td><code>readonly SystemOrderReference[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sharedkerneldispatch">
+<div class="symbol-head"><span class="symbol-name">SharedKernelDispatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SharedKernelDispatch { kind; moduleUrl; name; minimumRows; queries; run }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;shared-kernel&#39;</code></td></tr>
+<tr><td><code>moduleUrl</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>minimumRows</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>queries</code></td><td>yes</td><td><code>Qs</code></td></tr>
+<tr><td><code>run</code></td><td>yes</td><td><code>(spans: readonly QuerySpan[]) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sharedkerneleligibility">
+<div class="symbol-head"><span class="symbol-name">sharedKernelEligibility</span><span class="badge">function</span></div>
+<div class="symbol-sig">(moduleUrl: string, definition: SharedKernelDefinition&lt;readonly QueryDescriptor[]&gt;) =&gt; SharedKernelEligibilityReason | undefined</div>
+</section>
+<section class="symbol-entry" id="s-sharedkerneleligibilityreason">
+<div class="symbol-head"><span class="symbol-name">SharedKernelEligibilityReason</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SharedKernelEligibilityReason = (typeof SHARED_KERNEL_ELIGIBILITY_REASONS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-sharedkernelexecutor">
+<div class="symbol-head"><span class="symbol-name">SharedKernelExecutor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SharedKernelExecutor { warmup?; execute }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>warmup</code></td><td>no</td><td><code>(kernel: SharedKernelDispatch) =&gt; void</code></td></tr>
+<tr><td><code>execute</code></td><td>yes</td><td><code>(kernel: SharedKernelDispatch, spans: readonly KernelDispatchSpan[]) =&gt; KernelDispatchResult | KernelDispatchFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sharedkernelhandle">
+<div class="symbol-head"><span class="symbol-name">SharedKernelHandle</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SharedKernelHandle {  }</div>
+</section>
+<section class="symbol-entry" id="s-sharedspanbinding">
+<div class="symbol-head"><span class="symbol-name">SharedSpanBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SharedSpanBinding { queryIndex; entities; length; read; write }</div>
+<p>Portable columns in query declaration order; labels never identify components.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>queryIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>entities</code></td><td>yes</td><td><code>Readonly&lt;Uint32Array&gt;</code></td></tr>
+<tr><td><code>length</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>read</code></td><td>yes</td><td><code>readonly Readonly&lt;Record&lt;string, SharedFieldView&gt;&gt;[]</code></td></tr>
+<tr><td><code>write</code></td><td>yes</td><td><code>readonly Readonly&lt;Record&lt;string, SharedFieldView&gt;&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-slicesharedspan">
+<div class="symbol-head"><span class="symbol-name">sliceSharedSpan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(binding: SharedSpanBinding, start: number, end: number) =&gt; SharedSpanBinding</div>
+<p>Rows `[start, end)` of `binding`, as views over the same storage.</p>
+</section>
+<section class="symbol-entry" id="s-worldexecutionhealth">
+<div class="symbol-head"><span class="symbol-name">WorldExecutionHealth</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WorldExecutionHealth = &#39;healthy&#39; | &#39;poisoned&#39;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/ecs--shared.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

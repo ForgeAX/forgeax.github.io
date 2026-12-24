@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/tools — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/modeling--tools.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/modeling--tools.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>modeling/tools</span></nav>
+      <h1>@forgeax/engine/modeling/tools</h1>
+      <p class="summary">共 108 个公开导出（game 层级） — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--tools.md">复制 Markdown</button>
+  <a class="pill-btn" href="modeling--tools.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/tools';</code></pre>
+<h2 id="exports">导出符号 (108)</h2>
+<section class="symbol-entry" id="s-alignedmaskfacts">
+<div class="symbol-head"><span class="symbol-name">AlignedMaskFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AlignedMaskFacts { referencePixels; renderPixels; unionPixels }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>referencePixels</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>renderPixels</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unionPixels</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetsjob">
+<div class="symbol-head"><span class="symbol-name">AssetsJob</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetsJob { kind; name; module?; fingerprint?; build }</div>
+<p>A program whose outputs are ordinary assets under Pack output keys (a Pack build that outgrows the Pack budget: meshes, LODs, baked textures, materials).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;assets&#39;</code></td></tr>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>否</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>( params: P, context: { readonly packageId: PackageId; readonly cache?: ByteCache }, ) =&gt; | Result&lt;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetsjoberror">
+<div class="symbol-head"><span class="symbol-name">AssetsJobError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetsJobError { code; expected }</div>
+<p>The failure of an assets job: its outputs come from several owners (modeling, LOD generation, materials), so any structured error; the cooker reports `code: expected`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetsjoboutputs">
+<div class="symbol-head"><span class="symbol-name">assetsJobOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P extends object&gt;(job: AssetsJob&lt;P&gt;, options: { readonly key: string; readonly packageId: PackageId; readonly params: P; }) =&gt; Promise&lt;Result&lt;readonly string[], ModelingError | AssetsJobError&gt;&gt;</div>
+<p>The output keys of an assets job, by running it once (offline, like `rigJobOutputs`).</p>
+</section>
+<section class="symbol-entry" id="s-assetsjobsources">
+<div class="symbol-head"><span class="symbol-name">assetsJobSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P extends object&gt;(job: AssetsJob&lt;P&gt;, options: SetSourceOptions&lt;P&gt;) =&gt; Promise&lt;Result&lt;Readonly&lt;Record&lt;string, PackCookSource | Asset&gt;&gt;, ModelingError | AssetsJobError&gt;&gt;</div>
+<p>Pack outputs of an assets job as `modeling-mesh-job` PackCookSources, one per key in `outputs` (from `assetsJobOutputs`, written next to the Pack): the build returns at once and the cooker builds the </p>
+</section>
+<section class="symbol-entry" id="s-bake-compare-views">
+<div class="symbol-head"><span class="symbol-name">BAKE_COMPARE_VIEWS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [{ readonly name: &quot;front&quot;; readonly yaw: 0; readonly pitch: 0; }, { readonly name: &quot;three-quarter&quot;; readonly yaw: 35; readonly pitch: 25; }, { readonly name: &quot;top&quot;; readonly yaw: 0; readonly…</div>
+<p>The camera matrix of `--compare`: front, three-quarter, top-down and grazing.</p>
+</section>
+<section class="symbol-entry" id="s-bakecompareview">
+<div class="symbol-head"><span class="symbol-name">BakeCompareView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCompareView { view; high; low }</div>
+<p>`model.render` arguments of one compare view (evidence only: the low side renders without maps).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>是</td><td><code>{ readonly name: string; readonly yaw: number; readonly pitch: number }</code></td></tr>
+<tr><td><code>high</code></td><td>是</td><td><code>{ readonly checkpoint?: string; readonly source: string; readonly session: number; readonly values:…</code></td></tr>
+<tr><td><code>low</code></td><td>是</td><td><code>{ readonly checkpoint?: string; readonly source: string; readonly session: number; readonly values:…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakemapstats">
+<div class="symbol-head"><span class="symbol-name">BakeMapStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeMapStats { covered; mean; min; max }</div>
+<p>Statistics of one map over every atlas texel, gutter included (channel 0..3 means, 0..1); `covered` counts those texels.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>covered</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>mean</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>min</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>max</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeside">
+<div class="symbol-head"><span class="symbol-name">BakeSide</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSide { session; checkpoint?; output? }</div>
+<p>One baked side: the captured session and the output it exported.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>output</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeworkers">
+<div class="symbol-head"><span class="symbol-name">bakeWorkers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeWorkersOptions) =&gt; BakeExecutor</div>
+<p>Worker-thread executor of `bakeMapsParallel` (U38, Node only; the bake twin of `runCapture`&#39;s capture Worker): `workers` threads each prepare the bake once and take tile rows from a shared queue, one </p>
+</section>
+<section class="symbol-entry" id="s-bakeworkersoptions">
+<div class="symbol-head"><span class="symbol-name">BakeWorkersOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeWorkersOptions { workers; timeoutMs?; maxHeapMb? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>workers</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxHeapMb</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildmeshjobset">
+<div class="symbol-head"><span class="symbol-name">buildMeshJobSet</span><span class="badge">function</span></div>
+<div class="symbol-sig">(job: RigJob&lt;never&gt; | AssetsJob&lt;never&gt;, options: { readonly key: string; readonly packageId: string; readonly params: object; readonly cache?: ByteCache; }) =&gt; Promise&lt;MeshJobSetResult&gt;</div>
+<p>One build of a rig or assets job: the build the `modeling-mesh-job` cooker runs for every output of a Pack, and what a `MeshJobExecutor` runs for it elsewhere.</p>
+</section>
+<section class="symbol-entry" id="s-capture-heap-arg">
+<div class="symbol-head"><span class="symbol-name">CAPTURE_HEAP_ARG</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly type: &quot;integer&quot;; readonly minimum: 256; readonly maximum: 16384; readonly description: &quot;Capture Worker heap limit in MiB (default: a quarter of admitted system memory, 1024-8192); raise it…</div>
+<p>`--heap-mb`: per-call capture Worker heap; composers spread it like `timeoutMs`.</p>
+</section>
+<section class="symbol-entry" id="s-capture-heap-limit-mb">
+<div class="symbol-head"><span class="symbol-name">CAPTURE_HEAP_LIMIT_MB</span><span class="badge">const</span></div>
+<div class="symbol-sig">16384</div>
+</section>
+<section class="symbol-entry" id="s-capture-timeout-arg">
+<div class="symbol-head"><span class="symbol-name">CAPTURE_TIMEOUT_ARG</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly type: &quot;integer&quot;; readonly minimum: 1000; readonly maximum: 600000; readonly description: &quot;Upper bound in milliseconds for each Pack rebuild of this call (default 60000); raise it for large…</div>
+<p>`--timeout-ms`: per-call capture budget; composers such as DevKit&#39;s `model.render` spread it.</p>
+</section>
+<section class="symbol-entry" id="s-capture-timeout-limit-ms">
+<div class="symbol-head"><span class="symbol-name">CAPTURE_TIMEOUT_LIMIT_MS</span><span class="badge">const</span></div>
+<div class="symbol-sig">600000</div>
+<p>Largest per-call capture budget a caller may ask for.</p>
+</section>
+<section class="symbol-entry" id="s-capturefailure">
+<div class="symbol-head"><span class="symbol-name">CaptureFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureFailure { code; expected; hint; detail? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-capturereport">
+<div class="symbol-head"><span class="symbol-name">CaptureReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureReport { timing; build; sessions; session?; selected?; overlays?; history?; render?, … (+8) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>timing</code></td><td>是</td><td><code>CaptureTiming</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>{ readonly ok: boolean; readonly outputs: readonly string[]; readonly meshOutputs?: readonly MeshOu…</code></td></tr>
+<tr><td><code>sessions</code></td><td>是</td><td><code>readonly SessionSummary[]</code></td></tr>
+<tr><td><code>session</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>selected</code></td><td>否</td><td><code>SelectionReport</code></td></tr>
+<tr><td><code>overlays</code></td><td>否</td><td><code>readonly OverlayPayload[]</code></td></tr>
+<tr><td><code>history</code></td><td>否</td><td><code>readonly SessionHistory[]</code></td></tr>
+<tr><td><code>render</code></td><td>否</td><td><code>RenderPayload</code></td></tr>
+<tr><td><code>replay</code></td><td>否</td><td><code>ReplayPayload</code></td></tr>
+<tr><td><code>materials</code></td><td>否</td><td><code>PackMaterials</code></td></tr>
+<tr><td><code>state</code></td><td>否</td><td><code>StatePayload</code></td></tr>
+<tr><td><code>rigs</code></td><td>否</td><td><code>readonly RigSummary[]</code></td></tr>
+<tr><td><code>pose</code></td><td>否</td><td><code>PoseReport</code></td></tr>
+<tr><td><code>scan</code></td><td>否</td><td><code>ScanPayload</code></td></tr>
+<tr><td><code>synthesis</code></td><td>否</td><td><code>SynthesisPayload</code></td></tr>
+<tr><td><code>verified</code></td><td>否</td><td><code>VerifyPayload</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-capturerequest">
+<div class="symbol-head"><span class="symbol-name">captureRequest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, args: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; CaptureRequest | { readonly ok: false; readonly error: CaptureFailure; }</div>
+<p>Validate the shared `source`/`values`/`session`/`checkpoint`/`selector` arguments and confine `source` to the project.</p>
+</section>
+<section class="symbol-entry" id="s-capturerequest">
+<div class="symbol-head"><span class="symbol-name">CaptureRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CaptureRequest { sourcePath; timeoutMs?; heapMb?; values?; timingRuns?; session?; checkpoint?; step?, … (+16) }</div>
+<p>One capture request executed by the modeling capture Worker.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourcePath</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>heapMb</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>timingRuns</code></td><td>否</td><td><code>{ readonly local?: Readonly&lt;Record&lt;string, unknown&gt;&gt; }</code></td></tr>
+<tr><td><code>session</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>step</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>replay</code></td><td>否</td><td><code>readonly number[] | &#39;all&#39;</code></td></tr>
+<tr><td><code>selector</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>xray</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>explode</code></td><td>否</td><td><code>ExplodeOptions</code></td></tr>
+<tr><td><code>section</code></td><td>否</td><td><code>SectionRequest</code></td></tr>
+<tr><td><code>validate</code></td><td>否</td><td><code>Omit&lt;ValidateOptions, &#39;watertight&#39;&gt; &amp; { readonly watertight?: | true | (Omit&lt;WatertightOptions, &#39;op…</code></td></tr>
+<tr><td><code>overlays</code></td><td>否</td><td><code>readonly OverlayKind[]</code></td></tr>
+<tr><td><code>overlayBounds</code></td><td>否</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>history</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>render</code></td><td>否</td><td><code>boolean | &#39;surface&#39;</code></td></tr>
+<tr><td><code>snapshot</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>pose</code></td><td>否</td><td><code>PoseRequest</code></td></tr>
+<tr><td><code>scan</code></td><td>否</td><td><code>ScanRequest</code></td></tr>
+<tr><td><code>synthesize</code></td><td>否</td><td><code>{ readonly pick: FacePick; readonly maxAtoms?: number }</code></td></tr>
+<tr><td><code>verify</code></td><td>否</td><td><code>VerifyRequest</code></td></tr>
+<tr><td><code>highlight</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-checkpointsummary">
+<div class="symbol-head"><span class="symbol-name">CheckpointSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CheckpointSummary { name; opIndex; faces; vertices; source? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>opIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>否</td><td><code>SourceSite</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-colorimage">
+<div class="symbol-head"><span class="symbol-name">colorImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, rgba: Uint8Array) =&gt; ColorImage</div>
+<p>RGBA8 pixels (a render readback, a PNG) to a ColorImage; alpha is dropped.</p>
+</section>
+<section class="symbol-entry" id="s-colorimage">
+<div class="symbol-head"><span class="symbol-name">ColorImage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ColorImage { width; height; rgb }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rgb</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compareimages">
+<div class="symbol-head"><span class="symbol-name">compareImages</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reference: { readonly image: ColorImage; readonly alpha?: Uint8Array; }, render: { readonly image: ColorImage; readonly alpha?: Uint8Array; }, options?: CompareOptions) =&gt; CompareResult</div>
+<p>Align two PNG-decoded images onto a common subject-bbox grid and measure objective visual differences (silhouette IoU, frame share delta, SSIM, CIEDE2000 heatmap, and 4-panel comparison sheet) without</p>
+</section>
+<section class="symbol-entry" id="s-compareoptions">
+<div class="symbol-head"><span class="symbol-name">CompareOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompareOptions { size? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compareresult">
+<div class="symbol-head"><span class="symbol-name">CompareResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompareResult { report; sheet; heatmap }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>report</code></td><td>是</td><td><code>ModelCompareReport</code></td></tr>
+<tr><td><code>sheet</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>heatmap</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-confinetoroot">
+<div class="symbol-head"><span class="symbol-name">confineToRoot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(projectRoot: string, path: string) =&gt; string | undefined</div>
+<p>Resolve `path` against `projectRoot` and return its absolute form only when the lexical path and its symlink-resolved location (through the deepest existing ancestor) both stay inside the root.</p>
+</section>
+<section class="symbol-entry" id="s-createmeshjobcooker">
+<div class="symbol-head"><span class="symbol-name">createMeshJobCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(jobs: readonly (MeshJob&lt;never&gt; | SetJob&lt;never&gt;)[], options?: { readonly timeoutMs?: number; readonly executor?: MeshJobExecutor; }) =&gt; NativeCooker&lt;Asset, MeshJobCookInput&gt;</div>
+<p>The `modeling-mesh-job` NativeCooker over the registered jobs: decodes a `meshJobSources` entry, runs its job and returns the export as an ordinary mesh payload.</p>
+</section>
+<section class="symbol-entry" id="s-createmodelingtools">
+<div class="symbol-head"><span class="symbol-name">createModelingTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: ModelingToolOptions) =&gt; readonly ToolContribution[]</div>
+<p>ToolRuntime contributions for modeling inspection.</p>
+</section>
+<section class="symbol-entry" id="s-defaultcaptureheapmb">
+<div class="symbol-head"><span class="symbol-name">defaultCaptureHeapMb</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; number</div>
+<p>Default capture Worker heap: a quarter of admitted system memory, clamped to 1-8 GiB.</p>
+</section>
+<section class="symbol-entry" id="s-deltae2000">
+<div class="symbol-head"><span class="symbol-name">deltaE2000</span><span class="badge">function</span></div>
+<div class="symbol-sig">(p: Lab, q: Lab) =&gt; number</div>
+<p>CIEDE2000 color difference (kL = kC = kH = 1).</p>
+</section>
+<section class="symbol-entry" id="s-diffrenderargs">
+<div class="symbol-head"><span class="symbol-name">DiffRenderArgs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffRenderArgs { source; values; session; checkpoint?; frame }</div>
+<p>`model.render` arguments that draw one side inside the shared frame.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>frame</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-diffside">
+<div class="symbol-head"><span class="symbol-name">DiffSide</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DiffSide { source; values; session; checkpoint?; output?; build }</div>
+<p>One compared side: the request that selected it and what its build produced.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>output</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>CaptureReport[&#39;build&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodedktx2">
+<div class="symbol-head"><span class="symbol-name">EncodedKtx2</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EncodedKtx2 { texture; keys; report }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>是</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>keys</code></td><td>是</td><td><code>{ readonly source: string; readonly encode: string }</code></td></tr>
+<tr><td><code>report</code></td><td>是</td><td><code>{ readonly layout: DeliveryLayout; readonly policy: string; readonly levels: number; readonly bytes…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodekey">
+<div class="symbol-head"><span class="symbol-name">encodeKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceKey: string, chain: Pick&lt;MipChain, &quot;policy&quot; | &quot;colorSpace&quot; | &quot;width&quot; | &quot;height&quot;&gt;, alphaCutoff: number | undefined, rdo: number | undefined) =&gt; string</div>
+<p>The encode key: source key + mip policy + the chain facts the source bytes do not carry (output color space, extent, mask cutoff) + Basis parameters + encoder digest.</p>
+</section>
+<section class="symbol-entry" id="s-encodektx2">
+<div class="symbol-head"><span class="symbol-name">encodeKtx2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TextureAsset, options: EncodeKtx2Options) =&gt; Promise&lt;Result&lt;EncodedKtx2, ModelingError&gt;&gt;</div>
+<p>Encode a texture&#39;s delivery mip chain to KTX2 (UASTC, zstd, offline levels).</p>
+</section>
+<section class="symbol-entry" id="s-encodektx2options">
+<div class="symbol-head"><span class="symbol-name">EncodeKtx2Options</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EncodeKtx2Options { layout; roughnessFromNormal?; rdo?; alphaCutoff?; sourceKey? }</div>
+<p>KTX2 delivery encoding of procedural and baked textures: the kernel builds the mip chain in float (`mipChain`: renormalized normals, Toksvig roughness), and Basis UASTC encodes every level as given, w</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>layout</code></td><td>是</td><td><code>DeliveryLayout</code></td></tr>
+<tr><td><code>roughnessFromNormal</code></td><td>否</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>rdo</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>alphaCutoff</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-evenoddhatch">
+<div class="symbol-head"><span class="symbol-name">evenOddHatch</span><span class="badge">function</span></div>
+<div class="symbol-sig">(segments: readonly Segment2[], spacing: number, angle: number) =&gt; Result&lt;Segment2[], ModelingError&gt;</div>
+<p>Hatch lines (`spacing` apart, at `angle` degrees) clipped to the even-odd interior.</p>
+</section>
+<section class="symbol-entry" id="s-explodedpart">
+<div class="symbol-head"><span class="symbol-name">ExplodedPart</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExplodedPart { name; faces; centroid; offset; authored; order }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>centroid</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>offset</code></td><td>是</td><td><code>Tuple3</code></td></tr>
+<tr><td><code>authored</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>order</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-explodegrouping">
+<div class="symbol-head"><span class="symbol-name">ExplodeGrouping</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ExplodeGrouping = &#39;tag&#39; | &#39;label&#39; | &#39;material&#39; | &#39;island&#39;</div>
+<p>How faces group into explode parts.</p>
+</section>
+<section class="symbol-entry" id="s-explodemesh">
+<div class="symbol-head"><span class="symbol-name">explodeMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options: ExplodeOptions) =&gt; Result&lt;{ readonly mesh: EditMesh; readonly parts: readonly ExplodedPart[]; }, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-explodeoptions">
+<div class="symbol-head"><span class="symbol-name">ExplodeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ExplodeOptions { by; distance; directions?; order? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>by</code></td><td>是</td><td><code>ExplodeGrouping</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>directions</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, readonly [number, number, number]&gt;&gt;</code></td></tr>
+<tr><td><code>order</code></td><td>否</td><td><code>readonly (readonly string[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hatchspacing">
+<div class="symbol-head"><span class="symbol-name">hatchSpacing</span><span class="badge">function</span></div>
+<div class="symbol-sig">(segments: readonly Segment2[]) =&gt; number</div>
+<p>Default section hatch spacing from segment bounds (extent / 40).</p>
+</section>
+<section class="symbol-entry" id="s-heatmappng">
+<div class="symbol-head"><span class="symbol-name">heatmapPng</span><span class="badge">function</span></div>
+<div class="symbol-sig">(map: ArrayLike&lt;number&gt;, width: number, height: number, max: number, mask?: PixelMask) =&gt; Uint8Array</div>
+<p>A per-pixel error map as an RGBA8 PNG heatmap: 0 dark blue to `max` dark red; masked-out pixels gray.</p>
+</section>
+<section class="symbol-entry" id="s-highlight-slot">
+<div class="symbol-head"><span class="symbol-name">HIGHLIGHT_SLOT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;highlight&quot;</div>
+<p>Material slot that `render` assigns to the selected faces.</p>
+</section>
+<section class="symbol-entry" id="s-historystep">
+<div class="symbol-head"><span class="symbol-name">HistoryStep</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface HistoryStep { opIndex; op; label?; args; status; roles; faces; vertices, … (+5) }</div>
+<p>One recorded operation of a captured session, in call order.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>opIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>op</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>label</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>args</code></td><td>是</td><td><code>unknown</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>roles</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number&gt;&gt;</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>durationMs</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>source</code></td><td>否</td><td><code>SourceSite</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>否</td><td><code>readonly unknown[]</code></td></tr>
+<tr><td><code>repair</code></td><td>否</td><td><code>RepairReport</code></td></tr>
+<tr><td><code>error</code></td><td>否</td><td><code>CaptureFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-imagedeltae">
+<div class="symbol-head"><span class="symbol-name">imageDeltaE</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reference: ColorImage, test: ColorImage, mask?: PixelMask) =&gt; { readonly mean: number; readonly p95: number; readonly map: Float32Array; }</div>
+<p>Per-pixel CIEDE2000 between two images: mean and p95 over the image or `mask`, and the map.</p>
+</section>
+<section class="symbol-entry" id="s-initmodelingkernel">
+<div class="symbol-head"><span class="symbol-name">initModelingKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Result&lt;void, ModelingError&gt;</div>
+<p>Load the modeling kernel payload into this Node process, once.</p>
+</section>
+<section class="symbol-entry" id="s-lab">
+<div class="symbol-head"><span class="symbol-name">Lab</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Lab = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-maskfacts">
+<div class="symbol-head"><span class="symbol-name">MaskFacts</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaskFacts { source; pixels; total; coverage; borderUniformity?; reliable; reason?; bbox? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>Foreground[&#39;source&#39;]</code></td></tr>
+<tr><td><code>pixels</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>total</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>borderUniformity</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>reliable</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>reason</code></td><td>否</td><td><code>Foreground[&#39;reason&#39;]</code></td></tr>
+<tr><td><code>bbox</code></td><td>否</td><td><code>Foreground[&#39;bbox&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mesh-job-cook-kind">
+<div class="symbol-head"><span class="symbol-name">MESH_JOB_COOK_KIND</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;modeling-mesh-job&quot;</div>
+<p>Pack custom-source kind and NativeCooker key of a deferred mesh job.</p>
+</section>
+<section class="symbol-entry" id="s-meshjob">
+<div class="symbol-head"><span class="symbol-name">MeshJob</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJob { name; fingerprint?; build; export? }</div>
+<p>Heavy mesh programs as Pack cook sources (design 10.4): a session whose voxel, remesh or simplify work would crowd the 15 s Pack build runs in the `modeling-mesh-job` NativeCooker instead, and its exp</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>否</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>(params: P) =&gt; Model</code></td></tr>
+<tr><td><code>export</code></td><td>否</td><td><code>ExportOptions</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshjobcookinput">
+<div class="symbol-head"><span class="symbol-name">MeshJobCookInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJobCookInput { guid; source }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshjobcooksource">
+<div class="symbol-head"><span class="symbol-name">MeshJobCookSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJobCookSource { version; job; key; params; set? }</div>
+<p>The serialized source of one deferred job: JSON only, so every transport keeps it.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>typeof SOURCE_VERSION</code></td></tr>
+<tr><td><code>job</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>params</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number | string | boolean&gt;&gt;</code></td></tr>
+<tr><td><code>set</code></td><td>否</td><td><code>{ readonly packageId: string; readonly output: string; readonly outputs: string }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshjobexecutor">
+<div class="symbol-head"><span class="symbol-name">MeshJobExecutor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshJobExecutor = ( request: MeshJobRequest, context: { readonly cache?: ByteCache }, ) =&gt; Promise&lt;MeshJobSetResult | undefined&gt;</div>
+<p>Runs a job build elsewhere, such as Worker threads (`meshJobWorkers` in `@forgeax/engine-modeling/tools`): the result must equal `buildMeshJobSet` of the same job and request.</p>
+</section>
+<section class="symbol-entry" id="s-meshjobfingerprint">
+<div class="symbol-head"><span class="symbol-name">MeshJobFingerprint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type JsonValue = | null | boolean | number | string | readonly JsonValue[] | { readonly [key: string]: JsonValue }</div>
+<p>A JSON value: the form a job declares its non-textual inputs in.</p>
+</section>
+<section class="symbol-entry" id="s-meshjobrequest">
+<div class="symbol-head"><span class="symbol-name">MeshJobRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJobRequest { module; job; key; packageId; params; identity }</div>
+<p>A rig or assets job build for an executor: plain data naming the job&#39;s module.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>module</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>job</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>params</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, number | string | boolean&gt;&gt;</code></td></tr>
+<tr><td><code>identity</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshjobsetresult">
+<div class="symbol-head"><span class="symbol-name">MeshJobSetResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshJobSetResult = Result&lt; Readonly&lt;Record&lt;string, Asset&gt;&gt;, ModelingError | AssetsJobError &gt;</div>
+<p>Outputs of one rig or assets job build, or its first failure.</p>
+</section>
+<section class="symbol-entry" id="s-meshjobsources">
+<div class="symbol-head"><span class="symbol-name">meshJobSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P extends object&gt;(job: MeshJob&lt;P&gt;, options: { readonly key: string; readonly params: P; }) =&gt; Result&lt;Readonly&lt;Record&lt;string, MeshAsset | PackCookSource&gt;&gt;, ModelingError&gt;</div>
+<p>Pack output `mesh/&lt;key&gt;` of `job` as a `modeling-mesh-job` PackCookSource: the build returns at once and the cooker runs the job outside the build timeout.</p>
+</section>
+<section class="symbol-entry" id="s-meshjobworkers">
+<div class="symbol-head"><span class="symbol-name">meshJobWorkers</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: MeshJobWorkersOptions) =&gt; MeshJobExecutor</div>
+<p>Worker-thread executor of `createMeshJobCooker` (Node only): up to `maxJobs` Workers each build one rig or assets job at a time, importing the job&#39;s `module` and returning the outputs `buildMeshJobSet</p>
+</section>
+<section class="symbol-entry" id="s-meshjobworkersoptions">
+<div class="symbol-head"><span class="symbol-name">MeshJobWorkersOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshJobWorkersOptions { maxJobs?; minFreeGb?; defaultPeakGb?; maxHeapMb?; jobTimeoutMs?; maxQueue?; moduleRoots?; cacheWaitMs?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>maxJobs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>minFreeGb</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>defaultPeakGb</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxHeapMb</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>jobTimeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maxQueue</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>moduleRoots</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>cacheWaitMs</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>memAvailable</code></td><td>否</td><td><code>() =&gt; number</code></td></tr>
+<tr><td><code>log</code></td><td>否</td><td><code>(message: string) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshoutputsummary">
+<div class="symbol-head"><span class="symbol-name">MeshOutputSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshOutputSummary { key; vertices?; triangles; rawBytes; indexed; attributes; bounds?; materialSlots, … (+2) }</div>
+<p>Lightweight facts of one finished `MeshAsset` produced by the Pack build, distinct from edit-state `SessionSummary` counts (no extra build or UV rasterization).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>vertices</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rawBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>attributes</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>bounds</code></td><td>否</td><td><code>readonly [number, number, number, number, number, number]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>usedSlots</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>submeshes</code></td><td>是</td><td><code>readonly OutputSubmeshSummary[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-model-bake-report">
+<div class="symbol-head"><span class="symbol-name">MODEL_BAKE_REPORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.model.bake/2&quot;</div>
+<p>Version tag of the `model.bake` report.</p>
+</section>
+<section class="symbol-entry" id="s-model-compare-report">
+<div class="symbol-head"><span class="symbol-name">MODEL_COMPARE_REPORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.model.compare/2&quot;</div>
+<p>Version tag of the objective `model.compare` report.</p>
+</section>
+<section class="symbol-entry" id="s-model-diff-report">
+<div class="symbol-head"><span class="symbol-name">MODEL_DIFF_REPORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.model.diff/1&quot;</div>
+<p>Version tag of the `model.diff` report.</p>
+</section>
+<section class="symbol-entry" id="s-model-synthesize-report">
+<div class="symbol-head"><span class="symbol-name">MODEL_SYNTHESIZE_REPORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.model.synthesize/1&quot;</div>
+<p>Version tag of the `model.synthesize` report.</p>
+</section>
+<section class="symbol-entry" id="s-model-validate-report">
+<div class="symbol-head"><span class="symbol-name">MODEL_VALIDATE_REPORT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.model.validate/2&quot;</div>
+<p>Version tag of the `model.validate` report.</p>
+</section>
+<section class="symbol-entry" id="s-model-validate-report-schema">
+<div class="symbol-head"><span class="symbol-name">MODEL_VALIDATE_REPORT_SCHEMA</span><span class="badge">const</span></div>
+<div class="symbol-sig">ToolJsonSchema</div>
+<p>JSON schema of {@link ModelValidateReport} in the ToolRuntime schema vocabulary.</p>
+</section>
+<section class="symbol-entry" id="s-modelbakereport">
+<div class="symbol-head"><span class="symbol-name">ModelBakeReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelBakeReport { schema; environment; base; detail; settings; metrics; maps; issues, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>是</td><td><code>typeof MODEL_BAKE_REPORT</code></td></tr>
+<tr><td><code>environment</code></td><td>是</td><td><code>ToolEnvironment</code></td></tr>
+<tr><td><code>base</code></td><td>是</td><td><code>BakeSide</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>BakeSide</code></td></tr>
+<tr><td><code>settings</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>metrics</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>maps</code></td><td>是</td><td><code>Readonly&lt;Partial&lt;Record&lt;BakeMapKind, BakeMapStats&gt;&gt;&gt;</code></td></tr>
+<tr><td><code>issues</code></td><td>是</td><td><code>readonly Issue&lt;ValidationCode&gt;[]</code></td></tr>
+<tr><td><code>artifacts</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>compare</code></td><td>否</td><td><code>readonly BakeCompareView[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-modelcomparereport">
+<div class="symbol-head"><span class="symbol-name">ModelCompareReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelCompareReport { schema; environment; size; masks; aligned?; unmeasuredReason?; silhouetteIoU?; onlyReference?, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>是</td><td><code>typeof MODEL_COMPARE_REPORT</code></td></tr>
+<tr><td><code>environment</code></td><td>是</td><td><code>ToolEnvironment</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>masks</code></td><td>是</td><td><code>{ readonly reference: MaskFacts; readonly render: MaskFacts; }</code></td></tr>
+<tr><td><code>aligned</code></td><td>否</td><td><code>AlignedMaskFacts</code></td></tr>
+<tr><td><code>unmeasuredReason</code></td><td>否</td><td><code>&#39;aligned-foreground-empty&#39;</code></td></tr>
+<tr><td><code>silhouetteIoU</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>onlyReference</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>onlyRender</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>scaleDelta</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>referenceShare</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>renderShare</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>ssim</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>deltaE</code></td><td>否</td><td><code>{ readonly mean: number; readonly p95: number }</code></td></tr>
+<tr><td><code>artifacts</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-modeldiffreport">
+<div class="symbol-head"><span class="symbol-name">ModelDiffReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelDiffReport { schema; environment; a; b; diff; render }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>是</td><td><code>typeof MODEL_DIFF_REPORT</code></td></tr>
+<tr><td><code>environment</code></td><td>是</td><td><code>ToolEnvironment</code></td></tr>
+<tr><td><code>a</code></td><td>是</td><td><code>DiffSide</code></td></tr>
+<tr><td><code>b</code></td><td>是</td><td><code>DiffSide</code></td></tr>
+<tr><td><code>diff</code></td><td>是</td><td><code>MeshDiff</code></td></tr>
+<tr><td><code>render</code></td><td>是</td><td><code>{ readonly frame: readonly number[]; readonly a: DiffRenderArgs; readonly b: DiffRenderArgs; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-modeling-operation-ids">
+<div class="symbol-head"><span class="symbol-name">MODELING_OPERATION_IDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;model.inspect&quot;, &quot;model.select&quot;, &quot;model.validate&quot;, &quot;model.overlay&quot;, &quot;model.history&quot;, &quot;model.diff&quot;, &quot;model.pose&quot;, &quot;model.interference&quot;, &quot;model.synthesize&quot;, &quot;model.bake&quot;, &quot;model.reference&quot;, &quot;…</div>
+<p>Operations exposed by the modeling tools; CLI paths and MCP names derive from these ids.</p>
+</section>
+<section class="symbol-entry" id="s-modelingtooloptions">
+<div class="symbol-head"><span class="symbol-name">ModelingToolOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelingToolOptions { projectRoot; timeoutMs? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>projectRoot</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>timeoutMs</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-modelsynthesizereport">
+<div class="symbol-head"><span class="symbol-name">ModelSynthesizeReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelSynthesizeReport { schema; environment; source; values; session; checkpoint?; step?; pickedIds, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>是</td><td><code>typeof MODEL_SYNTHESIZE_REPORT</code></td></tr>
+<tr><td><code>environment</code></td><td>是</td><td><code>ToolEnvironment</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>step</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>pickedIds</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>stability</code></td><td>是</td><td><code>SelectorStability</code></td></tr>
+<tr><td><code>checks</code></td><td>是</td><td><code>readonly StabilityCheck[]</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly ParameterRange[]</code></td></tr>
+<tr><td><code>highlight</code></td><td>是</td><td><code>OverlayPayload</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-modelvalidatereport">
+<div class="symbol-head"><span class="symbol-name">ModelValidateReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ModelValidateReport { schema; environment; source; values; status; build; sessions }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schema</code></td><td>是</td><td><code>typeof MODEL_VALIDATE_REPORT</code></td></tr>
+<tr><td><code>environment</code></td><td>是</td><td><code>ToolEnvironment</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>status</code></td><td>是</td><td><code>ValidateStatus</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>CaptureReport[&#39;build&#39;]</code></td></tr>
+<tr><td><code>sessions</code></td><td>是</td><td><code>readonly { readonly index: number; readonly output?: string; readonly status: ValidateStatus; reado…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-moduledigest">
+<div class="symbol-head"><span class="symbol-name">moduleDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entry: string) =&gt; string</div>
+<p>Digest (first 16 hex digits of sha256) of a job module and the relative-import closure it reads: the value for `MeshJob.fingerprint`, so editing a helper module the build imports misses the DDC.</p>
+</section>
+<section class="symbol-entry" id="s-outputsubmeshsummary">
+<div class="symbol-head"><span class="symbol-name">OutputSubmeshSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OutputSubmeshSummary { materialSlot; slotName?; topology; triangles; indexCount?; vertexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materialSlot</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>slotName</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>topology</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-overlaypayload">
+<div class="symbol-head"><span class="symbol-name">OverlayPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface OverlayPayload { kind; topology; positions; colors; legend }</div>
+<p>JSON transport of a preview overlay mesh (see engine.preview.display.set `overlays`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>OverlayKind | &#39;selection&#39;</code></td></tr>
+<tr><td><code>topology</code></td><td>是</td><td><code>&#39;triangle-list&#39; | &#39;line-list&#39;</code></td></tr>
+<tr><td><code>positions</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>colors</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>legend</code></td><td>是</td><td><code>readonly { readonly label: string; readonly color: readonly number[]; readonly faces: number; }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parameterrange">
+<div class="symbol-head"><span class="symbol-name">ParameterRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParameterRange { name; type; value; minimum; maximum }</div>
+<p>A declared Pack parameter with a numeric range: the stability check rebuilds at both ends.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>type</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>minimum</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maximum</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pixelmask">
+<div class="symbol-head"><span class="symbol-name">PixelMask</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PixelMask = Uint8Array</div>
+<p>A per-pixel selection (1 = in), rows top to bottom.</p>
+</section>
+<section class="symbol-entry" id="s-pose-args">
+<div class="symbol-head"><span class="symbol-name">POSE_ARGS</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly rig: { readonly type: &quot;integer&quot;; readonly minimum: 0; readonly description: &quot;Captured rig() index; default is the only rig, else the one whose finish() produced an output&quot;; }; readonly u: …</div>
+<p>`--rig`, `--u`, `--pose`, `--limits`: pose a captured rig.</p>
+</section>
+<section class="symbol-entry" id="s-readpng">
+<div class="symbol-head"><span class="symbol-name">readPng</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; { image: ColorImage; alpha: Uint8Array; }</div>
+<p>Decode a PNG (Engine image decoder) to a ColorImage and its alpha.</p>
+</section>
+<section class="symbol-entry" id="s-relativesources">
+<div class="symbol-head"><span class="symbol-name">relativeSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(value: T, projectRoot: string) =&gt; T</div>
+<p>Rewrite every `source.path` / `path` of a SourceSite inside the project to a project-relative path.</p>
+</section>
+<section class="symbol-entry" id="s-renderpayload">
+<div class="symbol-head"><span class="symbol-name">RenderPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RenderPayload { session; checkpoint?; mesh; vertexDomain?; faces; triangles; gpuVertices; bounds, … (+5) }</div>
+<p>A renderable export of one session state (structured-clone transport, so typed arrays survive).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>mesh</code></td><td>是</td><td><code>MeshAsset</code></td></tr>
+<tr><td><code>vertexDomain</code></td><td>否</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>triangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gpuVertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>readonly [number, number, number, number, number, number]</code></td></tr>
+<tr><td><code>uvProjected</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>drawing</code></td><td>是</td><td><code>{ readonly drawings: readonly ResolvedDrawing[]; readonly contours: readonly Contour[]; readonly su…</code></td></tr>
+<tr><td><code>explode</code></td><td>否</td><td><code>{ readonly by: string; readonly parts: readonly ExplodedPart[] }</code></td></tr>
+<tr><td><code>section</code></td><td>否</td><td><code>{ readonly point: readonly number[]; readonly normal: readonly number[]; readonly cap: readonly num…</code></td></tr>
+<tr><td><code>xray</code></td><td>否</td><td><code>{ readonly selector: string; readonly faces: number }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-replay-limit">
+<div class="symbol-head"><span class="symbol-name">REPLAY_LIMIT</span><span class="badge">const</span></div>
+<div class="symbol-sig">64</div>
+</section>
+<section class="symbol-entry" id="s-replaypayload">
+<div class="symbol-head"><span class="symbol-name">ReplayPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ReplayPayload { session; operations; frames; stepsTruncated }</div>
+<p>Step replay of one session: each frame is the state right after its operation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>operations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>frames</code></td><td>是</td><td><code>readonly (RenderPayload &amp; { readonly opIndex: number; readonly op: string; readonly label?: string;…</code></td></tr>
+<tr><td><code>stepsTruncated</code></td><td>是</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigjob">
+<div class="symbol-head"><span class="symbol-name">RigJob</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigJob { kind; name; module?; fingerprint?; build }</div>
+<p>A rig program as a deferred job: the rig and its finish options (key and packageId come from the source).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;rig&#39;</code></td></tr>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>module</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>fingerprint</code></td><td>否</td><td><code>JsonValue</code></td></tr>
+<tr><td><code>build</code></td><td>是</td><td><code>(params: P) =&gt; { readonly rig: Rig; readonly finish: Omit&lt;RigFinishOptions, &#39;key&#39; | &#39;packageId&#39;&gt;; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigjoboutputs">
+<div class="symbol-head"><span class="symbol-name">rigJobOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P extends object&gt;(job: RigJob&lt;P&gt;, options: { readonly key: string; readonly params: P; }) =&gt; Result&lt;readonly string[], ModelingError&gt;</div>
+<p>The output keys of a rig job, by building its rig once without exporting it (offline: a script or test writes them next to the Pack, which must list its outputs without running the job).</p>
+</section>
+<section class="symbol-entry" id="s-rigjobsources">
+<div class="symbol-head"><span class="symbol-name">rigJobSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;P extends object&gt;(job: RigJob&lt;P&gt;, options: SetSourceOptions&lt;P&gt;) =&gt; Result&lt;Readonly&lt;Record&lt;string, PackCookSource | RigOutputValue&gt;&gt;, ModelingError&gt;</div>
+<p>Pack outputs of a rig job as `modeling-mesh-job` PackCookSources, one per key in `outputs` (from `rigJobOutputs`): the build returns at once and the cooker builds the rig once for all of them.</p>
+</section>
+<section class="symbol-entry" id="s-runcapture">
+<div class="symbol-head"><span class="symbol-name">runCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(request: CaptureRequest, fallbackMs?: number) =&gt; Promise&lt;CaptureResponse&gt;</div>
+<p>Run one capture in a dedicated Worker so Pack code never executes in the tool process.</p>
+</section>
+<section class="symbol-entry" id="s-sectionrequest">
+<div class="symbol-head"><span class="symbol-name">SectionRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SectionRequest { point; normal; spacing?; angle? }</div>
+<p>A section view: cut at the plane, keep the side opposite `normal`, cap and hatch the cut.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>point</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>normal</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>spacing</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>否</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-selectionreport">
+<div class="symbol-head"><span class="symbol-name">SelectionReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SelectionReport { session; checkpoint?; selector; domain; count; ids; bounds?; highlight? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>selector</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>domain</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>ids</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>bounds</code></td><td>否</td><td><code>readonly [number, number, number, number, number, number]</code></td></tr>
+<tr><td><code>highlight</code></td><td>否</td><td><code>OverlayPayload</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-selectorstability">
+<div class="symbol-head"><span class="symbol-name">SelectorStability</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SelectorStability = &#39;stable&#39; | &#39;unstable&#39; | &#39;unchecked&#39;</div>
+<p>`stable`: every rebuild at a ranged parameter&#39;s minimum and maximum verified J = 1; `unstable`: a verified rebuild missed (J &lt; 1), or the result is not exact or is the positional `near` fallback; `unc</p>
+</section>
+<section class="symbol-entry" id="s-sessionhistory">
+<div class="symbol-head"><span class="symbol-name">SessionHistory</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SessionHistory { index; output?; steps; stepsTruncated; checkpoints }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>index</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>output</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>steps</code></td><td>是</td><td><code>readonly HistoryStep[]</code></td></tr>
+<tr><td><code>stepsTruncated</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>checkpoints</code></td><td>是</td><td><code>readonly CheckpointSummary[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sessionsummary">
+<div class="symbol-head"><span class="symbol-name">SessionSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SessionSummary { index; output?; faces; edges; vertices; tags; labels; materials, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>index</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>output</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>edges</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tags</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>labels</code></td><td>是</td><td><code>readonly { readonly label: string; readonly roles: Readonly&lt;Record&lt;string, number&gt;&gt;; }[]</code></td></tr>
+<tr><td><code>materials</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>checkpoints</code></td><td>是</td><td><code>readonly CheckpointSummary[]</code></td></tr>
+<tr><td><code>operations</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>poisoned</code></td><td>否</td><td><code>CaptureFailure &amp; { readonly source?: SourceSite }</code></td></tr>
+<tr><td><code>validation</code></td><td>否</td><td><code>SessionValidation</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-shimmer">
+<div class="symbol-head"><span class="symbol-name">shimmer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(frames: readonly ColorImage[], mask?: PixelMask) =&gt; { readonly meanTemporalStd: number; readonly map: Float32Array; }</div>
+<p>Temporal shimmer proxy (BK-V6): frames rendered at sub-pixel camera offsets of a still view; the per-pixel standard deviation of luma (0..1) across them, averaged over `mask`.</p>
+</section>
+<section class="symbol-entry" id="s-srgbtolab">
+<div class="symbol-head"><span class="symbol-name">srgbToLab</span><span class="badge">function</span></div>
+<div class="symbol-sig">(r: number, g: number, b: number) =&gt; Lab</div>
+<p>sRGB-encoded RGB in [0, 1] to CIELAB (D65 white, the sRGB primaries).</p>
+</section>
+<section class="symbol-entry" id="s-ssim">
+<div class="symbol-head"><span class="symbol-name">ssim</span><span class="badge">function</span></div>
+<div class="symbol-sig">(reference: ColorImage, test: ColorImage, mask?: PixelMask) =&gt; { readonly mean: number; readonly map: Float32Array; }</div>
+<p>SSIM on luma: Gaussian window sigma 1.5 (11 taps), K1 = 0.01, K2 = 0.03, dynamic range 1.</p>
+</section>
+<section class="symbol-entry" id="s-stabilitycheck">
+<div class="symbol-head"><span class="symbol-name">StabilityCheck</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StabilityCheck { parameter; value; jaccard; expected; matched; lost; error? }</div>
+<p>One rebuild of the stability check: a ranged parameter at one end of its range.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parameter</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>jaccard</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>matched</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lost</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>error</code></td><td>否</td><td><code>CaptureFailure</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-statepayload">
+<div class="symbol-head"><span class="symbol-name">StatePayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StatePayload { session; checkpoint?; snapshot }</div>
+<p>FXEM snapshot of the target session state (structured-clone transport).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>snapshot</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-step-arg">
+<div class="symbol-head"><span class="symbol-name">STEP_ARG</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly type: &quot;integer&quot;; readonly minimum: 0; readonly description: &quot;State right after this operation (opIndex from model.history); excludes checkpoint&quot;; }</div>
+<p>`--step`: the state right after one operation, for tools that read a session state.</p>
+</section>
+<section class="symbol-entry" id="s-synthesispayload">
+<div class="symbol-head"><span class="symbol-name">SynthesisPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SynthesisPayload { session; checkpoint?; step?; picked; synthesis; highlight; reference; faces, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checkpoint</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>step</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>picked</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>synthesis</code></td><td>是</td><td><code>SelectorSynthesis</code></td></tr>
+<tr><td><code>highlight</code></td><td>是</td><td><code>OverlayPayload</code></td></tr>
+<tr><td><code>reference</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly ParameterRange[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validatereport">
+<div class="symbol-head"><span class="symbol-name">validateReport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(capture: CaptureReport, source: string, values: Readonly&lt;Record&lt;string, unknown&gt;&gt;) =&gt; ModelValidateReport</div>
+</section>
+<section class="symbol-entry" id="s-validatestatus">
+<div class="symbol-head"><span class="symbol-name">ValidateStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ValidateStatus = &#39;pass&#39; | &#39;warn&#39; | &#39;fail&#39;</div>
+</section>
+<section class="symbol-entry" id="s-validationfinding">
+<div class="symbol-head"><span class="symbol-name">ValidationFinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ValidationFinding { code; severity; certainty; location; detail }</div>
+<p>One validation finding located on geometry and, through its creating label, on source.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>severity</code></td><td>是</td><td><code>&#39;error&#39; | &#39;warn&#39; | &#39;info&#39;</code></td></tr>
+<tr><td><code>certainty</code></td><td>是</td><td><code>&#39;confirmed&#39; | &#39;candidate&#39;</code></td></tr>
+<tr><td><code>location</code></td><td>是</td><td><code>{ readonly faces?: readonly number[]; readonly vertices?: readonly number[]; readonly point?: reado…</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-verifypayload">
+<div class="symbol-head"><span class="symbol-name">VerifyPayload</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VerifyPayload { session; expected; matched; common; lost; jaccard }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>session</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>matched</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>common</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lost</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>jaccard</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-verifyrequest">
+<div class="symbol-head"><span class="symbol-name">VerifyRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VerifyRequest { selector; reference; faces }</div>
+<p>A synthesized selector checked on another build (stability check).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>selector</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>reference</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>faces</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-xray-slot">
+<div class="symbol-head"><span class="symbol-name">XRAY_SLOT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;xray&quot;</div>
+<p>Material slot of the faces a render shows see-through (`xray`).</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/modeling--tools.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

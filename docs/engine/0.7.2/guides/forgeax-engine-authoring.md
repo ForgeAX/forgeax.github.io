@@ -1,0 +1,129 @@
+# ForgeAX Engine authoring
+
+> ForgeAX Engine 0.7.2 · `forgeax-engine-authoring`
+
+
+`Simplified Chinese`
+
+## Quick start
+
+- **Feature Tree & per-feature docs (start here)**: `Feature catalog` (hierarchical map linking to focused per-feature docs under `references/features/`).
+- **Project rules & commands**: game-root `AGENTS.md`.
+- **Capabilities & defaults**: `Engine overview`.
+- **Import paths & signatures**: `API index` or live `.d.ts` query via `pnpm exec forgeax api <Symbol>` — supports dotted members (`Materials.standard`, `mat4.lookAt`), comma-separated batches (`forgeax api "Atmosphere,Fog,PlanarReflection"`), runtime constant tables (`--values`), `--search <term>`, and `--facade <name>` instead of grepping `node_modules`.
+- **CLI flags**: `pnpm exec forgeax help --tree --json` or `pnpm exec forgeax help <command> --json`.
+
+Create a new project outside the Engine install by selecting a template (`game-3d` for a runnable 3D starter, `empty` for a blank starting point; omitting `--template` returns `engine-template-required`):
+
+```bash
+forgeax project new <dir> --template game-3d
+forgeax project new <dir> --template empty
+```
+
+> [!NOTE]
+> `game-3d` ships starter scene, physics, character, material and UI packs. Keep, adapt, replace or remove any starter folder as fits your game (update its GUID reference in `assets/world/world.pack.ts` or `forge.json` when deleting a folder).
+
+`forgeax project new` returns `onboarding.read` pointing to the generated project's `AGENTS.md` and this skill.
+
+### Minimal engine plugin + HUD example
+
+The engine root builds the scene and owns game state; the frontend root owns the DOM. They communicate over `gameHost.port`, and `project play` can read registered projections. Export each plugin from a `*.pack.ts` as a `kind: 'plugin'` output and select it in `forge.json#roots`. Source: ``authoring-plugin-hud.ts``.
+
+<!-- verified-example: packages/engine/examples/authoring-plugin-hud.ts -->
+```ts
+import type {} from '@forgeax/engine/app';
+import type {} from '@forgeax/engine/assets-runtime';
+import { defineSystem, Update } from '@forgeax/engine/ecs';
+import { createBoxGeometry } from '@forgeax/engine/geometry';
+import type { Plugin } from '@forgeax/engine/plugin';
+import { Materials, MeshFilter, MeshRenderer } from '@forgeax/engine/render';
+import { Transform } from '@forgeax/engine/scene';
+
+// Engine root: builds the scene, pushes HUD state and exposes a read projection.
+export const game: Plugin.Object<Record<string, never>> = {
+  name: 'my-game/engine',
+  inject: ['world', 'assets', 'gameHost'],
+  apply(ctx) {
+    const { world, assets, gameHost: host } = ctx;
+    ctx.effect(function* () {
+      host?.setPointerLockAllowed?.(false); // cursor-aimed game: no mouse-look lock
+      const mesh = assets!.create(createBoxGeometry(1, 1, 1).unwrap()).unwrap();
+      yield () => assets!.release(mesh).unwrap();
+      const material = assets!
+        .create(Materials.standard({ baseColor: [0.8, 0.3, 0.2, 1] }))
+        .unwrap();
+      yield () => assets!.release(material).unwrap();
+      const box = world
+        .spawn(
+          { component: Transform, data: { pos: [0, 0.5, 0] } },
+          { component: MeshFilter, data: { assetHandle: mesh } },
+          { component: MeshRenderer, data: { materials: [material] } },
+        )
+        .unwrap();
+      yield () => world.despawn(box).unwrap();
+      let score = 0;
+      const updateHud = defineSystem({
+        name: 'my-game/hud',
+        queries: [],
+        fn: () => host?.port?.postMessage({ channel: 'hud', state: { score: ++score } }),
+      });
+      world.addSystem(Update, updateHud).unwrap();
+      yield () => world.removeSystem(Update, updateHud).unwrap();
+      const unregister = host?.gameProjection?.registerRead({
+        id: 'my-game.state',
+        title: 'Score',
+        read: () => ({ score }),
+      });
+      if (unregister) yield unregister;
+    });
+  },
+};
+
+// Frontend root: owns the DOM and listens on the same channel.
+export const hud: Plugin.Object<Record<string, never>> = {
+  name: 'my-game/hud',
+  inject: ['gameHost'],
+  apply(ctx) {
+    const host = ctx.gameHost!;
+    ctx.effect(function* () {
+      const port = host.presentationPort ?? host.port;
+      const label = host.uiRoot?.appendChild(document.createElement('div'));
+      const receive = (event: MessageEvent<{ channel?: string; state?: { score?: number } }>) => {
+        if (event.data?.channel === 'hud' && label)
+          label.textContent = `Score ${event.data.state?.score ?? 0}`;
+      };
+      port?.addEventListener('message', receive);
+      port?.start();
+      yield () => {
+        port?.removeEventListener('message', receive);
+        label?.remove();
+      };
+    });
+  },
+};
+```
+
+## Feature Tree navigation (open on demand)
+
+Available capabilities are enabled only when your `forge.json`, plugins, components, assets or camera settings select them. Start from `Feature catalog` and open only the 1–3 focused per-feature docs linked there that your current task needs:
+
+| Domain | Feature Tree branch |
+|:--|:--|
+| Frame loop, ECS, scene hierarchy/paths, math, input, picking | `core` (`core.engine`, `core.types`, `core.math`, `core.plugin`, `core.ecs`, `core.scene`, `core.app`, `core.runtime`, `core.input`) |
+| Scriptable Packs, AssetRegistry, glTF/FBX/image/mesh import, geometry, NavMesh, modeling | `assets` (`assets.pack`, `assets.runtime`, `assets.import`, `assets.gltf`, `assets.fbx`, `assets.image`, `assets.mesh-io`, `assets.geometry`, `assets.modeling`) |
+| Standard pipeline, lights/shadows, atmosphere, volumetric clouds, fog, GI, reflections, PBR materials, post-processing, debug draw, WGSL shaders, water, terrain, VFX, 3D text | `rendering` (`rendering.render`, `rendering.shader`, `rendering.water`, `rendering.terrain`, `rendering.vfx`, `rendering.font`, `rendering.three`) |
+| Physics, skeletal animation, spatial audio, portable UI/HUD, OpenXR/WebXR | `simulation` (`simulation.physics`, `simulation.animation`, `simulation.audio`, `simulation.ui`, `simulation.xr`) |
+| WeChat Mini Game target | `platform` (`platform.wechat`) |
+| DevKit CLI, live look/eval/play, RHI GPU frame capture & replay, CPU profiling | `tooling` (`tooling.devkit`, `tooling.rhi-debug`, `tooling.profiler`) |
+
+For the full capability list and links to every consumer feature doc, see `Feature catalog`.
+
+## Visual inspection commands
+
+- `forgeax dev look --hide-ui true --output <dir> --json`: captures scene PNGs directly into `<dir>` against a running `dev start --headless true` owner (supports `--viewports WxH,...`, `--cameras '[{name?,position,target,up?,lens?}]'` with `lens.fov` in radians, `--view luminance`, and `--samples '[[x,y]]'`).
+- `forgeax asset preview --kind scene --guid <guid> --json`: renders a `SceneAsset` through its authored camera without running gameplay logic.
+- `forgeax project play <script> --json`: runs a real-input playthrough script in a fresh runtime and applies the `dev verify` acceptance gate.
+
+## Plugin asset authoring
+
+Export small native behaviors from a `*.pack.ts` file and split larger implementations into regular TypeScript modules. Persistent definitions live in Packs, and `forge.json#roots` selects their GUIDs. Use `forgeax asset plugin inspect` if you need to check a plugin's `sourceKey` or definitions, and keep scene/DOM cleanup inside `ctx.effect()`.

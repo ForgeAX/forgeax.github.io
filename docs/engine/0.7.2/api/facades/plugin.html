@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/plugin — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/plugin.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/plugin.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>plugin</span></nav>
+      <h1>@forgeax/engine/plugin</h1>
+      <p class="summary">25 public exports (game tier) — ForgeAX entry point for the DeepSeek Cordis plugin runtime.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="plugin.md">Copy Markdown</button>
+  <a class="pill-btn" href="plugin.md">View .md</a>
+</div>
+      <div class="body">
+<p>ForgeAX entry point for the DeepSeek Cordis plugin runtime.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/plugin';</code></pre>
+<h2 id="exports">Exports (25)</h2>
+<section class="symbol-entry" id="s-corecontextservices">
+<div class="symbol-head"><span class="symbol-name">CoreContextServices</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CoreContextServices {  }</div>
+<p>Minimal Cordis service lifetime without tool-runtime or asset-program dependencies.</p>
+</section>
+<section class="symbol-entry" id="s-createcontextcapabilityresolver">
+<div class="symbol-head"><span class="symbol-name">createContextCapabilityResolver</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context) =&gt; ToolCapabilityResolver</div>
+<p>Bridge one active Cordis realm into the realm-neutral ToolRuntime seam.</p>
+</section>
+<section class="symbol-entry" id="s-createtoolapiplugin">
+<div class="symbol-head"><span class="symbol-name">createToolApiPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+</section>
+<section class="symbol-entry" id="s-disposepluginfiber">
+<div class="symbol-head"><span class="symbol-name">disposePluginFiber</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fiber: Fiber, timeoutMs?: number) =&gt; Promise&lt;PluginCleanupResult&gt;</div>
+<p>Observe native cleanup; a timeout does not cancel or complete the underlying disposal.</p>
+</section>
+<section class="symbol-entry" id="s-enginecontextservices">
+<div class="symbol-head"><span class="symbol-name">EngineContextServices</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineContextServices { toolApi? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>toolApi</code></td><td>no</td><td><code>ToolApi</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inspectpluginfiber">
+<div class="symbol-head"><span class="symbol-name">inspectPluginFiber</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fiber: Fiber) =&gt; PluginFiberInspection</div>
+</section>
+<section class="symbol-entry" id="s-joinpluginfiber">
+<div class="symbol-head"><span class="symbol-name">joinPluginFiber</span><span class="badge">function</span></div>
+<div class="symbol-sig">(fiber: Fiber) =&gt; () =&gt; Promise&lt;void&gt;</div>
+<p>Owner disposer for a mounted Fiber, safe to yield from an async generator effect.</p>
+</section>
+<section class="symbol-entry" id="s-mountpluginasset">
+<div class="symbol-head"><span class="symbol-name">mountPluginAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context, guid: GuidString, signal?: AbortSignal) =&gt; Promise&lt;Result&lt;Fiber, PluginAssetError&gt;&gt;</div>
+<p>Creates a native Fiber; readiness is checked by the host after apply returns.</p>
+</section>
+<section class="symbol-entry" id="s-pluginasseterror">
+<div class="symbol-head"><span class="symbol-name">PluginAssetError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PluginAssetError = { readonly expected: string; readonly hint: string; } &amp; ( | { readonly code: &#39;plugin-asset-read-failed&#39;; readonly detail: { readonly guid: string; readonly cause: unknown }; }…</div>
+</section>
+<section class="symbol-entry" id="s-pluginassetorigin">
+<div class="symbol-head"><span class="symbol-name">pluginAssetOrigin</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof pluginAssetOrigin</div>
+</section>
+<section class="symbol-entry" id="s-pluginassetorigin">
+<div class="symbol-head"><span class="symbol-name">PluginAssetOrigin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginAssetOrigin { guid; program; evidence; sessionId; contextId; sessionGeneration; target }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>GuidString</code></td></tr>
+<tr><td><code>program</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>evidence</code></td><td>yes</td><td><code>PluginAssetDefinition[&#39;evidence&#39;]</code></td></tr>
+<tr><td><code>sessionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>contextId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sessionGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>PluginBuildTarget</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginassetreader">
+<div class="symbol-head"><span class="symbol-name">PluginAssetReader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginAssetReader { readPluginDefinition }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>readPluginDefinition</code></td><td>yes</td><td><code>(guid: GuidString) =&gt; Promise&lt;Result&lt;PluginAssetDefinition, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-plugincleanupresult">
+<div class="symbol-head"><span class="symbol-name">PluginCleanupResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginCleanupResult { cleanup; cause? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>cleanup</code></td><td>yes</td><td><code>&#39;completed&#39; | &#39;timeout&#39; | &#39;failed&#39;</code></td></tr>
+<tr><td><code>cause</code></td><td>no</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginfiberinspection">
+<div class="symbol-head"><span class="symbol-name">PluginFiberInspection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginFiberInspection { uid; name; state; origin?; missingServices }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>uid</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>state</code></td><td>yes</td><td><code>(typeof states)[number]</code></td></tr>
+<tr><td><code>origin</code></td><td>no</td><td><code>NonNullable&lt;Context[typeof pluginAssetOrigin]&gt;</code></td></tr>
+<tr><td><code>missingServices</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginprogramentry">
+<div class="symbol-head"><span class="symbol-name">PluginProgramEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginProgramEntry { load; exportSource? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>load</code></td><td>yes</td><td><code>() =&gt; Promise&lt;unknown&gt;</code></td></tr>
+<tr><td><code>exportSource</code></td><td>no</td><td><code>() =&gt; Promise&lt;PackProgram&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginprograms">
+<div class="symbol-head"><span class="symbol-name">PluginPrograms</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginPrograms { sessionId; contextId; sessionGeneration; target; tools; definitions; programs; imports?, … (+1) }</div>
+<p>An immutable program projection.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sessionId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>contextId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sessionGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>PluginBuildTarget</code></td></tr>
+<tr><td><code>tools</code></td><td>yes</td><td><code>ReadonlyMap&lt; GuidString, ToolCommandContract &gt;</code></td></tr>
+<tr><td><code>definitions</code></td><td>yes</td><td><code>ReadonlyMap&lt;GuidString, PluginAssetDefinition[&#39;evidence&#39;]&gt;</code></td></tr>
+<tr><td><code>programs</code></td><td>yes</td><td><code>ReadonlyMap&lt;string, PluginProgramEntry&gt;</code></td></tr>
+<tr><td><code>imports</code></td><td>no</td><td><code>Readonly&lt; Record&lt;string, PackProgramImport&gt; &gt;</code></td></tr>
+<tr><td><code>programHost</code></td><td>no</td><td><code>PackProgramHost</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-pluginstartuperror">
+<div class="symbol-head"><span class="symbol-name">PluginStartupError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PluginStartupError = | PluginAssetError | { readonly code: &#39;plugin-startup-failed&#39;; readonly expected: string; readonly hint: string; readonly detail: PluginCleanupResult &amp; { readonly guid: stri…</div>
+</section>
+<section class="symbol-entry" id="s-pluginstartupoptions">
+<div class="symbol-head"><span class="symbol-name">PluginStartupOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PluginStartupOptions { timeoutMs?; cleanupTimeoutMs?; signal?; onFiber? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>timeoutMs</code></td><td>no</td><td><code>number | null</code></td></tr>
+<tr><td><code>cleanupTimeoutMs</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>AbortSignal</code></td></tr>
+<tr><td><code>onFiber</code></td><td>no</td><td><code>(fiber: Fiber) =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-registerassettools">
+<div class="symbol-head"><span class="symbol-name">registerAssetTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context) =&gt; () =&gt; Promise&lt;void&gt;</div>
+<p>Asset descriptors and executor edges come from the same delivered contract projection.</p>
+</section>
+<section class="symbol-entry" id="s-registertools">
+<div class="symbol-head"><span class="symbol-name">registerTools</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context, tools: readonly ToolContribution[], options?: ToolRegistrationOptions) =&gt; () =&gt; Promise&lt;void&gt;</div>
+<p>Yield the disposer last in the same generator effect as resources used by these tools.</p>
+</section>
+<section class="symbol-entry" id="s-samepluginevidence">
+<div class="symbol-head"><span class="symbol-name">samePluginEvidence</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: PluginAssetDefinition[&quot;evidence&quot;] | undefined, right: PluginAssetDefinition[&quot;evidence&quot;]) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-startnativeplugin">
+<div class="symbol-head"><span class="symbol-name">startNativePlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context, plugin: Plugin, config?: unknown, options?: PluginStartupOptions) =&gt; Promise&lt;Result&lt;Fiber, PluginStartupError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-startpluginasset">
+<div class="symbol-head"><span class="symbol-name">startPluginAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ctx: Context, guid: string, options?: PluginStartupOptions) =&gt; Promise&lt;Result&lt;Fiber, PluginStartupError&gt;&gt;</div>
+<p>A bounded host observation, outside every plugin apply callback.</p>
+</section>
+<section class="symbol-entry" id="s-tool-api-service">
+<div class="symbol-head"><span class="symbol-name">TOOL_API_SERVICE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;toolApi&quot;</div>
+</section>
+<section class="symbol-entry" id="s-toolregistrationoptions">
+<div class="symbol-head"><span class="symbol-name">ToolRegistrationOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ToolRegistrationOptions = Partial&lt; Pick&lt;ToolApiProviderInput, &#39;sourceId&#39; | &#39;providerId&#39; | &#39;module&#39; | &#39;realm&#39;&gt; &gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/plugin.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

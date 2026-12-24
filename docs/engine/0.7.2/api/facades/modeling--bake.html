@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/modeling/bake — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/modeling--bake.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/modeling--bake.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>modeling/bake</span></nav>
+      <h1>@forgeax/engine/modeling/bake</h1>
+      <p class="summary">143 public exports (game tier) — Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="modeling--bake.md">Copy Markdown</button>
+  <a class="pill-btn" href="modeling--bake.md">View .md</a>
+</div>
+      <div class="body">
+<p>Editable n-gon mesh modeling kernel for ForgeaX: selectors, topology operators and exact export to MeshAsset.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/modeling/bake';</code></pre>
+<h2 id="exports">Exports (143)</h2>
+<section class="symbol-entry" id="s-analyticfallback">
+<div class="symbol-head"><span class="symbol-name">AnalyticFallback</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnalyticFallback = | &#39;no-patches&#39; | &#39;detail-not-patches&#39; | &#39;tiled-detail&#39; | &#39;detail-moved&#39; | &#39;mismatch&#39;</div>
+<p>Why a group is ray-baked in an analytic bake.</p>
+</section>
+<section class="symbol-entry" id="s-analyticmap">
+<div class="symbol-head"><span class="symbol-name">AnalyticMap</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnalyticMap = &#39;position&#39; | &#39;normal&#39; | &#39;height&#39;</div>
+<p>The analytic maps whose deviation from the ray bake is measured.</p>
+</section>
+<section class="symbol-entry" id="s-analyticoptions">
+<div class="symbol-head"><span class="symbol-name">AnalyticOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnalyticOptions { verify?; patches?; domain? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>verify</code></td><td>no</td><td><code>AnalyticVerify</code></td></tr>
+<tr><td><code>patches</code></td><td>no</td><td><code>readonly AnalyticPatch[]</code></td></tr>
+<tr><td><code>domain</code></td><td>no</td><td><code>CornerChannelName</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-analyticpatch">
+<div class="symbol-head"><span class="symbol-name">AnalyticPatch</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnalyticPatch { kind; name; surface; chord; angle }</div>
+<p>A patch the analytic bake (BK63) evaluates exactly.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;nurbs&#39;</code></td></tr>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>surface</code></td><td>yes</td><td><code>NurbsSurface</code></td></tr>
+<tr><td><code>chord</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>angle</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-analyticverify">
+<div class="symbol-head"><span class="symbol-name">AnalyticVerify</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnalyticVerify = &#39;off&#39; | &#39;sample&#39; | &#39;all&#39;</div>
+<p>How many analytic texels the ray bake re-derives: none, a stratified sample, or all of them.</p>
+</section>
+<section class="symbol-entry" id="s-atlasbleedreport">
+<div class="symbol-head"><span class="symbol-name">atlasBleedReport</span><span class="badge">function</span></div>
+<div class="symbol-sig">(owner: Int32Array, chart: Uint8Array, grid: AtlasGrid, protectMip?: number) =&gt; AtlasBleedReport</div>
+</section>
+<section class="symbol-entry" id="s-atlasbleedreport">
+<div class="symbol-head"><span class="symbol-name">AtlasBleedReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AtlasBleedReport { levels; protectMip; protectedBleed; pass }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>levels</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>protectMip</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>protectedBleed</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pass</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-atlasgrid">
+<div class="symbol-head"><span class="symbol-name">AtlasGrid</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AtlasGrid { w; h; u; v }</div>
+<p>Shared 2D UV atlas operators: owner-aware chart dilation (nearest/ring gutter fill), mip-bleed verification, and standalone TextureAsset atlas dilation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>w</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>h</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>u</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>v</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bake-checks">
+<div class="symbol-head"><span class="symbol-name">BAKE_CHECKS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;sharp-not-seam&quot;, &quot;subpixel-bevel&quot;]</div>
+<p>The mesh-time checks `validate({ bake })` runs (default all of them).</p>
+</section>
+<section class="symbol-entry" id="s-bake-cook-kind">
+<div class="symbol-head"><span class="symbol-name">BAKE_COOK_KIND</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;modeling-bake&quot;</div>
+<p>Pack custom-source kind and NativeCooker key of a deferred bake.</p>
+</section>
+<section class="symbol-entry" id="s-bake-map-kinds">
+<div class="symbol-head"><span class="symbol-name">BAKE_MAP_KINDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly BakeMapKind[]</div>
+</section>
+<section class="symbol-entry" id="s-bake-tile">
+<div class="symbol-head"><span class="symbol-name">BAKE_TILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+<p>Texels per side of a bake tile.</p>
+</section>
+<section class="symbol-entry" id="s-bakeanalyticparams">
+<div class="symbol-head"><span class="symbol-name">BakeAnalyticParams</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeAnalyticParams { verify; domain; detailDomain; patches }</div>
+<p>The analytic bake of a job: exact position, normal and height where the base carries the patch domain.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>verify</code></td><td>yes</td><td><code>AnalyticVerify</code></td></tr>
+<tr><td><code>domain</code></td><td>yes</td><td><code>CornerChannelName</code></td></tr>
+<tr><td><code>detailDomain</code></td><td>yes</td><td><code>CornerChannelName</code></td></tr>
+<tr><td><code>patches</code></td><td>yes</td><td><code>readonly AnalyticPatch[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeanalyticreport">
+<div class="symbol-head"><span class="symbol-name">BakeAnalyticReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeAnalyticReport { verify; analyticSamples; raySamples; maps; groups; mismatches }</div>
+<p>Report of an analytic bake (BK63).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>verify</code></td><td>yes</td><td><code>AnalyticVerify</code></td></tr>
+<tr><td><code>analyticSamples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>raySamples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maps</code></td><td>yes</td><td><code>readonly { readonly map: AnalyticMap; readonly verified: number; readonly max: number; readonly p99…</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly { readonly id: string; readonly patches: readonly string[]; readonly analytic: boolean; re…</code></td></tr>
+<tr><td><code>mismatches</code></td><td>yes</td><td><code>readonly { readonly group: string; readonly patch: string; readonly map: AnalyticMap; readonly wors…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakebounds">
+<div class="symbol-head"><span class="symbol-name">BakeBounds</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeBounds { min; max }</div>
+<p>Axis-aligned box in the bake&#39;s units (meters).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>min</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>max</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecage">
+<div class="symbol-head"><span class="symbol-name">BakeCage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCage { offset; maxRay }</div>
+<p>Cage extent of a group: rays start `offset` meters outside the base along the direction field and travel at most `maxRay` meters (so they reach `maxRay - offset` below it).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number | &#39;auto&#39;</code></td></tr>
+<tr><td><code>maxRay</code></td><td>yes</td><td><code>number | &#39;auto&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecagegroupplan">
+<div class="symbol-head"><span class="symbol-name">BakeCageGroupPlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCageGroupPlan { id; offset; maxRay; aoDistance; thicknessDistance; direction; detailTriangles; steepArea, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxRay</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>aoDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>thicknessDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>direction</code></td><td>yes</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>detailTriangles</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>steepArea</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>strayParts</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>strayGap</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>strayInfo</code></td><td>yes</td><td><code>readonly BakeCageStrayPart[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecageoptions">
+<div class="symbol-head"><span class="symbol-name">BakeCageOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCageOptions { base; detail; cage?; direction?; tags?; groups?; normals?; detailNormals?, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>cage</code></td><td>no</td><td><code>Partial&lt;BakeCage&gt;</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>tags</code></td><td>no</td><td><code>{ readonly groupPrefix?: string; readonly floater?: string }</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeGroupSettings&gt;&gt;</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>detailNormals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>BakeSettings[&#39;ao&#39;]</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>BakeSettings[&#39;thickness&#39;]</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>BakeSettings[&#39;height&#39;]</code></td></tr>
+<tr><td><code>position</code></td><td>no</td><td><code>BakeSettings[&#39;position&#39;]</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>BakeSettings[&#39;wrap&#39;]</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>&#39;auto&#39; | &#39;rust&#39; | &#39;ts&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecageplan">
+<div class="symbol-head"><span class="symbol-name">BakeCagePlan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCagePlan { diagonal; heightRange; positionBounds; emissiveScale; uvReady; groups; strayParts; maxSteepArea, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>diagonal</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightRange</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>positionBounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+<tr><td><code>emissiveScale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>uvReady</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly BakeCageGroupPlan[]</code></td></tr>
+<tr><td><code>strayParts</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxSteepArea</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>issues</code></td><td>yes</td><td><code>readonly Issue&lt;BakeTimeCheck&gt;[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecagestraypart">
+<div class="symbol-head"><span class="symbol-name">BakeCageStrayPart</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCageStrayPart { gap; faces; bounds }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>gap</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>faces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeclipcluster">
+<div class="symbol-head"><span class="symbol-name">BakeClipCluster</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeClipCluster { side; samples; worst; bounds; baseFaces; baseFaceCount; detailFaces; detailFaceCount }</div>
+<p>Clipped samples of one feature (audit A1).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>side</code></td><td>yes</td><td><code>&#39;above&#39; | &#39;below&#39;</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worst</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+<tr><td><code>baseFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>baseFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>detailFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>detailFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecookinput">
+<div class="symbol-head"><span class="symbol-name">BakeCookInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCookInput { guid; source }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>yes</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecooksource">
+<div class="symbol-head"><span class="symbol-name">BakeCookSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCookSource { version; map; params; mips; base; detail }</div>
+<p>The serialized source of one deferred map: JSON only, so every transport keeps it.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>typeof SOURCE_VERSION</code></td></tr>
+<tr><td><code>map</code></td><td>yes</td><td><code>BakeMapKind</code></td></tr>
+<tr><td><code>params</code></td><td>yes</td><td><code>BakeJobParams</code></td></tr>
+<tr><td><code>mips</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>base</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecorrespond">
+<div class="symbol-head"><span class="symbol-name">bakeCorrespond</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeCorrespondOptions) =&gt; Result&lt;BakeCorrespondence, ModelingError&gt;</div>
+<p>Resolve base-to-detail primary correspondence once on CPU via the Rust kernel, producing an immutable `BakeCorrespondence` reusable across any `evaluateBakeMaps` passes.</p>
+</section>
+<section class="symbol-entry" id="s-bakecorrespondence">
+<div class="symbol-head"><span class="symbol-name">BakeCorrespondence</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCorrespondence { version; backend; resolution; samples; covered; coverage; rayHits; nearest, … (+8) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>yes</td><td><code>1</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;ts&#39; | &#39;rust&#39; | &#39;webgpu&#39;</code></td></tr>
+<tr><td><code>resolution</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>1 | 4 | 9 | 16</code></td></tr>
+<tr><td><code>covered</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>coverage</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rayHits</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nearest</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightRange</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>positionBounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+<tr><td><code>stack</code></td><td>yes</td><td><code>BakeStack</code></td></tr>
+<tr><td><code>handedness</code></td><td>yes</td><td><code>BakeHandedness</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly BakeGroupReport[]</code></td></tr>
+<tr><td><code>issues</code></td><td>yes</td><td><code>readonly Issue&lt;BakeTimeCheck&gt;[]</code></td></tr>
+<tr><td><code>cacheKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>_state</code></td><td>yes</td><td><code>{ readonly sourceOptions: BakeOptions; readonly baseRequest: ComputeJobRequest&lt;&#39;bake&#39;&gt;; readonly wo…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecorrespondoptions">
+<div class="symbol-head"><span class="symbol-name">BakeCorrespondOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeCorrespondOptions { base; detail; resolution; cage?; direction?; tags?; groups?; samples?, … (+13) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>resolution</code></td><td>yes</td><td><code>number | readonly [number, number]</code></td></tr>
+<tr><td><code>cage</code></td><td>no</td><td><code>Partial&lt;BakeCage&gt;</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>tags</code></td><td>no</td><td><code>{ readonly groupPrefix?: string; readonly floater?: string }</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeGroupSettings&gt;&gt;</code></td></tr>
+<tr><td><code>samples</code></td><td>no</td><td><code>1 | 4 | 9 | 16</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>detailNormals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>BakeSettings[&#39;height&#39;]</code></td></tr>
+<tr><td><code>position</code></td><td>no</td><td><code>BakeSettings[&#39;position&#39;]</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>BakeSettings[&#39;wrap&#39;]</code></td></tr>
+<tr><td><code>rawCage</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>analytic</code></td><td>no</td><td><code>BakeSettings[&#39;analytic&#39;]</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>BakeSettings[&#39;ao&#39;]</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>BakeSettings[&#39;thickness&#39;]</code></td></tr>
+<tr><td><code>compute</code></td><td>no</td><td><code>ComputePolicy</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>&#39;auto&#39; | &#39;rust&#39; | &#39;ts&#39;</code></td></tr>
+<tr><td><code>budget</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>{ readonly aborted: boolean }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakecorrespondwithgpu">
+<div class="symbol-head"><span class="symbol-name">bakeCorrespondWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeCorrespondOptions, device: GPUDevice) =&gt; Promise&lt;Result&lt;BakeCorrespondence, ModelingError&gt;&gt;</div>
+<p>Resolve base-to-detail primary correspondence once on WebGPU (WASM batch SAH BVH + single-submission `correspondOnly` compute pass), falling back to CPU `bakeCorrespond` for `samples &gt; 1`, wrapped UVs</p>
+</section>
+<section class="symbol-entry" id="s-bakedirection">
+<div class="symbol-head"><span class="symbol-name">BakeDirection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BakeDirection = | &#39;averaged&#39; | &#39;shading&#39; | &#39;face&#39; | { readonly face: string } | { readonly blend: number }</div>
+<p>Ray direction field of the correspondence: `averaged` casts along the position-welded, angle-weighted vertex normals of each group (smooth cage: continuous across hard edges), `shading` along the base</p>
+</section>
+<section class="symbol-entry" id="s-bakedmeshmapset">
+<div class="symbol-head"><span class="symbol-name">BakedMeshMapSet</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-bakedsurface">
+<div class="symbol-head"><span class="symbol-name">BakedSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakedSurface { size; coveredTexels; ao; curvature; normal; position; worldNormal }</div>
+<p>The mesh-driven maps of one atlas, each `size` square.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>coveredTexels</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>ao</code></td><td>yes</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>curvature</code></td><td>yes</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>position</code></td><td>yes</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>worldNormal</code></td><td>yes</td><td><code>SurfaceImage</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeevaloptions">
+<div class="symbol-head"><span class="symbol-name">BakeEvalOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeEvalOptions { maps; filter?; gutter?; protectMip?; ao?; thickness?; slots?; edgeWear?, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maps</code></td><td>yes</td><td><code>readonly BakeMapKind[]</code></td></tr>
+<tr><td><code>filter</code></td><td>no</td><td><code>&#39;bspline&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>gutter</code></td><td>no</td><td><code>number | &#39;fill&#39;</code></td></tr>
+<tr><td><code>protectMip</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>BakeSettings[&#39;ao&#39;]</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>BakeSettings[&#39;thickness&#39;]</code></td></tr>
+<tr><td><code>slots</code></td><td>no</td><td><code>BakeSettings[&#39;slots&#39;]</code></td></tr>
+<tr><td><code>edgeWear</code></td><td>no</td><td><code>BakeSettings[&#39;edgeWear&#39;]</code></td></tr>
+<tr><td><code>cavity</code></td><td>no</td><td><code>BakeSettings[&#39;cavity&#39;]</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>BakeSettings[&#39;height&#39;]</code></td></tr>
+<tr><td><code>position</code></td><td>no</td><td><code>BakeSettings[&#39;position&#39;]</code></td></tr>
+<tr><td><code>opacity</code></td><td>no</td><td><code>BakeSettings[&#39;opacity&#39;]</code></td></tr>
+<tr><td><code>resample</code></td><td>no</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>budget</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>{ readonly aborted: boolean }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeexecutor">
+<div class="symbol-head"><span class="symbol-name">BakeExecutor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BakeExecutor = ( request: ComputeJobRequest&lt;&#39;bake&#39;&gt;, rows: readonly number[], options: { readonly budget: number; readonly signal?: { readonly aborted: boolean } }, ) =&gt; Promise&lt; | { readonly ok…</div>
+<p>Samples tile rows of one bake elsewhere, such as Worker threads (`bakeWorkers` in `@forgeax/engine-modeling/tools`): every tile row of `rows` once, each prepared from the same request, so the parts as</p>
+</section>
+<section class="symbol-entry" id="s-bakefailure">
+<div class="symbol-head"><span class="symbol-name">BakeFailure</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeFailure { code; expected; detail; hint }</div>
+<p>A failure crossing a thread boundary as plain data; `bakeMapsParallel` rebuilds the `ModelingError`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>ModelingErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakegroupreport">
+<div class="symbol-head"><span class="symbol-name">BakeGroupReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeGroupReport { id; offset; maxRay; samples; branches; rayHits; nearest; clipped, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>offset</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxRay</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>branches</code></td><td>yes</td><td><code>BranchCounts</code></td></tr>
+<tr><td><code>rayHits</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nearest</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clipped</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clipClusters</code></td><td>yes</td><td><code>readonly BakeClipCluster[]</code></td></tr>
+<tr><td><code>missClusters</code></td><td>yes</td><td><code>readonly BakeMissCluster[]</code></td></tr>
+<tr><td><code>stray</code></td><td>yes</td><td><code>{ readonly parts: number; readonly gap: number; readonly samples: number; readonly clusters: readon…</code></td></tr>
+<tr><td><code>detailTriangles</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>aoDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>thicknessDistance</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>steepArea</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakegroupsettings">
+<div class="symbol-head"><span class="symbol-name">BakeGroupSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeGroupSettings { cage?; direction? }</div>
+<p>Per-group overrides of the bake-wide cage and direction.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>cage</code></td><td>no</td><td><code>Partial&lt;BakeCage&gt;</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>BakeDirection</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakejobnormals">
+<div class="symbol-head"><span class="symbol-name">BakeJobNormals</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BakeJobNormals = | Exclude&lt;NormalMode, { readonly mode: &#39;transfer&#39; }&gt; | { readonly mode: &#39;transfer&#39;; readonly from: string; readonly sourceNormals?: Exclude&lt;NormalMode, { readonly mode: &#39;transfe…</div>
+<p>A normal mode in job params (JSON): a transfer source travels as base64 FXEM.</p>
+</section>
+<section class="symbol-entry" id="s-bakejobparams">
+<div class="symbol-head"><span class="symbol-name">BakeJobParams</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeJobParams { maps; target; resolution; cage; direction; rawCage?; tags?; groups?, … (+17) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maps</code></td><td>yes</td><td><code>readonly BakeMapKind[]</code></td></tr>
+<tr><td><code>target</code></td><td>yes</td><td><code>&#39;texture&#39; | &#39;vertex&#39;</code></td></tr>
+<tr><td><code>resolution</code></td><td>yes</td><td><code>number | readonly [number, number]</code></td></tr>
+<tr><td><code>cage</code></td><td>yes</td><td><code>BakeCage</code></td></tr>
+<tr><td><code>direction</code></td><td>yes</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>rawCage</code></td><td>no</td><td><code>true</code></td></tr>
+<tr><td><code>tags</code></td><td>no</td><td><code>{ readonly groupPrefix?: string; readonly floater?: string }</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeGroupSettings&gt;&gt;</code></td></tr>
+<tr><td><code>gutter</code></td><td>yes</td><td><code>number | &#39;fill&#39;</code></td></tr>
+<tr><td><code>protectMip</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>filter</code></td><td>yes</td><td><code>&#39;bspline&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>baseNormals</code></td><td>yes</td><td><code>BakeJobNormals</code></td></tr>
+<tr><td><code>detailNormals</code></td><td>yes</td><td><code>BakeJobNormals</code></td></tr>
+<tr><td><code>ao</code></td><td>yes</td><td><code>{ readonly rays: number; readonly bias: number; readonly distance: number | &#39;auto&#39;; readonly scope:…</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>{ readonly bits: 8 | 16; readonly range?: readonly [number, number] }</code></td></tr>
+<tr><td><code>position</code></td><td>yes</td><td><code>{ readonly bounds: &#39;box&#39; | &#39;sphere&#39; }</code></td></tr>
+<tr><td><code>thickness</code></td><td>yes</td><td><code>{ readonly rays: number; readonly distance: number | &#39;auto&#39; }</code></td></tr>
+<tr><td><code>slots</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, BakeSlot&gt;&gt;</code></td></tr>
+<tr><td><code>edgeWear</code></td><td>yes</td><td><code>{ readonly range: readonly [number, number]; readonly noise: { readonly scale: number; readonly amo…</code></td></tr>
+<tr><td><code>cavity</code></td><td>yes</td><td><code>{ readonly range: readonly [number, number] }</code></td></tr>
+<tr><td><code>opacity</code></td><td>yes</td><td><code>{ readonly cutoff: number }</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>{ readonly u?: true | Tuple3; readonly v?: true | Tuple3 }</code></td></tr>
+<tr><td><code>resample</code></td><td>no</td><td><code>{ readonly width: number; readonly height: number }</code></td></tr>
+<tr><td><code>analytic</code></td><td>no</td><td><code>BakeAnalyticParams</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakelowpoly">
+<div class="symbol-head"><span class="symbol-name">bakeLowpoly</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeLowpolyOptions) =&gt; Result&lt;BakeLowpolyResult, ModelingError&gt;</div>
+<p>End-to-end non-destructive high-to-low authoring pipeline (CPU): derives low-poly `base` (unless explicitly supplied) preserving `bake:&lt;id&gt;` groups and dropping `detail`/`tool`/`floater` faces -&gt; alig</p>
+</section>
+<section class="symbol-entry" id="s-bakelowpolyoptions">
+<div class="symbol-head"><span class="symbol-name">BakeLowpolyOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeLowpolyOptions { detail; base?; key?; lowpoly?; maps?; resolution?; normals?; detailNormals?, … (+24) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Model</code></td></tr>
+<tr><td><code>base</code></td><td>no</td><td><code>Model</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>lowpoly</code></td><td>no</td><td><code>Omit&lt;LowpolyOptions, &#39;uv&#39;&gt;</code></td></tr>
+<tr><td><code>maps</code></td><td>no</td><td><code>readonly BakeMapKind[]</code></td></tr>
+<tr><td><code>resolution</code></td><td>no</td><td><code>number | readonly [number, number]</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>detailNormals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>tags</code></td><td>no</td><td><code>{ readonly groupPrefix?: string; readonly floater?: string }</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeGroupSettings&gt;&gt;</code></td></tr>
+<tr><td><code>cage</code></td><td>no</td><td><code>Partial&lt;BakeCage&gt;</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>gutter</code></td><td>no</td><td><code>number | &#39;fill&#39;</code></td></tr>
+<tr><td><code>protectMip</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>no</td><td><code>1 | 4 | 9 | 16</code></td></tr>
+<tr><td><code>filter</code></td><td>no</td><td><code>&#39;bspline&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>BakeSettings[&#39;ao&#39;]</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>BakeSettings[&#39;thickness&#39;]</code></td></tr>
+<tr><td><code>slots</code></td><td>no</td><td><code>BakeSettings[&#39;slots&#39;]</code></td></tr>
+<tr><td><code>edgeWear</code></td><td>no</td><td><code>BakeSettings[&#39;edgeWear&#39;]</code></td></tr>
+<tr><td><code>cavity</code></td><td>no</td><td><code>BakeSettings[&#39;cavity&#39;]</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>BakeSettings[&#39;height&#39;]</code></td></tr>
+<tr><td><code>position</code></td><td>no</td><td><code>BakeSettings[&#39;position&#39;]</code></td></tr>
+<tr><td><code>opacity</code></td><td>no</td><td><code>BakeSettings[&#39;opacity&#39;]</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>BakeSettings[&#39;wrap&#39;]</code></td></tr>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>view</code></td><td>no</td><td><code>{ readonly distance: number; readonly fov?: number; readonly height?: number }</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>compute</code></td><td>no</td><td><code>ComputePolicy</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>&#39;auto&#39; | &#39;rust&#39; | &#39;ts&#39;</code></td></tr>
+<tr><td><code>budget</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>{ readonly aborted: boolean }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakelowpolyresult">
+<div class="symbol-head"><span class="symbol-name">BakeLowpolyResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeLowpolyResult { base; mesh; assetKey; textures; references; cagePlan; correspondence; validation, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>yes</td><td><code>Model</code></td></tr>
+<tr><td><code>mesh</code></td><td>yes</td><td><code>MeshAsset</code></td></tr>
+<tr><td><code>assetKey</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>textures</code></td><td>yes</td><td><code>Partial&lt;Record&lt;BakeMapKind, TextureAsset&gt;&gt;</code></td></tr>
+<tr><td><code>references</code></td><td>yes</td><td><code>Partial&lt;Record&lt;BakeMapKind, TextureReference&gt;&gt;</code></td></tr>
+<tr><td><code>cagePlan</code></td><td>yes</td><td><code>BakeCagePlan</code></td></tr>
+<tr><td><code>correspondence</code></td><td>yes</td><td><code>BakeCorrespondence</code></td></tr>
+<tr><td><code>validation</code></td><td>yes</td><td><code>ValidationReport</code></td></tr>
+<tr><td><code>bake</code></td><td>yes</td><td><code>BakeResult</code></td></tr>
+<tr><td><code>issues</code></td><td>yes</td><td><code>readonly (Issue&lt;ValidationCode&gt; | Issue&lt;BakeTimeCheck&gt;)[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly OpDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakelowpolywithgpu">
+<div class="symbol-head"><span class="symbol-name">bakeLowpolyWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeLowpolyOptions, device: GPUDevice) =&gt; Promise&lt;Result&lt;BakeLowpolyResult, ModelingError&gt;&gt;</div>
+<p>End-to-end non-destructive high-to-low authoring pipeline executed on WebGPU (`bakeCorrespondWithGpu` + `evaluateBakeMapsWithGpu`) with exact CPU tangent/validation/export semantics.</p>
+</section>
+<section class="symbol-entry" id="s-bakemapkind">
+<div class="symbol-head"><span class="symbol-name">BakeMapKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BakeMapKind = | &#39;normal&#39; | &#39;normalObject&#39; | &#39;ao&#39; | &#39;curvature&#39; | &#39;cavity&#39; | &#39;edgeWear&#39; | &#39;height&#39; | &#39;position&#39; | &#39;thickness&#39; | &#39;opacity&#39; | &#39;ormh&#39; | &#39;materialId&#39; | &#39;baseColor&#39; | &#39;emissive&#39; | &#39;res…</div>
+<p>Maps of one bake (design 13): one correspondence pass feeds every evaluator.</p>
+</section>
+<section class="symbol-entry" id="s-bakemaps">
+<div class="symbol-head"><span class="symbol-name">bakeMaps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeOptions) =&gt; Result&lt;BakeResult, ModelingError&gt;</div>
+<p>Bake `maps` from `detail` onto `base` in place (CPU Rust WASM `bake` job).</p>
+</section>
+<section class="symbol-entry" id="s-bakemapsparallel">
+<div class="symbol-head"><span class="symbol-name">bakeMapsParallel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeOptions, executor: BakeExecutor) =&gt; Promise&lt;Result&lt;BakeResult, ModelingError&gt;&gt;</div>
+<p>`bakeMaps` with its tile rows sampled by `executor`: the texture target splits across Workers and assembles byte-identical to the serial bake (rows are independent and every part is merged by position</p>
+</section>
+<section class="symbol-entry" id="s-bakemapswithgpu">
+<div class="symbol-head"><span class="symbol-name">bakeMapsWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeOptions, device: GPUDevice) =&gt; Promise&lt;Result&lt;BakeResult, ModelingError&gt;&gt;</div>
+<p>Bake with host-owned WebGPU texture filtering.</p>
+</section>
+<section class="symbol-entry" id="s-bakemeshmapsoptions">
+<div class="symbol-head"><span class="symbol-name">BakeMeshMapsOptions</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-bakemisscluster">
+<div class="symbol-head"><span class="symbol-name">BakeMissCluster</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeMissCluster { samples; worst; bounds; baseFaces; baseFaceCount; detailFaces; detailFaceCount }</div>
+<p>Base samples of one feature whose ray found no detail and took the nearest point (M-B2): `worst` is the largest distance to that fallback point, `bounds` boxes the samples, `baseFaces` and `detailFace</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worst</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+<tr><td><code>baseFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>baseFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>detailFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>detailFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakemodelmaps">
+<div class="symbol-head"><span class="symbol-name">bakeModelMaps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: Model | EditMesh, options: BakeModelMapsOptions) =&gt; Result&lt;BakedMeshMapSet, ModelingError&gt;</div>
+<p>Bake mesh-driven maps (`ao`, `curvature`, tangent-space `normal`, `materialMask`) directly from a `Model` or `EditMesh` using the Rust WASM UV-space BVH baker.</p>
+</section>
+<section class="symbol-entry" id="s-bakemodelmapsoptions">
+<div class="symbol-head"><span class="symbol-name">BakeModelMapsOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeModelMapsOptions { materialSlotName?; slotNames? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialSlotName</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>slotNames</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeoptions">
+<div class="symbol-head"><span class="symbol-name">BakeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeOptions { base; detail; resample?; signal?; native?; cache?; texture?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>resample</code></td><td>no</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>signal</code></td><td>no</td><td><code>{ readonly aborted: boolean }</code></td></tr>
+<tr><td><code>native</code></td><td>no</td><td><code>ComputeBackend</code></td></tr>
+<tr><td><code>cache</code></td><td>no</td><td><code>ByteCache</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakephases">
+<div class="symbol-head"><span class="symbol-name">bakePhases</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly prepare: (request: ComputeJobRequest&lt;&quot;bake&quot;&gt;, work: WorkMeter) =&gt; Result&lt;PreparedBake, ModelingError&gt;; readonly rows: (prepared: PreparedBake, rows: readonly number[], work: WorkMeter, occ…</div>
+</section>
+<section class="symbol-entry" id="s-bakeprovenance">
+<div class="symbol-head"><span class="symbol-name">BakeProvenance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeProvenance { covered; rayHits; nearest; groups; materials; curvatureRange; heightRange; positionBounds, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>covered</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rayHits</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nearest</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly BakeGroupReport[]</code></td></tr>
+<tr><td><code>materials</code></td><td>yes</td><td><code>readonly { readonly slot: string; readonly color: readonly number[] }[]</code></td></tr>
+<tr><td><code>curvatureRange</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightRange</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>positionBounds</code></td><td>yes</td><td><code>{ readonly min: Tuple3; readonly max: Tuple3 }</code></td></tr>
+<tr><td><code>emissiveScale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>analytic</code></td><td>no</td><td><code>BakeAnalyticReport</code></td></tr>
+<tr><td><code>bleed</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>stack</code></td><td>yes</td><td><code>BakeStack</code></td></tr>
+<tr><td><code>handedness</code></td><td>yes</td><td><code>BakeHandedness</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeresult">
+<div class="symbol-head"><span class="symbol-name">BakeResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeResult { textures; references; vertexColors; colored?; report; provenance; issues; diagnostics }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>textures</code></td><td>yes</td><td><code>Partial&lt;Record&lt;BakeMapKind, TextureAsset&gt;&gt;</code></td></tr>
+<tr><td><code>references</code></td><td>yes</td><td><code>Partial&lt;Record&lt;BakeMapKind, TextureReference&gt;&gt;</code></td></tr>
+<tr><td><code>vertexColors</code></td><td>yes</td><td><code>Partial&lt;Record&lt;BakeMapKind, Float32Array&gt;&gt;</code></td></tr>
+<tr><td><code>colored</code></td><td>no</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>report</code></td><td>yes</td><td><code>ComputeJobReport</code></td></tr>
+<tr><td><code>provenance</code></td><td>yes</td><td><code>BakeProvenance</code></td></tr>
+<tr><td><code>issues</code></td><td>yes</td><td><code>readonly Issue&lt;BakeTimeCheck&gt;[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>yes</td><td><code>readonly OpDiagnostic[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakerows">
+<div class="symbol-head"><span class="symbol-name">BakeRows</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeRows { rows; sums; weight; island; point; normal; hits; counts, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>rows</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>sums</code></td><td>yes</td><td><code>readonly Float64Array[]</code></td></tr>
+<tr><td><code>weight</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>island</code></td><td>yes</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>point</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>hits</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>counts</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>findings</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>stack</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakesettings">
+<div class="symbol-head"><span class="symbol-name">BakeSettings</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSettings { maps; resolution?; target?; cage?; direction?; tags?; groups?; gutter?, … (+19) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>maps</code></td><td>yes</td><td><code>readonly BakeMapKind[]</code></td></tr>
+<tr><td><code>resolution</code></td><td>no</td><td><code>number | readonly [number, number]</code></td></tr>
+<tr><td><code>target</code></td><td>no</td><td><code>BakeTarget</code></td></tr>
+<tr><td><code>cage</code></td><td>no</td><td><code>Partial&lt;BakeCage&gt;</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>BakeDirection</code></td></tr>
+<tr><td><code>tags</code></td><td>no</td><td><code>{ readonly groupPrefix?: string; readonly floater?: string }</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeGroupSettings&gt;&gt;</code></td></tr>
+<tr><td><code>gutter</code></td><td>no</td><td><code>number | &#39;fill&#39;</code></td></tr>
+<tr><td><code>protectMip</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>no</td><td><code>1 | 4 | 9 | 16</code></td></tr>
+<tr><td><code>filter</code></td><td>no</td><td><code>&#39;bspline&#39; | &#39;none&#39;</code></td></tr>
+<tr><td><code>normals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>detailNormals</code></td><td>no</td><td><code>NormalMode</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>{ readonly rays?: number; readonly bias?: number; readonly distance?: number; readonly scope?: &#39;gro…</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>{ readonly bits?: 8 | 16; readonly range?: readonly [number, number] }</code></td></tr>
+<tr><td><code>position</code></td><td>no</td><td><code>{ readonly bounds?: &#39;box&#39; | &#39;sphere&#39; }</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>{ readonly rays?: number; readonly distance?: number }</code></td></tr>
+<tr><td><code>slots</code></td><td>no</td><td><code>Readonly&lt;Record&lt;string, BakeSlot&gt;&gt;</code></td></tr>
+<tr><td><code>edgeWear</code></td><td>no</td><td><code>{ readonly range?: readonly [number, number]; readonly noise?: { readonly scale?: number; readonly …</code></td></tr>
+<tr><td><code>cavity</code></td><td>no</td><td><code>{ readonly range?: readonly [number, number] }</code></td></tr>
+<tr><td><code>opacity</code></td><td>no</td><td><code>{ readonly cutoff?: number }</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>{ readonly u?: true | Tuple3; readonly v?: true | Tuple3 }</code></td></tr>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>analytic</code></td><td>no</td><td><code>true | AnalyticOptions</code></td></tr>
+<tr><td><code>compute</code></td><td>no</td><td><code>ComputePolicy</code></td></tr>
+<tr><td><code>backend</code></td><td>no</td><td><code>&#39;auto&#39; | &#39;rust&#39; | &#39;ts&#39;</code></td></tr>
+<tr><td><code>budget</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakeslot">
+<div class="symbol-head"><span class="symbol-name">BakeSlot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSlot { materialId?; baseColor?; roughness?; metallic?; emissive?; emissiveIntensity? }</div>
+<p>Surface of one detail material slot, the one table every slot-driven map reads: `ormh` (roughness, metallic), `baseColor` (sRGB RGBA; its alpha also scales `opacity`) and `emissive` (linear RGB times </p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>materialId</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>baseColor</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>roughness</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>metallic</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>emissive</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>emissiveIntensity</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakesourceoptions">
+<div class="symbol-head"><span class="symbol-name">BakeSourceOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSourceOptions { base; detail; key }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>base</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Model | Uint8Array</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakesources">
+<div class="symbol-head"><span class="symbol-name">bakeSources</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeSourceOptions) =&gt; Result&lt;Record&lt;string, PackCookSource&gt;, ModelingError&gt;</div>
+<p>Pack outputs that bake `maps` at cook time: `texture/&lt;key&gt;-&lt;map&gt;` -&gt; a `modeling-bake` PackCookSource.</p>
+</section>
+<section class="symbol-entry" id="s-bakestraycluster">
+<div class="symbol-head"><span class="symbol-name">BakeStrayCluster</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeStrayCluster { part; samples; gap; bounds; baseFaces; baseFaceCount; detailFaces; detailFaceCount }</div>
+<p>Samples that landed on one hovering detail part (audit A3).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>part</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>samples</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gap</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>yes</td><td><code>BakeBounds</code></td></tr>
+<tr><td><code>baseFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>baseFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>detailFaces</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>detailFaceCount</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bakesurface">
+<div class="symbol-head"><span class="symbol-name">bakeSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, normals: NormalMode | BakeJobNormals) =&gt; Result&lt;BakeSurface, ModelingError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-bakesurface">
+<div class="symbol-head"><span class="symbol-name">BakeSurface</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BakeSurface { position; normal; tangent; uv; indices; vertexCorner; triangleSlot; triangleFace, … (+1) }</div>
+<p>An exported triangle surface: the exact vertex data the Renderer receives.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>tangent</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>uv</code></td><td>yes</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>indices</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>vertexCorner</code></td><td>yes</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>triangleSlot</code></td><td>yes</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>triangleFace</code></td><td>yes</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>slots</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-baketarget">
+<div class="symbol-head"><span class="symbol-name">BakeTarget</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BakeTarget = &#39;texture&#39; | &#39;vertex&#39;</div>
+<p>Baking (bake groups, cage and ray directions, B20) from a detail mesh onto a base mesh with uv0: one correspondence pass per bake group feeds the normal, AO, curvature, height, material-id and resampl</p>
+</section>
+<section class="symbol-entry" id="s-carbonfiberoptions">
+<div class="symbol-head"><span class="symbol-name">CarbonFiberOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CarbonFiberOptions { texture; tow?; weave?; color?; clearcoat?; placement?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>tow</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>weave</code></td><td>no</td><td><code>&#39;twill&#39; | &#39;plain&#39;</code></td></tr>
+<tr><td><code>color</code></td><td>no</td><td><code>Color</code></td></tr>
+<tr><td><code>clearcoat</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>Omit&lt;TexturePlacement, &#39;tile&#39;&gt;</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-carpaintoptions">
+<div class="symbol-head"><span class="symbol-name">CarPaintOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CarPaintOptions { color; texture; metallic?; roughness?; flake?; flakeCells?; clearcoatRoughness?; placement?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>color</code></td><td>yes</td><td><code>Color</code></td></tr>
+<tr><td><code>texture</code></td><td>yes</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>metallic</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>roughness</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>flake</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>flakeCells</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>clearcoatRoughness</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>TexturePlacement</code></td></tr>
+<tr><td><code>seed</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-channel-ops">
+<div class="symbol-head"><span class="symbol-name">CHANNEL_OPS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;copy&quot;, &quot;swap&quot;, &quot;delete&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-composesurface">
+<div class="symbol-head"><span class="symbol-name">composeSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T&gt;(body: (surface: SurfaceSession) =&gt; T) =&gt; Result&lt;T, ModelingError&gt;</div>
+<p>Compose textures from baked maps, masks and material layers.</p>
+</section>
+<section class="symbol-entry" id="s-coverage">
+<div class="symbol-head"><span class="symbol-name">coverage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: RegionInput, width: number, height: number, rect: readonly [number, number, number, number], supersample?: number) =&gt; Float32Array</div>
+<p>Coverage in [0, 1] per texel of a region drawn into `rect` = [x0, y0, x1, y1] (region units).</p>
+</section>
+<section class="symbol-entry" id="s-createbakecooker">
+<div class="symbol-head"><span class="symbol-name">createBakeCooker</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: { readonly budget?: number; readonly executor?: BakeExecutor; }) =&gt; NativeCooker&lt;TextureAsset, BakeCookInput&gt;</div>
+<p>The `modeling-bake` NativeCooker: decodes a `bakeSources` entry, runs the bake job on the bundled Rust/WASM kernel (one run per distinct base, detail and settings; later maps of the same bake reuse it</p>
+</section>
+<section class="symbol-entry" id="s-createmodelpbrsurface">
+<div class="symbol-head"><span class="symbol-name">createModelPbrSurface</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number) =&gt; Result&lt;RustPbrSurface, ModelingError&gt;</div>
+<p>Create a Rust WASM f32 PBR layer stack that compiles down to standard 8-bit game PBR textures (`baseColor` sRGB, `normal` linear, `orm` linear R=AO/G=Roughness/B=Metallic, optional `emissive` sRGB).</p>
+</section>
+<section class="symbol-entry" id="s-decallayer">
+<div class="symbol-head"><span class="symbol-name">DecalLayer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecalLayer { region; color }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>region</code></td><td>yes</td><td><code>RegionInput</code></td></tr>
+<tr><td><code>color</code></td><td>yes</td><td><code>Rgba</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-decaltexture">
+<div class="symbol-head"><span class="symbol-name">decalTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DecalTextureOptions) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>A decal sheet: anti-aliased regions composited over a background (sRGB by default).</p>
+</section>
+<section class="symbol-entry" id="s-decaltextureoptions">
+<div class="symbol-head"><span class="symbol-name">DecalTextureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DecalTextureOptions { width; height; background; layers; rect?; supersample? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>background</code></td><td>yes</td><td><code>Rgba</code></td></tr>
+<tr><td><code>layers</code></td><td>yes</td><td><code>readonly DecalLayer[]</code></td></tr>
+<tr><td><code>rect</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>supersample</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-deliverylayout">
+<div class="symbol-head"><span class="symbol-name">DeliveryLayout</span><span class="badge">type</span></div>
+<div class="symbol-sig">type DeliveryLayout = &#39;normal&#39; | &#39;ormh&#39; | &#39;color&#39; | &#39;mask&#39;</div>
+<p>Channel layout of a delivery texture: `normal` keeps tangent-space X and Y (Z is rebuilt by the shader), `ormh` packs occlusion, roughness, metalness and height (glTF order, linear), `color` is a base</p>
+</section>
+<section class="symbol-entry" id="s-dilateatlas">
+<div class="symbol-head"><span class="symbol-name">dilateAtlas</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DilateAtlasOptions) =&gt; Result&lt;DilateAtlasResult, ModelingError&gt;</div>
+<p>Dilate 2D atlas `TextureAsset` buffers on CPU via the Rust kernel (`mk_atlas_dilate`).</p>
+</section>
+<section class="symbol-entry" id="s-dilateatlasoptions">
+<div class="symbol-head"><span class="symbol-name">DilateAtlasOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DilateAtlasOptions { textures; mask?; owner?; frame?; categorical?; gutter?; wrap?; protectMip?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>textures</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, TextureAsset&gt;&gt;</code></td></tr>
+<tr><td><code>mask</code></td><td>no</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>owner</code></td><td>no</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>frame</code></td><td>no</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>categorical</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>gutter</code></td><td>no</td><td><code>number | &#39;fill&#39;</code></td></tr>
+<tr><td><code>wrap</code></td><td>no</td><td><code>{ readonly u?: boolean; readonly v?: boolean }</code></td></tr>
+<tr><td><code>protectMip</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>alphaCutoff</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-dilateatlasresult">
+<div class="symbol-head"><span class="symbol-name">DilateAtlasResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DilateAtlasResult { textures; bleed; backend }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>textures</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, TextureAsset&gt;&gt;</code></td></tr>
+<tr><td><code>bleed</code></td><td>yes</td><td><code>AtlasBleedReport</code></td></tr>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;ts&#39; | &#39;rust&#39; | &#39;webgpu&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-dilateatlaswithgpu">
+<div class="symbol-head"><span class="symbol-name">dilateAtlasWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: DilateAtlasOptions, device: GPUDevice) =&gt; Promise&lt;Result&lt;DilateAtlasResult, ModelingError&gt;&gt;</div>
+<p>Dilate 2D atlas `TextureAsset` maps on WebGPU reusing the bake JFA + ring dilation + RGBA8 pack pipelines.</p>
+</section>
+<section class="symbol-entry" id="s-emissiveoptions">
+<div class="symbol-head"><span class="symbol-name">EmissiveOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EmissiveOptions { color; intensity?; segments?; placement?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>color</code></td><td>yes</td><td><code>Color</code></td></tr>
+<tr><td><code>intensity</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>segments</code></td><td>no</td><td><code>{ readonly count: number; readonly gap: number; readonly texture: TextureSink; }</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>TexturePlacement</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-evaluatebakemaps">
+<div class="symbol-head"><span class="symbol-name">evaluateBakeMaps</span><span class="badge">function</span></div>
+<div class="symbol-sig">(correspondence: BakeCorrespondence, options: BakeEvalOptions) =&gt; Result&lt;BakeResult, ModelingError&gt;</div>
+<p>Evaluate arbitrary maps (`normal`, `ao`, `curvature`, `edgeWear`, `cavity`, `ormh`, `slots`, etc.) on CPU via the Rust kernel from an existing `BakeCorrespondence` without repeating UV rasterization o</p>
+</section>
+<section class="symbol-entry" id="s-evaluatebakemapswithgpu">
+<div class="symbol-head"><span class="symbol-name">evaluateBakeMapsWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(correspondence: BakeCorrespondence, options: BakeEvalOptions, device: GPUDevice) =&gt; Promise&lt;Result&lt;BakeResult, ModelingError&gt;&gt;</div>
+<p>Evaluate arbitrary maps on WebGPU from an existing `BakeCorrespondence` without rebuilding BVHs, rasterizing base UVs, or re-running primary correspondence rays (when AO is omitted, no BVH buffers are</p>
+</section>
+<section class="symbol-entry" id="s-exportpbrtextureassets">
+<div class="symbol-head"><span class="symbol-name">exportPbrTextureAssets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(surface: RustPbrSurface, options?: { readonly heightNormalStrength?: number; readonly mips?: boolean; readonly dispose?: boolean; }) =&gt; Result&lt;PbrTextureAssets, ModelingError&gt;</div>
+<p>Export a `RustPbrSurface` stack directly into `TextureAsset`s packed with canonical `mipChain` filtering (`srgb` albedo/emissive, unit-renormalized `normal`, linear `orm`).</p>
+</section>
+<section class="symbol-entry" id="s-fractalnoise">
+<div class="symbol-head"><span class="symbol-name">fractalNoise</span><span class="badge">function</span></div>
+<div class="symbol-sig">(u: number, v: number, period: number, octaves: number, seed?: number) =&gt; number</div>
+<p>Sum of octaves of value noise, normalized to [0, 1].</p>
+</section>
+<section class="symbol-entry" id="s-generatebrick">
+<div class="symbol-head"><span class="symbol-name">generateBrick</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-generatebrushed">
+<div class="symbol-head"><span class="symbol-name">generateBrushed</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-generateperlinfbm">
+<div class="symbol-head"><span class="symbol-name">generatePerlinFbm</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-generatewood">
+<div class="symbol-head"><span class="symbol-name">generateWood</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-generateworley">
+<div class="symbol-head"><span class="symbol-name">generateWorley</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-glassoptions">
+<div class="symbol-head"><span class="symbol-name">GlassOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GlassOptions { tint?; ior?; roughness?; thickness? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>tint</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>ior</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>roughness</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>thickness</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-hash2">
+<div class="symbol-head"><span class="symbol-name">hash2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(x: number, y: number, seed?: number) =&gt; number</div>
+<p>Hash of an integer lattice point and seed to [0, 1).</p>
+</section>
+<section class="symbol-entry" id="s-idmap">
+<div class="symbol-head"><span class="symbol-name">idMap</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options?: IdMapOptions) =&gt; Result&lt;IdMap, ModelingError&gt;</div>
+<p>Group ID map (Painter polygroup ID precedent): the UV layout of `channel` painted with one flat color per bake group (`&lt;prefix&gt;&lt;id&gt;` tag, groups in id order), transparent outside every island and for </p>
+</section>
+<section class="symbol-entry" id="s-idmap">
+<div class="symbol-head"><span class="symbol-name">IdMap</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IdMap { texture; groups }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly IdMapGroup[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-idmapgroup">
+<div class="symbol-head"><span class="symbol-name">IdMapGroup</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IdMapGroup { id; color; faces }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>color</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>faces</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-idmapoptions">
+<div class="symbol-head"><span class="symbol-name">IdMapOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IdMapOptions { prefix?; channel?; size? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>prefix</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>channel</code></td><td>no</td><td><code>CornerChannelName</code></td></tr>
+<tr><td><code>size</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-material-id-palette">
+<div class="symbol-head"><span class="symbol-name">MATERIAL_ID_PALETTE</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly (readonly [number, number, number])[]</div>
+<p>Material-id colors in slot order (linear RGB), cycled past the end.</p>
+</section>
+<section class="symbol-entry" id="s-metaloptions">
+<div class="symbol-head"><span class="symbol-name">MetalOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MetalOptions { finish; texture?; color?; direction?; placement?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>finish</code></td><td>yes</td><td><code>&#39;chrome&#39; | &#39;brushed&#39; | &#39;satin&#39;</code></td></tr>
+<tr><td><code>texture</code></td><td>no</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>color</code></td><td>no</td><td><code>Color</code></td></tr>
+<tr><td><code>direction</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>TexturePlacement</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mipchain">
+<div class="symbol-head"><span class="symbol-name">mipChain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TextureAsset, options: MipChainOptions) =&gt; Result&lt;MipChain, ModelingError&gt;</div>
+<p>The delivery mip chain of a baked or procedural texture, filtered in float from its level 0 by the same Rust filter as every packed TextureAsset: normals average the unit level-0 normals and renormali</p>
+</section>
+<section class="symbol-entry" id="s-mipchain">
+<div class="symbol-head"><span class="symbol-name">MipChain</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MipChain { layout; width; height; levels; channels; colorSpace; policy }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>layout</code></td><td>yes</td><td><code>DeliveryLayout</code></td></tr>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>levels</code></td><td>yes</td><td><code>readonly Uint8Array[]</code></td></tr>
+<tr><td><code>channels</code></td><td>yes</td><td><code>&#39;rg&#39; | &#39;rgba&#39;</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>yes</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>policy</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mipchainoptions">
+<div class="symbol-head"><span class="symbol-name">MipChainOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MipChainOptions { layout; roughnessFromNormal?; alphaCutoff? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>layout</code></td><td>yes</td><td><code>DeliveryLayout</code></td></tr>
+<tr><td><code>roughnessFromNormal</code></td><td>no</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>alphaCutoff</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mipchainwithgpu">
+<div class="symbol-head"><span class="symbol-name">mipChainWithGpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TextureAsset, options: MipChainOptions, device: GPUDevice | WebGpuDeviceLike | undefined) =&gt; Promise&lt;Result&lt;MipChain, ModelingError&gt;&gt;</div>
+<p>WebGPU Compute-accelerated delivery mip chain generator matching `mipChain()`.</p>
+</section>
+<section class="symbol-entry" id="s-normalfromheight">
+<div class="symbol-head"><span class="symbol-name">normalFromHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, heightAt: (x: number, y: number) =&gt; number, strength: number, options?: Pick&lt;TextureOptions, &quot;mips&quot;&gt;) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Tangent-space normal map (glTF convention: +X right, +Y toward increasing v) from a tileable height field in texels; `strength` scales the slope.</p>
+</section>
+<section class="symbol-entry" id="s-normaltexture">
+<div class="symbol-head"><span class="symbol-name">normalTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, normalAt: (x: number, y: number) =&gt; readonly [number, number, number], options?: Pick&lt;TextureOptions, &quot;mips&quot;&gt;) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Tangent-space normal map from unit normals per texel (each mip level renormalized).</p>
+</section>
+<section class="symbol-entry" id="s-packfloat32texture">
+<div class="symbol-head"><span class="symbol-name">packFloat32Texture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, values: Float32Array, options?: TextureOptions, content?: &quot;color&quot; | &quot;normal&quot; | &quot;id&quot;) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Fast texture pack directly from flat linear RGBA Float32Array via `@forgeax/modeling-kernel`.</p>
+</section>
+<section class="symbol-entry" id="s-packtexturewithgpumips">
+<div class="symbol-head"><span class="symbol-name">packTextureWithGpuMips</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TextureAsset, options: MipChainOptions, device: GPUDevice | WebGpuDeviceLike | undefined) =&gt; Promise&lt;Result&lt;TextureAsset, ModelingError&gt;&gt;</div>
+<p>Pack a `TextureAsset` with a GPU-generated mip chain (single packed RGBA8 buffer).</p>
+</section>
+<section class="symbol-entry" id="s-paddingtexels">
+<div class="symbol-head"><span class="symbol-name">paddingTexels</span><span class="badge">function</span></div>
+<div class="symbol-sig">(padding: UvPadding) =&gt; number</div>
+<p>Padding in texels: `{ mips: k }` is 2^(k+1); NaN when malformed.</p>
+</section>
+<section class="symbol-entry" id="s-patch-uv-modes">
+<div class="symbol-head"><span class="symbol-name">PATCH_UV_MODES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;intrinsic&quot;, &quot;conformalScaled&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-pbrlayeroptions">
+<div class="symbol-head"><span class="symbol-name">PbrLayerOptions</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-pbrtextureassets">
+<div class="symbol-head"><span class="symbol-name">PbrTextureAssets</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PbrTextureAssets { width; height; baseColor; normal; orm; emissive? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baseColor</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>orm</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>emissive</code></td><td>no</td><td><code>TextureAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-preparedbake">
+<div class="symbol-head"><span class="symbol-name">PreparedBake</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PreparedBake { params; baker; groups; base; detailSlots; detailTriangles; triangles; hardEdgesCount, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>params</code></td><td>yes</td><td><code>BakeJobParams</code></td></tr>
+<tr><td><code>baker</code></td><td>yes</td><td><code>Baker</code></td></tr>
+<tr><td><code>groups</code></td><td>yes</td><td><code>readonly GroupBake[]</code></td></tr>
+<tr><td><code>base</code></td><td>yes</td><td><code>EditMesh</code></td></tr>
+<tr><td><code>detailSlots</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>detailTriangles</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>triangles</code></td><td>yes</td><td><code>BaseTriangles</code></td></tr>
+<tr><td><code>hardEdgesCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>encoding</code></td><td>yes</td><td><code>Encoding</code></td></tr>
+<tr><td><code>analytic</code></td><td>no</td><td><code>AnalyticRun</code></td></tr>
+<tr><td><code>atlas</code></td><td>no</td><td><code>{ readonly surface: BakeSurface; readonly islands: Int32Array; readonly charts: Int32Array; readonl…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-proceduralmaterials">
+<div class="symbol-head"><span class="symbol-name">proceduralMaterials</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ carPaint: (o: CarPaintOptions) =&gt; Result&lt;StandardMaterialOptions, ModelingError&gt;; carbonFiber: (o: CarbonFiberOptions) =&gt; Result&lt;StandardMaterialOptions, ModelingError&gt;; metal: (o: MetalOptions) =&gt;…</div>
+<p>Procedural surface recipes; textures stay deterministic TypeScript output.</p>
+</section>
+<section class="symbol-entry" id="s-resolvebakecages">
+<div class="symbol-head"><span class="symbol-name">resolveBakeCages</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BakeCageOptions) =&gt; Result&lt;BakeCagePlan, ModelingError&gt;</div>
+<p>Preflight cage distances, direction fields, stray floating parts, and steep-wall fractions per bake group before running UV rasterization or raycasting.</p>
+</section>
+<section class="symbol-entry" id="s-rgba">
+<div class="symbol-head"><span class="symbol-name">Rgba</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Rgba = readonly [number, number, number, number]</div>
+<p>Linear RGBA in [0, 1].</p>
+</section>
+<section class="symbol-entry" id="s-rustimagebuffer">
+<div class="symbol-head"><span class="symbol-name">RustImageBuffer</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-rustimagetotextureasset">
+<div class="symbol-head"><span class="symbol-name">rustImageToTextureAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(image: RustImageBuffer, options?: TextureOptions &amp; { readonly content?: &quot;color&quot; | &quot;normal&quot; | &quot;id&quot;; }) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Convert a retained Rust `f32` image buffer (1, 3, or 4 channels) into a standard `TextureAsset` with full `mipChain` filtering (`packFloat32Texture`).</p>
+</section>
+<section class="symbol-entry" id="s-rustpbrsurface">
+<div class="symbol-head"><span class="symbol-name">RustPbrSurface</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-standardmaterialoptions">
+<div class="symbol-head"><span class="symbol-name">StandardMaterialOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type StandardMaterialOptions = Extract&lt; Parameters&lt;typeof Materials.standard&gt;[0], { readonly baseColor: unknown } &gt;</div>
+<p>Procedural materials (design 13, F1 S6): options for the Engine&#39;s `Materials.standard` with every texture generated here, so a Pack ships no image files.</p>
+</section>
+<section class="symbol-entry" id="s-standardpbrtextureset">
+<div class="symbol-head"><span class="symbol-name">StandardPbrTextureSet</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-studioenvironment">
+<div class="symbol-head"><span class="symbol-name">studioEnvironment</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: StudioEnvironmentOptions) =&gt; Result&lt;EquirectAsset, ModelingError&gt;</div>
+<p>A procedural HDR studio for image-based lighting (rgba16float equirect): a dark floor, graded walls, a soft top light and two long soft boxes, so metals and clear coats have something to reflect witho</p>
+</section>
+<section class="symbol-entry" id="s-studioenvironmentoptions">
+<div class="symbol-head"><span class="symbol-name">StudioEnvironmentOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface StudioEnvironmentOptions { width?; softbox?; wall?; floor? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>width</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>softbox</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>wall</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>floor</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacebakeoptions">
+<div class="symbol-head"><span class="symbol-name">SurfaceBakeOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceBakeOptions { size; slots?; ao?; curvatureGain?; curvatureWidth?; smoothAngle?; padding? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>slots</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>ao</code></td><td>no</td><td><code>{ readonly size?: number; readonly samples?: number; readonly distance?: number; readonly bias?: nu…</code></td></tr>
+<tr><td><code>curvatureGain</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>curvatureWidth</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>smoothAngle</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>padding</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfaceblendmodename">
+<div class="symbol-head"><span class="symbol-name">SurfaceBlendModeName</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-surfaceimage">
+<div class="symbol-head"><span class="symbol-name">SurfaceImage</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SurfaceImage { derive(), requireChannels(), requireSize(), range(), remap(), invert(), resize(), blur() }</div>
+<p>One float image of a surface composition: a mask, a baked map or a generated pattern.</p>
+</section>
+<section class="symbol-entry" id="s-surfacelayer">
+<div class="symbol-head"><span class="symbol-name">SurfaceLayer</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceLayer { color; roughness; metallic?; height?; emissive?; mask?; heightMap?; roughnessMap?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>color</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>roughness</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>metallic</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>emissive</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>mask</code></td><td>no</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>heightMap</code></td><td>no</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>roughnessMap</code></td><td>no</td><td><code>SurfaceImage</code></td></tr>
+<tr><td><code>opacity</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacesession">
+<div class="symbol-head"><span class="symbol-name">SurfaceSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceSession { bake; slotMask; stack; fbm; worley; brushed }</div>
+<p>The operations available inside `composeSurface`.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bake</code></td><td>yes</td><td><code>(source: Model | EditMesh, options: SurfaceBakeOptions) =&gt; BakedSurface</code></td></tr>
+<tr><td><code>slotMask</code></td><td>yes</td><td><code>(source: Model | EditMesh, options: { readonly size: number; readonly slot: stri…) =&gt; SurfaceImage</code></td></tr>
+<tr><td><code>stack</code></td><td>yes</td><td><code>(size: number) =&gt; SurfaceStack</code></td></tr>
+<tr><td><code>fbm</code></td><td>yes</td><td><code>(options: Parameters&lt;typeof generatePerlinFbm&gt;[0]) =&gt; SurfaceImage</code></td></tr>
+<tr><td><code>worley</code></td><td>yes</td><td><code>(options: Parameters&lt;typeof generateWorley&gt;[0]) =&gt; SurfaceImage</code></td></tr>
+<tr><td><code>brushed</code></td><td>yes</td><td><code>(options: Parameters&lt;typeof generateBrushed&gt;[0]) =&gt; SurfaceImage</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-surfacestack">
+<div class="symbol-head"><span class="symbol-name">SurfaceStack</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SurfaceStack { requireSize(), layer(), occlusion(), baseNormal(), textures() }</div>
+<p>A stack of material layers that exports the standard texture set.</p>
+</section>
+<section class="symbol-entry" id="s-surfacetextures">
+<div class="symbol-head"><span class="symbol-name">SurfaceTextures</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SurfaceTextures { baseColor; normal; orm; emissive? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>baseColor</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>normal</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>orm</code></td><td>yes</td><td><code>TextureAsset</code></td></tr>
+<tr><td><code>emissive</code></td><td>no</td><td><code>TextureAsset</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureassettorustimage">
+<div class="symbol-head"><span class="symbol-name">textureAssetToRustImage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(texture: TextureAsset, options?: { readonly channels?: 1 | 3 | 4; readonly signedNormal?: boolean; }) =&gt; Result&lt;RustImageBuffer, ModelingError&gt;</div>
+<p>Upload level 0 of an uncompressed 2D `TextureAsset` (`rgba8unorm`, `rgba8unorm-srgb`, or `r16unorm`) into a Rust WASM `f32` `RustImageBuffer` for `PbrSurfaceStack` composition or filtering.</p>
+</section>
+<section class="symbol-entry" id="s-texturefrom">
+<div class="symbol-head"><span class="symbol-name">textureFrom</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, texel: (x: number, y: number) =&gt; Rgba, options?: TextureOptions) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Pack per-texel colors into a texture; `texel(x, y)` returns linear RGBA.</p>
+</section>
+<section class="symbol-entry" id="s-textureoptions">
+<div class="symbol-head"><span class="symbol-name">TextureOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureOptions { colorSpace?; mips?; alphaCutoff? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>colorSpace</code></td><td>no</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>alphaCutoff</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureplacement">
+<div class="symbol-head"><span class="symbol-name">TexturePlacement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TexturePlacement { mips?; set?; tile?; rotation? }</div>
+<p>Where a tiling texture lands: a coordinate set and the meters one tile covers.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mips</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>set</code></td><td>no</td><td><code>0 | 1</code></td></tr>
+<tr><td><code>tile</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>rotation</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-texturereference">
+<div class="symbol-head"><span class="symbol-name">TextureReference</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureReference = TextureValue[&#39;texture&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-texturesink">
+<div class="symbol-head"><span class="symbol-name">TextureSink</span><span class="badge">type</span></div>
+<div class="symbol-sig">type TextureSink = (key: string, texture: TextureAsset) =&gt; TextureReference</div>
+<p>Stores a generated texture and returns how a material refers to it.</p>
+</section>
+<section class="symbol-entry" id="s-tireoptions">
+<div class="symbol-head"><span class="symbol-name">TireOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TireOptions { texture; pattern?; pitch?; depth?; placement?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>texture</code></td><td>yes</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>pattern</code></td><td>no</td><td><code>&#39;chevron&#39; | &#39;blocks&#39; | &#39;ribs&#39;</code></td></tr>
+<tr><td><code>pitch</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>depth</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>Omit&lt;TexturePlacement, &#39;tile&#39;&gt;</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-tsbakebackend">
+<div class="symbol-head"><span class="symbol-name">tsBakeBackend</span><span class="badge">const</span></div>
+<div class="symbol-sig">ComputeBackend</div>
+<p>CPU bake compute backend (single-authority Rust WASM execution).</p>
+</section>
+<section class="symbol-entry" id="s-uvcheckeroptions">
+<div class="symbol-head"><span class="symbol-name">UvCheckerOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UvCheckerOptions { size?; cells? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>size</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>cells</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uvcheckertexture">
+<div class="symbol-head"><span class="symbol-name">uvCheckerTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: UvCheckerOptions) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>UV test texture: `cells` x `cells` checker squares whose light squares are tinted by position (red grows with u, green with v), so mirroring, rotation and stretching are visible.</p>
+</section>
+<section class="symbol-entry" id="s-uvheatmapoptions">
+<div class="symbol-head"><span class="symbol-name">UvHeatmapOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface UvHeatmapOptions { metric; size?; limit?; channel? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>metric</code></td><td>yes</td><td><code>&#39;density&#39; | &#39;stretch&#39;</code></td></tr>
+<tr><td><code>size</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>limit</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>channel</code></td><td>no</td><td><code>CornerChannelName</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-uvheatmaptexture">
+<div class="symbol-head"><span class="symbol-name">uvHeatmapTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: EditMesh, options: UvHeatmapOptions) =&gt; Result&lt;TextureAsset, ModelingError&gt;</div>
+<p>Density or stretch heat map of a UV channel, read from `measureUv` (no second metric pass).</p>
+</section>
+<section class="symbol-entry" id="s-valuenoise">
+<div class="symbol-head"><span class="symbol-name">valueNoise</span><span class="badge">function</span></div>
+<div class="symbol-sig">(u: number, v: number, period: number, seed?: number) =&gt; number</div>
+<p>Tileable value noise with `period` lattice cells per tile, at tile coordinates in [0, 1).</p>
+</section>
+<section class="symbol-entry" id="s-webgpudevicelike">
+<div class="symbol-head"><span class="symbol-name">WebGpuDeviceLike</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-webgpusurfaceaccelerator">
+<div class="symbol-head"><span class="symbol-name">WebGpuSurfaceAccelerator</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-workmeter">
+<div class="symbol-head"><span class="symbol-name">WorkMeter</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WorkMeter { slice(), absorb(), spend() }</div>
+<p>Work budget and cooperative cancellation shared by every backend loop.</p>
+</section>
+<section class="symbol-entry" id="s-worleymodename">
+<div class="symbol-head"><span class="symbol-name">WorleyModeName</span><span class="badge">value</span></div>
+<div class="symbol-sig">any</div>
+</section>
+<section class="symbol-entry" id="s-wovenclothoptions">
+<div class="symbol-head"><span class="symbol-name">WovenClothOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WovenClothOptions { ground; stripe; texture; placement?; key? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ground</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>stripe</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>texture</code></td><td>yes</td><td><code>TextureSink</code></td></tr>
+<tr><td><code>placement</code></td><td>no</td><td><code>TexturePlacement</code></td></tr>
+<tr><td><code>key</code></td><td>no</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/modeling--bake.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

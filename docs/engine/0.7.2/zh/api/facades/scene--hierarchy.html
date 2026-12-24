@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/scene/hierarchy — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/scene--hierarchy.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/scene--hierarchy.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>scene/hierarchy</span></nav>
+      <h1>@forgeax/engine/scene/hierarchy</h1>
+      <p class="summary">共 42 个公开导出（game 层级） — Scene identity, hierarchy, and world transform propagation.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="scene--hierarchy.md">复制 Markdown</button>
+  <a class="pill-btn" href="scene--hierarchy.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Scene identity, hierarchy, and world transform propagation.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/scene/hierarchy';</code></pre>
+<h2 id="exports">导出符号 (42)</h2>
+<section class="symbol-entry" id="s-childof">
+<div class="symbol-head"><span class="symbol-name">ChildOf</span><span class="badge">const</span></div>
+<div class="symbol-sig">Component&lt;&quot;ChildOf&quot;, { parent: &quot;entity&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-children">
+<div class="symbol-head"><span class="symbol-name">Children</span><span class="badge">const</span></div>
+<div class="symbol-sig">RelationshipTargetComponent&lt;Component&lt;&quot;Children&quot;, { entities: &quot;array&lt;entity&gt;&quot;; }&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cloth">
+<div class="symbol-head"><span class="symbol-name">Cloth</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Cloth&quot;, { readonly asset: &quot;asset&lt;cloth&gt;&quot;; readonly poseRevision: &quot;u32&quot;; readonly sequence: &quot;u32&quot;; readonly positions: &quot;array&lt;f32&gt;&quot;; }&gt;</div>
+<p>Shared mesh-local control pose channel for surface cloth deformation.</p>
+</section>
+<section class="symbol-entry" id="s-collectsubtree">
+<div class="symbol-head"><span class="symbol-name">collectSubtree</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, spawnRoot: EntityHandle, visited?: Set&lt;number&gt;) =&gt; Set&lt;number&gt;</div>
+<p>Walk a Children hierarchy breadth-first, reusing an optional visited set.</p>
+</section>
+<section class="symbol-entry" id="s-componentnotdefinederror">
+<div class="symbol-head"><span class="symbol-name">ComponentNotDefinedError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class ComponentNotDefinedError</div>
+<p>A serialized component name is absent from the supplied component catalog.</p>
+</section>
+<section class="symbol-entry" id="s-core-scene-components">
+<div class="symbol-head"><span class="symbol-name">CORE_SCENE_COMPONENTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly Component&lt;string, ComponentSchema&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-emitmobilitydiagnostic">
+<div class="symbol-head"><span class="symbol-name">emitMobilityDiagnostic</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, violation: MobilityViolation) =&gt; boolean</div>
+<p>Report one Mobility violation found by its detecting owner.</p>
+</section>
+<section class="symbol-entry" id="s-flesh">
+<div class="symbol-head"><span class="symbol-name">Flesh</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Flesh&quot;, { readonly asset: &quot;asset&lt;flesh&gt;&quot;; readonly poseRevision: &quot;u32&quot;; readonly sequence: &quot;u32&quot;; readonly positions: &quot;array&lt;f32&gt;&quot;; }&gt;</div>
+<p>Shared mesh-local control pose channel for tetrahedral volume (flesh) deformation.</p>
+</section>
+<section class="symbol-entry" id="s-globaltransform">
+<div class="symbol-head"><span class="symbol-name">GlobalTransform</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;GlobalTransform&quot;, { readonly world: &quot;array&lt;f32, 16&gt;&quot;; readonly presentation: &quot;array&lt;f32, 16&gt;&quot;; }&gt;</div>
+<p>Scene-owned derived world transform.</p>
+</section>
+<section class="symbol-entry" id="s-mobility">
+<div class="symbol-head"><span class="symbol-name">Mobility</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Mobility&quot;, { readonly kind: &quot;enum&quot;; }&gt;</div>
+<p>Mobility declaration: `world.spawn({ component: Mobility, data: { kind: MobilityKindValue.static } })`.</p>
+</section>
+<section class="symbol-entry" id="s-mobilitydiagnostic">
+<div class="symbol-head"><span class="symbol-name">MobilityDiagnostic</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MobilityDiagnostic = | { readonly code: &#39;mobility-invalid-kind&#39;; readonly expected: string; readonly hint: string; readonly detail: MobilityDiagnosticSubject; } | { readonly code: &#39;mobility-stat…</div>
+<p>One reported Mobility violation; `detail` narrows per `code`.</p>
+</section>
+<section class="symbol-entry" id="s-mobilitydiagnosticcode">
+<div class="symbol-head"><span class="symbol-name">MobilityDiagnosticCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MobilityDiagnosticCode = | &#39;mobility-invalid-kind&#39; | &#39;mobility-static-moved&#39; | &#39;mobility-physics-conflict&#39;</div>
+<p>Non-blocking `Mobility` contract violations.</p>
+</section>
+<section class="symbol-entry" id="s-mobilitydiagnosticlistener">
+<div class="symbol-head"><span class="symbol-name">MobilityDiagnosticListener</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MobilityDiagnosticListener = ( world: World, diagnostic: Readonly&lt;MobilityDiagnostic&gt;, ) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-mobilitydiagnosticsubject">
+<div class="symbol-head"><span class="symbol-name">MobilityDiagnosticSubject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MobilityDiagnosticSubject { entity; sceneEntityRef? }</div>
+<p>Entity location shared by every Mobility diagnostic.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entity</code></td><td>是</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>sceneEntityRef</code></td><td>否</td><td><code>SceneEntityRef</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mobilitykind">
+<div class="symbol-head"><span class="symbol-name">MobilityKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MobilityKind = &#39;static&#39; | &#39;stationary&#39; | &#39;movable&#39;</div>
+<p>Author commitment about whether an entity moves.</p>
+</section>
+<section class="symbol-entry" id="s-mobilitykindfromu32">
+<div class="symbol-head"><span class="symbol-name">mobilityKindFromU32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: number) =&gt; MobilityKind</div>
+<p>Narrow a stored `Mobility.kind` column value back to its label.</p>
+</section>
+<section class="symbol-entry" id="s-mobilitykindvalue">
+<div class="symbol-head"><span class="symbol-name">MobilityKindValue</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly static: 0; readonly stationary: 1; readonly movable: 2; }</div>
+<p>Numeric enum values stored in the `Mobility.kind` column; also its schema labels.</p>
+</section>
+<section class="symbol-entry" id="s-mobilityphysicsconflictdetail">
+<div class="symbol-head"><span class="symbol-name">MobilityPhysicsConflictDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MobilityPhysicsConflictDetail { rigidBodyType }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rigidBodyType</code></td><td>是</td><td><code>&#39;dynamic&#39; | &#39;kinematic&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-mobilityviolation">
+<div class="symbol-head"><span class="symbol-name">MobilityViolation</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MobilityViolation = MobilityDiagnostic extends infer D ? D extends MobilityDiagnostic ? { readonly code: D[&#39;code&#39;] } &amp; Omit&lt;D[&#39;detail&#39;], keyof MobilityDiagnosticSubject&gt; : never : never</div>
+<p>Producer-supplied facts for one violation; scene derives entity location and text.</p>
+</section>
+<section class="symbol-entry" id="s-morphweights">
+<div class="symbol-head"><span class="symbol-name">MorphWeights</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;MorphWeights&quot;, { readonly weights: &quot;array&lt;f32&gt;&quot;; }&gt;</div>
+<p>Per-entity morph weights; length is validated against the mesh target count.</p>
+</section>
+<section class="symbol-entry" id="s-name">
+<div class="symbol-head"><span class="symbol-name">Name</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Name&quot;, { readonly value: &quot;string&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-projecthierarchy">
+<div class="symbol-head"><span class="symbol-name">projectHierarchy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; SceneHierarchySnapshot</div>
+<p>Build the only World-local projection of ChildOf parent facts.</p>
+</section>
+<section class="symbol-entry" id="s-propagatetransforms">
+<div class="symbol-head"><span class="symbol-name">propagateTransforms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; Result&lt;void, SceneError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-propagatetransforms">
+<div class="symbol-head"><span class="symbol-name">PropagateTransforms</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-propagatetransformsfixed">
+<div class="symbol-head"><span class="symbol-name">PropagateTransformsFixed</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-readpresentationworldmatrix">
+<div class="symbol-head"><span class="symbol-name">readPresentationWorldMatrix</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle) =&gt; ArrayLike&lt;number&gt; | undefined</div>
+<p>Borrowed presentation matrix; consume it before the next World mutation.</p>
+</section>
+<section class="symbol-entry" id="s-registercorescenecomponents">
+<div class="symbol-head"><span class="symbol-name">registerCoreSceneComponents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; () =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-registerpropagatetransforms">
+<div class="symbol-head"><span class="symbol-name">registerPropagateTransforms</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: { before?: SystemOrderReference; }) =&gt; () =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-resettransforminterpolation">
+<div class="symbol-head"><span class="symbol-name">resetTransformInterpolation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle) =&gt; void</div>
+<p>Explicit discontinuity: the next sampled pose starts at the new author value.</p>
+</section>
+<section class="symbol-entry" id="s-sceneerror">
+<div class="symbol-head"><span class="symbol-name">SceneError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class SceneError</div>
+</section>
+<section class="symbol-entry" id="s-sceneerrorcode">
+<div class="symbol-head"><span class="symbol-name">SceneErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneErrorCode = &#39;hierarchy-broken&#39; | &#39;hierarchy-cycle&#39; | &#39;tween-binding-invalid&#39;</div>
+</section>
+<section class="symbol-entry" id="s-scenehierarchydiagnostic">
+<div class="symbol-head"><span class="symbol-name">SceneHierarchyDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneHierarchyDiagnostic { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>SceneErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>SceneErrorDetail</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scenehierarchyplugin">
+<div class="symbol-head"><span class="symbol-name">sceneHierarchyPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Plugin</div>
+<p>Core scene hierarchy and transform propagation plugin without water-domain component registration.</p>
+</section>
+<section class="symbol-entry" id="s-scenehierarchysnapshot">
+<div class="symbol-head"><span class="symbol-name">SceneHierarchySnapshot</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SceneHierarchySnapshot { parentOf; diagnostics; getParent }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parentOf</code></td><td>是</td><td><code>ReadonlyMap&lt;EntityHandle, EntityHandle&gt;</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>readonly SceneHierarchyDiagnostic[]</code></td></tr>
+<tr><td><code>getParent</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; EntityHandle | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-sceneinstanceerrorcode">
+<div class="symbol-head"><span class="symbol-name">SceneInstanceErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SceneInstanceErrorCode = &#39;component-not-defined&#39; | &#39;scene-override-type-mismatch&#39;</div>
+<p>Scene-instantiation failures owned by the scene package.</p>
+</section>
+<section class="symbol-entry" id="s-settransformlookat">
+<div class="symbol-head"><span class="symbol-name">setTransformLookAt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, entity: EntityHandle, eye: Vec3Like, target: Vec3Like, up?: Vec3Like) =&gt; Result&lt;boolean, EcsError&gt;</div>
+<p>Place `entity` at `eye` and aim its -Z at `target` (three.js `position.copy` + `lookAt`).</p>
+</section>
+<section class="symbol-entry" id="s-subscribemobilitydiagnostics">
+<div class="symbol-head"><span class="symbol-name">subscribeMobilityDiagnostics</span><span class="badge">function</span></div>
+<div class="symbol-sig">(listener: MobilityDiagnosticListener) =&gt; () =&gt; void</div>
+<p>Observe Mobility violations.</p>
+</section>
+<section class="symbol-entry" id="s-transform">
+<div class="symbol-head"><span class="symbol-name">Transform</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;Transform&quot;, { readonly pos: &quot;array&lt;f32, 3&gt;&quot;; readonly quat: &quot;array&lt;f32, 4&gt;&quot;; readonly scale: &quot;array&lt;f32, 3&gt;&quot;; }&gt;</div>
+<p>Authored local position, rotation and scale columns.</p>
+</section>
+<section class="symbol-entry" id="s-transformfixedset">
+<div class="symbol-head"><span class="symbol-name">TransformFixedSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-transforminterpolation">
+<div class="symbol-head"><span class="symbol-name">TransformInterpolation</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;TransformInterpolation&quot;, {}&gt;</div>
+<p>Fixed-step local TRS whose presentation is sampled between the last two ticks.</p>
+</section>
+<section class="symbol-entry" id="s-transformset">
+<div class="symbol-head"><span class="symbol-name">TransformSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-transformtreechanged">
+<div class="symbol-head"><span class="symbol-name">TransformTreeChanged</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;TransformTreeChanged&quot;, {}&gt;</div>
+<p>Marker flagged changed on a changed Transform&#39;s tree, from the entity up to its root.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/scene--hierarchy.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/animation — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/animation.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/animation.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>animation</span></nav>
+      <h1>@forgeax/engine/animation</h1>
+      <p class="summary">86 public exports (game tier) — Animation graph and playback domain.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="animation.md">Copy Markdown</button>
+  <a class="pill-btn" href="animation.md">View .md</a>
+</div>
+      <div class="body">
+<p>Animation graph and playback domain.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/animation';</code></pre>
+<h2 id="exports">Exports (86)</h2>
+<section class="symbol-entry" id="s-advanceanimationplayer">
+<div class="symbol-head"><span class="symbol-name">advanceAnimationPlayer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, dt: number) =&gt; void</div>
+<p>Advance all AnimationPlayer components by dt, blend N active clips, and write one Transform per joint.</p>
+</section>
+<section class="symbol-entry" id="s-advanceanimationplayer">
+<div class="symbol-head"><span class="symbol-name">AdvanceAnimationPlayer</span><span class="badge">system</span></div>
+<div class="symbol-sig">System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-animatedby">
+<div class="symbol-head"><span class="symbol-name">AnimatedBy</span><span class="badge">const</span></div>
+<div class="symbol-sig">Component&lt;&quot;AnimatedBy&quot;, { player: &quot;entity&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-animation-tier-hidden">
+<div class="symbol-head"><span class="symbol-name">ANIMATION_TIER_HIDDEN</span><span class="badge">const</span></div>
+<div class="symbol-sig">5</div>
+</section>
+<section class="symbol-entry" id="s-animation-tier-shadow">
+<div class="symbol-head"><span class="symbol-name">ANIMATION_TIER_SHADOW</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+<p>Visible tiers 0 to 3, then shadow-only and hidden.</p>
+</section>
+<section class="symbol-entry" id="s-animationasseterrorcode">
+<div class="symbol-head"><span class="symbol-name">AnimationAssetErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationAssetErrorCode = | &#39;animation-asset-not-found&#39; | &#39;animation-asset-stale&#39; | &#39;animation-asset-kind-mismatch&#39;</div>
+<p>Closed animation-domain failure codes for durable GUID projection.</p>
+</section>
+<section class="symbol-entry" id="s-animationasseterrordetail">
+<div class="symbol-head"><span class="symbol-name">AnimationAssetErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationAssetErrorDetail { guid; expectedKind; actualKind?; lookupCode }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>expectedKind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>actualKind</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>lookupCode</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationbindingerror">
+<div class="symbol-head"><span class="symbol-name">AnimationBindingError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AnimationBindingError</div>
+</section>
+<section class="symbol-entry" id="s-animationbindingerrorcode">
+<div class="symbol-head"><span class="symbol-name">AnimationBindingErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationBindingErrorCode = keyof AnimationErrorDetails</div>
+</section>
+<section class="symbol-entry" id="s-animationblenderror">
+<div class="symbol-head"><span class="symbol-name">AnimationBlendError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AnimationBlendError</div>
+</section>
+<section class="symbol-entry" id="s-animationblenderrorcode">
+<div class="symbol-head"><span class="symbol-name">AnimationBlendErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationBlendErrorCode = keyof AnimationBlendErrorDetails</div>
+</section>
+<section class="symbol-entry" id="s-animationblendfailure">
+<div class="symbol-head"><span class="symbol-name">AnimationBlendFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationBlendFailure = { [Code in AnimationBlendErrorCode]: AnimationBlendError&lt;Code&gt;; }[AnimationBlendErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-animationclipcontribution">
+<div class="symbol-head"><span class="symbol-name">animationClipContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;AnimationClip, &quot;animation-clip&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-animationdiagnostic">
+<div class="symbol-head"><span class="symbol-name">AnimationDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationDiagnostic { code; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>AnimationDiagnosticCode</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;AnimationDiagnosticDetail&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationdiagnosticcode">
+<div class="symbol-head"><span class="symbol-name">AnimationDiagnosticCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationDiagnosticCode = (typeof DIAGNOSTIC_CODES)[keyof typeof DIAGNOSTIC_CODES]</div>
+</section>
+<section class="symbol-entry" id="s-animationdiagnosticdetail">
+<div class="symbol-head"><span class="symbol-name">AnimationDiagnosticDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationDiagnosticDetail { player; clip; channel; targetId; reason; target?; property?; binding?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>player</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clip</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>channel</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>keyof typeof DIAGNOSTIC_CODES</code></td></tr>
+<tr><td><code>target</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>property</code></td><td>no</td><td><code>AnimationChannel[&#39;property&#39;]</code></td></tr>
+<tr><td><code>binding</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>cause</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>expectedWeightCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>actualWeightCount</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationdiagnosticlistener">
+<div class="symbol-head"><span class="symbol-name">AnimationDiagnosticListener</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationDiagnosticListener = ( world: World, diagnostic: Readonly&lt;AnimationDiagnostic&gt;, ) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-animationerror">
+<div class="symbol-head"><span class="symbol-name">AnimationError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationError = { [Code in AnimationBindingErrorCode]: AnimationBindingError&lt;Code&gt;; }[AnimationBindingErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-animationlod">
+<div class="symbol-head"><span class="symbol-name">AnimationLod</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AnimationLod&quot;, { readonly thresholds: &quot;array&lt;f32&gt;&quot;; readonly rates: &quot;array&lt;u8&gt;&quot;; readonly shadowRate: &quot;u8&quot;; readonly hysteresis: &quot;f32&quot;; readonly boundsScale: &quot;f32&quot;; readonly screenFraction…</div>
+</section>
+<section class="symbol-entry" id="s-animationlodstats">
+<div class="symbol-head"><span class="symbol-name">animationLodStats</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; AnimationLodStats</div>
+<p>Counters of the World&#39;s last animation update.</p>
+</section>
+<section class="symbol-entry" id="s-animationlodstats">
+<div class="symbol-head"><span class="symbol-name">AnimationLodStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationLodStats { evaluated; skipped; tiers }</div>
+<p>Rig evaluations and skips of the last animation update, and the players per tier.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>evaluated</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skipped</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tiers</code></td><td>yes</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationmask">
+<div class="symbol-head"><span class="symbol-name">AnimationMask</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationMask { defaultWeight; targets }</div>
+<p>Reusable per-target influence.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>defaultWeight</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>targets</code></td><td>yes</td><td><code>readonly { readonly targetId: AnimationTargetIdValue; readonly weight: number; }[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationplayback">
+<div class="symbol-head"><span class="symbol-name">AnimationPlayback</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-animationplaybackerror">
+<div class="symbol-head"><span class="symbol-name">AnimationPlaybackError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class AnimationPlaybackError</div>
+</section>
+<section class="symbol-entry" id="s-animationplaybackerrorcode">
+<div class="symbol-head"><span class="symbol-name">AnimationPlaybackErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationPlaybackErrorCode = keyof PlaybackErrorDetails</div>
+</section>
+<section class="symbol-entry" id="s-animationplaybackfailure">
+<div class="symbol-head"><span class="symbol-name">AnimationPlaybackFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationPlaybackFailure = { [Code in AnimationPlaybackErrorCode]: AnimationPlaybackError&lt;Code&gt;; }[AnimationPlaybackErrorCode]</div>
+</section>
+<section class="symbol-entry" id="s-animationplaybackoptions">
+<div class="symbol-head"><span class="symbol-name">AnimationPlaybackOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationPlaybackOptions { cadence? }</div>
+<p>Serializable assembly choice; World remains the sole clock.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>cadence</code></td><td>no</td><td><code>&#39;update&#39; | &#39;fixed&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationplayer">
+<div class="symbol-head"><span class="symbol-name">AnimationPlayer</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AnimationPlayer&quot;, { readonly clips: &quot;array&lt;asset&lt;animation-clip&gt;&gt;&quot;; readonly times: &quot;array&lt;f64&gt;&quot;; readonly weights: &quot;array&lt;f32&gt;&quot;; readonly speeds: &quot;array&lt;f32&gt;&quot;; readonly masks: &quot;array&lt;shar…</div>
+</section>
+<section class="symbol-entry" id="s-animationplugin">
+<div class="symbol-head"><span class="symbol-name">animationPlugin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: AnimationPlaybackOptions) =&gt; Plugin</div>
+<p>Install animation against the World&#39;s native asset owner and schedule.</p>
+</section>
+<section class="symbol-entry" id="s-animationrootmotion">
+<div class="symbol-head"><span class="symbol-name">AnimationRootMotion</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AnimationRootMotion&quot;, { readonly targetId: &quot;string&quot;; readonly position: &quot;array&lt;f32, 3&gt;&quot;; readonly rotation: &quot;array&lt;f32, 4&gt;&quot;; readonly accumulatedPosition: &quot;array&lt;f32, 3&gt;&quot;; readonly accumul…</div>
+<p>Opt-in extraction; ordinary movement/physics owns applying the local delta.</p>
+</section>
+<section class="symbol-entry" id="s-animationset">
+<div class="symbol-head"><span class="symbol-name">AnimationSet</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+<p>The animation owner groups its installed simulation work.</p>
+</section>
+<section class="symbol-entry" id="s-animationtargetid">
+<div class="symbol-head"><span class="symbol-name">AnimationTargetId</span><span class="badge">component</span></div>
+<div class="symbol-sig">Component&lt;&quot;AnimationTargetId&quot;, { readonly value: &quot;string&quot;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-animationtargets">
+<div class="symbol-head"><span class="symbol-name">AnimationTargets</span><span class="badge">const</span></div>
+<div class="symbol-sig">RelationshipTargetComponent&lt;Component&lt;&quot;AnimationTargets&quot;, { targets: &quot;array&lt;entity&gt;&quot;; }&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-animationtimelineaction">
+<div class="symbol-head"><span class="symbol-name">AnimationTimelineAction</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnimationTimelineAction = | { readonly kind: &#39;method&#39;; readonly name: string; readonly args: readonly (number | string | boolean | null)[]; } | { readonly kind: &#39;audio&#39;; readonly clip: string | …</div>
+<p>Realm-neutral timeline commands.</p>
+</section>
+<section class="symbol-entry" id="s-animationtimelineevent">
+<div class="symbol-head"><span class="symbol-name">AnimationTimelineEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationTimelineEvent { player; clip; slot; key; cycle; direction; fraction }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>player</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>clip</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>slot</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>key</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cycle</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>direction</code></td><td>yes</td><td><code>1 | -1</code></td></tr>
+<tr><td><code>fraction</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-animationtimelinekey">
+<div class="symbol-head"><span class="symbol-name">AnimationTimelineKey</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationTimelineKey { time; targetId; action }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>time</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>targetId</code></td><td>yes</td><td><code>AnimationTargetIdValue</code></td></tr>
+<tr><td><code>action</code></td><td>yes</td><td><code>AnimationTimelineAction</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-bindanimationtargets">
+<div class="symbol-head"><span class="symbol-name">bindAnimationTargets</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, player: EntityHandle, targets: readonly EntityHandle[]) =&gt; Result&lt;void, BindAnimationTargetsError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-bindanimationtargetserrorcode">
+<div class="symbol-head"><span class="symbol-name">BindAnimationTargetsErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type BindAnimationTargetsErrorCode = | &#39;animation-target-player-invalid&#39; | &#39;animation-target-invalid&#39; | &#39;animation-target-outside-player-root&#39; | &#39;animation-target-name-missing&#39; | &#39;animation-target-id…</div>
+</section>
+<section class="symbol-entry" id="s-bindrig">
+<div class="symbol-head"><span class="symbol-name">bindRig</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, player: EntityHandle, definition?: RigDefinition) =&gt; Result&lt;Rig, AnimationBindingError&lt;&quot;animation-rig-invalid&quot;&gt;&gt;</div>
+<p>Compile a rig from the player&#39;s bound Transform targets and capture their current local Transforms as the reference pose.</p>
+</section>
+<section class="symbol-entry" id="s-blendspace1d">
+<div class="symbol-head"><span class="symbol-name">BlendSpace1D</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendSpace1D { sampleCount; sample }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sampleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sample</code></td><td>yes</td><td><code>(weights: Float32Array, position: number) =&gt; Result&lt;void, SpaceError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blendspace2d">
+<div class="symbol-head"><span class="symbol-name">BlendSpace2D</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendSpace2D { sampleCount; sample }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sampleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sample</code></td><td>yes</td><td><code>(weights: Float32Array, x: number, y: number) =&gt; Result&lt;void, SpaceError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-blendspace2doptions">
+<div class="symbol-head"><span class="symbol-name">BlendSpace2DOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BlendSpace2DOptions { points; triangles }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>points</code></td><td>yes</td><td><code>readonly (readonly [number, number])[]</code></td></tr>
+<tr><td><code>triangles</code></td><td>yes</td><td><code>readonly (readonly [number, number, number])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-createblendspace1d">
+<div class="symbol-head"><span class="symbol-name">createBlendSpace1D</span><span class="badge">function</span></div>
+<div class="symbol-sig">(samples: readonly number[]) =&gt; Result&lt;BlendSpace1D, SpaceError&gt;</div>
+<p>Compile a bounded, copied sample layout; only the nearest two samples contribute.</p>
+</section>
+<section class="symbol-entry" id="s-createblendspace2d">
+<div class="symbol-head"><span class="symbol-name">createBlendSpace2D</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: BlendSpace2DOptions) =&gt; Result&lt;BlendSpace2D, SpaceError&gt;</div>
+<p>Compile explicit topology once, preserving sample order and either winding.</p>
+</section>
+<section class="symbol-entry" id="s-createiksolver">
+<div class="symbol-head"><span class="symbol-name">createIKSolver</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: { readonly joints: readonly EntityHandle[]; readonly maxIterations?: number; readonly tolerance?: number; readonly maxAngle?: number; readonly limits?: readonly IKJointLimit[]…</div>
+<p>Compile a contiguous root-to-effector chain; reread its current local pose on every solve.</p>
+</section>
+<section class="symbol-entry" id="s-createskeletonretargeter">
+<div class="symbol-head"><span class="symbol-name">createSkeletonRetargeter</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: SkeletonRetargetOptions) =&gt; Result&lt;SkeletonRetargeter, AnimationError&gt;</div>
+<p>Capture both reference poses before playback; map explicit joint pairs rather than names.</p>
+</section>
+<section class="symbol-entry" id="s-defineanimationmask">
+<div class="symbol-head"><span class="symbol-name">defineAnimationMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(targets: AnimationMask[&quot;targets&quot;], defaultWeight?: number) =&gt; Result&lt;AnimationMask, MaskError&gt;</div>
+<p>Snapshot reusable mask data.</p>
+</section>
+<section class="symbol-entry" id="s-deriveanimationtargetid">
+<div class="symbol-head"><span class="symbol-name">deriveAnimationTargetId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(path: readonly string[]) =&gt; AnimationTargetIdValue</div>
+</section>
+<section class="symbol-entry" id="s-drainanimationevents">
+<div class="symbol-head"><span class="symbol-name">drainAnimationEvents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, player: number) =&gt; readonly AnimationTimelineEvent[]</div>
+<p>Consume after advanceAnimationPlayer.</p>
+</section>
+<section class="symbol-entry" id="s-getrig">
+<div class="symbol-head"><span class="symbol-name">getRig</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, player: EntityHandle) =&gt; Rig | undefined</div>
+<p>The live rig bound to a player, if any.</p>
+</section>
+<section class="symbol-entry" id="s-ikjointlimit">
+<div class="symbol-head"><span class="symbol-name">IKJointLimit</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IKJointLimit { joint; min; max }</div>
+<p>Intrinsic XYZ radians relative to the compiled local reference rotation.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>joint</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>min</code></td><td>yes</td><td><code>Vec3Like</code></td></tr>
+<tr><td><code>max</code></td><td>yes</td><td><code>Vec3Like</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ikoptions">
+<div class="symbol-head"><span class="symbol-name">IKOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IKOptions { weight?; pole? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>weight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pole</code></td><td>no</td><td><code>Vec3Like</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ikresult">
+<div class="symbol-head"><span class="symbol-name">IKResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IKResult { error; reached; iterations }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>error</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reached</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>iterations</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-iksolver">
+<div class="symbol-head"><span class="symbol-name">IKSolver</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface IKSolver { solve }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>solve</code></td><td>yes</td><td><code>(target: Vec3Like, options?: IKOptions) =&gt; Result&lt;IKResult, AnimationError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-isanimationtargetid">
+<div class="symbol-head"><span class="symbol-name">isAnimationTargetId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is AnimationTargetIdValue</div>
+</section>
+<section class="symbol-entry" id="s-physicsgroundquery">
+<div class="symbol-head"><span class="symbol-name">physicsGroundQuery</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options?: { readonly exclude?: readonly EntityHandle[]; readonly filterMask?: number; }) =&gt; RigGroundQuery</div>
+<p>A ground query over the World&#39;s 3D physics: one ray cast per placed foot through `PhysicsWorld.raycast`.</p>
+</section>
+<section class="symbol-entry" id="s-pose">
+<div class="symbol-head"><span class="symbol-name">Pose</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Pose { t; r; s }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>t</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>r</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+<tr><td><code>s</code></td><td>yes</td><td><code>Float64Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-registeradvanceanimationplayer">
+<div class="symbol-head"><span class="symbol-name">registerAdvanceAnimationPlayer</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, schedule?: ScheduleToken) =&gt; () =&gt; void</div>
+<p>Register `advanceAnimationPlayer` into the ECS schedule before `propagateTransforms`.</p>
+</section>
+<section class="symbol-entry" id="s-requestanimationlodrefresh">
+<div class="symbol-head"><span class="symbol-name">requestAnimationLodRefresh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World) =&gt; void</div>
+<p>Evaluate every LOD-gated rig on the next update regardless of tier, so a camera cut shows no pose from before the cut.</p>
+</section>
+<section class="symbol-entry" id="s-resolveanimationasset">
+<div class="symbol-head"><span class="symbol-name">resolveAnimationAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;T extends Asset&gt;(world: World, reference: string | number, expectedKind: T[&quot;kind&quot;]) =&gt; Result&lt;ResolvedAnimationAsset&lt;T&gt;, AnimationAssetError&gt;</div>
+<p>Resolve directly through the World asset owner; resolving grants no producer hold.</p>
+</section>
+<section class="symbol-entry" id="s-retargetanimationclip">
+<div class="symbol-head"><span class="symbol-name">retargetAnimationClip</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: SkeletonRetargetOptions &amp; { readonly clip: AnimationClip; readonly fps: number; }) =&gt; Result&lt;AnimationClip, AnimationError&gt;</div>
+<p>Bake an ordinary clip without changing any World pose, player clock or asset.</p>
+</section>
+<section class="symbol-entry" id="s-rig">
+<div class="symbol-head"><span class="symbol-name">Rig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Rig { player; definition; joints; targetIds; parents; reference; output; jointIndex, … (+10) }</div>
+<p>Read-only view of a bound rig.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>player</code></td><td>yes</td><td><code>EntityHandle</code></td></tr>
+<tr><td><code>definition</code></td><td>yes</td><td><code>RigDefinition</code></td></tr>
+<tr><td><code>joints</code></td><td>yes</td><td><code>readonly EntityHandle[]</code></td></tr>
+<tr><td><code>targetIds</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>parents</code></td><td>yes</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>reference</code></td><td>yes</td><td><code>Pose</code></td></tr>
+<tr><td><code>output</code></td><td>yes</td><td><code>Pose</code></td></tr>
+<tr><td><code>jointIndex</code></td><td>yes</td><td><code>(targetId: string) =&gt; number</code></td></tr>
+<tr><td><code>transition</code></td><td>yes</td><td><code>(seconds: number) =&gt; void</code></td></tr>
+<tr><td><code>play</code></td><td>yes</td><td><code>(layer: string | undefined, clip: AssetHandle&lt;&#39;animation-clip&#39;&gt;, options?: RigPl…) =&gt; Result&lt;boolean, AnimationBindingError&lt;&#39;animation-rig-invali…</code></td></tr>
+<tr><td><code>setLimbTarget</code></td><td>yes</td><td><code>(name: string, target: RigLimbTarget | undefined) =&gt; Result&lt;undefined, AnimationBindingError&lt;&#39;animation-rig-inva…</code></td></tr>
+<tr><td><code>setLookAtTarget</code></td><td>yes</td><td><code>(target: RigLookAtTarget | undefined) =&gt; Result&lt;undefined, AnimationBindingError&lt;&#39;animation-rig-inva…</code></td></tr>
+<tr><td><code>setFootPlacement</code></td><td>yes</td><td><code>(options: RigFootPlacement | undefined) =&gt; Result&lt;undefined, AnimationBindingError&lt;&#39;animation-rig-inva…</code></td></tr>
+<tr><td><code>socket</code></td><td>yes</td><td><code>(name: string) =&gt; EntityHandle | undefined</code></td></tr>
+<tr><td><code>setGroupEnabled</code></td><td>yes</td><td><code>(name: string, enabled: boolean) =&gt; Result&lt;undefined, AnimationBindingError&lt;&#39;animation-rig-inva…</code></td></tr>
+<tr><td><code>sampledJoints</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>stop</code></td><td>yes</td><td><code>(layer: string | undefined, options?: RigStopOptions) =&gt; Result&lt;undefined, AnimationBindingError&lt;&#39;animation-rig-inva…</code></td></tr>
+<tr><td><code>dispose</code></td><td>yes</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigdefinition">
+<div class="symbol-head"><span class="symbol-name">RigDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigDefinition { layers?; sockets?; limbs?; lookAt?; feet?; pelvis?; groups? }</div>
+<p>Plain JSON rig configuration keyed by stable AnimationTargetId values.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>layers</code></td><td>no</td><td><code>readonly RigLayerDefinition[]</code></td></tr>
+<tr><td><code>sockets</code></td><td>no</td><td><code>readonly RigSocketDefinition[]</code></td></tr>
+<tr><td><code>limbs</code></td><td>no</td><td><code>readonly RigLimbDefinition[]</code></td></tr>
+<tr><td><code>lookAt</code></td><td>no</td><td><code>RigLookAtDefinition</code></td></tr>
+<tr><td><code>feet</code></td><td>no</td><td><code>readonly RigFootDefinition[]</code></td></tr>
+<tr><td><code>pelvis</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>groups</code></td><td>no</td><td><code>readonly RigGroupDefinition[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigfootdefinition">
+<div class="symbol-head"><span class="symbol-name">RigFootDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigFootDefinition { name; limb }</div>
+<p>A foot: a declared limb whose end joint is the ankle.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>limb</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigfootplacement">
+<div class="symbol-head"><span class="symbol-name">RigFootPlacement</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigFootPlacement { ground; weight?; maxStep?; tiltLimit?; pelvisHalflife?; lock?; lockHeight?; lockSpeed?, … (+1) }</div>
+<p>Foot placement options for {@link Rig.setFootPlacement}.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ground</code></td><td>yes</td><td><code>RigGroundQuery</code></td></tr>
+<tr><td><code>weight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>maxStep</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>tiltLimit</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pelvisHalflife</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lock</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>lockHeight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>lockSpeed</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>releaseDuration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riggroundquery">
+<div class="symbol-head"><span class="symbol-name">RigGroundQuery</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigGroundQuery { cast }</div>
+<p>World-space ground ray.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>cast</code></td><td>yes</td><td><code>(ray: Float64Array, hit: Float64Array) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riggroupdefinition">
+<div class="symbol-head"><span class="symbol-name">RigGroupDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigGroupDefinition { name; roots; heldFromTier? }</div>
+<p>A named group: every rig joint in the subtree of each root.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>roots</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>heldFromTier</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riglayerdefinition">
+<div class="symbol-head"><span class="symbol-name">RigLayerDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigLayerDefinition { name; mode; space; referenceTime? }</div>
+<p>One upper layer.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>mode</code></td><td>yes</td><td><code>&#39;override&#39; | &#39;additive&#39;</code></td></tr>
+<tr><td><code>space</code></td><td>yes</td><td><code>&#39;local&#39; | &#39;model&#39;</code></td></tr>
+<tr><td><code>referenceTime</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riglimbdefinition">
+<div class="symbol-head"><span class="symbol-name">RigLimbDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigLimbDefinition { name; upper; lower; end; hingeAxis? }</div>
+<p>A two-bone limb: upper → lower → end must be consecutive rig joints.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>upper</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>lower</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>end</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hingeAxis</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riglimbtarget">
+<div class="symbol-head"><span class="symbol-name">RigLimbTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigLimbTarget { position; weight?; pole?; rotation? }</div>
+<p>A limb request in rig model space (the player&#39;s local space).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>weight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>pole</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>rotation</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riglookatdefinition">
+<div class="symbol-head"><span class="symbol-name">RigLookAtDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigLookAtDefinition { chain; forward; up?; yawLimit; pitchLimit; halflife?; rate? }</div>
+<p>Gaze for an ancestor line of joints, root-most first (e.g.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>chain</code></td><td>yes</td><td><code>readonly { readonly joint: string; readonly weight: number }[]</code></td></tr>
+<tr><td><code>forward</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>up</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>yawLimit</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pitchLimit</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>halflife</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>rate</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-riglookattarget">
+<div class="symbol-head"><span class="symbol-name">RigLookAtTarget</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigLookAtTarget { position; weight? }</div>
+<p>A gaze request in rig model space.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>position</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>weight</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigplayoptions">
+<div class="symbol-head"><span class="symbol-name">RigPlayOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigPlayOptions { duration?; priority?; loop?; speed?; weight?; time?; mask? }</div>
+<p>Options of {@link Rig.play }.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>duration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>priority</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>loop</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>speed</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>weight</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>time</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>mask</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigsocketdefinition">
+<div class="symbol-head"><span class="symbol-name">RigSocketDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigSocketDefinition { name; joint; translation?; rotation?; scale? }</div>
+<p>A named attachment point: an entity parented to `joint` at a fixed local offset.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>joint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>translation</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>rotation</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>scale</code></td><td>no</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-rigstopoptions">
+<div class="symbol-head"><span class="symbol-name">RigStopOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RigStopOptions { duration? }</div>
+<p>Options of {@link Rig.stop }.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>duration</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-samplechannel">
+<div class="symbol-head"><span class="symbol-name">sampleChannel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sampler: AnimationSampler, time: number, property: AnimationTransformChannel[&quot;property&quot;], result?: number[]) =&gt; number[] | undefined</div>
+<p>Sample an animation sampler at the given time.</p>
+</section>
+<section class="symbol-entry" id="s-samplechannelat">
+<div class="symbol-head"><span class="symbol-name">sampleChannelAt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sampler: AnimationSampler, clock: Float64Array, property: AnimationTransformChannel[&quot;property&quot;], result: number[]) =&gt; number[] | undefined</div>
+<p>{@link sampleChannel} reading its time from `clock[0]`.</p>
+</section>
+<section class="symbol-entry" id="s-skeletalmotioncapture">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionCapture</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotioncompose">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionCompose</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionprepare">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionPrepare</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-skeletalmotionrestore">
+<div class="symbol-head"><span class="symbol-name">SkeletalMotionRestore</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-skeletonretargeter">
+<div class="symbol-head"><span class="symbol-name">SkeletonRetargeter</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkeletonRetargeter { retarget }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>retarget</code></td><td>yes</td><td><code>(weight?: number) =&gt; Result&lt;void, AnimationError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-skeletonretargetoptions">
+<div class="symbol-head"><span class="symbol-name">SkeletonRetargetOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface SkeletonRetargetOptions { pairs; rootTranslationScale?; alignReference?; chains?; feet? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>pairs</code></td><td>yes</td><td><code>readonly { readonly source: EntityHandle; readonly target: EntityHandle }[]</code></td></tr>
+<tr><td><code>rootTranslationScale</code></td><td>no</td><td><code>number | &#39;hip-height&#39;</code></td></tr>
+<tr><td><code>alignReference</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>chains</code></td><td>no</td><td><code>readonly RetargetChain[]</code></td></tr>
+<tr><td><code>feet</code></td><td>no</td><td><code>readonly RetargetFoot[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-splineikrestore">
+<div class="symbol-head"><span class="symbol-name">SplineIKRestore</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-splineiksolve">
+<div class="symbol-head"><span class="symbol-name">SplineIKSolve</span><span class="badge">system</span></div>
+<div class="symbol-sig">SystemSet</div>
+</section>
+<section class="symbol-entry" id="s-subscribeanimationdiagnostics">
+<div class="symbol-head"><span class="symbol-name">subscribeAnimationDiagnostics</span><span class="badge">function</span></div>
+<div class="symbol-sig">(listener: AnimationDiagnosticListener) =&gt; () =&gt; void</div>
+<p>Observe unique channel-level diagnostic facts for editor/runtime projection.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/animation.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

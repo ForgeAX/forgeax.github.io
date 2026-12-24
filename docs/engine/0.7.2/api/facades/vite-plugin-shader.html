@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/vite-plugin-shader — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/vite-plugin-shader.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/vite-plugin-shader.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>vite-plugin-shader</span></nav>
+      <h1>@forgeax/engine/vite-plugin-shader</h1>
+      <p class="summary">36 public exports (game tier) — Vite plugin: thin forwarding shell over @forgeax/engine-shader-compiler — 4 hook (load/transform/generateBundle/handleHotUpdate) + ShaderError → RollupLog wrap (hint 顶层 + meta 双投影).</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="vite-plugin-shader.md">Copy Markdown</button>
+  <a class="pill-btn" href="vite-plugin-shader.md">View .md</a>
+</div>
+      <div class="body">
+<p>Vite plugin: thin forwarding shell over @forgeax/engine-shader-compiler — 4 hook (load/transform/generateBundle/handleHotUpdate) + ShaderError → RollupLog wrap (hint 顶层 + meta 双投影).</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/vite-plugin-shader';</code></pre>
+<h2 id="exports">Exports (36)</h2>
+<section class="symbol-entry" id="s-buildengineshadermanifest">
+<div class="symbol-head"><span class="symbol-name">buildEngineShaderManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: BuildEngineShaderManifestOptions) =&gt; ReturnType&lt;typeof buildEngineShaderManifestUncached&gt;</div>
+<p>Recheck packaged input bytes before reusing their immutable projection.</p>
+</section>
+<section class="symbol-entry" id="s-buildengineshadermanifestoptions">
+<div class="symbol-head"><span class="symbol-name">BuildEngineShaderManifestOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildEngineShaderManifestOptions { workspaceRoot?; materialPackages?; pointShadows? }</div>
+<p>Build a `shaders/manifest.json`-shaped payload by compiling the engine&#39;s shipped `@forgeax/engine-shader/src/{pbr,unlit}.wgsl` (with common.wgsl + brdf.wgsl supplied as naga_oil `#import` peers).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>workspaceRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>materialPackages</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>pointShadows</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildengineshadertemplatemanifest">
+<div class="symbol-head"><span class="symbol-name">buildEngineShaderTemplateManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: Pick&lt;BuildEngineShaderManifestOptions, &quot;pointShadows&quot;&gt; &amp; { readonly hdrpSsao?: boolean; }) =&gt; Promise&lt;ShaderTemplateManifest&gt;</div>
+<p>Publish source recipes and the one compiler-reflected layout required before any draw.</p>
+</section>
+<section class="symbol-entry" id="s-buildprojectshadertemplatemanifest">
+<div class="symbol-head"><span class="symbol-name">buildProjectShaderTemplateManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options: Pick&lt;BuildEngineShaderManifestOptions, &quot;materialPackages&quot; | &quot;pointShadows&quot;&gt;) =&gt; Promise&lt;ShaderTemplateManifest | { schemaVersion: &quot;8.0.0&quot;; templates: ShaderTemplateManifest; cooked: { schem…</div>
+<p>Publish built-ins as templates and cook only the project&#39;s declared material packages.</p>
+</section>
+<section class="symbol-entry" id="s-decodepackagedprofiles">
+<div class="symbol-head"><span class="symbol-name">decodePackagedProfiles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; PackagedProfiles | undefined</div>
+<p>`undefined` for a container written by another format version; malformed current-version bytes throw, because they never come from the producer.</p>
+</section>
+<section class="symbol-entry" id="s-encodepackagedprofiles">
+<div class="symbol-head"><span class="symbol-name">encodePackagedProfiles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { readonly shaderSourceDigest: string; readonly imports: Record&lt;string, string&gt;; readonly publications: Readonly&lt;Partial&lt;Record&lt;PackagedProfileName, ProfilePublication&gt;&gt;&gt;; }) =&gt; Buffer</div>
+<p>Pools fragments and sources shared by the compiled profiles into one deterministic gzip container.</p>
+</section>
+<section class="symbol-entry" id="s-enginemanifestfiles">
+<div class="symbol-head"><span class="symbol-name">engineManifestFiles</span><span class="badge">function</span></div>
+<div class="symbol-sig">(eng: EngineShaderInputs, particle: readonly EngineShaderFile[]) =&gt; EngineShaderFile[]</div>
+<p>Files published by the standalone manifest builder, in emission order.</p>
+</section>
+<section class="symbol-entry" id="s-engineshaderentriesoptions">
+<div class="symbol-head"><span class="symbol-name">EngineShaderEntriesOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EngineShaderEntriesOptions { hdrpSsao?; pointShadows? }</div>
+<p>Optional engine fullscreen entries that a producer explicitly consumes.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>hdrpSsao</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>pointShadows</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-engineshadersourcedigest">
+<div class="symbol-head"><span class="symbol-name">engineShaderSourceDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(root: string) =&gt; string | undefined</div>
+<p>SHA-256 over the entry recipe, Shader-owned WGSL/TypeScript inputs and package program declarations.</p>
+</section>
+<section class="symbol-entry" id="s-forgeaxshader">
+<div class="symbol-head"><span class="symbol-name">forgeaxShader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ForgeAXShaderOptions) =&gt; ForgeAXShaderPlugin</div>
+<p>Vite plugin factory — mounts 5 hooks (+ `buildStart` for engine-entries eager compile) + ShaderError -&gt; RollupLog wrap.</p>
+</section>
+<section class="symbol-entry" id="s-forgeaxshaderoptions">
+<div class="symbol-head"><span class="symbol-name">ForgeAXShaderOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeAXShaderOptions { onProgress?; publication?; workspaceRoot?; _reserved?; engineEntries?; engineShaderRoots?; compressManifest?; materialPackages?, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>onProgress</code></td><td>no</td><td><code>(event: ShaderPreparationProgress) =&gt; void</code></td></tr>
+<tr><td><code>publication</code></td><td>no</td><td><code>&#39;compiled&#39; | &#39;source&#39;</code></td></tr>
+<tr><td><code>workspaceRoot</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>_reserved</code></td><td>no</td><td><code>undefined</code></td></tr>
+<tr><td><code>engineEntries</code></td><td>no</td><td><code>boolean | EngineShaderEntriesOptions</code></td></tr>
+<tr><td><code>engineShaderRoots</code></td><td>no</td><td><code>string[]</code></td></tr>
+<tr><td><code>compressManifest</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>materialPackages</code></td><td>no</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>materialPackagesProvider</code></td><td>no</td><td><code>() =&gt; readonly string[]</code></td></tr>
+<tr><td><code>publishAuthoredMaterialShaders</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-forgeaxshaderplugin">
+<div class="symbol-head"><span class="symbol-name">ForgeAXShaderPlugin</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeAXShaderPlugin { name; enforce; configResolved; config; buildStart; resolveId; load; transform, … (+4) }</div>
+<p>The shape of the plugin return value (6 hooks + name; 5th = configureServer; 6th = buildStart).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>enforce</code></td><td>yes</td><td><code>&#39;pre&#39;</code></td></tr>
+<tr><td><code>configResolved</code></td><td>yes</td><td><code>(config: { readonly root: string }) =&gt; void</code></td></tr>
+<tr><td><code>config</code></td><td>yes</td><td><code>(cfg: unknown, env: { command: string }) =&gt; { worker: { format: &#39;es&#39; }; build?: { reportCompressedSize:…</code></td></tr>
+<tr><td><code>buildStart</code></td><td>yes</td><td><code>(this: MinimalPluginContext) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>resolveId</code></td><td>yes</td><td><code>(this: unknown, source: string, importer?: string) =&gt; string | null</code></td></tr>
+<tr><td><code>load</code></td><td>yes</td><td><code>(this: MinimalPluginContext, id: string) =&gt; string | null</code></td></tr>
+<tr><td><code>transform</code></td><td>yes</td><td><code>(this: MinimalPluginContext, code: string, id: string) =&gt; Promise&lt;{ code: string; map: null } | null&gt;</code></td></tr>
+<tr><td><code>generateBundle</code></td><td>yes</td><td><code>(this: MinimalPluginContext) =&gt; Promise&lt;void&gt;</code></td></tr>
+<tr><td><code>handleHotUpdate</code></td><td>yes</td><td><code>(ctx: HmrContextLike) =&gt; ReadonlyArray&lt;HmrModuleNodeLike&gt; | undefined</code></td></tr>
+<tr><td><code>configureServer</code></td><td>yes</td><td><code>(server: ViteDevServerLike) =&gt; void</code></td></tr>
+<tr><td><code>closeBundle</code></td><td>yes</td><td><code>() =&gt; Promise&lt;void&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-forgeaxshaderrolluplog">
+<div class="symbol-head"><span class="symbol-name">ForgeAXShaderRollupLog</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ForgeAXShaderRollupLog { loc?; id?; meta }</div>
+<p>Extension to the Rollup `RollupLog` shape — the top-level `hint` surface is an forgeax custom field (not part of the Rollup spec), preserving charter proposition 5 &quot;consistent abstraction&quot; (runtime Rh</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>loc</code></td><td>no</td><td><code>| { readonly line: number; readonly column: number; readonly file?: string | undefined; } | undefin…</code></td></tr>
+<tr><td><code>id</code></td><td>no</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>meta</code></td><td>yes</td><td><code>Pick&lt;ShaderError, &#39;hint&#39; | &#39;expected&#39;&gt; &amp; { readonly detail: Partial&lt; Pick&lt; Extract&lt;ShaderErrorDetai…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-inlinematerialshadercomposedwgsl">
+<div class="symbol-head"><span class="symbol-name">inlineMaterialShaderComposedWgsl</span><span class="badge">function</span></div>
+<div class="symbol-sig">(materialShaders: readonly MaterialShaderManifestEntry[], entries: ReadonlyMap&lt;string, { readonly wgsl: string; }&gt;, variantWgsl: ReadonlyMap&lt;string, string&gt;) =&gt; MaterialShaderManifestEntry[]</div>
+</section>
+<section class="symbol-entry" id="s-isshadermaterialpackagepath">
+<div class="symbol-head"><span class="symbol-name">isShaderMaterialPackagePath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packagePath: string) =&gt; boolean</div>
+<p>Identify authored material Packs with a local shader source during gallery discovery.</p>
+</section>
+<section class="symbol-entry" id="s-issupportedvariantdefines">
+<div class="symbol-head"><span class="symbol-name">isSupportedVariantDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-issupportedvariantkey">
+<div class="symbol-head"><span class="symbol-name">isSupportedVariantKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(key: string | undefined) =&gt; boolean</div>
+<p>`isSupportedVariantDefines` for a `A=true+B=false` definesKey, cached per key.</p>
+</section>
+<section class="symbol-entry" id="s-loadclouddensitymodules">
+<div class="symbol-head"><span class="symbol-name">loadCloudDensityModules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(readText?: (path: string) =&gt; Promise&lt;string&gt;) =&gt; Promise&lt;{ imports: { &#39;forgeax_cloud::coordinates&#39;: string; &#39;forgeax_cloud::medium&#39;: string; }; identity: any; sourcePaths: any[]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-loadcloudrenderermodules">
+<div class="symbol-head"><span class="symbol-name">loadCloudRendererModules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(readText?: (path: string) =&gt; Promise&lt;string&gt;) =&gt; Promise&lt;{ imports: { &#39;forgeax_cloud::layer&#39;: string; &#39;forgeax_cloud::coordinates&#39;: string; &#39;forgeax_cloud::medium&#39;: string; &#39;forgeax_material::water_…</div>
+<p>Load canonical Engine shader entries and their import closure.</p>
+</section>
+<section class="symbol-entry" id="s-materialhmrgraph">
+<div class="symbol-head"><span class="symbol-name">MaterialHmrGraph</span><span class="badge">class</span></div>
+<div class="symbol-sig">class MaterialHmrGraph { replace(), record(), collect() }</div>
+</section>
+<section class="symbol-entry" id="s-opt-in-variant-axes">
+<div class="symbol-head"><span class="symbol-name">OPT_IN_VARIANT_AXES</span><span class="badge">const</span></div>
+<div class="symbol-sig">ReadonlySet&lt;string&gt;</div>
+<p>Opt-in variant axes: the published entry (and the default variant) selects each of these as false, so a feature lane only exists for the draws that request it.</p>
+</section>
+<section class="symbol-entry" id="s-packaged-profile-names">
+<div class="symbol-head"><span class="symbol-name">PACKAGED_PROFILE_NAMES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;base-ssao&quot;, &quot;point-ssao&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-packaged-profiles-file">
+<div class="symbol-head"><span class="symbol-name">PACKAGED_PROFILES_FILE</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;profiles.json.gz&quot;</div>
+<p>The one packaged engine shader input under `dist/engine-inputs/`.</p>
+</section>
+<section class="symbol-entry" id="s-packagedprofilename">
+<div class="symbol-head"><span class="symbol-name">PackagedProfileName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackagedProfileName = (typeof PACKAGED_PROFILE_NAMES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-packagedprofilepublication">
+<div class="symbol-head"><span class="symbol-name">packagedProfilePublication</span><span class="badge">function</span></div>
+<div class="symbol-sig">(container: PackagedProfiles, name: PackagedProfileName) =&gt; ProfilePublication | undefined</div>
+<p>The exact producer publication of one profile, or `undefined` when absent.</p>
+</section>
+<section class="symbol-entry" id="s-packagedprofiles">
+<div class="symbol-head"><span class="symbol-name">PackagedProfiles</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackagedProfiles { schemaVersion; shaderSourceDigest; imports; fragments; sources; profiles }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>yes</td><td><code>typeof PACKAGED_PROFILES_VERSION</code></td></tr>
+<tr><td><code>shaderSourceDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>imports</code></td><td>yes</td><td><code>Record&lt;string, string&gt;</code></td></tr>
+<tr><td><code>fragments</code></td><td>yes</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>sources</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, readonly number[]&gt;&gt;</code></td></tr>
+<tr><td><code>profiles</code></td><td>yes</td><td><code>Readonly&lt;Partial&lt;Record&lt;PackagedProfileName, ProfileRows&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-publishedvariantdefines">
+<div class="symbol-head"><span class="symbol-name">publishedVariantDefines</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: string) =&gt; Record&lt;string, boolean&gt;[]</div>
+<p>Variant define rows published for one shader source: the Cartesian product of its `#pragma variant_axis` declarations filtered by the shared permutation rules.</p>
+</section>
+<section class="symbol-entry" id="s-publishshadermanifest">
+<div class="symbol-head"><span class="symbol-name">publishShaderManifest</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;E extends ShaderEntry, M extends MaterialEntry&gt;(entries: readonly E[], materialShaders: readonly M[], sourceFragments?: ReadonlyMap&lt;string, readonly string[]&gt;) =&gt; { schemaVersion: &quot;6.0.0&quot;; receipts:…</div>
+<p>Publish each composed source once, sharing repeated source blocks across variants.</p>
+</section>
+<section class="symbol-entry" id="s-shaderpreparationprogress">
+<div class="symbol-head"><span class="symbol-name">ShaderPreparationProgress</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ShaderPreparationProgress = | { readonly phase: &#39;inputs&#39; } | { readonly phase: &#39;compile&#39; | &#39;ready&#39;; readonly sourcePath: string; readonly completed: number; readonly total: number; }</div>
+<p>Options for the `forgeaxShader` plugin factory (no configurable items in M2; the future signature is reserved).</p>
+</section>
+<section class="symbol-entry" id="s-torolluplog">
+<div class="symbol-head"><span class="symbol-name">toRollupLog</span><span class="badge">function</span></div>
+<div class="symbol-sig">(err: ShaderError) =&gt; ForgeAXShaderRollupLog</div>
+<p>`ShaderError → RollupLog` projection: hint at the top level + meta.hint concurrently + lineNum/linePos forwarded as loc.{line, column} + compilerMessages forwarded as meta.detail.compilerMessages.</p>
+</section>
+<section class="symbol-entry" id="s-variant-permutation-rules">
+<div class="symbol-head"><span class="symbol-name">VARIANT_PERMUTATION_RULES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly VariantPermutationRule[]</div>
+</section>
+<section class="symbol-entry" id="s-variantpermutationrule">
+<div class="symbol-head"><span class="symbol-name">VariantPermutationRule</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface VariantPermutationRule { axis; value; when; reason }</div>
+<p>Variant permutation filter (UE `ShouldCompilePermutation` style).</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>axis</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>value</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>when</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-view-abi">
+<div class="symbol-head"><span class="symbol-name">VIEW_ABI</span><span class="badge">const</span></div>
+<div class="symbol-sig">ViewAbi</div>
+</section>
+<section class="symbol-entry" id="s-viewabi">
+<div class="symbol-head"><span class="symbol-name">ViewAbi</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ViewAbi { moduleId; group; binding; byteLength; fields }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>moduleId</code></td><td>yes</td><td><code>&#39;forgeax_view::common&#39;</code></td></tr>
+<tr><td><code>group</code></td><td>yes</td><td><code>0</code></td></tr>
+<tr><td><code>binding</code></td><td>yes</td><td><code>0</code></td></tr>
+<tr><td><code>byteLength</code></td><td>yes</td><td><code>1408</code></td></tr>
+<tr><td><code>fields</code></td><td>yes</td><td><code>readonly ViewAbiField[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-viewabifield">
+<div class="symbol-head"><span class="symbol-name">ViewAbiField</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ViewAbiField { name; offsetBytes; sizeBytes }</div>
+<p>Typed transport description for the shared View uniform block.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>offsetBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sizeBytes</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-violatedvariantpermutationrules">
+<div class="symbol-head"><span class="symbol-name">violatedVariantPermutationRules</span><span class="badge">function</span></div>
+<div class="symbol-sig">(defines: Readonly&lt;Record&lt;string, boolean&gt;&gt; | undefined, rules?: readonly VariantPermutationRule[]) =&gt; VariantPermutationRule[]</div>
+<p>The rules a define set violates; empty means the row is published.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/vite-plugin-shader.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

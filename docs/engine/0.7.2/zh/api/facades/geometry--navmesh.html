@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/geometry/navmesh — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/geometry--navmesh.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/geometry--navmesh.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>geometry/navmesh</span></nav>
+      <h1>@forgeax/engine/geometry/navmesh</h1>
+      <p class="summary">共 10 个公开导出（game 层级） — Procedural mesh geometry factories + vertex attribute layout SSOT for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="geometry--navmesh.md">复制 Markdown</button>
+  <a class="pill-btn" href="geometry--navmesh.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Procedural mesh geometry factories + vertex attribute layout SSOT for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/geometry/navmesh';</code></pre>
+<h2 id="exports">导出符号 (10)</h2>
+<section class="symbol-entry" id="s-createnavigationmesh">
+<div class="symbol-head"><span class="symbol-name">createNavigationMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: NavigationMeshAsset) =&gt; Result&lt;NavigationMesh, NavigationError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-max-polygons">
+<div class="symbol-head"><span class="symbol-name">MAX_POLYGONS</span><span class="badge">const</span></div>
+<div class="symbol-sig">131072</div>
+</section>
+<section class="symbol-entry" id="s-navigationerror">
+<div class="symbol-head"><span class="symbol-name">NavigationError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationError = | NavigationFailure&lt; &#39;navigation-projection-miss&#39;, { readonly position: readonly [number, number, number]; readonly maxDistance: number; } &gt; | NavigationFailure&lt; &#39;navigation-pr…</div>
+</section>
+<section class="symbol-entry" id="s-navigationerrorcode">
+<div class="symbol-head"><span class="symbol-name">NavigationErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationErrorCode = NavigationError[&#39;code&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-navigationmesh">
+<div class="symbol-head"><span class="symbol-name">NavigationMesh</span><span class="badge">class</span></div>
+<div class="symbol-sig">class NavigationMesh { project(), ground(), #project(), findPath() }</div>
+<p>Immutable, realm-local query workspace; no compiler, steering, or World writes.</p>
+</section>
+<section class="symbol-entry" id="s-navigationmeshcontribution">
+<div class="symbol-head"><span class="symbol-name">navigationMeshContribution</span><span class="badge">const</span></div>
+<div class="symbol-sig">AssetDecoderContribution&lt;NavigationMeshAsset, &quot;navigation-mesh&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-navigationmeshpath">
+<div class="symbol-head"><span class="symbol-name">NavigationMeshPath</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationMeshPath { points; polygons; visited; sourceDigest }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>points</code></td><td>是</td><td><code>Float32Array</code></td></tr>
+<tr><td><code>polygons</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>visited</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sourceDigest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-navigationpoint">
+<div class="symbol-head"><span class="symbol-name">NavigationPoint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type NavigationPoint = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-navigationprojection">
+<div class="symbol-head"><span class="symbol-name">NavigationProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NavigationProjection { polygon; point; distance }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>polygon</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>point</code></td><td>是</td><td><code>NavigationPoint</code></td></tr>
+<tr><td><code>distance</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validatenavigationmesh">
+<div class="symbol-head"><span class="symbol-name">validateNavigationMesh</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: NavigationMeshAsset) =&gt; Result&lt;NavigationMeshAsset, NavigationError&gt;</div>
+<p>Validate bounded POD topology without copying source data or constructing a query/BVH.</p>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/geometry--navmesh.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

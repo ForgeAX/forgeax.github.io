@@ -1,0 +1,258 @@
+# Engine Capabilities
+
+> ForgeAX Engine 0.7.2 · 249 declared capabilities
+
+## built-in (162)
+
+- Renderer extract/prepare/record
+- createRenderer assembly
+- Standard render pipeline
+- Typed RenderGraph
+- RenderGraph dependencies and barriers
+- RenderGraph last-known-good
+- Frame-varying occlusion query sets
+- Unified color-domain contract
+- Persistent Render Scene
+- Multi-camera CameraView composition
+- Reverse-Z depth
+- Semantic scene-data target
+- Renderer health and recovery
+- Perspective camera
+- Orthographic camera
+- Hierarchical visibility
+- Frustum culling
+- Adjacent LOD coverage blending
+- Layer and sort keys
+- Transparent material sorting
+- GPU Instancing
+- Multiple submeshes/materials
+- Mixed primitive topology
+- Shadow participation
+- Standard PBR
+- Unlit shading
+- Directional Light
+- Point Light
+- Spot Light
+- Multiple-light PBR
+- Directional CSM/PCSS
+- Shadow caster opt-out
+- Incremental shadow cache
+- Baked lighting identity
+- Environment generation/LKG
+- Fog inspection/LKG
+- Screen-space ambient occlusion
+- TAA history reset
+- TAAU GPU-driven coverage
+- TAA inspection/recovery
+- Single MaterialAsset path
+- Pass-based MaterialAsset
+- Material texture transform
+- Material render state
+- Material color writes and polygon depth offset
+- Material paramSchema derivation
+- Runtime Shader Registry
+- Built-in WGSL modules
+- 3D Procedural Geometry
+- Edge conversion factories
+- Tangent generation
+- Canonical vertex layout
+- GPU normal matrix and compact mesh payloads
+- Binary morph targets (mesh-bin v5)
+- Mesh vertex color
+- Multiple UV sets
+- Scene hierarchy
+- Mobility
+- O(D) moving-object propagation
+- SceneAsset instantiation
+- Level streaming
+- World streaming
+- Nested Scene mounts
+- Renderer-independent Skin
+- GPU skin palette
+- AnimationClip playback
+- Stable animation target id
+- Continuous and dashed line paths
+- World-space MSDF Text
+- RHI capability model
+- Depth texture load admission
+- Browser WebGPU backend
+- wgpu WASM backend
+- Compute pass
+- GPU Scene tables
+- GPU view culling
+- GPU draw compaction
+- CPU capability fallback
+- VFX capability refusal
+- POD/Result SSOT
+- Typed Handle
+- Format-independent asset POD
+- Out-param math
+- WebGPU/WebGL/Reverse-Z projections
+- 3D geometry queries
+- Color conversion
+- World state authority
+- Schema-defined component
+- Archetype SoA storage
+- Sparse tag component
+- Query row
+- QuerySpan
+- Update schedule
+- FixedUpdate schedule
+- Deferred commands
+- ECS Resource
+- Relationship reverse index
+- Bounded change projection
+- Externalization/remap
+- World-local ComponentCatalog lease
+- UniqueRef/SharedRef write barrier
+- World poison
+- App Host adapter
+- Canvas assembly
+- Injected assembly
+- Start/stop/pause/resume
+- Main-serial tier
+- Auto tier selection
+- Execution report
+- Load progress and timeline
+- Surface handoff
+- Renderer feature passthrough
+- Frozen InputSnapshot
+- Input capability probe
+- Cordis Context/Fiber
+- Plugin realm placement
+- forge.json manifest
+- Realm bootstrap
+- Physics ECS interface
+- Three-phase physics tick
+- Rigid body types
+- Collider shapes
+- Collision pairs/events
+- Physics raycast
+- Teleport
+- moveAndSlide KCC
+- Physics readiness
+- Realm-neutral AudioSource
+- AudioListener
+- Clip start and seek
+- AssetGuid
+- AssetEnvelope refs
+- Asset kind/runtime decoder matrix
+- CatalogSource lifecycle
+- Catalog replica admission
+- AssetRegistry
+- Runtime asset editing
+- AssetRegistry.load
+- AssetRegistry.loadMany
+- Asset decoder ownership
+- Recursive ref loading
+- Primitive mesh factories
+- World asset references
+- Scene instantiate transaction
+- Runtime publication preparation
+- Transient package read retry
+- Dynamic texture operations
+- Runtime PNG/JPEG decode
+- 2D-array/3D TextureAsset
+- Zstd runtime decode
+- KTX2/Basis transcode
+- glTF scene load
+- Font runtime load
+- Audio asset load
+- Particle-effect asset
+- ToolContribution
+- Bound Preview host
+- Lexical ToolRun terminal
+- Screen-to-entity picking
+- Vertex-level picking
+- Exact triangle picking
+- Pointer targets
+
+## opt-in (87)
+
+- Standard Deferred lighting
+- RenderFeature injection
+- Custom RenderPipeline
+- Custom fullscreen post-processing
+- Offscreen RenderTarget
+- CubeCamera capture
+- ReflectionProbe IBL
+- Planar reflection capture
+- Public clipping planes
+- IES light profiles
+- Standard clustered lighting
+- Directional contact shadows
+- Point cube shadow
+- Spot shadow atlas
+- Capsule shadows
+- Custom ShadowCaster pass
+- Skylight IBL
+- Cubemap Skybox
+- Physical Sky Background
+- Volumetric clouds and programmable cloud materials
+- Scene Fog
+- Volumetric Fog
+- HDR scene color
+- Tone Mapping
+- Bloom
+- Screen-space reflections
+- FXAA
+- MSAA
+- TAA
+- Temporal super resolution
+- TAAU dynamic resolution
+- Camera Depth of Field
+- Motion Blur
+- Auto exposure
+- 3D LUT color grading
+- Public material MRT
+- Independent Standard scalar maps
+- Standard normal and bump mapping
+- Alpha Hash coverage
+- Custom Material Shader
+- Transmission/refraction material
+- Runtime CanvasTexture
+- Standard height vertex displacement
+- Mesh decals
+- Projected decals
+- Points/Lines rendering
+- Spring bone secondary motion
+- Managed physical skeleton blend
+- Inverse kinematics
+- Spline IK
+- Skeleton retargeting
+- Animation timeline and root motion
+- Code-driven animation blending
+- Cloth and flesh mesh deformation
+- Morph/BlendShape GPU deformation
+- Native Terrain
+- Video Texture
+- WebGL2 downlevel lane
+- Indirect drawing
+- Timestamp query
+- GPU-driven custom Surface ABI
+- Code-first VFX source
+- VFX ECS player
+- Persistent GPU simulation
+- VFX indirect rendering
+- Billboard particles
+- Mesh particles
+- Ribbon particles
+- Trail particles
+- VFX fixed-bounds culling
+- Shared numeric kernels
+- Saved paths and world-distance following
+- Static NavMesh and physical character navigation
+- Engine-worker tier
+- Shared tier
+- One-credit Worker frame pacing
+- Explicit Worker World rebuild
+- Optional CPU profiler passthrough
+- 3D Rapier backend
+- Voxel collision and editing
+- Current contact queries
+- Runtime Pack generation
+- Engine Content library
+- glTF skin/animation
+- ECS numeric memory services
+- Standard parallax displacement
+- Runtime GPU texture assets

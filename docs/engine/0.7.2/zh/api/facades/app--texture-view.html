@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/app/texture-view — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/app--texture-view.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/app--texture-view.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>app/texture-view</span></nav>
+      <h1>@forgeax/engine/app/texture-view</h1>
+      <p class="summary">共 7 个公开导出（game 层级） — Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="app--texture-view.md">复制 Markdown</button>
+  <a class="pill-btn" href="app--texture-view.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Host assembly and execution tiers for ForgeAX: frame credit, input, Engine Worker, shared Kernels, reports, and rebuild.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/app/texture-view';</code></pre>
+<h2 id="exports">导出符号 (7)</h2>
+<section class="symbol-entry" id="s-createtextureviewmaterial">
+<div class="symbol-head"><span class="symbol-name">createTextureViewMaterial</span><span class="badge">function</span></div>
+<div class="symbol-sig">(dimension: TextureAsset[&quot;shape&quot;][&quot;viewDimension&quot;]) =&gt; MaterialAsset</div>
+<p>Shared by the build-time shader contract and the preview&#39;s runtime material.</p>
+</section>
+<section class="symbol-entry" id="s-describetextureview">
+<div class="symbol-head"><span class="symbol-name">describeTextureView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: SampledTextureAsset | EquirectAsset) =&gt; TextureViewInfo</div>
+</section>
+<section class="symbol-entry" id="s-textureviewcontrol">
+<div class="symbol-head"><span class="symbol-name">TextureViewControl</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewControl { get; set }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>get</code></td><td>是</td><td><code>() =&gt; TextureViewInfo | Promise&lt;TextureViewInfo&gt;</code></td></tr>
+<tr><td><code>set</code></td><td>是</td><td><code>(options: unknown) =&gt; TextureViewInfo | Promise&lt;TextureViewInfo&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewinfo">
+<div class="symbol-head"><span class="symbol-name">TextureViewInfo</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewInfo { kind; dimension; width; height; depth; format; colorSpace; mipCount, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;texture&#39; | &#39;gpu-texture&#39; | &#39;equirect&#39;</code></td></tr>
+<tr><td><code>dimension</code></td><td>是</td><td><code>TextureAsset[&#39;shape&#39;][&#39;viewDimension&#39;]</code></td></tr>
+<tr><td><code>width</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>height</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>depth</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>format</code></td><td>是</td><td><code>GPUTextureFormat</code></td></tr>
+<tr><td><code>colorSpace</code></td><td>是</td><td><code>&#39;srgb&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>mipCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sourceBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>options</code></td><td>是</td><td><code>TextureViewOptions</code></td></tr>
+<tr><td><code>generator</code></td><td>否</td><td><code>{ readonly guid: string; readonly outputs: readonly string[]; readonly status?: string; readonly er…</code></td></tr>
+<tr><td><code>storage</code></td><td>否</td><td><code>&#39;gpu-generated&#39; | &#39;bytes&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewoptions">
+<div class="symbol-head"><span class="symbol-name">TextureViewOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface TextureViewOptions { output?; channels; mip; layer; projection; face; exposure; filter, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>output</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>channels</code></td><td>是</td><td><code>readonly [boolean, boolean, boolean, boolean]</code></td></tr>
+<tr><td><code>mip</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>layer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>projection</code></td><td>是</td><td><code>&#39;flat&#39; | &#39;environment&#39; | &#39;cross&#39; | &#39;face&#39; | &#39;atlas&#39; | &#39;volume&#39;</code></td></tr>
+<tr><td><code>face</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>exposure</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>filter</code></td><td>是</td><td><code>&#39;nearest&#39; | &#39;linear&#39;</code></td></tr>
+<tr><td><code>background</code></td><td>是</td><td><code>&#39;checker&#39; | &#39;black&#39; | &#39;white&#39; | &#39;transparent&#39;</code></td></tr>
+<tr><td><code>desaturate</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>zoom</code></td><td>是</td><td><code>&#39;fit&#39; | number</code></td></tr>
+<tr><td><code>pan</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>rotation</code></td><td>是</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-textureviewsource">
+<div class="symbol-head"><span class="symbol-name">textureViewSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (asset: EquirectAsset): TextureAsset; (asset: TextureAsset): TextureAsset; (asset: GpuTextureAsset): GpuTextureAsset; (asset: SampledTextureAsset | EquirectAsset): SampledTextureAsset; }</div>
+</section>
+<section class="symbol-entry" id="s-validatetextureviewoptions">
+<div class="symbol-head"><span class="symbol-name">validateTextureViewOptions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(info: TextureViewInfo, input: unknown) =&gt; TextureViewOptions</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/app--texture-view.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

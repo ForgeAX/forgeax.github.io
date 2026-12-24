@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/water — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/water.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/water.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>water</span></nav>
+      <h1>@forgeax/engine/water</h1>
+      <p class="summary">204 public exports (game tier)</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="water.md">Copy Markdown</button>
+  <a class="pill-btn" href="water.md">View .md</a>
+</div>
+      <div class="body">
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/water';</code></pre>
+<h2 id="exports">Exports (204)</h2>
+<section class="symbol-entry" id="s-buildriverphysicscandidateinput">
+<div class="symbol-head"><span class="symbol-name">buildRiverPhysicsCandidateInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: { entity: number; sourceKey: string; revision: number; segments: readonly RiverSegmentGeometry[]; }) =&gt; Result&lt;DerivedPhysicsCandidateInput, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildwaterbodygeometry">
+<div class="symbol-head"><span class="symbol-name">buildWaterBodyGeometry</span><span class="badge">function</span></div>
+<div class="symbol-sig">(body: WaterBodyAsset, options?: WaterBodyGeometryOptions) =&gt; Result&lt;WaterBodyGeometry, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildwatermaterialfamily">
+<div class="symbol-head"><span class="symbol-name">buildWaterMaterialFamily</span><span class="badge">function</span></div>
+<div class="symbol-sig">(packageId: PackageId, prefix?: string, values?: Readonly&lt;Record&lt;string, MaterialValue&gt;&gt;, options?: WaterMaterialFamilyOptions) =&gt; WaterMaterialFamily</div>
+<p>Ordinary root/child assets with consumer-authored Pack texture references.</p>
+</section>
+<section class="symbol-entry" id="s-buildwatermeshview">
+<div class="symbol-head"><span class="symbol-name">buildWaterMeshView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterMeshBuildInput, view: WaterMeshViewInput) =&gt; Result&lt;WaterMeshViewReceipt, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildwaterpackoutputs">
+<div class="symbol-head"><span class="symbol-name">buildWaterPackOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sources: Readonly&lt;Record&lt;string, WaterPackSourceEntry | unknown&gt;&gt;, options?: WaterPackCookOptions) =&gt; Promise&lt;Result&lt;PackOutputMap, WaterError&gt;&gt;</div>
+<p>Cook Water assets and their GUID-linked geometry outputs in one deterministic Pack build map.</p>
+</section>
+<section class="symbol-entry" id="s-buildwaterphysicscandidateinput">
+<div class="symbol-head"><span class="symbol-name">buildWaterPhysicsCandidateInput</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterPhysicsCandidateInput) =&gt; Result&lt;DerivedPhysicsCandidateInput, AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildwaterwaveuploadbody">
+<div class="symbol-head"><span class="symbol-name">buildWaterWaveUploadBody</span><span class="badge">function</span></div>
+<div class="symbol-sig">(snapshot: WaterBodySnapshot, context: WaterWaveUploadSnapshotContext, preparation?: WaterBodyWavePreparation) =&gt; Result&lt;WaterWaveUploadBody, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildwaterwaveuploadplan">
+<div class="symbol-head"><span class="symbol-name">buildWaterWaveUploadPlan</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bodies: readonly WaterWaveUploadBody[]) =&gt; ResultErr&lt;WaterError&gt; | ResultOk&lt;Readonly&lt;{ bodyData: readonly WaterBodyData[]; waves: readonly CookedGerstnerWave[]; bodyBuffer: Uint8Array&lt;ArrayBufferLik…</div>
+</section>
+<section class="symbol-entry" id="s-computewaterpontooncoefficients">
+<div class="symbol-head"><span class="symbol-name">computeWaterPontoonCoefficients</span><span class="badge">function</span></div>
+<div class="symbol-sig">(pontoons: readonly WaterPontoon[], centerOfMassM: Vec3, centerPontoonsOnCOM?: boolean, allowInactive?: boolean) =&gt; Result&lt;WaterPontoonCoefficients, WaterBuoyancyError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cookedgerstnerwave">
+<div class="symbol-head"><span class="symbol-name">CookedGerstnerWave</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedGerstnerWave { directionXZ; amplitudeM; wavelengthM; steepness; kPerM; omegaPerSec; gpuQ; cpuQM, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>directionXZ</code></td><td>yes</td><td><code>Vec2</code></td></tr>
+<tr><td><code>amplitudeM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>wavelengthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>steepness</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>kPerM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>omegaPerSec</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gpuQ</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>cpuQM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxHeightM</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cookedgerstnerwaveset">
+<div class="symbol-head"><span class="symbol-name">CookedGerstnerWaveSet</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedGerstnerWaveSet { inputDigest; waves; depthMaskM; maxWaveHeightM; timeSource }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>inputDigest</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>waves</code></td><td>yes</td><td><code>readonly CookedGerstnerWave[]</code></td></tr>
+<tr><td><code>depthMaskM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxWaveHeightM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>timeSource</code></td><td>yes</td><td><code>WaterWaveSetAsset[&#39;timeSource&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-cookgerstnerwaveset">
+<div class="symbol-head"><span class="symbol-name">cookGerstnerWaveSet</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: WaterWaveSetAsset) =&gt; Result&lt;CookedGerstnerWaveSet, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-cookwaterasset">
+<div class="symbol-head"><span class="symbol-name">cookWaterAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: unknown, options?: { readonly generateWaves?: WaterWaveGenerator; }) =&gt; Result&lt;CookedWaterAsset, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createwaterinfocontext">
+<div class="symbol-head"><span class="symbol-name">createWaterInfoContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterInfoContextInput, reservation: WaterInfoSliceReservation) =&gt; WaterInfoContext | undefined</div>
+</section>
+<section class="symbol-entry" id="s-createwaterzoneviewwindow">
+<div class="symbol-head"><span class="symbol-name">createWaterZoneViewWindow</span><span class="badge">function</span></div>
+<div class="symbol-sig">(zone: WaterZoneSnapshot, viewId: string, positionM: ArrayLike&lt;number&gt;, sourceGeneration: number, previous?: WaterZoneViewWindow) =&gt; WaterZoneViewWindow</div>
+<p>Resolve the active Zone view window aligned to UE 5.8 `FWaterViewExtension::UpdateViewInfo`: tile-grid-snapped sliding window with 150m hysteresis margin (`updateHalfExtentXZ`).</p>
+</section>
+<section class="symbol-entry" id="s-decodewaterinfogroundheight">
+<div class="symbol-head"><span class="symbol-name">decodeWaterInfoGroundHeight</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sample: readonly [number, number, number, number], context: Pick&lt;WaterInfoContext, &quot;groundYMinM&quot; | &quot;waterYMaxM&quot;&gt;) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-decodewaterriverbake">
+<div class="symbol-head"><span class="symbol-name">decodeWaterRiverBake</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spec: WaterRiverBakeGridSpec, loaded: WaterRiverBakeLoadedTextures) =&gt; Result&lt;WaterBakedQueryGrid, WaterRiverBakeDecodeError&gt;</div>
+<p>Decodes a river-bake grid from loaded texture metadata and optional unit-normal texture.</p>
+</section>
+<section class="symbol-entry" id="s-encodewaterriverbaketexture">
+<div class="symbol-head"><span class="symbol-name">encodeWaterRiverBakeTexture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(width: number, height: number, samples: Float32Array, format?: WaterRiverBakeFormat) =&gt; Result&lt;TextureAsset, WaterRiverBakeDecodeError&gt;</div>
+<p>Encodes 4-channel river flow samples (heightOffsetM, depthM, vx, vz) into a TextureAsset.</p>
+</section>
+<section class="symbol-entry" id="s-evaluategerstnerwavescpufull">
+<div class="symbol-head"><span class="symbol-name">evaluateGerstnerWavesCpuFull</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: GerstnerEvaluationInput) =&gt; GerstnerEvaluation</div>
+<p>UE 5.8 GerstnerWaveEvaluation::GetWaveHeightAtPosition two-sample steepness inversion.</p>
+</section>
+<section class="symbol-entry" id="s-evaluategerstnerwavescpusimple">
+<div class="symbol-head"><span class="symbol-name">evaluateGerstnerWavesCpuSimple</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: GerstnerEvaluationInput) =&gt; number</div>
+<p>UE 5.8 GerstnerWaveEvaluation::GetSimpleWaveHeightAtPosition.</p>
+</section>
+<section class="symbol-entry" id="s-evaluategerstnerwavesgpuforward">
+<div class="symbol-head"><span class="symbol-name">evaluateGerstnerWavesGpuForward</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: GerstnerEvaluationInput) =&gt; GerstnerEvaluation</div>
+</section>
+<section class="symbol-entry" id="s-flattensplinesegments">
+<div class="symbol-head"><span class="symbol-name">flattenSplineSegments</span><span class="badge">function</span></div>
+<div class="symbol-sig">(segments: readonly (readonly WaterSplinePoint[])[], closed: boolean) =&gt; WaterSplinePoint[]</div>
+</section>
+<section class="symbol-entry" id="s-gerstnerevaluation">
+<div class="symbol-head"><span class="symbol-name">GerstnerEvaluation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface GerstnerEvaluation { displacementM; normalYUp; velocityMPerSec }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>displacementM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>normalYUp</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>velocityMPerSec</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-interpolatewatersplinerotation">
+<div class="symbol-head"><span class="symbol-name">interpolateWaterSplineRotation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(start: WaterSplinePoint, end: WaterSplinePoint, t: number) =&gt; WaterSplineQuaternion | undefined</div>
+</section>
+<section class="symbol-entry" id="s-max-water-mesh-tree-nodes">
+<div class="symbol-head"><span class="symbol-name">MAX_WATER_MESH_TREE_NODES</span><span class="badge">const</span></div>
+<div class="symbol-sig">131071</div>
+</section>
+<section class="symbol-entry" id="s-preparewaterfluidframe">
+<div class="symbol-head"><span class="symbol-name">prepareWaterFluidFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterFluidInstanceInput, simulationGeneration: number, timeSeconds: number, deviceGeneration: number, sourceFrame: number, pendingImpulses: readonly WaterFluidQueuedImpulse[], submittedFrame?…</div>
+</section>
+<section class="symbol-entry" id="s-querywaterbodysnapshot">
+<div class="symbol-head"><span class="symbol-name">queryWaterBodySnapshot</span><span class="badge">function</span></div>
+<div class="symbol-sig">(snapshot: WaterQueryBodySnapshot | undefined, input: WaterQueryInput, terrainSample?: WaterTerrainQuerySample) =&gt; Result&lt;WaterQueryResult, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-resolvewatersplinepoints">
+<div class="symbol-head"><span class="symbol-name">resolveWaterSplinePoints</span><span class="badge">function</span></div>
+<div class="symbol-sig">(spline: WaterSplineAsset) =&gt; readonly WaterSplinePoint[]</div>
+</section>
+<section class="symbol-entry" id="s-riversegmentgeometry">
+<div class="symbol-head"><span class="symbol-name">RiverSegmentGeometry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type RiverSegmentGeometry = Readonly&lt;{ controlPointIndex: number; start: WaterSplinePoint; end: WaterSplinePoint; samples: readonly WaterSplinePoint[]; forwardAxis: &#39;x&#39;; splineUpDir: Vec3; smoothInte…</div>
+</section>
+<section class="symbol-entry" id="s-riversplinecollisionconvexes">
+<div class="symbol-head"><span class="symbol-name">riverSplineCollisionConvexes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(start: WaterSplinePoint, end: WaterSplinePoint) =&gt; readonly Float32Array[]</div>
+</section>
+<section class="symbol-entry" id="s-rotatewatervector">
+<div class="symbol-head"><span class="symbol-name">rotateWaterVector</span><span class="badge">function</span></div>
+<div class="symbol-sig">(quaternion: PhysicsBodyDynamics[&quot;rotation&quot;], vector: Vec3) =&gt; Vec3</div>
+</section>
+<section class="symbol-entry" id="s-samplesplinesegments">
+<div class="symbol-head"><span class="symbol-name">sampleSplineSegments</span><span class="badge">function</span></div>
+<div class="symbol-sig">(body: WaterBodyAsset, toleranceM: number, matrix?: readonly number[]) =&gt; WaterSplinePoint[][]</div>
+</section>
+<section class="symbol-entry" id="s-selectwaterview">
+<div class="symbol-head"><span class="symbol-name">selectWaterView</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterViewSelectionInput) =&gt; Result&lt;WaterViewState, WaterViewError&gt;</div>
+<p>Zero-FFI, zero-allocation camera underwater &amp; split-lens selection aligned with UE 5.8 WaterSubsystem.</p>
+</section>
+<section class="symbol-entry" id="s-simple-gerstner-wave-generator-defaults">
+<div class="symbol-head"><span class="symbol-name">SIMPLE_GERSTNER_WAVE_GENERATOR_DEFAULTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ count: number; randomness: number; wavelengthMinM: number; wavelengthMaxM: number; wavelengthFalloff: number; amplitudeMinM: number; amplitudeMaxM: number; amplitudeFalloff: number; windAn…</div>
+</section>
+<section class="symbol-entry" id="s-simple-gerstner-wave-generator-id">
+<div class="symbol-head"><span class="symbol-name">SIMPLE_GERSTNER_WAVE_GENERATOR_ID</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;forgeax.gerstner.simple&quot;</div>
+</section>
+<section class="symbol-entry" id="s-simple-gerstner-wave-generator-version">
+<div class="symbol-head"><span class="symbol-name">SIMPLE_GERSTNER_WAVE_GENERATOR_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-simplegerstnerwavegeneratorconfig">
+<div class="symbol-head"><span class="symbol-name">SimpleGerstnerWaveGeneratorConfig</span><span class="badge">type</span></div>
+<div class="symbol-sig">type SimpleGerstnerWaveGeneratorConfig = Readonly&lt;{ count: number; randomness: number; wavelengthMinM: number; wavelengthMaxM: number; wavelengthFalloff: number; amplitudeMinM: number; amplitudeMaxM:…</div>
+</section>
+<section class="symbol-entry" id="s-snapshotwaterbakedquerygrid">
+<div class="symbol-head"><span class="symbol-name">snapshotWaterBakedQueryGrid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(grid: WaterBakedQueryGrid) =&gt; WaterBakedQueryGrid</div>
+</section>
+<section class="symbol-entry" id="s-sphericalcapvolumem3">
+<div class="symbol-head"><span class="symbol-name">sphericalCapVolumeM3</span><span class="badge">function</span></div>
+<div class="symbol-sig">(radiusM: number, immersionM: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-stepwaterbuoyancy">
+<div class="symbol-head"><span class="symbol-name">stepWaterBuoyancy</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: WaterBuoyancyStepInput) =&gt; ResultErr&lt;WaterBuoyancyError&gt; | ResultOk&lt;{ splashWakeEvents: readonly Readonly&lt;{ phase: &quot;exited&quot; | &quot;wake&quot; | &quot;entered&quot;; positionM: Vec3; forceN: Vec3; contact: Reado…</div>
+</section>
+<section class="symbol-entry" id="s-validatewaterasset">
+<div class="symbol-head"><span class="symbol-name">validateWaterAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;WaterAsset, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatewaterruntimeasset">
+<div class="symbol-head"><span class="symbol-name">validateWaterRuntimeAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;CookedWaterAsset, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatewaterruntimebody">
+<div class="symbol-head"><span class="symbol-name">validateWaterRuntimeBody</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;WaterBodyAsset, WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validwaterfluidconfiguration">
+<div class="symbol-head"><span class="symbol-name">validWaterFluidConfiguration</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is WaterFluidRecipe</div>
+</section>
+<section class="symbol-entry" id="s-vec2">
+<div class="symbol-head"><span class="symbol-name">Vec2</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec2 = readonly [number, number]</div>
+</section>
+<section class="symbol-entry" id="s-vec3">
+<div class="symbol-head"><span class="symbol-name">Vec3</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Vec3 = readonly [number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-water-baked-descriptor-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">WATER_BAKED_DESCRIPTOR_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">48</div>
+</section>
+<section class="symbol-entry" id="s-water-body-data-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">WATER_BODY_DATA_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">128</div>
+</section>
+<section class="symbol-entry" id="s-water-buoyancy-defaults">
+<div class="symbol-head"><span class="symbol-name">WATER_BUOYANCY_DEFAULTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ buoyancyCoefficientNPerM3: 1000; dampingNPerMps: 1000; dampingNPerMpsSquared: 100; rampMinSpeedMps: number; rampMaxSpeedMps: number; rampMax: 1; maxBuoyantForceN: 50000; centerPontoonsOnCO…</div>
+<p>Synchronous water buoyancy defaults in SI units.</p>
+</section>
+<section class="symbol-entry" id="s-water-buoyancy-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_BUOYANCY_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterBuoyancyState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-water-gerstner-wave-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">WATER_GERSTNER_WAVE_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">48</div>
+</section>
+<section class="symbol-entry" id="s-water-local-tessellation-extent-m">
+<div class="symbol-head"><span class="symbol-name">WATER_LOCAL_TESSELLATION_EXTENT_M</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [512, 100, 512]</div>
+</section>
+<section class="symbol-entry" id="s-water-local-tessellation-update-margin-m">
+<div class="symbol-head"><span class="symbol-name">WATER_LOCAL_TESSELLATION_UPDATE_MARGIN_M</span><span class="badge">const</span></div>
+<div class="symbol-sig">150</div>
+</section>
+<section class="symbol-entry" id="s-water-material-family-keys">
+<div class="symbol-head"><span class="symbol-name">WATER_MATERIAL_FAMILY_KEYS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;root&quot;, &quot;instance&quot;, &quot;river&quot;, &quot;lake&quot;, &quot;ocean&quot;, &quot;custom&quot;, &quot;river-to-lake&quot;, &quot;river-to-ocean&quot;, &quot;river-lod&quot;, &quot;lake-lod&quot;, &quot;ocean-lod&quot;, &quot;custom-lod&quot;, &quot;far&quot;, &quot;hlod&quot;, &quot;water-info&quot;, &quot;underwater&quot;, &quot;cu…</div>
+</section>
+<section class="symbol-entry" id="s-water-mesh-instance-layout-hash">
+<div class="symbol-head"><span class="symbol-name">WATER_MESH_INSTANCE_LAYOUT_HASH</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;eb4baad1&quot;</div>
+</section>
+<section class="symbol-entry" id="s-water-missing-material-abi">
+<div class="symbol-head"><span class="symbol-name">WATER_MISSING_MATERIAL_ABI</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ surface: readonly [&quot;surface&quot;]; &#39;river-to-lake-transition&#39;: readonly [&quot;transition&quot;]; &#39;river-to-ocean-transition&#39;: readonly [&quot;transition&quot;]; &#39;water-info&#39;: readonly [&quot;WaterInfo&quot;]; lod: readonl…</div>
+</section>
+<section class="symbol-entry" id="s-water-surface-parameters">
+<div class="symbol-head"><span class="symbol-name">WATER_SURFACE_PARAMETERS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly MaterialParameter[]</div>
+<p>Author-time optical values are stored in inverse meters.</p>
+</section>
+<section class="symbol-entry" id="s-water-system-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_SYSTEM_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterSystem&gt;</div>
+</section>
+<section class="symbol-entry" id="s-water-underwater-parameters">
+<div class="symbol-head"><span class="symbol-name">WATER_UNDERWATER_PARAMETERS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly MaterialParameter[]</div>
+</section>
+<section class="symbol-entry" id="s-water-visual-contacts-resource">
+<div class="symbol-head"><span class="symbol-name">WATER_VISUAL_CONTACTS_RESOURCE</span><span class="badge">resource</span></div>
+<div class="symbol-sig">Resource&lt;WaterVisualContactState&gt;</div>
+</section>
+<section class="symbol-entry" id="s-water-wave-edge-blend-width-m">
+<div class="symbol-head"><span class="symbol-name">WATER_WAVE_EDGE_BLEND_WIDTH_M</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+</section>
+<section class="symbol-entry" id="s-water-wave-gravity-m-per-sec2">
+<div class="symbol-head"><span class="symbol-name">WATER_WAVE_GRAVITY_M_PER_SEC2</span><span class="badge">const</span></div>
+<div class="symbol-sig">9.8</div>
+</section>
+<section class="symbol-entry" id="s-water-wave-lwc-tile-length-m">
+<div class="symbol-head"><span class="symbol-name">WATER_WAVE_LWC_TILE_LENGTH_M</span><span class="badge">const</span></div>
+<div class="symbol-sig">20971.52</div>
+</section>
+<section class="symbol-entry" id="s-water-wave-upload-capacity">
+<div class="symbol-head"><span class="symbol-name">WATER_WAVE_UPLOAD_CAPACITY</span><span class="badge">const</span></div>
+<div class="symbol-sig">4096</div>
+</section>
+<section class="symbol-entry" id="s-waterasset">
+<div class="symbol-head"><span class="symbol-name">WaterAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterAsset = | WaterBodySourceAsset | WaterZoneSourceAsset | WaterWaveSetSource | WaterSimulationRecipeSource</div>
+</section>
+<section class="symbol-entry" id="s-waterassetdecodercontributions">
+<div class="symbol-head"><span class="symbol-name">waterAssetDecoderContributions</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [AssetDecoderContribution&lt;WaterBodyAsset, &quot;water-body&quot;&gt;, AssetDecoderContribution&lt;WaterZoneSource, &quot;water-zone&quot;&gt;, AssetDecoderContribution&lt;WaterWaveSetAsset, &quot;water-wave-set&quot;&gt;, AssetDecoderC…</div>
+</section>
+<section class="symbol-entry" id="s-waterbakedquerygrid">
+<div class="symbol-head"><span class="symbol-name">WaterBakedQueryGrid</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBakedQueryGrid = Readonly&lt;{ originXZ: Vec2; originY: number; spacingXZ: Vec2; width: number; height: number; samples: Float32Array; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbakedquerypublication">
+<div class="symbol-head"><span class="symbol-name">WaterBakedQueryPublication</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBakedQueryPublication = | (WaterBakedQuerySource &amp; Readonly&lt;{ kind: &#39;live-capture&#39; }&gt;) | (WaterBakedQuerySource &amp; Readonly&lt;{ kind: &#39;durable-pack&#39; }&gt;)</div>
+</section>
+<section class="symbol-entry" id="s-waterbakedquerysource">
+<div class="symbol-head"><span class="symbol-name">WaterBakedQuerySource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBakedQuerySource = NonNullable&lt;WaterQueryInput[&#39;baked&#39;]&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbakeduploadsource">
+<div class="symbol-head"><span class="symbol-name">WaterBakedUploadSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBakedUploadSource { bodyIndex; worldIdentity; bodyGuid; bodyGeneration; zoneGeneration; descriptorRange; sampleRange }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>bodyIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worldIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>zoneGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>descriptorRange</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+<tr><td><code>sampleRange</code></td><td>yes</td><td><code>readonly [number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbodyasset">
+<div class="symbol-head"><span class="symbol-name">WaterBodyAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyAsset = Omit&lt;RawWaterBodyRuntimeAsset, &#39;transitionContinuity&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodycollisiondescriptor">
+<div class="symbol-head"><span class="symbol-name">waterBodyCollisionDescriptor</span><span class="badge">function</span></div>
+<div class="symbol-sig">(body: WaterBodyAsset, oceanHalfExtentsM?: Vec2 | undefined, customCollisionMesh?: MeshAsset, bodyWorldMatrixM?: readonly number[]) =&gt; WaterBodyCollisionDescriptor | null</div>
+</section>
+<section class="symbol-entry" id="s-waterbodycollisiondescriptor">
+<div class="symbol-head"><span class="symbol-name">WaterBodyCollisionDescriptor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyCollisionDescriptor = Readonly&lt;{ footprint: WaterBoundary; minimumYM: number; maximumYM: number; riverSegmentConvexes?: readonly (readonly (readonly Vec3[])[])[]; riverSegmentConvexTopC…</div>
+</section>
+<section class="symbol-entry" id="s-waterbodydata">
+<div class="symbol-head"><span class="symbol-name">WaterBodyData</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBodyData { firstWave; waveCount; bodyGeneration; flags; timeSeconds; previousTimeSeconds; depthMaskM; maxWaveHeightM, … (+7) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>firstWave</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>waveCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>flags</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>timeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>previousTimeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>depthMaskM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>maxWaveHeightM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tileOriginHighXZ</code></td><td>yes</td><td><code>Vec2</code></td></tr>
+<tr><td><code>tileOriginLowXZ</code></td><td>yes</td><td><code>Vec2</code></td></tr>
+<tr><td><code>tileLengthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>edgeBlendWidthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baseHeightM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightSource</code></td><td>yes</td><td><code>WaterBodyHeightSource</code></td></tr>
+<tr><td><code>dynamicBoundsCenterExtentXZ</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbodygeometry">
+<div class="symbol-head"><span class="symbol-name">WaterBodyGeometry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyGeometry = Readonly&lt;{ visibleMesh?: MeshAsset; visibleSegments?: readonly MeshAsset[]; waterInfoMesh?: MeshAsset; dilatedWaterInfoMesh?: MeshAsset; collisionMesh?: MeshAsset; riverSegme…</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyheightsource">
+<div class="symbol-head"><span class="symbol-name">WaterBodyHeightSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyHeightSource = WaterBodyHeightSourceMode &amp; Readonly&lt;{ fixedHeightM: number; fixedDepthM: number; fixedVelocityXZ: Vec2 }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyheightsourcemode">
+<div class="symbol-head"><span class="symbol-name">WaterBodyHeightSourceMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyHeightSourceMode = | Readonly&lt;{ kind: &#39;fixed&#39; }&gt; | Readonly&lt;{ kind: &#39;water-info&#39;; zoneIndex: number; slice: number }&gt; | Readonly&lt;{ kind: &#39;baked&#39;; zoneIndex: number; slice: number }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyinput">
+<div class="symbol-head"><span class="symbol-name">WaterBodyInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyInput = Omit&lt; WaterBodySource, | &#39;spline&#39; | &#39;baseHeightM&#39; | &#39;overlapPriority&#39; | &#39;maxWaveHeightM&#39; | &#39;surfaceMaterialGuid&#39; | &#39;flags&#39; | &#39;collision&#39; | &#39;queryFootprint&#39; &gt; &amp; { readonly spline…</div>
+<p>UE-aligned minimal author input for `water-body`; omitted material slots default to `WaterContent.materials`.</p>
+</section>
+<section class="symbol-entry" id="s-waterbodyownerkey">
+<div class="symbol-head"><span class="symbol-name">waterBodyOwnerKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(worldIdentity: string, bodyGuid: string, bodyGeneration: number, zoneGeneration: number) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyqueryprismparts">
+<div class="symbol-head"><span class="symbol-name">waterBodyQueryPrismParts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(body: WaterBodyAsset) =&gt; Result&lt;readonly Float32Array[], AssetError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyrenderbounds">
+<div class="symbol-head"><span class="symbol-name">waterBodyRenderBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(body: WaterBodyAsset, matrix: readonly number[], staticMeshPositions?: readonly ReadonlyMeshAttributeWindow[]) =&gt; WaterBodyRenderBounds | undefined</div>
+</section>
+<section class="symbol-entry" id="s-waterbodyrenderbounds">
+<div class="symbol-head"><span class="symbol-name">WaterBodyRenderBounds</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyRenderBounds = Readonly&lt;{ componentYM: readonly [number, number]; rasterYM: readonly [number, number]; captureYM: readonly [number, number]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodysnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterBodySnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodySnapshot = Readonly&lt;{ guid: string; sourceAssetGuid: string; instanceEntity?: number; worldMatrixM: readonly number[]; sourceVersion: string; sourcePublication?: Readonly&lt;{ sourceRevisi…</div>
+</section>
+<section class="symbol-entry" id="s-waterbodysourceasset">
+<div class="symbol-head"><span class="symbol-name">WaterBodySourceAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodySourceAsset = Omit&lt;RawWaterBodySourceAsset, &#39;transitionContinuity&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodytype">
+<div class="symbol-head"><span class="symbol-name">WaterBodyType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBodyType = &#39;river&#39; | &#39;lake&#39; | &#39;ocean&#39; | &#39;custom&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterbodywaveoriginxz">
+<div class="symbol-head"><span class="symbol-name">waterBodyWaveOriginXZ</span><span class="badge">function</span></div>
+<div class="symbol-sig">(snapshot: Pick&lt;WaterBodySnapshot, &quot;asset&quot; | &quot;worldMatrixM&quot;&gt;) =&gt; Vec2</div>
+</section>
+<section class="symbol-entry" id="s-waterboundary">
+<div class="symbol-head"><span class="symbol-name">WaterBoundary</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBoundary = Readonly&lt;{ outer: readonly Vec2[]; holes: readonly (readonly Vec2[])[]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancycandidatetrace">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyCandidateTrace</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyCandidateTrace { overlap; bodyGuid?; bodyGeneration?; splineSample?; result; isInWater }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>overlap</code></td><td>yes</td><td><code>PhysicsSensorOverlap</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>splineSample</code></td><td>no</td><td><code>SplineSample</code></td></tr>
+<tr><td><code>result</code></td><td>yes</td><td><code>Result&lt;WaterQueryResult, WaterBuoyancyFailure&gt;</code></td></tr>
+<tr><td><code>isInWater</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancycoefficientcache">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyCoefficientCache</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WaterBuoyancyCoefficientCache { resolve() }</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancyerror">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyError { code; expected; hint; detail; coefficientSolve? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>WaterBuoyancyErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>WaterBuoyancyErrorDetail</code></td></tr>
+<tr><td><code>coefficientSolve</code></td><td>no</td><td><code>WaterPontoonCoefficients</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancyerrordetail">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyErrorDetail</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyErrorDetail { kind; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>reason</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancyfailure">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBuoyancyFailure = WaterBuoyancyError | WaterError | PhysicsFixedError</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancyforceevent">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyForceEvent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyForceEvent { physicsStep; rootEntity; rootGeneration; pontoonId; bodyGuid; bodyGeneration; positionM; forceN, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>physicsStep</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rootEntity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rootGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>pontoonId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>positionM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>forceN</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>torqueNm</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancysettings">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancySettings</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBuoyancySettings = { readonly [K in keyof BuoyancyDefaults]: BuoyancyDefaults[K] extends boolean ? boolean : number; }</div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancystate">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterBuoyancyState { steps; forceEvents; splashWakeEvents }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>steps</code></td><td>yes</td><td><code>readonly Readonly&lt;{ entity: number; result: Result&lt;WaterBuoyancyStep, WaterBuoyancyFailure&gt;; }&gt;[]</code></td></tr>
+<tr><td><code>forceEvents</code></td><td>yes</td><td><code>readonly WaterBuoyancyForceEvent[]</code></td></tr>
+<tr><td><code>splashWakeEvents</code></td><td>yes</td><td><code>readonly WaterSplashWakeEvent[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterbuoyancystep">
+<div class="symbol-head"><span class="symbol-name">WaterBuoyancyStep</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterBuoyancyStep = Readonly&lt; Extract&lt;ReturnType&lt;typeof stepWaterBuoyancy&gt;, { ok: true }&gt;[&#39;value&#39;] &gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterdependencyloadfailure">
+<div class="symbol-head"><span class="symbol-name">WaterDependencyLoadFailure</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterDependencyLoadFailure = Readonly&lt;{ code: string; expected: string; hint: string; detail?: unknown; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterdependencyresolver">
+<div class="symbol-head"><span class="symbol-name">WaterDependencyResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterDependencyResolver = (asset: WaterBodyAsset) =&gt; readonly WaterDependencySnapshot[]</div>
+</section>
+<section class="symbol-entry" id="s-waterdependencysnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterDependencySnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterDependencySnapshot = Readonly&lt;{ guid: string; kind: string; field?: string; actualKind?: string; payload?: unknown; materialRequiresBakedSource?: boolean; }&gt; &amp; ( | Readonly&lt;{ status: &#39;valid…</div>
+</section>
+<section class="symbol-entry" id="s-watererror">
+<div class="symbol-head"><span class="symbol-name">WaterError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterError = { readonly code: WaterErrorCode; readonly expected: string; readonly hint: string; readonly detail?: unknown; }</div>
+</section>
+<section class="symbol-entry" id="s-watererrorcode">
+<div class="symbol-head"><span class="symbol-name">WaterErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterErrorCode = | &#39;invalid-source&#39; | &#39;missing-dependency&#39; | &#39;stale-generation&#39; | &#39;zone-unbound&#39; | &#39;wave-upload-capacity-exceeded&#39; | &#39;body-unregistered&#39; | &#39;null-spline-metadata&#39; | &#39;invalid-query…</div>
+</section>
+<section class="symbol-entry" id="s-waterexclusionvolumesnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterExclusionVolumeSnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterExclusionVolumeSnapshot = Readonly&lt;{ entity: number; centerM: Vec3; halfExtentsM: Vec3; worldMatrixM: readonly number[]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidactiveimpulse">
+<div class="symbol-head"><span class="symbol-name">WaterFluidActiveImpulse</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterFluidActiveImpulse = Readonly&lt; WaterFluidQueuedImpulse &amp; { readonly elapsedSeconds: number } &gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterfluiddrawimpulse">
+<div class="symbol-head"><span class="symbol-name">WaterFluidDrawImpulse</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidDrawImpulse { positionM; radiusM; heightDeltaM; foamStrength }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>positionM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>radiusM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightDeltaM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>foamStrength</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterfluiderror">
+<div class="symbol-head"><span class="symbol-name">WaterFluidError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>WaterFluidErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterfluiderrorcode">
+<div class="symbol-head"><span class="symbol-name">WaterFluidErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterFluidErrorCode = | &#39;fluid-recipe-invalid&#39; | &#39;fluid-instance-invalid&#39; | &#39;fluid-force-invalid&#39; | &#39;fluid-force-capacity&#39; | &#39;fluid-instance-missing&#39; | &#39;fluid-step-stale&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidframe">
+<div class="symbol-head"><span class="symbol-name">WaterFluidFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidFrame { instance; sourceFrame; initialize; simulationGeneration; deviceGeneration; previousCenterM; steps; impulses, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instance</code></td><td>yes</td><td><code>WaterFluidInstanceInput</code></td></tr>
+<tr><td><code>sourceFrame</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>initialize</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>simulationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>previousCenterM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>steps</code></td><td>yes</td><td><code>readonly WaterFluidStep[]</code></td></tr>
+<tr><td><code>impulses</code></td><td>yes</td><td><code>readonly WaterFluidDrawImpulse[]</code></td></tr>
+<tr><td><code>cursor</code></td><td>yes</td><td><code>WaterFluidCursor</code></td></tr>
+<tr><td><code>active</code></td><td>yes</td><td><code>readonly WaterFluidActiveImpulse[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterfluidimpulse">
+<div class="symbol-head"><span class="symbol-name">WaterFluidImpulse</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterFluidImpulse = Readonly&lt; WaterFluidDrawImpulse &amp; { readonly lifetimeSeconds: number; } &amp; ( | { readonly kind: &#39;direct&#39; } | { readonly kind: &#39;splash&#39;; readonly startOffsetSeconds: number; re…</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidinstanceinput">
+<div class="symbol-head"><span class="symbol-name">WaterFluidInstanceInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidInstanceInput { instanceId; recipeGuid; recipeVersion; bodyGuid; recipe; bodyGeneration; resetRevision; centerM, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>instanceId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>recipeGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>recipeVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>recipe</code></td><td>yes</td><td><code>WaterFluidRecipe</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>resetRevision</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>centerM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>waveFoamCenterM</code></td><td>no</td><td><code>Vec3 | undefined</code></td></tr>
+<tr><td><code>enabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>impulseNoiseDependency</code></td><td>no</td><td><code>WaterDependencySnapshot | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterfluidqueuedimpulse">
+<div class="symbol-head"><span class="symbol-name">WaterFluidQueuedImpulse</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterFluidQueuedImpulse = Readonly&lt;WaterFluidImpulse &amp; { readonly sequence: number }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidrecipe">
+<div class="symbol-head"><span class="symbol-name">WaterFluidRecipe</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterFluidRecipe = WaterFluidSimulationSource &amp; { kind: &#39;water-simulation-recipe&#39; }</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidruntimestate">
+<div class="symbol-head"><span class="symbol-name">WaterFluidRuntimeState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidRuntimeState { kind; simulationGeneration; fixedStep; queuedImpulses; centerM }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;disabled&#39; | &#39;initializing&#39; | &#39;active&#39;</code></td></tr>
+<tr><td><code>simulationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>fixedStep</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>queuedImpulses</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>centerM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterfluidsimulationsystem">
+<div class="symbol-head"><span class="symbol-name">WaterFluidSimulationSystem</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WaterFluidSimulationSystem { upsertSlot(), reconcile(), enqueueImpulse(), takePendingImpulses(), prepare(), submit(), inspect(), clear() }</div>
+</section>
+<section class="symbol-entry" id="s-waterfluidstep">
+<div class="symbol-head"><span class="symbol-name">WaterFluidStep</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterFluidStep { dt; centerM; previousCenterM }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>dt</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>centerM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>previousCenterM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterinfocontext">
+<div class="symbol-head"><span class="symbol-name">WaterInfoContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterInfoContext { slice; extentXZ; format; widthPx; heightPx; blurRadius; graphResourceVersion }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>slice</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>extentXZ</code></td><td>yes</td><td><code>Vec2</code></td></tr>
+<tr><td><code>format</code></td><td>yes</td><td><code>WaterInfoFormat</code></td></tr>
+<tr><td><code>widthPx</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightPx</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>blurRadius</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>graphResourceVersion</code></td><td>yes</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterinfocontextinput">
+<div class="symbol-head"><span class="symbol-name">WaterInfoContextInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterInfoContextInput { zone; extentXZ? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>zone</code></td><td>yes</td><td><code>WaterZoneAsset</code></td></tr>
+<tr><td><code>extentXZ</code></td><td>no</td><td><code>Vec2</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterinfodescriptorbytes">
+<div class="symbol-head"><span class="symbol-name">waterInfoDescriptorBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: WaterInfoContext) =&gt; Uint8Array</div>
+<p>Serialize one shader-visible 48-byte WaterInfo descriptor in ABI order.</p>
+</section>
+<section class="symbol-entry" id="s-waterinfoformat">
+<div class="symbol-head"><span class="symbol-name">WaterInfoFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterInfoFormat = &#39;rgba16f&#39; | &#39;rgba32f&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterinfoslicereservation">
+<div class="symbol-head"><span class="symbol-name">WaterInfoSliceReservation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterInfoSliceReservation { zoneGuid; viewId; resourceGroup?; slice; deviceGeneration; reservationGeneration }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>zoneGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>resourceGroup</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>slice</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>reservationGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterinfoviewmode">
+<div class="symbol-head"><span class="symbol-name">WaterInfoViewMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterInfoViewMode = &#39;shared-zone&#39; | &#39;view-local&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterinfozonetransformsupported">
+<div class="symbol-head"><span class="symbol-name">waterInfoZoneTransformSupported</span><span class="badge">function</span></div>
+<div class="symbol-sig">(matrix: readonly number[]) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-waterintersection">
+<div class="symbol-head"><span class="symbol-name">WaterIntersection</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterIntersection = &#39;none&#39; | &#39;underwater&#39; | &#39;possibly-intersecting&#39;</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialfamily">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialFamily</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterMaterialFamily { guids; outputs }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>guids</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;WaterMaterialFamilyKey, string&gt;&gt;</code></td></tr>
+<tr><td><code>outputs</code></td><td>yes</td><td><code>Readonly&lt;Record&lt;string, MaterialAsset&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-watermaterialfamilykey">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialFamilyKey</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialFamilyKey = (typeof WATER_MATERIAL_FAMILY_KEYS)[number]</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialfamilyoptions">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialFamilyOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterMaterialFamilyOptions { branchModules?; stockTextures?; staticSwitches?; branchStaticSwitches?; branchValues? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>branchModules</code></td><td>no</td><td><code>Partial&lt;Record&lt;WaterMaterialFamilyKey, WaterMaterialBranchModules&gt;&gt;</code></td></tr>
+<tr><td><code>stockTextures</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>staticSwitches</code></td><td>no</td><td><code>MaterialStaticSwitches</code></td></tr>
+<tr><td><code>branchStaticSwitches</code></td><td>no</td><td><code>Partial&lt;Record&lt;WaterMaterialFamilyKey, MaterialStaticSwitches&gt;&gt;</code></td></tr>
+<tr><td><code>branchValues</code></td><td>no</td><td><code>Partial&lt; Record&lt;WaterMaterialFamilyKey, Readonly&lt;Record&lt;string, MaterialValue&gt;&gt;&gt; &gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-watermaterialfamilyslots">
+<div class="symbol-head"><span class="symbol-name">waterMaterialFamilySlots</span><span class="badge">function</span></div>
+<div class="symbol-sig">(family: Pick&lt;WaterMaterialFamily, &quot;guids&quot;&gt; | Readonly&lt;Record&lt;WaterMaterialFamilyKey, string&gt;&gt;, type: &quot;river&quot; | &quot;lake&quot; | &quot;ocean&quot; | &quot;custom&quot;) =&gt; WaterMaterialFamilySlots</div>
+<p>Body slots keep independent material identities even when their roots are shared.</p>
+</section>
+<section class="symbol-entry" id="s-watermaterialfamilyslots">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialFamilySlots</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialFamilySlots = Readonly&lt;{ surfaceMaterialGuid: string; waterInfoMaterialGuid: string; lodMaterialGuid: string; underwaterPostProcessMaterialGuid: string; riverToLakeTransitionMateria…</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialreferenceresolver">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialReferenceResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialReferenceResolver = (guid: string) =&gt; WaterMaterialResolution</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialresolution">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialResolution</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialResolution = | { readonly kind: &#39;unavailable&#39; | &#39;invalid-kind&#39; } | { readonly kind: &#39;valid&#39;; readonly asset: { readonly parent?: unknown; readonly surface?: { readonly model: string…</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialslotname">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialSlotName</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialSlotName = | &#39;surface&#39; | &#39;river-to-lake-transition&#39; | &#39;river-to-ocean-transition&#39; | &#39;water-info&#39; | &#39;lod&#39; | &#39;underwater-post-process&#39;</div>
+</section>
+<section class="symbol-entry" id="s-watermaterialslotstatus">
+<div class="symbol-head"><span class="symbol-name">WaterMaterialSlotStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMaterialSlotStatus = Readonly&lt;{ slot: WaterMaterialSlotName; guid: string; reference: &#39;valid&#39; | &#39;unavailable&#39; | &#39;invalid-kind&#39;; material?: Readonly&lt;{ form: &#39;root&#39; | &#39;child&#39;; surfaceModel?: …</div>
+</section>
+<section class="symbol-entry" id="s-watermeshbodyinput">
+<div class="symbol-head"><span class="symbol-name">WaterMeshBodyInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshBodyInput = Readonly&lt;{ guid: string; generation: number; type: &#39;river&#39; | &#39;lake&#39; | &#39;ocean&#39; | &#39;custom&#39;; visible: boolean; affectsWaterMesh: boolean; priority: number; materialKey: string;…</div>
+</section>
+<section class="symbol-entry" id="s-watermeshbucket">
+<div class="symbol-head"><span class="symbol-name">WaterMeshBucket</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshBucket = GridTemplate &amp; Readonly&lt;{ materialKey: string; densityKey: number; densityIndex: number; instances: readonly WaterMeshTileInstance[]; ownerDraws: readonly WaterMeshOwnerDraw[];…</div>
+</section>
+<section class="symbol-entry" id="s-watermeshbuildinput">
+<div class="symbol-head"><span class="symbol-name">WaterMeshBuildInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshBuildInput = Readonly&lt;{ zoneGuid: string; zoneGeneration: number; originXZ: Vec2; extentM: Vec2; tileSizeM: number; tessellationFactor: number; lodScale: number; far?: Readonly&lt;{ extent…</div>
+</section>
+<section class="symbol-entry" id="s-watermeshflatfarboundarymask">
+<div class="symbol-head"><span class="symbol-name">waterMeshFlatFarBoundaryMask</span><span class="badge">function</span></div>
+<div class="symbol-sig">(instances: readonly WaterMeshTileInstance[], ownerGuid: string, ownerGeneration: number, waterYM: number, nearBounds: Readonly&lt;{ minM: Vec2; maxM: Vec2; }&gt;) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-watermeshfrustumplane">
+<div class="symbol-head"><span class="symbol-name">WaterMeshFrustumPlane</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshFrustumPlane = Readonly&lt;{ normal: Vec3; distance: number }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watermeshgridtemplate">
+<div class="symbol-head"><span class="symbol-name">waterMeshGridTemplate</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tessellationFactor: number, densityIndex: number, far: boolean) =&gt; Result&lt;GridTemplate, AssetError&gt;</div>
+<p>Pool unit `[0, 1]^2` planar grid meshes by `quadsPerEdge` (aligned to UE 5.8 `FWaterMeshSceneProxy` static density buckets in `WaterMeshSceneProxy.cpp:176-255`).</p>
+</section>
+<section class="symbol-entry" id="s-watermeshownerdraw">
+<div class="symbol-head"><span class="symbol-name">WaterMeshOwnerDraw</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshOwnerDraw = GridTemplate &amp; PackedInstanceStream &amp; Readonly&lt;{ drawKey: string; ownerGuid: string; ownerGeneration: number }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watermeshpolygon">
+<div class="symbol-head"><span class="symbol-name">WaterMeshPolygon</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshPolygon = Readonly&lt;{ outer: readonly Vec2[]; holes?: readonly (readonly Vec2[])[]; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watermeshtileinstance">
+<div class="symbol-head"><span class="symbol-name">WaterMeshTileInstance</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshTileInstance = Readonly&lt;{ originXZ: Vec2; cameraRelativeXZ: Vec2; waveOriginOffsetXZ: Vec2; sizeM: number; extentXZ: Vec2; ownerGuid: string; ownerGeneration: number; ownerRenderIndex: …</div>
+</section>
+<section class="symbol-entry" id="s-watermeshviewbuilder">
+<div class="symbol-head"><span class="symbol-name">WaterMeshViewBuilder</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WaterMeshViewBuilder { build() }</div>
+</section>
+<section class="symbol-entry" id="s-watermeshviewinput">
+<div class="symbol-head"><span class="symbol-name">WaterMeshViewInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshViewInput = Readonly&lt;{ viewId: string; observerM: Vec3; frustumPlanes?: readonly WaterMeshFrustumPlane[]; waterInfoBoundsXZ?: Readonly&lt;{ minM: Vec2; maxM: Vec2 }&gt;; occluded?: (bounds: R…</div>
+</section>
+<section class="symbol-entry" id="s-watermeshviewreceipt">
+<div class="symbol-head"><span class="symbol-name">WaterMeshViewReceipt</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterMeshViewReceipt = PackedInstanceStream &amp; Readonly&lt;{ zoneGuid: string; zoneGeneration: number; viewId: string; treeDepth: number; leafCount: number; visibleLeafCount: number; selectedTileCou…</div>
+</section>
+<section class="symbol-entry" id="s-waterpackcookoptions">
+<div class="symbol-head"><span class="symbol-name">WaterPackCookOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterPackCookOptions = Parameters&lt;typeof cookWaterAsset&gt;[1] &amp; { readonly packageId?: PackageId; readonly readByGuid?: (guid: AssetGuid) =&gt; Promise&lt;Result&lt;PackOutput, unknown&gt;&gt;; readonly bodyWorl…</div>
+</section>
+<section class="symbol-entry" id="s-waterpacksourceentry">
+<div class="symbol-head"><span class="symbol-name">WaterPackSourceEntry</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterPackSourceEntry = | WaterZoneInput | WaterWaveSetInput | WaterBodyInput | Readonly&lt;Record&lt;string, unknown&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterpontoon">
+<div class="symbol-head"><span class="symbol-name">WaterPontoon</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterPontoon { id; radiusM; enabled; centerM; coefficientPositionM; anchor; previousWaterState? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>radiusM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>enabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>centerM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>coefficientPositionM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>anchor</code></td><td>yes</td><td><code>&#39;relative&#39; | &#39;socket&#39;</code></td></tr>
+<tr><td><code>previousWaterState</code></td><td>no</td><td><code>WaterPontoonPriorState</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterpontooncoefficientdiagnostic">
+<div class="symbol-head"><span class="symbol-name">WaterPontoonCoefficientDiagnostic</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterPontoonCoefficientDiagnostic { code; axis; determinantM2; thresholdM2 }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>yes</td><td><code>&#39;sprung-axis-singular&#39;</code></td></tr>
+<tr><td><code>axis</code></td><td>yes</td><td><code>&#39;x&#39; | &#39;z&#39;</code></td></tr>
+<tr><td><code>determinantM2</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>thresholdM2</code></td><td>yes</td><td><code>1e-14</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterpontooncoefficientpoint">
+<div class="symbol-head"><span class="symbol-name">WaterPontoonCoefficientPoint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterPontoonCoefficientPoint = Readonly&lt;{ id: string; enabled: boolean; anchor: WaterPontoon[&#39;anchor&#39;]; coefficientSpace: &#39;root-local&#39; | &#39;socket-parent-local&#39;; coefficientPositionM: Vec3; massFr…</div>
+</section>
+<section class="symbol-entry" id="s-waterpontooncoefficients">
+<div class="symbol-head"><span class="symbol-name">WaterPontoonCoefficients</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterPontoonCoefficients = Readonly&lt;{ sourceSuccess: boolean; sourceStatus: &#39;computed&#39; | &#39;not-invoked&#39;; centerOfMassM: Vec3; centerPontoonsOnCOM: boolean; branch: CoefficientBranch; points: read…</div>
+</section>
+<section class="symbol-entry" id="s-waterpontooncontact">
+<div class="symbol-head"><span class="symbol-name">waterPontoonContact</span><span class="badge">function</span></div>
+<div class="symbol-sig">(pontoon: WaterPontoonTrace, dynamics: PhysicsBodyDynamics) =&gt; Readonly&lt;{ kind: &quot;none&quot;; reason: ContactNoneReason; }&gt; | Readonly&lt;{ kind: &quot;water-plane-intersection&quot;; positionM: Vec3; radiusM: number; …</div>
+</section>
+<section class="symbol-entry" id="s-waterpontoontrace">
+<div class="symbol-head"><span class="symbol-name">WaterPontoonTrace</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterPontoonTrace = Readonly&lt;MutablePontoonTrace&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterquerybodysnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterQueryBodySnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQueryBodySnapshot = Pick&lt; WaterBodySnapshot, | &#39;guid&#39; | &#39;sceneGeneration&#39; | &#39;asset&#39; | &#39;worldMatrixM&#39; | &#39;binding&#39; | &#39;dependencies&#39; | &#39;exclusionVolumes&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryfield">
+<div class="symbol-head"><span class="symbol-name">WaterQueryField</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQueryField = &#39;location&#39; | &#39;normal&#39; | &#39;depth&#39; | &#39;immersion&#39; | &#39;velocity&#39; | &#39;waves&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryflags">
+<div class="symbol-head"><span class="symbol-name">WaterQueryFlags</span><span class="badge">const</span></div>
+<div class="symbol-sig">Readonly&lt;{ readonly None: 0; readonly ComputeLocation: number; readonly ComputeNormal: number; readonly ComputeVelocity: number; readonly ComputeDepth: number; readonly ComputeImmersionDepth: number;…</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryflagsvalue">
+<div class="symbol-head"><span class="symbol-name">WaterQueryFlagsValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQueryFlagsValue = number</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryinput">
+<div class="symbol-head"><span class="symbol-name">WaterQueryInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQueryInput = Readonly&lt;{ positionM: Vec3; flags: WaterQueryFlagsValue; timeSeconds: number; splineKey?: number; expectedBodyGeneration?: number; oceanFallbackDepthM?: number; baked?: Readonl…</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryneedsterrain">
+<div class="symbol-head"><span class="symbol-name">waterQueryNeedsTerrain</span><span class="badge">function</span></div>
+<div class="symbol-sig">(snapshot: WaterQueryBodySnapshot | undefined, input: WaterQueryInput) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryresult">
+<div class="symbol-head"><span class="symbol-name">WaterQueryResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQueryResult = Readonly&lt;{ bodyGuid: string; bodyGeneration: number; adjustedFlags: WaterQueryFlagsValue; valid: ReadonlySet&lt;WaterQueryField&gt;; locationM?: Vec3; surfaceM?: Vec3; normalYUp?: V…</div>
+</section>
+<section class="symbol-entry" id="s-waterquerysource">
+<div class="symbol-head"><span class="symbol-name">WaterQuerySource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterQuerySource = &#39;plane&#39; | &#39;terrain&#39; | &#39;spline&#39; | &#39;baked&#39; | &#39;exclusion&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterqueryvolume">
+<div class="symbol-head"><span class="symbol-name">waterQueryVolume</span><span class="badge">function</span></div>
+<div class="symbol-sig">(source: WaterBodySourceAsset) =&gt; Omit&lt;WaterBodyGeometrySnapshot[&quot;queryVolume&quot;], &quot;digest&quot;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterriverbakeformat">
+<div class="symbol-head"><span class="symbol-name">WaterRiverBakeFormat</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRiverBakeFormat = &#39;rgba16float&#39; | &#39;rgba32float&#39;</div>
+</section>
+<section class="symbol-entry" id="s-waterriverbakegridspec">
+<div class="symbol-head"><span class="symbol-name">WaterRiverBakeGridSpec</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRiverBakeGridSpec = Readonly&lt;{ readonly width: number; readonly height: number; readonly originXZ: Vec2; readonly originY: number; readonly spacingXZ: Vec2; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterriverbakeloadedtexture">
+<div class="symbol-head"><span class="symbol-name">WaterRiverBakeLoadedTexture</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRiverBakeLoadedTexture = Readonly&lt;{ readonly kind: &#39;loaded-texture-asset&#39;; readonly guid: string; readonly asset: TextureAsset; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterriverbakeloadedtextures">
+<div class="symbol-head"><span class="symbol-name">WaterRiverBakeLoadedTextures</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterRiverBakeLoadedTextures = Readonly&lt;{ readonly version: &#39;water-river-bake/2&#39;; readonly grid: WaterRiverBakeLoadedTexture; readonly normal?: WaterRiverBakeLoadedTexture | undefined; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watersimulationrecipeasset">
+<div class="symbol-head"><span class="symbol-name">WaterSimulationRecipeAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSimulationRecipeAsset = WaterSimulationRuntimeAsset</div>
+</section>
+<section class="symbol-entry" id="s-watersimulationrecipesourceasset">
+<div class="symbol-head"><span class="symbol-name">WaterSimulationRecipeSourceAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSimulationRecipeSourceAsset = WaterSimulationRecipeSource</div>
+</section>
+<section class="symbol-entry" id="s-watersplashwakeevent">
+<div class="symbol-head"><span class="symbol-name">WaterSplashWakeEvent</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSplashWakeEvent = NonNullable&lt;ReturnType&lt;typeof buildSplashWakeEvent&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watersplineinterpolationmode">
+<div class="symbol-head"><span class="symbol-name">WaterSplineInterpolationMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSplineInterpolationMode = NonNullable&lt;WaterSplinePoint[&#39;interpolationMode&#39;]&gt;</div>
+</section>
+<section class="symbol-entry" id="s-watersplinepoint">
+<div class="symbol-head"><span class="symbol-name">WaterSplinePoint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSplinePoint = WaterBodyAsset[&#39;spline&#39;][&#39;points&#39;][number]</div>
+</section>
+<section class="symbol-entry" id="s-watersplinepointinput">
+<div class="symbol-head"><span class="symbol-name">WaterSplinePointInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterSplinePointInput = { readonly positionM: WaterVec3 } &amp; Partial&lt; Omit&lt;WaterSplineSourcePoint, &#39;positionM&#39;&gt; &gt;</div>
+<p>UE-aligned minimal spline point input; only `positionM` is required.</p>
+</section>
+<section class="symbol-entry" id="s-watersplinesample">
+<div class="symbol-head"><span class="symbol-name">waterSplineSample</span><span class="badge">function</span></div>
+<div class="symbol-sig">(snapshot: WaterQueryBodySnapshot, positionM: Vec3) =&gt; Readonly&lt;{ key: number; positionM: Vec3; tangent: Vec3; speedMps: number; }&gt; | undefined</div>
+<p>Current accepted world spline geometry for synchronous River force &amp; query consumers.</p>
+</section>
+<section class="symbol-entry" id="s-watersystem">
+<div class="symbol-head"><span class="symbol-name">WaterSystem</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WaterSystem { setMeshEdgeOverlayEnabled(), meshEdgeOverlayEnabled(), #requireBody(), #orderedBodyGuids(), #resolveLiveZoneMatrix(), zoneSnapshots(), mountBody(), hotReloadBody() }</div>
+<p>Lean scene-local Water manager aligned to UE 5.8 `FWaterBodyManager`.</p>
+</section>
+<section class="symbol-entry" id="s-waterterrainqueryresolver">
+<div class="symbol-head"><span class="symbol-name">WaterTerrainQueryResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterTerrainQueryResolver = ( body: WaterQueryBodySnapshot, ground: WaterZoneGroundQuerySnapshot | undefined, positionM: readonly [number, number, number], ) =&gt; WaterTerrainQuerySample | undefin…</div>
+</section>
+<section class="symbol-entry" id="s-waterterrainquerysample">
+<div class="symbol-head"><span class="symbol-name">WaterTerrainQuerySample</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterTerrainQuerySample = Readonly&lt;{ heightM: number; providerGuid: string; providerVersion: number; zoneGeneration: number; groundGeneration: number; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterviewerror">
+<div class="symbol-head"><span class="symbol-name">WaterViewError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterViewError = Readonly&lt;{ code: &#39;water-view-input-invalid&#39;; expected: string; hint: string; detail: Readonly&lt;{ field: string }&gt;; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterviewinput">
+<div class="symbol-head"><span class="symbol-name">WaterViewInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterViewInput { viewId; traceGeneration; positionM; timeSeconds; nearPlaneCornerDistanceM; postProcessEnabled? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>traceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>positionM</code></td><td>yes</td><td><code>Vec3</code></td></tr>
+<tr><td><code>timeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>nearPlaneCornerDistanceM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>postProcessEnabled</code></td><td>no</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterviewselectioninput">
+<div class="symbol-head"><span class="symbol-name">WaterViewSelectionInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterViewSelectionInput { view; sceneGeneration; bodies; previouslyUnderwater?; isBodyRendered?; queryBody }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>yes</td><td><code>WaterViewInput</code></td></tr>
+<tr><td><code>sceneGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>bodies</code></td><td>yes</td><td><code>readonly WaterBodySnapshot[]</code></td></tr>
+<tr><td><code>previouslyUnderwater</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>isBodyRendered</code></td><td>no</td><td><code>(body: WaterBodySnapshot) =&gt; boolean</code></td></tr>
+<tr><td><code>queryBody</code></td><td>yes</td><td><code>( bodyGuid: string, query: WaterQueryInput, ) =&gt; Result&lt;WaterQueryResult, WaterError&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterviewstate">
+<div class="symbol-head"><span class="symbol-name">WaterViewState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterViewState { viewId; traceGeneration; sceneGeneration; selectedBody?; selectedBodyGeneration?; intersection; visualPpActive; immersionDepthM, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>viewId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>traceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>sceneGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>selectedBody</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>selectedBodyGeneration</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>intersection</code></td><td>yes</td><td><code>WaterIntersection</code></td></tr>
+<tr><td><code>visualPpActive</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>immersionDepthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>audioUnderwater</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>postProcess</code></td><td>no</td><td><code>Readonly&lt;{ materialGuid: string; enabled: boolean; priority: number; blendRadiusM: number; blendWei…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-watervisualcontact">
+<div class="symbol-head"><span class="symbol-name">WaterVisualContact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterVisualContact { kind; sourceIdentity; sourcePhysicsStep; queryTimeSeconds; rootEntity; rootGeneration; probeId; bodyGuid, … (+4) }</div>
+<p>Confirmed CPU query contact; this does not represent a force or GPU fluid sample.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>yes</td><td><code>&#39;visual-probe&#39;</code></td></tr>
+<tr><td><code>sourceIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePhysicsStep</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>queryTimeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rootEntity</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>rootGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>probeId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phase</code></td><td>yes</td><td><code>&#39;contact&#39;</code></td></tr>
+<tr><td><code>coverage</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>contact</code></td><td>yes</td><td><code>Extract&lt;WaterSplashWakeEvent[&#39;contact&#39;], { kind: &#39;water-plane-intersection&#39; }&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-watervisualcontactstate">
+<div class="symbol-head"><span class="symbol-name">WaterVisualContactState</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterVisualContactState { roots; contacts; failures }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>roots</code></td><td>yes</td><td><code>readonly Readonly&lt;{ rootEntity: number; rootGeneration: number; sourceIdentity: string; }&gt;[]</code></td></tr>
+<tr><td><code>contacts</code></td><td>yes</td><td><code>readonly WaterVisualContact[]</code></td></tr>
+<tr><td><code>failures</code></td><td>yes</td><td><code>readonly Readonly&lt;{ entity: number; code: | &#39;water-contact-probes-invalid&#39; | &#39;water-contact-body-un…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterwavedepthattenuation">
+<div class="symbol-head"><span class="symbol-name">waterWaveDepthAttenuation</span><span class="badge">function</span></div>
+<div class="symbol-sig">(depthM: number, depthMaskM: number) =&gt; number</div>
+<p>UE 5.8 GerstnerWaveEvaluation::GetWaveAttenuationFactor.</p>
+</section>
+<section class="symbol-entry" id="s-waterwavegenerator">
+<div class="symbol-head"><span class="symbol-name">WaterWaveGenerator</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveGenerator = ( source: WaterWaveGeneratorInput, ) =&gt; Result&lt;readonly WaterWaveSource[], WaterError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterwavegeneratorinput">
+<div class="symbol-head"><span class="symbol-name">WaterWaveGeneratorInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveGeneratorInput = Extract&lt; WaterWaveSetSource[&#39;waveSource&#39;], { readonly kind: &#39;generated&#39; } &gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterwavequeryinfo">
+<div class="symbol-head"><span class="symbol-name">WaterWaveQueryInfo</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveQueryInfo = Readonly&lt;{ timeSeconds: number; heightM: number; maxHeightM: number; attenuation: number; normalYUp: Vec3; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterwavesetasset">
+<div class="symbol-head"><span class="symbol-name">WaterWaveSetAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveSetAsset = WaterWaveSetRuntimeAsset</div>
+</section>
+<section class="symbol-entry" id="s-waterwavesetinput">
+<div class="symbol-head"><span class="symbol-name">WaterWaveSetInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveSetInput = Omit&lt; WaterWaveSetSource, &#39;waveSource&#39; | &#39;depthMaskM&#39; | &#39;maxWaveHeightM&#39; | &#39;timeSource&#39; &gt; &amp; { readonly waveSource: | WaterWaveSetSource[&#39;waveSource&#39;] | { readonly kind: &#39;gene…</div>
+<p>UE-aligned minimal author input for `water-wave-set`; `buildWaterPackOutputs` fills generator &amp; bound defaults.</p>
+</section>
+<section class="symbol-entry" id="s-waterwavesetsourceasset">
+<div class="symbol-head"><span class="symbol-name">WaterWaveSetSourceAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveSetSourceAsset = WaterWaveSetSource</div>
+</section>
+<section class="symbol-entry" id="s-waterwavesource">
+<div class="symbol-head"><span class="symbol-name">WaterWaveSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveSource = { readonly directionXZ: WaterVec2; readonly wavelengthM: number; readonly amplitudeM: number; readonly steepness: number; }</div>
+</section>
+<section class="symbol-entry" id="s-waterwaveuploadbody">
+<div class="symbol-head"><span class="symbol-name">WaterWaveUploadBody</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterWaveUploadBody { worldId; worldIdentity; bodyGuid; waveSetGuid?; bodyGeneration; zoneGeneration; waveSet; timeSeconds, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>worldId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worldIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGuid</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>waveSetGuid</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>bodyGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>zoneGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>waveSet</code></td><td>yes</td><td><code>CookedGerstnerWaveSet</code></td></tr>
+<tr><td><code>timeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>previousTimeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>baseHeightM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>tileOriginWorldXZ</code></td><td>yes</td><td><code>Vec2</code></td></tr>
+<tr><td><code>tileLengthM</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightSource</code></td><td>yes</td><td><code>WaterBodyHeightSource</code></td></tr>
+<tr><td><code>dynamicBoundsCenterExtentXZ</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>supportsWaves</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>usesFlatSurfaceHeight</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>meshEdgeOverlayEnabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>bakedGrid</code></td><td>no</td><td><code>WaterBakedQueryGrid</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterwaveuploadplan">
+<div class="symbol-head"><span class="symbol-name">WaterWaveUploadPlan</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterWaveUploadPlan = Extract&lt; ReturnType&lt;typeof buildWaterWaveUploadPlan&gt;, { ok: true } &gt;[&#39;value&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-waterwaveuploadsnapshotcontext">
+<div class="symbol-head"><span class="symbol-name">WaterWaveUploadSnapshotContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WaterWaveUploadSnapshotContext { worldId; worldIdentity; timeSeconds; previousTimeSeconds; heightSource; dynamicBoundsCenterExtentXZ?; meshEdgeOverlayEnabled?; bakedGrid?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>worldId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>worldIdentity</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>timeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>previousTimeSeconds</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>heightSource</code></td><td>yes</td><td><code>WaterBodyHeightSourceMode</code></td></tr>
+<tr><td><code>dynamicBoundsCenterExtentXZ</code></td><td>no</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>meshEdgeOverlayEnabled</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>bakedGrid</code></td><td>no</td><td><code>WaterBakedQueryGrid</code></td></tr>
+<tr><td><code>tileOriginWorldXZ</code></td><td>no</td><td><code>Vec2</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-waterworldinertiatorque">
+<div class="symbol-head"><span class="symbol-name">waterWorldInertiaTorque</span><span class="badge">function</span></div>
+<div class="symbol-sig">(dynamics: PhysicsBodyDynamics, angularAccelerationRadps2: Vec3) =&gt; Vec3</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneasset">
+<div class="symbol-head"><span class="symbol-name">WaterZoneAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneAsset = Omit&lt;RawWaterZoneRuntimeAsset, &#39;gpuMesh&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterzonebinding">
+<div class="symbol-head"><span class="symbol-name">WaterZoneBinding</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneBinding = | { readonly kind: &#39;bound&#39;; readonly zoneGuid: string; readonly zoneGeneration: number; readonly worldMatrixM: readonly number[]; } | { readonly kind: &#39;zone-unbound&#39;; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneenumerator">
+<div class="symbol-head"><span class="symbol-name">WaterZoneEnumerator</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneEnumerator = () =&gt; readonly Readonly&lt;{ guid: string; generation: number; asset: WaterZoneAsset; }&gt;[]</div>
+</section>
+<section class="symbol-entry" id="s-waterzonegroundquerysnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterZoneGroundQuerySnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneGroundQuerySnapshot = Readonly&lt;{ zoneGuid: string; zoneGeneration: number; generation: number; pending: boolean; providers: readonly Readonly&lt; Pick&lt; WaterZoneTerrainProviderInput, &#39;enti…</div>
+</section>
+<section class="symbol-entry" id="s-waterzonegroundsnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterZoneGroundSnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneGroundSnapshot = Readonly&lt;{ zoneGuid: string; zoneGeneration: number; generation: number; providers: readonly WaterZoneTerrainProviderInput[]; dirty: boolean; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneinput">
+<div class="symbol-head"><span class="symbol-name">WaterZoneInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneInput = Omit&lt; WaterZoneAsset, &#39;tileSizeM&#39; | &#39;tessellationFactor&#39; | &#39;lodScale&#39; | &#39;waterInfo&#39; &gt; &amp; { readonly tileSizeM?: number; readonly tessellationFactor?: number; readonly lodScale?: …</div>
+<p>UE-aligned minimal author input for `water-zone`; `buildWaterPackOutputs` fills omitted defaults.</p>
+</section>
+<section class="symbol-entry" id="s-waterzonemeshpublication">
+<div class="symbol-head"><span class="symbol-name">WaterZoneMeshPublication</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneMeshPublication = Readonly&lt;{ zoneGuid: string; zoneGeneration: number; waterInfoFormat: &#39;rgba16float&#39; | &#39;rgba32float&#39;; viewId: string; publicationGeneration: number; sourceGenerations: …</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneresolver">
+<div class="symbol-head"><span class="symbol-name">WaterZoneResolver</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneResolver = (guid: string) =&gt; WaterZoneLive | undefined</div>
+</section>
+<section class="symbol-entry" id="s-waterzonesnapshot">
+<div class="symbol-head"><span class="symbol-name">WaterZoneSnapshot</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneSnapshot = Readonly&lt;{ guid: string; generation: number; worldMatrixM: readonly number[]; asset: WaterZoneAsset; }&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterzonesourceasset">
+<div class="symbol-head"><span class="symbol-name">WaterZoneSourceAsset</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneSourceAsset = Omit&lt;RawWaterZoneSourceAsset, &#39;gpuMesh&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneterrainproviderinput">
+<div class="symbol-head"><span class="symbol-name">WaterZoneTerrainProviderInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneTerrainProviderInput = Readonly&lt;{ entity: number; terrainGuid: string; terrainVersion: number; worldMatrixM: readonly number[]; boundsXZ: Readonly&lt;{ minM: Vec2; maxM: Vec2 }&gt;; terrainAs…</div>
+</section>
+<section class="symbol-entry" id="s-waterzoneviewwindow">
+<div class="symbol-head"><span class="symbol-name">WaterZoneViewWindow</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WaterZoneViewWindow = Readonly&lt;{ zoneGuid: string; zoneGeneration: number; viewId: string; sourceGeneration: number; centerM: readonly [number, number, number]; centerXZ: readonly [number, numbe…</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/water.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

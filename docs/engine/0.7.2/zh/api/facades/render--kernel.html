@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/render/kernel — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/render--kernel.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/render--kernel.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>render/kernel</span></nav>
+      <h1>@forgeax/engine/render/kernel</h1>
+      <p class="summary">共 21 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="render--kernel.md">复制 Markdown</button>
+  <a class="pill-btn" href="render--kernel.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/render/kernel';</code></pre>
+<h2 id="exports">导出符号 (21)</h2>
+<section class="symbol-entry" id="s-adaptedrenderfeatureruntime">
+<div class="symbol-head"><span class="symbol-name">AdaptedRenderFeatureRuntime</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AdaptedRenderFeatureRuntime = K.AdaptedRenderFeatureRuntime&lt;World&gt;</div>
+</section>
+<section class="symbol-entry" id="s-adaptrenderfeaturetokernel">
+<div class="symbol-head"><span class="symbol-name">adaptRenderFeatureToKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;TFrame = unknown&gt;(feature: RenderFeature&lt;TFrame&gt;, assets: K.KernelAssetApi &amp; Partial&lt;K.KernelOwnedAssetApi&gt;, hdrFormat: GPUTextureFormat, options?: K.AdaptRenderFeatureOptions) =&gt; AdaptedRenderFeatu…</div>
+</section>
+<section class="symbol-entry" id="s-buildkernelverticesfrommeshasset">
+<div class="symbol-head"><span class="symbol-name">buildKernelVerticesFromMeshAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mesh: T.MeshAsset, uvChannel?: &quot;uv&quot; | &quot;uv1&quot;, options?: { readonly preferTangentFrame32?: boolean | undefined; readonly includeSplitStreams?: boolean | undefined; }) =&gt; { readonly vertices: Float32Ar…</div>
+</section>
+<section class="symbol-entry" id="s-createecsscenesource">
+<div class="symbol-head"><span class="symbol-name">createEcsSceneSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(renderer: K.KernelStandardSceneRenderer, options?: EcsSceneSourceOptions) =&gt; K.Result&lt;EcsSceneBridge&lt;World&gt;, K.KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelrenderhost">
+<div class="symbol-head"><span class="symbol-name">createKernelRenderHost</span><span class="badge">const</span></div>
+<div class="symbol-sig">(kernel: K.RenderKernelExecutionTarget, options?: KernelRenderHostOptions) =&gt; K.Result&lt;KernelRenderHost, K.KernelError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-createkernelwater">
+<div class="symbol-head"><span class="symbol-name">CreateKernelWater</span><span class="badge">type</span></div>
+<div class="symbol-sig">type CreateKernelWater = (host: KernelWaterHost) =&gt; KernelWater</div>
+</section>
+<section class="symbol-entry" id="s-ecsenvsync">
+<div class="symbol-head"><span class="symbol-name">EcsEnvSync</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EcsEnvSync</div>
+</section>
+<section class="symbol-entry" id="s-ecsmeshsyncstats">
+<div class="symbol-head"><span class="symbol-name">EcsMeshSyncStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface EcsMeshSyncStats { incrementalUpdates; fullUploads; unchangedChecks; packedVertexBytes; uploadedVertexBytes; uploadedIndexBytes; rangeWriteCount; lastFallbackReason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>incrementalUpdates</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>fullUploads</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>unchangedChecks</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>packedVertexBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uploadedVertexBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>uploadedIndexBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rangeWriteCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lastFallbackReason</code></td><td>是</td><td><code>MeshSyncFallbackReason | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-ecsscenesource">
+<div class="symbol-head"><span class="symbol-name">EcsSceneSource</span><span class="badge">class</span></div>
+<div class="symbol-sig">class EcsSceneBridge { setStreamingDevice(), emitMaterialAdmissionError(), registerMesh(), registerTexture(), registerMaterial(), registerCustomShader(), setGpuVertexMeshOverride(), prepareEntityResources() }</div>
+</section>
+<section class="symbol-entry" id="s-extractworldtokernelframe">
+<div class="symbol-head"><span class="symbol-name">extractWorldToKernelFrame</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: ExtractWorldToKernelOptions) =&gt; K.KernelStandardFrameInput</div>
+</section>
+<section class="symbol-entry" id="s-extractworldviewtokernel">
+<div class="symbol-head"><span class="symbol-name">extractWorldViewToKernel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, options: ExtractWorldToKernelOptions, selection?: K.EcsSkylightSelection) =&gt; ExtractedKernelWorldView</div>
+</section>
+<section class="symbol-entry" id="s-kernelobjecttint">
+<div class="symbol-head"><span class="symbol-name">kernelObjectTint</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tint: ArrayLike&lt;number&gt; | undefined) =&gt; KernelObjectTint | undefined</div>
+</section>
+<section class="symbol-entry" id="s-kernelobjecttint">
+<div class="symbol-head"><span class="symbol-name">KernelObjectTint</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelObjectTint = readonly [number, number, number, number]</div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderhost">
+<div class="symbol-head"><span class="symbol-name">KernelRenderHost</span><span class="badge">class</span></div>
+<div class="symbol-sig">class KernelRenderHost { create(), fromRenderer(), setAtmosphereAerialQuality(), getAtmosphereAerialQuality(), getAutowireAtmosphereAerial(), enableAtmosphereSky(), getFeatureDiagnostics(), installRenderFeature() }</div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderhostoptions">
+<div class="symbol-head"><span class="symbol-name">KernelRenderHostOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelRenderHostOptions = K.KernelStandardRendererOptions &amp; HostSyncOpts &amp; { readonly sceneSourceNamespace?: string | undefined }</div>
+</section>
+<section class="symbol-entry" id="s-kernelrenderworldoptions">
+<div class="symbol-head"><span class="symbol-name">KernelRenderWorldOptions</span><span class="badge">type</span></div>
+<div class="symbol-sig">type KernelRenderWorldOptions = K.KernelRenderWorldBaseOptions &amp; { readonly excludedEntities?: ReadonlySet&lt;EntityHandle&gt; | undefined; readonly cameraEntity?: EntityHandle | undefined; readonly displa…</div>
+</section>
+<section class="symbol-entry" id="s-kernelwater">
+<div class="symbol-head"><span class="symbol-name">KernelWater</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWater { hasSurfaces; syncFeatures; syncDraws; syncOpaqueDepth; bodyWaves; readbacks; submitted; diagnostics, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>hasSurfaces</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>syncFeatures</code></td><td>是</td><td><code>(world: World, frame: KernelWaterFrame) =&gt; void</code></td></tr>
+<tr><td><code>syncDraws</code></td><td>是</td><td><code>(world: World, elapsedSeconds: number, upserts: K.KernelStandardRenderObjectInpu…) =&gt; void</code></td></tr>
+<tr><td><code>syncOpaqueDepth</code></td><td>是</td><td><code>(width: number, height: number) =&gt; void</code></td></tr>
+<tr><td><code>bodyWaves</code></td><td>是</td><td><code>(bodyEntity: number) =&gt; | readonly { readonly directionXZ: readonly [number, number…</code></td></tr>
+<tr><td><code>readbacks</code></td><td>是</td><td><code>() =&gt; readonly K.KernelStandardExtraReadback[]</code></td></tr>
+<tr><td><code>submitted</code></td><td>是</td><td><code>(frame: KernelWaterFrame) =&gt; void</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>是</td><td><code>() =&gt; readonly Pick&lt;RenderFeatureDiagnostics, &#39;identity&#39; | &#39;statu…</code></td></tr>
+<tr><td><code>clear</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelwaterframe">
+<div class="symbol-head"><span class="symbol-name">KernelWaterFrame</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWaterFrame { frameNumber; elapsedSeconds; deltaSeconds; displayView; cameraPosition }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>frameNumber</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>elapsedSeconds</code></td><td>是</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>deltaSeconds</code></td><td>是</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>displayView</code></td><td>是</td><td><code>string | undefined</code></td></tr>
+<tr><td><code>cameraPosition</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-kernelwaterhost">
+<div class="symbol-head"><span class="symbol-name">KernelWaterHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface KernelWaterHost { source; assets; supportsScene4Bgl; maxStorageBuffersPerShaderStage; capabilities; registerFeature; setFeatureEnabled; readbackTicket, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>source</code></td><td>是</td><td><code>K.KernelSceneSource</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>K.KernelAssetApi &amp; K.KernelOwnedAssetApi</code></td></tr>
+<tr><td><code>supportsScene4Bgl</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>maxStorageBuffersPerShaderStage</code></td><td>是</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>capabilities</code></td><td>是</td><td><code>() =&gt; HostFeatureCapabilityFlags</code></td></tr>
+<tr><td><code>registerFeature</code></td><td>是</td><td><code>(created: K.Result&lt;F, K.KernelError&gt;) =&gt; K.Result&lt;F, K.KernelError&gt;</code></td></tr>
+<tr><td><code>setFeatureEnabled</code></td><td>是</td><td><code>(name: string, enabled: boolean) =&gt; boolean</code></td></tr>
+<tr><td><code>readbackTicket</code></td><td>是</td><td><code>(ticketId: number) =&gt; Promise&lt;K.Result&lt;K.KernelReadbackResult, K.KernelError&gt;&gt;</code></td></tr>
+<tr><td><code>assetTexture</code></td><td>是</td><td><code>(world: World, guid: string) =&gt; K.TextureId | undefined</code></td></tr>
+<tr><td><code>sceneTexture</code></td><td>是</td><td><code>(key: string) =&gt; K.TextureId | undefined</code></td></tr>
+<tr><td><code>opaqueDepthTexture</code></td><td>是</td><td><code>(width: number, height: number) =&gt; K.TextureId | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvecanonicalvertexlayouts">
+<div class="symbol-head"><span class="symbol-name">resolveCanonicalVertexLayouts</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: string, lanes?: number) =&gt; readonly GPUVertexBufferLayout[]</div>
+</section>
+<section class="symbol-entry" id="s-writeposematrixat">
+<div class="symbol-head"><span class="symbol-name">writePoseMatrixAt</span><span class="badge">const</span></div>
+<div class="symbol-sig">(gt: { readonly world?: Float32Array | ArrayLike&lt;number&gt;; } | undefined, t: Readonly&lt;Record&lt;&quot;pos&quot; | &quot;quat&quot; | &quot;scale&quot;, ArrayLike&lt;number&gt;&gt;&gt; | undefined, out: Float32Array, o?: number) =&gt; void</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/render--kernel.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

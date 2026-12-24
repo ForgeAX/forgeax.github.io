@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/pack — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/pack.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/pack.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>pack</span></nav>
+      <h1>@forgeax/engine/pack</h1>
+      <p class="summary">共 217 个公开导出（game 层级） — English · **简体中文**</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="pack.md">复制 Markdown</button>
+  <a class="pill-btn" href="pack.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>English · **简体中文**</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/pack';</code></pre>
+<h2 id="exports">导出符号 (217)</h2>
+<section class="symbol-entry" id="s-animation-clip-samples-artifact">
+<div class="symbol-head"><span class="symbol-name">ANIMATION_CLIP_SAMPLES_ARTIFACT</span><span class="badge">const</span></div>
+<div class="symbol-sig">&quot;animation-clip/samples.bin&quot;</div>
+<p>Artifact key holding every numeric sampler array of one animation clip.</p>
+</section>
+<section class="symbol-entry" id="s-animationclipsamplewindow">
+<div class="symbol-head"><span class="symbol-name">AnimationClipSampleWindow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AnimationClipSampleWindow { offset; count }</div>
+<p>Element window into the clip&#39;s little-endian f32 samples artifact.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>offset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>count</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-anyscriptablepackdefinition">
+<div class="symbol-head"><span class="symbol-name">AnyScriptablePackDefinition</span><span class="badge">type</span></div>
+<div class="symbol-sig">type AnyScriptablePackDefinition = | ScriptablePackDefinition&lt;PackParameterList&gt; | ScriptablePackDefinition&lt;undefined&gt;</div>
+<p>Union used only at orchestration boundaries that accept either source form.</p>
+</section>
+<section class="symbol-entry" id="s-artifactpathcontext">
+<div class="symbol-head"><span class="symbol-name">ArtifactPathContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ArtifactPathContext { packageRoot; guid; artifactKey }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageRoot</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>artifactKey</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-assetguid">
+<div class="symbol-head"><span class="symbol-name">AssetGuid</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly parse: (dashForm: string) =&gt; GuidResult&lt;AssetGuid, PackError&gt;; readonly format: (guid: AssetGuid) =&gt; string; readonly equals: (a: AssetGuid, b: AssetGuid) =&gt; boolean; readonly random: () =…</div>
+<p>Asset byte identity is declared by the realm-neutral Types contract.</p>
+</section>
+<section class="symbol-entry" id="s-assetreader">
+<div class="symbol-head"><span class="symbol-name">AssetReader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface AssetReader { readByGuid }</div>
+<p>AssetReader is intentionally a small, realm-neutral source boundary.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>readByGuid</code></td><td>是</td><td><code>(guid: AssetGuidBrand) =&gt; Promise&lt;Result&lt;TAsset, ScriptablePackReadError&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-buildclusterlodstreamingpackage">
+<div class="symbol-head"><span class="symbol-name">buildClusterLodStreamingPackage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: ClusterLodAsset, options?: ClusterLodStreamingPackageBuildOptions) =&gt; BuiltClusterLodStreamingPackage</div>
+<p>Splits a cooked `ClusterLodAsset` into an independently drawable binary Root Pack (`FXCR`) containing only coarsest root clusters `R` + page directory, plus independent binary Detail Pages (`FXCP`) ca</p>
+</section>
+<section class="symbol-entry" id="s-buildfallbacksubmeshesfromclustersubset">
+<div class="symbol-head"><span class="symbol-name">buildFallbackSubmeshesFromClusterSubset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly clusterSlices: readonly { readonly clusterId: number; readonly firstIndex: number; readonly indexCount: number; }[]; readonly sourceIndices: Uint32Array; readonly clusterMaterialRan…</div>
+<p>Groups the triangles of a subset of clusters (such as coarsest root clusters) by canonical material section `0 ..</p>
+</section>
+<section class="symbol-entry" id="s-builtclusterlodstreamingpackage">
+<div class="symbol-head"><span class="symbol-name">BuiltClusterLodStreamingPackage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuiltClusterLodStreamingPackage { rootPackBytes; detailPageBlobs; pagesBlob; rootPack; compressionMode; gridStep }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rootPackBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>detailPageBlobs</code></td><td>是</td><td><code>readonly Uint8Array[]</code></td></tr>
+<tr><td><code>pagesBlob</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>rootPack</code></td><td>是</td><td><code>ClusterLodRootPack</code></td></tr>
+<tr><td><code>compressionMode</code></td><td>是</td><td><code>ClusterLodPageCompressionMode</code></td></tr>
+<tr><td><code>gridStep</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-checkmaterialprogramsetdigest">
+<div class="symbol-head"><span class="symbol-name">checkMaterialProgramSetDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;RecordType extends CookedMaterialRecord | SourceCookedMaterialRecord&gt;(record: RecordType) =&gt; Result&lt;RecordType, MaterialCookRecordError&gt;</div>
+<p>Recompute a record&#39;s program-set digest against its resolved passes.</p>
+</section>
+<section class="symbol-entry" id="s-classifyclusterlodraster">
+<div class="symbol-head"><span class="symbol-name">classifyClusterLodRaster</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tables: ClusterLodRasterTables, clusterIndex: number, view: ClusterLodRasterView) =&gt; ClusterLodRasterCandidate</div>
+<p>Geometry-only reference for a selected, visible, static cluster.</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-bin-header-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_BIN_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">304</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-bin-magic">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_BIN_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1279481926</div>
+<p>Little-endian `&#39;FXCL&#39;` (`0x46, 0x58, 0x43, 0x4C`).</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-bin-version">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_BIN_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-bin-version-multi-material">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_BIN_VERSION_MULTI_MATERIAL</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-cluster-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_CLUSTER_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-default-min-pixels-per-edge-hw">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_DEFAULT_MIN_PIXELS_PER_EDGE_HW</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-detail-page-compressed-version">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_DETAIL_PAGE_COMPRESSED_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-detail-page-magic">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_DETAIL_PAGE_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1346590790</div>
+<p>Little-endian `&#39;FXCP&#39;` (ForgeAX Cluster Detail Page).</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-digest-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_DIGEST_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">72</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-finest-sentinel">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_FINEST_SENTINEL</span><span class="badge">const</span></div>
+<div class="symbol-sig">0</div>
+<p>Decision slot 0 is always accepted (`accept[0] = 1`).</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-group-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_GROUP_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-header-flag-has-fallback">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_HEADER_FLAG_HAS_FALLBACK</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Flag bits stored in `ClusterLodBinHeader.flags`.</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-header-flag-locked-hard-edges">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_HEADER_FLAG_LOCKED_HARD_EDGES</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-header-flag-locked-open-boundary">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_HEADER_FLAG_LOCKED_OPEN_BOUNDARY</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-header-flag-multi-material">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_HEADER_FLAG_MULTI_MATERIAL</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-header-flag-raster-bounds">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_HEADER_FLAG_RASTER_BOUNDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">number</div>
+<p>Opt in to final-index raster bounds immediately following the fixed header.</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-input-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_INPUT_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">4</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-level-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_LEVEL_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-raster-bounds-stride-bytes">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_RASTER_BOUNDS_STRIDE_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">28</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-root-pack-magic">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_ROOT_PACK_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1380145222</div>
+<p>Little-endian `&#39;FXCR&#39;` (ForgeAX Cluster Root Pack).</p>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-streaming-pack-version">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_STREAMING_PACK_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-cluster-lod-streaming-pack-version-multi-material">
+<div class="symbol-head"><span class="symbol-name">CLUSTER_LOD_STREAMING_PACK_VERSION_MULTI_MATERIAL</span><span class="badge">const</span></div>
+<div class="symbol-sig">2</div>
+</section>
+<section class="symbol-entry" id="s-clusterlodasset">
+<div class="symbol-head"><span class="symbol-name">ClusterLodAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodAsset { header; groups; levels; clusters; inputs; vertexBytes; indices; fallbackIndices, … (+8) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>header</code></td><td>是</td><td><code>ClusterLodBinHeader</code></td></tr>
+<tr><td><code>groups</code></td><td>是</td><td><code>readonly ClusterLodGroupRecord[]</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>readonly ClusterLodLevelRecord[]</code></td></tr>
+<tr><td><code>clusters</code></td><td>是</td><td><code>readonly ClusterLodClusterRecord[]</code></td></tr>
+<tr><td><code>inputs</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>vertexBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>fallbackIndices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>groupsBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>levelsBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>clustersBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>rasterBoundsBytes</code></td><td>否</td><td><code>Uint8Array | undefined</code></td></tr>
+<tr><td><code>inputsBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>fallbackSubmeshes</code></td><td>是</td><td><code>readonly ClusterLodFallbackSubmesh[]</code></td></tr>
+<tr><td><code>clusterMaterialRanges</code></td><td>是</td><td><code>readonly (readonly ClusterLodMaterialRange[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodassetpositiongrid">
+<div class="symbol-head"><span class="symbol-name">ClusterLodAssetPositionGrid</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodAssetPositionGrid { quantShift; gridStep }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>quantShift</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gridStep</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodbeyondrootsentinel">
+<div class="symbol-head"><span class="symbol-name">clusterLodBeyondRootSentinel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(groupCount: number) =&gt; number</div>
+<p>Decision slot `groupCount + 1` is never accepted (`accept[groupCount + 1] = 0`).</p>
+</section>
+<section class="symbol-entry" id="s-clusterlodbinheader">
+<div class="symbol-head"><span class="symbol-name">ClusterLodBinHeader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodBinHeader { magic; version; flags; vertexStrideBytes; vertexCount; indexCount; clusterCount; groupCount, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>magic</code></td><td>是</td><td><code>typeof CLUSTER_LOD_BIN_MAGIC</code></td></tr>
+<tr><td><code>version</code></td><td>是</td><td><code>typeof CLUSTER_LOD_BIN_VERSION | typeof CLUSTER_LOD_BIN_VERSION_MULTI_MATERIAL</code></td></tr>
+<tr><td><code>flags</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexStrideBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>clusterCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>groupCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levelCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inputCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>fallbackIndexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>attributeMask</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>materialSectionCount</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>materialRangeCount</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>sourceGeometryDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>builderConfigDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>boundsSphere</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>boundsMin</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>boundsMax</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>sections</code></td><td>是</td><td><code>ClusterLodSectionDirectory</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodclusterrecord">
+<div class="symbol-head"><span class="symbol-name">ClusterLodClusterRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodClusterRecord { producer; consumer; firstIndex; indexCount; bounds }</div>
+<p>32-byte GPU-ready candidate cluster record.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>producer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>consumer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>firstIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodcompressionverificationreport">
+<div class="symbol-head"><span class="symbol-name">ClusterLodCompressionVerificationReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodCompressionVerificationReport { mode; gridStep; downloadDetailBytes; gpuExpandedDetailBytes; downloadSavingsPct; maxPositionError; maxNormalAngleDeg; maxUvError, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td>是</td><td><code>ClusterLodPageCompressionMode</code></td></tr>
+<tr><td><code>gridStep</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>downloadDetailBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>gpuExpandedDetailBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>downloadSavingsPct</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxPositionError</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxNormalAngleDeg</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxUvError</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>tangentSignMismatches</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>crossPageSeamPairCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>crossPageSeamMaxCrack</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxBoundsDrift</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodcpuevalrequest">
+<div class="symbol-head"><span class="symbol-name">ClusterLodCpuEvalRequest</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodCpuEvalRequest { view; instance?; indexCapacity?; groupScaleOverrides?; groupThresholdOverrides?; groupAllowMask?; isClusterVisible? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>view</code></td><td>是</td><td><code>ClusterLodViewProjection</code></td></tr>
+<tr><td><code>instance</code></td><td>否</td><td><code>ClusterLodInstanceTransform</code></td></tr>
+<tr><td><code>indexCapacity</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>groupScaleOverrides</code></td><td>否</td><td><code>Readonly&lt;Record&lt;number, number&gt;&gt;</code></td></tr>
+<tr><td><code>groupThresholdOverrides</code></td><td>否</td><td><code>Readonly&lt;Record&lt;number, number&gt;&gt;</code></td></tr>
+<tr><td><code>groupAllowMask</code></td><td>否</td><td><code>Readonly&lt;Record&lt;number, boolean&gt;&gt;</code></td></tr>
+<tr><td><code>isClusterVisible</code></td><td>否</td><td><code>(cluster: ClusterLodClusterRecord, clusterIndex: number) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodcpuevalresult">
+<div class="symbol-head"><span class="symbol-name">ClusterLodCpuEvalResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodCpuEvalResult { accept; selectedClusterIds; selectedIndices; selectedIndicesByMaterial; totalTriangles; activeLevels; overflowed; usedIndexCount, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>accept</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>selectedClusterIds</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>selectedIndices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>selectedIndicesByMaterial</code></td><td>是</td><td><code>readonly Uint32Array[]</code></td></tr>
+<tr><td><code>totalTriangles</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>activeLevels</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>overflowed</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>usedIndexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>drawPair</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterloddetailpage">
+<div class="symbol-head"><span class="symbol-name">ClusterLodDetailPage</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodDetailPage { version; generation; pageId; vertexStrideBytes; vertexCount; indexCount; checksum; clusters, … (+2) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>typeof CLUSTER_LOD_STREAMING_PACK_VERSION</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pageId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexStrideBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checksum</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>clusters</code></td><td>是</td><td><code>readonly ClusterLodDetailPageClusterEntry[]</code></td></tr>
+<tr><td><code>vertexBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterloddetailpageclusterentry">
+<div class="symbol-head"><span class="symbol-name">ClusterLodDetailPageClusterEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodDetailPageClusterEntry { clusterId; localFirstIndex; indexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>clusterId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>localFirstIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterloddetailpagedirectoryentry">
+<div class="symbol-head"><span class="symbol-name">ClusterLodDetailPageDirectoryEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodDetailPageDirectoryEntry { pageId; byteOffset; byteLength; checksum; vertexCount; indexCount; clusterCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>pageId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>checksum</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>clusterCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodencodeinput">
+<div class="symbol-head"><span class="symbol-name">ClusterLodEncodeInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodEncodeInput { flags?; attributeMask?; vertexStrideBytes; vertexCount; sourceGeometryDigest; builderConfigDigest; boundsSphere; boundsMin, … (+12) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>flags</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>attributeMask</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>vertexStrideBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>sourceGeometryDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>builderConfigDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>boundsSphere</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>boundsMin</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>boundsMax</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>groups</code></td><td>是</td><td><code>readonly ClusterLodGroupRecord[]</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>readonly ClusterLodLevelRecord[]</code></td></tr>
+<tr><td><code>clusters</code></td><td>是</td><td><code>readonly ClusterLodClusterRecord[]</code></td></tr>
+<tr><td><code>inputs</code></td><td>是</td><td><code>Uint32Array | readonly number[]</code></td></tr>
+<tr><td><code>vertexBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>Uint32Array | readonly number[]</code></td></tr>
+<tr><td><code>fallbackIndices</code></td><td>是</td><td><code>Uint32Array | readonly number[]</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>否</td><td><code>readonly number[] | undefined</code></td></tr>
+<tr><td><code>fallbackSubmeshes</code></td><td>否</td><td><code>readonly ClusterLodFallbackSubmesh[] | undefined</code></td></tr>
+<tr><td><code>clusterMaterialRanges</code></td><td>否</td><td><code>readonly (readonly ClusterLodMaterialRange[])[] | undefined</code></td></tr>
+<tr><td><code>forceVersion2</code></td><td>否</td><td><code>boolean | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodevalerror">
+<div class="symbol-head"><span class="symbol-name">ClusterLodEvalError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodEvalError { code; reason }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;cluster-lod-eval-invalid-view&#39;</code></td></tr>
+<tr><td><code>reason</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodfallbacksubmesh">
+<div class="symbol-head"><span class="symbol-name">ClusterLodFallbackSubmesh</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodFallbackSubmesh { firstIndex; indexCount; materialSlot }</div>
+<p>Canonical fallback submesh slice inside `fallbackIndices` (`[firstIndex, firstIndex + indexCount)`), mapped to the asset&#39;s `materialSlot` index in `MeshRenderer.materials`.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>firstIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>materialSlot</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodgrouprecord">
+<div class="symbol-head"><span class="symbol-name">ClusterLodGroupRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodGroupRecord { sphere; error; inputFirst; inputCount; flags }</div>
+<p>32-byte GPU-ready replacement group record (`decisionSlot = groupIndex + 1`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sphere</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>error</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inputFirst</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inputCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>flags</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodinstancetransform">
+<div class="symbol-head"><span class="symbol-name">ClusterLodInstanceTransform</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodInstanceTransform { uniformScale?; worldMatrix? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>uniformScale</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>worldMatrix</code></td><td>否</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodlevelrecord">
+<div class="symbol-head"><span class="symbol-name">ClusterLodLevelRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodLevelRecord { firstGroup; groupCount }</div>
+<p>8-byte GPU-ready topological dispatch level record (`[firstGroup, groupCount]`).</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>firstGroup</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>groupCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodmaterialrange">
+<div class="symbol-head"><span class="symbol-name">ClusterLodMaterialRange</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodMaterialRange { materialIndex; firstTriangle; triangleCount }</div>
+<p>Contiguous local triangle interval `[firstTriangle, firstTriangle + triangleCount)` inside one cluster belonging to canonical material section `materialIndex` (`0 ..</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materialIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>firstTriangle</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>triangleCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodmaterialtables">
+<div class="symbol-head"><span class="symbol-name">ClusterLodMaterialTables</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodMaterialTables { materialSlots; fallbackSubmeshes; clusterMaterialRanges }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materialSlots</code></td><td>是</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>fallbackSubmeshes</code></td><td>是</td><td><code>readonly ClusterLodFallbackSubmesh[]</code></td></tr>
+<tr><td><code>clusterMaterialRanges</code></td><td>是</td><td><code>readonly (readonly ClusterLodMaterialRange[])[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodpagecompressionmode">
+<div class="symbol-head"><span class="symbol-name">ClusterLodPageCompressionMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClusterLodPageCompressionMode = | &#39;uncompressed&#39; | &#39;quantized-pos&#39; | &#39;quantized-pos-oct-normal&#39;</div>
+</section>
+<section class="symbol-entry" id="s-clusterlodprojectedscale">
+<div class="symbol-head"><span class="symbol-name">ClusterLodProjectedScale</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodProjectedScale { minScale; maxScale }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>minScale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>maxScale</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodrasterbounds">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRasterBounds</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodRasterBounds { center; extent; edgeLength; lodError; lodSphere }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>center</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>extent</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>edgeLength</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lodError</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>lodSphere</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodrastercandidate">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRasterCandidate</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClusterLodRasterCandidate = | &#39;hardware-missing-bounds&#39; | &#39;hardware-invalid-view&#39; | &#39;hardware-clipping&#39; | &#39;hardware-size&#39; | &#39;software-candidate&#39;</div>
+</section>
+<section class="symbol-entry" id="s-clusterlodrastertables">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRasterTables</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClusterLodRasterTables = Pick&lt; ClusterLodAsset, &#39;groupsBytes&#39; | &#39;clustersBytes&#39; | &#39;rasterBoundsBytes&#39; &gt;</div>
+<p>Accepts either a validated static asset or its expanded runtime tables.</p>
+</section>
+<section class="symbol-entry" id="s-clusterlodrasterview">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRasterView</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodRasterView { localToView; viewportHeightPx; projMatrixYScale; near; far; isOrthographic? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>localToView</code></td><td>是</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+<tr><td><code>viewportHeightPx</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>projMatrixYScale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>near</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>far</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>isOrthographic</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodrootclusterentry">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRootClusterEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodRootClusterEntry { clusterId; producer; consumer; localFirstIndex; indexCount; bounds }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>clusterId</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>producer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>consumer</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>localFirstIndex</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>bounds</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodrootpack">
+<div class="symbol-head"><span class="symbol-name">ClusterLodRootPack</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodRootPack { version; generation; vertexStrideBytes; boundsMin; boundsMax; boundsSphere; groupCount; levelCount, … (+18) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>| typeof CLUSTER_LOD_STREAMING_PACK_VERSION | typeof CLUSTER_LOD_STREAMING_PACK_VERSION_MULTI_MATER…</code></td></tr>
+<tr><td><code>generation</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexStrideBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>boundsMin</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>boundsMax</code></td><td>是</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>boundsSphere</code></td><td>是</td><td><code>readonly [number, number, number, number]</code></td></tr>
+<tr><td><code>groupCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levelCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>totalClusterCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>inputCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rootVertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rootIndexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>rootClusters</code></td><td>是</td><td><code>readonly ClusterLodRootClusterEntry[]</code></td></tr>
+<tr><td><code>rootVertexBytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+<tr><td><code>rootIndices</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>groups</code></td><td>是</td><td><code>readonly ClusterLodGroupRecord[]</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>readonly ClusterLodLevelRecord[]</code></td></tr>
+<tr><td><code>clusters</code></td><td>是</td><td><code>readonly ClusterLodClusterRecord[]</code></td></tr>
+<tr><td><code>inputs</code></td><td>是</td><td><code>Uint32Array</code></td></tr>
+<tr><td><code>pageDirectory</code></td><td>是</td><td><code>readonly ClusterLodDetailPageDirectoryEntry[]</code></td></tr>
+<tr><td><code>groupRequiredPages</code></td><td>是</td><td><code>readonly (readonly number[])[]</code></td></tr>
+<tr><td><code>clusterPageIds</code></td><td>是</td><td><code>Int32Array</code></td></tr>
+<tr><td><code>materialSlots</code></td><td>否</td><td><code>readonly number[] | undefined</code></td></tr>
+<tr><td><code>rootFallbackIndices</code></td><td>否</td><td><code>Uint32Array | undefined</code></td></tr>
+<tr><td><code>rootFallbackSubmeshes</code></td><td>否</td><td><code>readonly ClusterLodFallbackSubmesh[] | undefined</code></td></tr>
+<tr><td><code>clusterMaterialRanges</code></td><td>否</td><td><code>readonly (readonly ClusterLodMaterialRange[])[] | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodsectiondirectory">
+<div class="symbol-head"><span class="symbol-name">ClusterLodSectionDirectory</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodSectionDirectory { rasterBounds?; groups; levels; clusters; inputs; vertices; indices; fallbackIndices, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>rasterBounds</code></td><td>否</td><td><code>ClusterLodSectionSpan | undefined</code></td></tr>
+<tr><td><code>groups</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>levels</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>clusters</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>inputs</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>vertices</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>indices</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>fallbackIndices</code></td><td>是</td><td><code>ClusterLodSectionSpan</code></td></tr>
+<tr><td><code>materials</code></td><td>否</td><td><code>ClusterLodSectionSpan | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodsectionspan">
+<div class="symbol-head"><span class="symbol-name">ClusterLodSectionSpan</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodSectionSpan { byteOffset; byteLength }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>byteOffset</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>byteLength</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodstreamingpackagebuildoptions">
+<div class="symbol-head"><span class="symbol-name">ClusterLodStreamingPackageBuildOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodStreamingPackageBuildOptions { generation?; targetDetailPages?; partitionOrder?; maxPageBytes?; compressionMode?; targetQuantShift? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>generation</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>targetDetailPages</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>partitionOrder</code></td><td>否</td><td><code>&#39;dag-consumer&#39; | &#39;spatial-x&#39; | &#39;lod-coarse-first&#39; | undefined</code></td></tr>
+<tr><td><code>maxPageBytes</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>compressionMode</code></td><td>否</td><td><code>ClusterLodPageCompressionMode | undefined</code></td></tr>
+<tr><td><code>targetQuantShift</code></td><td>否</td><td><code>number | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodstreamingpackerror">
+<div class="symbol-head"><span class="symbol-name">ClusterLodStreamingPackError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodStreamingPackError { code; message }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>ClusterLodStreamingPackErrorCode</code></td></tr>
+<tr><td><code>message</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodstreamingpackerrorcode">
+<div class="symbol-head"><span class="symbol-name">ClusterLodStreamingPackErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClusterLodStreamingPackErrorCode = | &#39;cluster-lod-root-pack-truncated&#39; | &#39;cluster-lod-root-pack-magic-mismatch&#39; | &#39;cluster-lod-root-pack-version-unsupported&#39; | &#39;cluster-lod-root-pack-checksum-mi…</div>
+</section>
+<section class="symbol-entry" id="s-clusterlodvalidateoptions">
+<div class="symbol-head"><span class="symbol-name">ClusterLodValidateOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodValidateOptions { sourceKey?; verifyVertexBounds? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceKey</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>verifyVertexBounds</code></td><td>否</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodvalidationerror">
+<div class="symbol-head"><span class="symbol-name">ClusterLodValidationError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodValidationError { code; subject; sourceKey; expected; actual }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>ClusterLodValidationErrorCode</code></td></tr>
+<tr><td><code>subject</code></td><td>是</td><td><code>&#39;cluster-lod-bin&#39;</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodvalidationerrorcode">
+<div class="symbol-head"><span class="symbol-name">ClusterLodValidationErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ClusterLodValidationErrorCode = | &#39;cluster-lod-header-truncated&#39; | &#39;cluster-lod-magic-mismatch&#39; | &#39;cluster-lod-version-unsupported&#39; | &#39;cluster-lod-header-invalid&#39; | &#39;cluster-lod-section-out-of-b…</div>
+</section>
+<section class="symbol-entry" id="s-clusterlodvalidationsummary">
+<div class="symbol-head"><span class="symbol-name">ClusterLodValidationSummary</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodValidationSummary { clusterCount; groupCount; levelCount; finestTriangleCount; coarsestTriangleCount; totalHierarchyIndexCount }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>clusterCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>groupCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>levelCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>finestTriangleCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>coarsestTriangleCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>totalHierarchyIndexCount</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-clusterlodviewprojection">
+<div class="symbol-head"><span class="symbol-name">ClusterLodViewProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ClusterLodViewProjection { lodScale; near?; isOrthographic?; viewMatrix? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>lodScale</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>near</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>isOrthographic</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>viewMatrix</code></td><td>否</td><td><code>ArrayLike&lt;number&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-collectmaterialcookrefs">
+<div class="symbol-head"><span class="symbol-name">collectMaterialCookRefs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(material: Partial&lt;MaterialAsset&gt;) =&gt; MaterialCookRefs</div>
+</section>
+<section class="symbol-entry" id="s-compactcatalogwire">
+<div class="symbol-head"><span class="symbol-name">CompactCatalogWire</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CompactCatalogWire { schemaVersion; entries; publications; projections }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;pack-index-tables/1&#39;</code></td></tr>
+<tr><td><code>entries</code></td><td>是</td><td><code>readonly (Omit&lt;CatalogEntry, &#39;publication&#39; | &#39;projection&#39;&gt; &amp; { readonly publicationIndex?: number; …</code></td></tr>
+<tr><td><code>publications</code></td><td>是</td><td><code>readonly AssetPublicationEnvelope[]</code></td></tr>
+<tr><td><code>projections</code></td><td>是</td><td><code>readonly CatalogProjection[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-computeassetpositiongrid">
+<div class="symbol-head"><span class="symbol-name">computeAssetPositionGrid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(boundsMin: readonly [number, number, number], boundsMax: readonly [number, number, number], targetQuantShift?: number) =&gt; ClusterLodAssetPositionGrid</div>
+<p>Computes one uniform asset-level power-of-two position grid step so every vertex across all pages and LOD levels quantizes to the exact same signed-i32 integer lattice (`Math.round(p / step)`), while </p>
+</section>
+<section class="symbol-entry" id="s-computeclusterlodscale">
+<div class="symbol-head"><span class="symbol-name">computeClusterLodScale</span><span class="badge">function</span></div>
+<div class="symbol-sig">(viewportHeightPx: number, projMatrixYScale: number, targetErrorPixels?: number) =&gt; number</div>
+<p>Computes Section 05 base `lodScale = (0.5 * viewportHeightPx * projYScale) / targetErrorPixels`.</p>
+</section>
+<section class="symbol-entry" id="s-cookedmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">CookedMaterialRecord</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CookedMaterialRecord { schemaVersion; guid; authored?; materialGuid?; publicationGeneration?; specializationKey?; programs; artifactDigest?, … (+5) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;material-cook/5&#39;</code></td></tr>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>authored</code></td><td>否</td><td><code>MaterialAsset</code></td></tr>
+<tr><td><code>materialGuid</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>publicationGeneration</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>specializationKey</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>programs</code></td><td>是</td><td><code>readonly MaterialCookProgram[]</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>parameterContract</code></td><td>否</td><td><code>MaterialParameterContract</code></td></tr>
+<tr><td><code>resolved</code></td><td>是</td><td><code>{ readonly passes: readonly MaterialPass[]; readonly parameters: readonly MaterialParameter[]; read…</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>MaterialCookRefs</code></td></tr>
+<tr><td><code>receipt</code></td><td>是</td><td><code>MaterialCookReceipt</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-creatematerialartifactdigest">
+<div class="symbol-head"><span class="symbol-name">createMaterialArtifactDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-creatematerialcookidentity">
+<div class="symbol-head"><span class="symbol-name">createMaterialCookIdentity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: MaterialCookIdentityInput) =&gt; MaterialCookIdentity</div>
+</section>
+<section class="symbol-entry" id="s-creatematerialprogramsetdigest">
+<div class="symbol-head"><span class="symbol-name">createMaterialProgramSetDigest</span><span class="badge">function</span></div>
+<div class="symbol-sig">(programs: readonly MaterialCookProgram&lt;MaterialCookArtifactIdentity&gt;[], passes: readonly MaterialPass[]) =&gt; string</div>
+<p>Covers every selection and artifact while excluding transport copies of the bytes.</p>
+</section>
+<section class="symbol-entry" id="s-decodeanimationclipsamples">
+<div class="symbol-head"><span class="symbol-name">decodeAnimationClipSamples</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: Record&lt;string, unknown&gt;, bytes: Uint8Array) =&gt; Result&lt;Record&lt;string, unknown&gt;, string&gt;</div>
+<p>Resolve sample windows into Float32Array views of a verified samples artifact.</p>
+</section>
+<section class="symbol-entry" id="s-decodecatalogwire">
+<div class="symbol-head"><span class="symbol-name">decodeCatalogWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(raw: unknown) =&gt; Result&lt;readonly CatalogEntry[], AssetError&gt;</div>
+<p>Restore existing readonly rows before ordinary Catalog validation.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclusterlodbin">
+<div class="symbol-head"><span class="symbol-name">decodeClusterLodBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, options?: ClusterLodValidateOptions) =&gt; Result&lt;ClusterLodAsset, ClusterLodValidationError&gt;</div>
+<p>Decodes and strictly validates a static FXCL payload into GPU-ready views.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclusterloddetailpage">
+<div class="symbol-head"><span class="symbol-name">decodeClusterLodDetailPage</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;ClusterLodDetailPage, ClusterLodStreamingPackError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodeclusterlodheader">
+<div class="symbol-head"><span class="symbol-name">decodeClusterLodHeader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, sourceKey?: string) =&gt; Result&lt;ClusterLodBinHeader, ClusterLodValidationError&gt;</div>
+<p>Decodes and validates the 304-byte `ClusterLodBin v1` header without reading payload tables.</p>
+</section>
+<section class="symbol-entry" id="s-decodeclusterlodmaterialsectionbytes">
+<div class="symbol-head"><span class="symbol-name">decodeClusterLodMaterialSectionBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly bytes: Uint8Array; readonly byteOffset: number; readonly byteLength: number; readonly materialSectionCount: number; readonly materialRangeCount: number; readonly clusterIndexCounts:…</div>
+</section>
+<section class="symbol-entry" id="s-decodeclusterlodrootpack">
+<div class="symbol-head"><span class="symbol-name">decodeClusterLodRootPack</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; Result&lt;ClusterLodRootPack, ClusterLodStreamingPackError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-decodecompresseddetailpagebinary">
+<div class="symbol-head"><span class="symbol-name">decodeCompressedDetailPageBinary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; ClusterLodDetailPage | undefined</div>
+<p>Decodes an `FXCP` v2 compressed detail page into standard 48-byte vertex / u32 index buffers.</p>
+</section>
+<section class="symbol-entry" id="s-decodematerialprogramwire">
+<div class="symbol-head"><span class="symbol-name">decodeMaterialProgramWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;unknown, PackV2Error&gt;</div>
+<p>Restore sharing before ordinary envelope, publication and material integrity validation.</p>
+</section>
+<section class="symbol-entry" id="s-decodemeshbinheader">
+<div class="symbol-head"><span class="symbol-name">decodeMeshBinHeader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, sourceKey?: string) =&gt; MeshBinHeaderResult</div>
+</section>
+<section class="symbol-entry" id="s-decodemeshbinmorphs">
+<div class="symbol-head"><span class="symbol-name">decodeMeshBinMorphs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, vertexCount: number, masks: unknown) =&gt; ReadonlyArray&lt;Record&lt;string, Float32Array&gt;&gt; | undefined</div>
+<p>Decode v5 morph lanes into private arrays; both mesh readers use this wire contract.</p>
+</section>
+<section class="symbol-entry" id="s-definepack">
+<div class="symbol-head"><span class="symbol-name">definePack</span><span class="badge">function</span></div>
+<div class="symbol-sig">{ (definition: NoParameterPackInput): ScriptablePackDefinition&lt;undefined&gt;; &lt;const TParameters extends NonEmptyParameters&gt;(definition: ScriptablePackDefinitionInput&lt;TParameters&gt;): ScriptablePackDefini…</div>
+<p>Define the only executable authoring shape.</p>
+</section>
+<section class="symbol-entry" id="s-definepackageid">
+<div class="symbol-head"><span class="symbol-name">definePackageId</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: string | PackageId) =&gt; PackageId</div>
+<p>Convert a UUID literal into the distinct Pack-level identity brand.</p>
+</section>
+<section class="symbol-entry" id="s-difftopology">
+<div class="symbol-head"><span class="symbol-name">diffTopology</span><span class="badge">function</span></div>
+<div class="symbol-sig">(previous: readonly ImportedOutputDeclaration[], next: readonly ImportedOutputDeclaration[]) =&gt; TopologyDiff</div>
+<p>Match importer output declarations without treating sourceIndex or array position as identity.</p>
+</section>
+<section class="symbol-entry" id="s-directpackassetprojection">
+<div class="symbol-head"><span class="symbol-name">DirectPackAssetProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackAssetProjection { guid; sourceKey }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>guid</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-directpackjson">
+<div class="symbol-head"><span class="symbol-name">DirectPackJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackJson { schemaVersion; packageId; assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>typeof PACK_SOURCE_JSON_VERSION</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>Readonly&lt; Record&lt;string, Omit&lt;DirectPackJsonAsset, &#39;refs&#39;&gt; &amp; { readonly refs?: readonly string[] }&gt;…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-directpackjsonasset">
+<div class="symbol-head"><span class="symbol-name">DirectPackJsonAsset</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackJsonAsset { kind; payload; refs; name?; artifacts? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>payload</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>refs</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>name</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>artifacts</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, unknown&gt;&gt;&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-directpackprojection">
+<div class="symbol-head"><span class="symbol-name">DirectPackProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface DirectPackProjection { packageId; assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>readonly DirectPackAssetProjection[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-encodeanimationclipsamples">
+<div class="symbol-head"><span class="symbol-name">encodeAnimationClipSamples</span><span class="badge">function</span></div>
+<div class="symbol-sig">(payload: Record&lt;string, unknown&gt;) =&gt; { readonly payload: Record&lt;string, unknown&gt;; readonly bytes: Uint8Array; } | undefined</div>
+<p>Move numeric sampler arrays into one f32 artifact so the Pack document keeps only channel structure.</p>
+</section>
+<section class="symbol-entry" id="s-encodecatalogwire">
+<div class="symbol-head"><span class="symbol-name">encodeCatalogWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(catalog: RuntimeCatalogSnapshot | readonly CatalogEntry[]) =&gt; RuntimeCatalogWire | CompactCatalogWire | readonly CatalogEntry[]</div>
+<p>Transport only: keep every producer field and complete publication tuple.</p>
+</section>
+<section class="symbol-entry" id="s-encodeclusterlodbin">
+<div class="symbol-head"><span class="symbol-name">encodeClusterLodBin</span><span class="badge">function</span></div>
+<div class="symbol-sig">(input: ClusterLodEncodeInput, options?: ClusterLodValidateOptions) =&gt; Result&lt;Uint8Array, ClusterLodValidationError&gt;</div>
+<p>Validates and serializes a `ClusterLodAsset` into 16-byte aligned `ClusterLodBin v1` wire bytes.</p>
+</section>
+<section class="symbol-entry" id="s-encodeclusterlodmaterialsectionbytes">
+<div class="symbol-head"><span class="symbol-name">encodeClusterLodMaterialSectionBytes</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tables: ClusterLodMaterialTables) =&gt; { readonly bytes: Uint8Array; readonly materialSectionCount: number; readonly materialRangeCount: number; }</div>
+<p>Binary layout of `sections.materials`: - `M` x 12B fallback submeshes: `[firstIndex: u32, indexCount: u32, materialSlot: u32]` - `clusterCount` x 8B directory: `[firstRange: u32, rangeCount: u32]` - `</p>
+</section>
+<section class="symbol-entry" id="s-encodecompresseddetailpagebinary">
+<div class="symbol-head"><span class="symbol-name">encodeCompressedDetailPageBinary</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly generation: number; readonly pageId: number; readonly vertexStrideBytes: number; readonly vertexCount: number; readonly vertexBytes: Uint8Array; readonly indices: Uint32Array; reado…</div>
+<p>Encodes a detail page in `FXCP` v2 compressed format using the shared asset-level integer position grid + optional octahedral 16-bit normal/tangent compression + 16-bit local indices.</p>
+</section>
+<section class="symbol-entry" id="s-encodematerialprogramwire">
+<div class="symbol-head"><span class="symbol-name">encodeMaterialProgramWire</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; unknown</div>
+<p>Transport sharing ends at the package boundary; every material keeps its complete record.</p>
+</section>
+<section class="symbol-entry" id="s-evaluateclusterlodcutcpu">
+<div class="symbol-head"><span class="symbol-name">evaluateClusterLodCutCpu</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: ClusterLodAsset, request: ClusterLodCpuEvalRequest) =&gt; Result&lt;ClusterLodCpuEvalResult, ClusterLodEvalError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-expectedmaterialsectionbytelength">
+<div class="symbol-head"><span class="symbol-name">expectedMaterialSectionByteLength</span><span class="badge">function</span></div>
+<div class="symbol-sig">(materialSectionCount: number, clusterCount: number, materialRangeCount: number) =&gt; number | undefined</div>
+</section>
+<section class="symbol-entry" id="s-fnv1a32">
+<div class="symbol-head"><span class="symbol-name">fnv1a32</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array, start?: number, end?: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-isscriptablepackassetkind">
+<div class="symbol-head"><span class="symbol-name">isScriptablePackAssetKind</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: string) =&gt; value is ScriptablePackAssetKind</div>
+</section>
+<section class="symbol-entry" id="s-isstandardmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">isStandardMaterialRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: Pick&lt;CookedMaterialRecord, &quot;resolved&quot;&gt;) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-isstandardrootmodule">
+<div class="symbol-head"><span class="symbol-name">isStandardRootModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">(module: string) =&gt; boolean</div>
+<p>Shared ownership predicate for Standard authoring and publication.</p>
+</section>
+<section class="symbol-entry" id="s-istrivialsingleslotzeromaterialtables">
+<div class="symbol-head"><span class="symbol-name">isTrivialSingleSlotZeroMaterialTables</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tables: { readonly materialSlots?: readonly number[] | undefined; readonly fallbackSubmeshes?: readonly ClusterLodFallbackSubmesh[] | undefined; readonly clusterMaterialRanges?: readonly (readonly C…</div>
+</section>
+<section class="symbol-entry" id="s-isvalidpacksourcekey">
+<div class="symbol-head"><span class="symbol-name">isValidPackSourceKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is string</div>
+</section>
+<section class="symbol-entry" id="s-materialcookartifact">
+<div class="symbol-head"><span class="symbol-name">MaterialCookArtifact</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookArtifact { bytes }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>bytes</code></td><td>是</td><td><code>Uint8Array</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookidentity">
+<div class="symbol-head"><span class="symbol-name">MaterialCookIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookIdentity { materialContractDigest; sourceRevision; sourceClosureDigest; layoutIdentity; programIdentity; pipelineIdentity; materialPublicationIdentity; cookIdentity, … (+6) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>materialContractDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRevision</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>sourceClosureDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>layoutIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>programIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>pipelineIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>materialPublicationIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>cookIdentity</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>compilerFingerprint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>wasm</code></td><td>是</td><td><code>MaterialCookWasmProvenance</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>valueGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>dependencyGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>cookGeneration</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookidentityexpectation">
+<div class="symbol-head"><span class="symbol-name">MaterialCookIdentityExpectation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookIdentityExpectation { layoutIdentity?; artifactDigest?; inputDigest? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>layoutIdentity</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>artifactDigest</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>inputDigest</code></td><td>否</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookidentityinput">
+<div class="symbol-head"><span class="symbol-name">MaterialCookIdentityInput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialCookIdentityInput = Omit&lt;MaterialCookIdentity, &#39;cookIdentity&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-materialcookprogram">
+<div class="symbol-head"><span class="symbol-name">MaterialCookProgram</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookProgram { specializationKey; artifact; selections }</div>
+<p>Programs are derived artifacts, never independently authored assets.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>specializationKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>artifact</code></td><td>是</td><td><code>Artifact</code></td></tr>
+<tr><td><code>selections</code></td><td>是</td><td><code>readonly { readonly pass: string; readonly context: MaterialCookProgramContext; readonly address?: …</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookprogramcontext">
+<div class="symbol-head"><span class="symbol-name">MaterialCookProgramContext</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialCookProgramContext = MaterialCookRasterContext | MaterialCookRayContext</div>
+</section>
+<section class="symbol-entry" id="s-materialcookrastercontext">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRasterContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRasterContext { backend; capability; pipeline; visibleSurface?; viewClipping?; lodCoverage?; inlineReflection?; geometry, … (+4) }</div>
+<p>Domain-owned inputs used to select a raster material program.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>是</td><td><code>&#39;webgpu&#39; | &#39;webgl2&#39; | &#39;wgpu-native&#39;</code></td></tr>
+<tr><td><code>capability</code></td><td>是</td><td><code>| &#39;storage-buffer-minimum&#39; | &#39;storage-buffer-projector&#39; | &#39;storage-buffer&#39; | &#39;storage-buffer-atmosp…</code></td></tr>
+<tr><td><code>pipeline</code></td><td>是</td><td><code>&#39;forward&#39; | &#39;deferred&#39;</code></td></tr>
+<tr><td><code>visibleSurface</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>viewClipping</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>lodCoverage</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>inlineReflection</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>geometry</code></td><td>是</td><td><code>&#39;mesh&#39; | &#39;skinned&#39; | &#39;terrain&#39;</code></td></tr>
+<tr><td><code>pass</code></td><td>是</td><td><code>&#39;forward&#39; | &#39;shadow&#39; | &#39;depth&#39;</code></td></tr>
+<tr><td><code>profile</code></td><td>是</td><td><code>&#39;forgeax-material-wgsl-v1&#39;</code></td></tr>
+<tr><td><code>toolchain</code></td><td>是</td><td><code>&#39;naga-oil&#39;</code></td></tr>
+<tr><td><code>instrumentation</code></td><td>是</td><td><code>&#39;none&#39; | &#39;validation&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookraycontext">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRayContext</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MaterialCookRayContext = { readonly backend: &#39;webgpu&#39; | &#39;wgpu-native&#39;; readonly capability: &#39;storage-buffer&#39;; readonly pipeline: &#39;ray&#39;; readonly geometry: &#39;mesh&#39;; readonly toolchain: &#39;naga-oil&#39;;…</div>
+<p>The authored Surface evaluated at a ray hit or Card capture.</p>
+</section>
+<section class="symbol-entry" id="s-materialcookreceipt">
+<div class="symbol-head"><span class="symbol-name">MaterialCookReceipt</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookReceipt { schemaVersion; sourceClosure; profile; compilerVersion; identity; derivedInterface }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;material-cook/5&#39;</code></td></tr>
+<tr><td><code>sourceClosure</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>profile</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>compilerVersion</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>identity</code></td><td>是</td><td><code>MaterialCookIdentity</code></td></tr>
+<tr><td><code>derivedInterface</code></td><td>是</td><td><code>{ readonly layoutIdentity: string; readonly layerPlanIdentity?: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookrecorderror">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRecordError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRecordError { code; expected; hint; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>&#39;material-cook-record-invalid&#39;</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>{ readonly field: string; readonly actual?: unknown; readonly action: string; }</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookrefs">
+<div class="symbol-head"><span class="symbol-name">MaterialCookRefs</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookRefs { parent; textures; samplers; modules }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parent</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>textures</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>samplers</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>modules</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materialcookwasmprovenance">
+<div class="symbol-head"><span class="symbol-name">MaterialCookWasmProvenance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MaterialCookWasmProvenance { sourceContentKey; artifactSha256; glueSha256 }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>sourceContentKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>artifactSha256</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>glueSha256</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-materiallayerplanidentity">
+<div class="symbol-head"><span class="symbol-name">materialLayerPlanIdentity</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: Pick&lt;CookedMaterialRecord, &quot;resolved&quot;&gt;) =&gt; string | undefined</div>
+<p>Recompute the Standard layer identity from the admitted resolved root.</p>
+</section>
+<section class="symbol-entry" id="s-materialprogramcontextkey">
+<div class="symbol-head"><span class="symbol-name">materialProgramContextKey</span><span class="badge">function</span></div>
+<div class="symbol-sig">(context: MaterialCookProgramContext) =&gt; string</div>
+<p>Canonical context key shared by publication validation and runtime selection.</p>
+</section>
+<section class="symbol-entry" id="s-mesh-bin-digest-bytes">
+<div class="symbol-head"><span class="symbol-name">MESH_BIN_DIGEST_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-mesh-bin-header-bytes">
+<div class="symbol-head"><span class="symbol-name">MESH_BIN_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">80</div>
+</section>
+<section class="symbol-entry" id="s-mesh-bin-morph-channels">
+<div class="symbol-head"><span class="symbol-name">MESH_BIN_MORPH_CHANNELS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [{ readonly key: &quot;position&quot;; readonly mask: 1; readonly components: 3; }, { readonly key: &quot;normal&quot;; readonly mask: 2; readonly components: 3; }, { readonly key: &quot;tangent&quot;; readonly mask: 4; …</div>
+<p>Low bits declare channels; corresponding bits shifted by three elide all-positive-zero lanes.</p>
+</section>
+<section class="symbol-entry" id="s-mesh-bin-projection-version">
+<div class="symbol-head"><span class="symbol-name">MESH_BIN_PROJECTION_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-mesh-bin-version">
+<div class="symbol-head"><span class="symbol-name">MESH_BIN_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">8</div>
+<p>Canonical mesh binary wire facts shared by build-time and runtime owners.</p>
+</section>
+<section class="symbol-entry" id="s-meshbincontracterror">
+<div class="symbol-head"><span class="symbol-name">MeshBinContractError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBinContractError { code; subject; sourceKey; expected; actual; recovery }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>| &#39;mesh-bin-header-truncated&#39; | &#39;mesh-bin-version-unsupported&#39; | &#39;mesh-bin-header-invalid&#39;</code></td></tr>
+<tr><td><code>subject</code></td><td>是</td><td><code>&#39;mesh-bin&#39;</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>recovery</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbinheader">
+<div class="symbol-head"><span class="symbol-name">MeshBinHeader</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface MeshBinHeader { version; projectionVersion; mask; digest; stride; vertexCount; vertexBytes; indexCount, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>version</code></td><td>是</td><td><code>4 | 5 | 6 | 7 | 8</code></td></tr>
+<tr><td><code>projectionVersion</code></td><td>是</td><td><code>1</code></td></tr>
+<tr><td><code>mask</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>stride</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>vertexBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexCount</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>indexWidth</code></td><td>是</td><td><code>0 | 2 | 4</code></td></tr>
+<tr><td><code>indexBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>jsonBytes</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>morphBytes</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-meshbinheaderresult">
+<div class="symbol-head"><span class="symbol-name">MeshBinHeaderResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type MeshBinHeaderResult = | { readonly ok: true; readonly value: MeshBinHeader } | { readonly ok: false; readonly error: MeshBinContractError }</div>
+</section>
+<section class="symbol-entry" id="s-normalizeparametervalue">
+<div class="symbol-head"><span class="symbol-name">normalizeParameterValue</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameter: PackParameterDefinition, value: unknown, propertyPath: string) =&gt; Result&lt;PackParameterValue, PackAuthoringError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-pack-authoring-operation-descriptors">
+<div class="symbol-head"><span class="symbol-name">PACK_AUTHORING_OPERATION_DESCRIPTORS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [{ readonly id: &quot;asset.list&quot;; readonly domain: &quot;asset&quot;; readonly readOnly: true; readonly requiresRevision: false; }, { readonly id: &quot;asset.inspect&quot;; readonly domain: &quot;asset&quot;; readonly readO…</div>
+<p>Operation semantics are owned here; adapters derive discovery from these facts.</p>
+</section>
+<section class="symbol-entry" id="s-pack-authoring-operation-ids">
+<div class="symbol-head"><span class="symbol-name">PACK_AUTHORING_OPERATION_IDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">(&quot;asset.list&quot; | &quot;asset.inspect&quot; | &quot;asset.resolve&quot; | &quot;asset.verify&quot; | &quot;asset.source.create&quot; | &quot;asset.source.clone&quot; | &quot;asset.source.import&quot; | &quot;asset.source.instance.create&quot; | &quot;asset.source.values.apply…</div>
+</section>
+<section class="symbol-entry" id="s-pack-parameter-types">
+<div class="symbol-head"><span class="symbol-name">PACK_PARAMETER_TYPES</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;bool&quot;, &quot;u32&quot;, &quot;i32&quot;, &quot;f32&quot;, &quot;f64&quot;, &quot;string&quot;, &quot;enum&quot;, &quot;vec2&quot;, &quot;vec3&quot;, &quot;vec4&quot;, &quot;color&quot;, &quot;asset-guid&quot;]</div>
+</section>
+<section class="symbol-entry" id="s-pack-source-key-re">
+<div class="symbol-head"><span class="symbol-name">PACK_SOURCE_KEY_RE</span><span class="badge">const</span></div>
+<div class="symbol-sig">RegExp</div>
+<p>Stable author-owned output identity.</p>
+</section>
+<section class="symbol-entry" id="s-packageid">
+<div class="symbol-head"><span class="symbol-name">PackageId</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly parse: (dashForm: string) =&gt; GuidResult&lt;PackageId, PackError&gt;; readonly format: (value: PackageId) =&gt; string; readonly random: () =&gt; PackageId; }</div>
+<p>Pack-level identity.</p>
+</section>
+<section class="symbol-entry" id="s-packauthoringerror">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackAuthoringError { code; expected; hint; actual?; detail }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>PackAuthoringErrorCode</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>actual</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packauthoringerrorcode">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackAuthoringErrorCode = | &#39;pack-module-not-found&#39; | &#39;pack-package-id-invalid&#39; | &#39;pack-package-id-collision&#39; | &#39;pack-source-key-invalid&#39; | &#39;pack-guid-collision&#39; | &#39;pack-parent-not-found&#39; | &#39;pack…</div>
+</section>
+<section class="symbol-entry" id="s-packauthoringgatewayport">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringGatewayPort</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackAuthoringGatewayPort { execute; dispose? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>execute</code></td><td>是</td><td><code>(operation: PackAuthoringOperation) =&gt; Promise&lt;Result&lt;TResult, PackAuthoringError&gt;&gt;</code></td></tr>
+<tr><td><code>dispose</code></td><td>否</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packauthoringoperation">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringOperation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackAuthoringOperation { parametersOnly?; draft?; requestId; expectedRevision?; operation; subject?; sourcePath?; sourceRoot?, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>parametersOnly</code></td><td>否</td><td><code>boolean</code></td></tr>
+<tr><td><code>draft</code></td><td>否</td><td><code>PackDraftRequest</code></td></tr>
+<tr><td><code>requestId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expectedRevision</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>operation</code></td><td>是</td><td><code>PackAuthoringOperationId</code></td></tr>
+<tr><td><code>subject</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceRoot</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>targetPath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>parentPackageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>parent</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>format</code></td><td>否</td><td><code>&#39;pack.ts&#39; | &#39;pack.json&#39;</code></td></tr>
+<tr><td><code>initialAssets</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, DirectPackJsonAsset&gt;&gt;</code></td></tr>
+<tr><td><code>parameters</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>require</code></td><td>否</td><td><code>&#39;identity&#39; | &#39;present&#39; | &#39;ready&#39;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packauthoringoperationid">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringOperationId</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackAuthoringOperationId = (typeof PACK_AUTHORING_OPERATION_DESCRIPTORS)[number][&#39;id&#39;]</div>
+</section>
+<section class="symbol-entry" id="s-packauthoringoperationresult">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringOperationResult</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackAuthoringOperationResult { draft?; operation; requestId; schemaVersion?; sourcePath?; targetPath?; revision?; packageId?, … (+19) }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>draft</code></td><td>否</td><td><code>PackDraftSnapshot | PackDraftUpdate | { readonly closed: string }</code></td></tr>
+<tr><td><code>operation</code></td><td>是</td><td><code>PackAuthoringOperationId</code></td></tr>
+<tr><td><code>requestId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>否</td><td><code>AssetVerificationReport[&#39;schemaVersion&#39;]</code></td></tr>
+<tr><td><code>sourcePath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>targetPath</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>revision</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>packageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>parentPackageId</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>sourceKey</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>guid</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>format</code></td><td>否</td><td><code>&#39;pack.ts&#39; | &#39;pack.json&#39; | &#39;direct&#39; | &#39;instance&#39;</code></td></tr>
+<tr><td><code>status</code></td><td>否</td><td><code>PackAuthoringResolutionStatus</code></td></tr>
+<tr><td><code>kind</code></td><td>否</td><td><code>string</code></td></tr>
+<tr><td><code>parameters</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>payload</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>catalogSubject</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>effectiveValues</code></td><td>否</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+<tr><td><code>parentChain</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>assets</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>sources</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>diagnostics</code></td><td>否</td><td><code>readonly { readonly sourcePath: string; readonly error: PackAuthoringError; }[]</code></td></tr>
+<tr><td><code>capabilities</code></td><td>否</td><td><code>readonly PackAuthoringOperationId[]</code></td></tr>
+<tr><td><code>snapshot</code></td><td>否</td><td><code>{ readonly sourceCount: number; readonly assetCount: number; }</code></td></tr>
+<tr><td><code>scope</code></td><td>否</td><td><code>AssetVerificationReport[&#39;scope&#39;]</code></td></tr>
+<tr><td><code>summary</code></td><td>否</td><td><code>AssetVerificationReport[&#39;summary&#39;]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packauthoringresolutionstatus">
+<div class="symbol-head"><span class="symbol-name">PackAuthoringResolutionStatus</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackAuthoringResolutionStatus = &#39;identity&#39; | &#39;present&#39; | &#39;ready&#39;</div>
+</section>
+<section class="symbol-entry" id="s-packbuildcontextwithoutparameters">
+<div class="symbol-head"><span class="symbol-name">PackBuildContextWithoutParameters</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBuildContextWithoutParameters { packageId }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packbuildcontextwithparameters">
+<div class="symbol-head"><span class="symbol-name">PackBuildContextWithParameters</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBuildContextWithParameters { packageId; values }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>PackBuildParameterValues&lt;TParameters&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packbuildparametervalues">
+<div class="symbol-head"><span class="symbol-name">PackBuildParameterValues</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackBuildParameterValues = PackParameterValues&lt;Exclude&lt;T[number], { readonly apply: PackParameterBinding }&gt;[]&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packbuildreadcontext">
+<div class="symbol-head"><span class="symbol-name">PackBuildReadContext</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackBuildReadContext { task?; readByGuid }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>task</code></td><td>否</td><td><code>Pick&lt;TaskContext, &#39;aborted&#39; | &#39;yield&#39;&gt;</code></td></tr>
+<tr><td><code>readByGuid</code></td><td>是</td><td><code>(guid: AssetGuid) =&gt; Promise&lt;Result&lt;TAsset, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packbuildresult">
+<div class="symbol-head"><span class="symbol-name">PackBuildResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackBuildResult = | Result&lt;PackOutputMap, TError&gt; | Promise&lt;Result&lt;PackOutputMap, TError&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packclusterlodgpumaterialrangewords">
+<div class="symbol-head"><span class="symbol-name">packClusterLodGpuMaterialRangeWords</span><span class="badge">function</span></div>
+<div class="symbol-sig">(clusterMaterialRanges: readonly (readonly ClusterLodMaterialRange[])[]) =&gt; Uint32Array</div>
+<p>Packs per-cluster material ranges into `u32` words appended directly after `indices` inside GPU `s_src_indices` (consuming zero extra storage buffer bindings): - `[0 ..</p>
+</section>
+<section class="symbol-entry" id="s-packclusterlodgroupflags">
+<div class="symbol-head"><span class="symbol-name">packClusterLodGroupFlags</span><span class="badge">function</span></div>
+<div class="symbol-sig">(lodLevel: number, highFlags?: number) =&gt; number</div>
+<p>Packs 16-bit `lodLevel` (low 16 bits) and 16-bit `highFlags` (high 16 bits) into `Group.flags`.</p>
+</section>
+<section class="symbol-entry" id="s-packcooksource">
+<div class="symbol-head"><span class="symbol-name">PackCookSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackCookSource { kind; execution; source }</div>
+<p>Build-only custom source.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>execution</code></td><td>是</td><td><code>&#39;cooked&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packdirectsubject">
+<div class="symbol-head"><span class="symbol-name">PackDirectSubject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackDirectSubject { format; packageId }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>&#39;direct&#39;</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packinstancejson">
+<div class="symbol-head"><span class="symbol-name">PackInstanceJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackInstanceJson { schemaVersion; packageId; parent; values }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>typeof PACK_SOURCE_JSON_VERSION</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>parent</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packoutput">
+<div class="symbol-head"><span class="symbol-name">PackOutput</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackOutput = Asset | PluginAssetSource | ParticleEffectAssetSource | PackCookSource</div>
+</section>
+<section class="symbol-entry" id="s-packoutputmap">
+<div class="symbol-head"><span class="symbol-name">PackOutputMap</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackOutputMap = Readonly&lt;Record&lt;string, PackOutput&gt;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packparameterbinding">
+<div class="symbol-head"><span class="symbol-name">PackParameterBinding</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackParameterBinding { asset; path }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>asset</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>path</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packparameterdefinition">
+<div class="symbol-head"><span class="symbol-name">PackParameterDefinition</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackParameterDefinition { name; type; default; minimum?; maximum?; values?; kind?; apply? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>TName</code></td></tr>
+<tr><td><code>type</code></td><td>是</td><td><code>TType</code></td></tr>
+<tr><td><code>default</code></td><td>是</td><td><code>TDefault</code></td></tr>
+<tr><td><code>minimum</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>maximum</code></td><td>否</td><td><code>number</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>readonly PackParameterScalar[]</code></td></tr>
+<tr><td><code>kind</code></td><td>否</td><td><code>Asset[&#39;kind&#39;]</code></td></tr>
+<tr><td><code>apply</code></td><td>否</td><td><code>&#39;build&#39; | PackParameterBinding</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packparameterinheritancesubject">
+<div class="symbol-head"><span class="symbol-name">PackParameterInheritanceSubject</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterInheritanceSubject = | PackParameterRootSubject | PackParameterInstanceSubject | PackDirectSubject</div>
+</section>
+<section class="symbol-entry" id="s-packparameterinstancesubject">
+<div class="symbol-head"><span class="symbol-name">PackParameterInstanceSubject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackParameterInstanceSubject { format; packageId; parent; values }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>&#39;instance&#39;</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>parent</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packparameterlist">
+<div class="symbol-head"><span class="symbol-name">PackParameterList</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterList = readonly [PackParameterDefinition, ...PackParameterDefinition[]]</div>
+</section>
+<section class="symbol-entry" id="s-packparameterrootsubject">
+<div class="symbol-head"><span class="symbol-name">PackParameterRootSubject</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PackParameterRootSubject { format; packageId; parameters }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>&#39;source&#39;</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly PackParameterDefinition[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-packparameterscalar">
+<div class="symbol-head"><span class="symbol-name">PackParameterScalar</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterScalar = boolean | number | string</div>
+<p>Values deliberately stay finite and serialisable at the authoring boundary.</p>
+</section>
+<section class="symbol-entry" id="s-packparametersubjectreader">
+<div class="symbol-head"><span class="symbol-name">PackParameterSubjectReader</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterSubjectReader = ( packageId: PackageId, ) =&gt; | PackParameterInheritanceSubject | undefined | Promise&lt;PackParameterInheritanceSubject | undefined&gt;</div>
+</section>
+<section class="symbol-entry" id="s-packparametertype">
+<div class="symbol-head"><span class="symbol-name">PackParameterType</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterType = (typeof PACK_PARAMETER_TYPES)[number]</div>
+</section>
+<section class="symbol-entry" id="s-packparametervalue">
+<div class="symbol-head"><span class="symbol-name">PackParameterValue</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterValue = PackParameterScalar | readonly number[] | AssetGuid</div>
+</section>
+<section class="symbol-entry" id="s-packparametervaluefor">
+<div class="symbol-head"><span class="symbol-name">PackParameterValueFor</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterValueFor = T extends &#39;bool&#39; ? boolean : T extends &#39;u32&#39; | &#39;i32&#39; | &#39;f32&#39; | &#39;f64&#39; ? number : T extends &#39;string&#39; | &#39;enum&#39; ? string : T extends &#39;vec2&#39; ? readonly [number, number] : T ex…</div>
+</section>
+<section class="symbol-entry" id="s-packparametervalues">
+<div class="symbol-head"><span class="symbol-name">PackParameterValues</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PackParameterValues = Readonly&lt;{ [TParameter in TParameters[number] as TParameter[&#39;name&#39;]]: TParameter extends { readonly type: infer TType extends PackParameterType; } ? TType extends &#39;enum&#39; ? …</div>
+</section>
+<section class="symbol-entry" id="s-parseddirectpackjson">
+<div class="symbol-head"><span class="symbol-name">ParsedDirectPackJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParsedDirectPackJson { format; schemaVersion; packageId; assets }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>&#39;direct&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>typeof PACK_SOURCE_JSON_VERSION</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>assets</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, DirectPackJsonAsset&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsedpackinstancejson">
+<div class="symbol-head"><span class="symbol-name">ParsedPackInstanceJson</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParsedPackInstanceJson { format; schemaVersion; packageId; parent; values }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>format</code></td><td>是</td><td><code>&#39;instance&#39;</code></td></tr>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>typeof PACK_SOURCE_JSON_VERSION</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>parent</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, unknown&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-parsedpackjson">
+<div class="symbol-head"><span class="symbol-name">ParsedPackJson</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ParsedPackJson = ParsedDirectPackJson | ParsedPackInstanceJson</div>
+</section>
+<section class="symbol-entry" id="s-parsepacksourcejson">
+<div class="symbol-head"><span class="symbol-name">parsePackSourceJson</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;ParsedPackJson, PackAuthoringError&gt;</div>
+<p>Parse the two mutually exclusive v3 pack.json branches.</p>
+</section>
+<section class="symbol-entry" id="s-parsepackv2">
+<div class="symbol-head"><span class="symbol-name">parsePackV2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;PackV2, PackV2Error&gt;</div>
+</section>
+<section class="symbol-entry" id="s-particleeffectassetsource">
+<div class="symbol-head"><span class="symbol-name">ParticleEffectAssetSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ParticleEffectAssetSource { kind; source }</div>
+<p>Built-in particle authoring data; its standard producer owns Native Cook.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;particle-effect&#39;</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-projectdirectpackjson">
+<div class="symbol-head"><span class="symbol-name">projectDirectPackJson</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: ParsedDirectPackJson) =&gt; DirectPackProjection</div>
+<p>Add the computed GUIDs needed by the ordinary Pack v2 publication path.</p>
+</section>
+<section class="symbol-entry" id="s-projectlodsphere">
+<div class="symbol-head"><span class="symbol-name">projectLodSphere</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sphere: readonly [number, number, number, number], instance: ClusterLodInstanceTransform, view: ClusterLodViewProjection) =&gt; ClusterLodProjectedScale</div>
+<p>Exact Section 05 off-axis perspective LOD sphere projection: - Orthographic views return `{ minScale: 1, maxScale: 1 }`.</p>
+</section>
+<section class="symbol-entry" id="s-projectscriptablepackmeta">
+<div class="symbol-head"><span class="symbol-name">projectScriptablePackMeta</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: AnyScriptablePackDefinition, sourcePath: string) =&gt; ScriptablePackSourceMeta</div>
+<p>Ephemeral scan evidence; it intentionally contains no output GUID table.</p>
+</section>
+<section class="symbol-entry" id="s-projectscriptablepackruntimeoutputs">
+<div class="symbol-head"><span class="symbol-name">projectScriptablePackRuntimeOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: Pick&lt;AnyScriptablePackDefinition, &quot;packageId&quot; | &quot;runtime&quot;&gt;) =&gt; readonly { readonly guid: string; readonly sourceKey: string; readonly kind: string; }[]</div>
+</section>
+<section class="symbol-entry" id="s-projectscriptablepackscenecomponents">
+<div class="symbol-head"><span class="symbol-name">projectScriptablePackSceneComponents</span><span class="badge">function</span></div>
+<div class="symbol-sig">(components: readonly ScriptablePackSceneComponentInput[] | undefined) =&gt; readonly ScriptablePackSceneComponent[]</div>
+</section>
+<section class="symbol-entry" id="s-readclusterlodrasterbounds">
+<div class="symbol-head"><span class="symbol-name">readClusterLodRasterBounds</span><span class="badge">function</span></div>
+<div class="symbol-sig">(tables: ClusterLodRasterTables, clusterIndex: number) =&gt; ClusterLodRasterBounds | undefined</div>
+</section>
+<section class="symbol-entry" id="s-resolveclustertrianglematerialindex">
+<div class="symbol-head"><span class="symbol-name">resolveClusterTriangleMaterialIndex</span><span class="badge">function</span></div>
+<div class="symbol-sig">(ranges: readonly ClusterLodMaterialRange[], localTriangle: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-resolvedpackparameterinheritance">
+<div class="symbol-head"><span class="symbol-name">ResolvedPackParameterInheritance</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ResolvedPackParameterInheritance { packageId; rootPackageId; values; parentChain; parameters }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>packageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>rootPackageId</code></td><td>是</td><td><code>PackageId</code></td></tr>
+<tr><td><code>values</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, PackParameterValue&gt;&gt;</code></td></tr>
+<tr><td><code>parentChain</code></td><td>是</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>parameters</code></td><td>是</td><td><code>readonly PackParameterDefinition[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-resolvepackparameterinheritance">
+<div class="symbol-head"><span class="symbol-name">resolvePackParameterInheritance</span><span class="badge">function</span></div>
+<div class="symbol-sig">(subject: PackParameterInheritanceSubject, readParent: PackParameterSubjectReader) =&gt; Promise&lt;Result&lt;ResolvedPackParameterInheritance, PackAuthoringError&gt;&gt;</div>
+<p>Resolve one finite parent chain.</p>
+</section>
+<section class="symbol-entry" id="s-resolvepackparametervalues">
+<div class="symbol-head"><span class="symbol-name">resolvePackParameterValues</span><span class="badge">function</span></div>
+<div class="symbol-sig">(definition: ScriptablePackDefinition&lt;NonEmptyParameters&gt;, overrides?: unknown, inheritedValues?: Readonly&lt;Record&lt;string, PackParameterValue&gt;&gt;) =&gt; Result&lt;PackParameterValues&lt;NonEmptyParameters&gt;, Pack…</div>
+<p>Resolve defaults plus a sparse instance override with shallow replacement.</p>
+</section>
+<section class="symbol-entry" id="s-runtimecatalogwire">
+<div class="symbol-head"><span class="symbol-name">RuntimeCatalogWire</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RuntimeCatalogWire { entries }</div>
+<p>Scoped identity stays outside the existing publication-table transport.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>entries</code></td><td>是</td><td><code>CompactCatalogWire | readonly CatalogEntry[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptable-pack-asset-kinds">
+<div class="symbol-head"><span class="symbol-name">SCRIPTABLE_PACK_ASSET_KINDS</span><span class="badge">const</span></div>
+<div class="symbol-sig">readonly [&quot;plugin&quot;, &quot;mesh&quot;, &quot;material&quot;, &quot;scene&quot;, &quot;texture&quot;, &quot;texture-generator&quot;, &quot;gpu-texture&quot;, &quot;equirect&quot;, &quot;sampler&quot;, &quot;font&quot;, &quot;render-pipeline&quot;, &quot;video&quot;, &quot;skeleton&quot;, &quot;cloth&quot;, &quot;flesh&quot;, &quot;skin&quot;, &quot;anima…</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackassetkind">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackAssetKind</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackAssetKind = Asset[&#39;kind&#39;]</div>
+<p>Pack discovery and producers expose the same ordered vocabulary as built-in assets.</p>
+</section>
+<section class="symbol-entry" id="s-scriptablepackdefinition">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackDefinition</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackDefinition = PackDefinitionBase &amp; (TParameters extends readonly PackParameterDefinition[] ? { readonly parameters: TParameters; readonly build: (context: PackBuildContextWithParame…</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackreaderror">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackReadError</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackReadError { code; expected; hint; detail? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>expected</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>hint</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>否</td><td><code>unknown</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackruntime">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackRuntime</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackRuntime = ScriptablePackRuntimeBase &amp; ( | { readonly execution?: &#39;task-worker&#39;; readonly outputs?: never; readonly export?: never; } | { readonly execution?: &#39;task-worker&#39;; readonl…</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackruntimeoutputs">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackRuntimeOutputs</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ScriptablePackRuntimeOutputs = Readonly&lt; Record&lt;string, Exclude&lt;Asset[&#39;kind&#39;], &#39;plugin&#39;&gt;&gt; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackscenecomponent">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSceneComponent</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSceneComponent { name; fields }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>fields</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepackscenecomponentinput">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSceneComponentInput</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSceneComponentInput { name; fields }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>fields</code></td><td>是</td><td><code>Readonly&lt;Record&lt;string, string | { readonly type: string }&gt;&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksourceclosureentry">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSourceClosureEntry</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSourceClosureEntry { path; digest }</div>
+<p>Source closure evidence used to fence one isolated build generation.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>digest</code></td><td>是</td><td><code>string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-scriptablepacksourcemeta">
+<div class="symbol-head"><span class="symbol-name">ScriptablePackSourceMeta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ScriptablePackSourceMeta { schemaVersion; kind; packageId; source; plugins?; parameters?; runtime? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>schemaVersion</code></td><td>是</td><td><code>&#39;2.0.0&#39;</code></td></tr>
+<tr><td><code>kind</code></td><td>是</td><td><code>&#39;scriptable-pack-source&#39;</code></td></tr>
+<tr><td><code>packageId</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>string</code></td></tr>
+<tr><td><code>plugins</code></td><td>否</td><td><code>true</code></td></tr>
+<tr><td><code>parameters</code></td><td>否</td><td><code>readonly Readonly&lt;Record&lt;string, unknown&gt;&gt;[]</code></td></tr>
+<tr><td><code>runtime</code></td><td>否</td><td><code>ScriptablePackRuntime</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-serializecookedmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">serializeCookedMaterialRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(record: CookedMaterialRecord) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-serializematerialcookreceipt">
+<div class="symbol-head"><span class="symbol-name">serializeMaterialCookReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(receipt: MaterialCookReceipt) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-serializemetajson">
+<div class="symbol-head"><span class="symbol-name">serializeMetaJson</span><span class="badge">function</span></div>
+<div class="symbol-sig">(meta: unknown) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-snapvertexbuffertoassetgrid">
+<div class="symbol-head"><span class="symbol-name">snapVertexBufferToAssetGrid</span><span class="badge">function</span></div>
+<div class="symbol-sig">(vertexBytes: Uint8Array, vertexCount: number, vertexStrideBytes: number, gridStep: number) =&gt; Uint8Array</div>
+<p>Snaps all vertex positions in a 48-byte vertex buffer onto the shared asset integer grid.</p>
+</section>
+<section class="symbol-entry" id="s-synthesizesingleslotmaterialtables">
+<div class="symbol-head"><span class="symbol-name">synthesizeSingleSlotMaterialTables</span><span class="badge">function</span></div>
+<div class="symbol-sig">(clusterIndexCounts: readonly number[], fallbackIndexCount: number, materialSlot?: number) =&gt; ClusterLodMaterialTables</div>
+</section>
+<section class="symbol-entry" id="s-unpackclusterlodgrouphighflags">
+<div class="symbol-head"><span class="symbol-name">unpackClusterLodGroupHighFlags</span><span class="badge">function</span></div>
+<div class="symbol-sig">(flags: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-unpackclusterlodgrouplevel">
+<div class="symbol-head"><span class="symbol-name">unpackClusterLodGroupLevel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(flags: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-validateartifactpath">
+<div class="symbol-head"><span class="symbol-name">validateArtifactPath</span><span class="badge">function</span></div>
+<div class="symbol-sig">(locator: string, context: ArtifactPathContext) =&gt; Result&lt;string, AssetArtifactError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validateclusterlodasset">
+<div class="symbol-head"><span class="symbol-name">validateClusterLodAsset</span><span class="badge">function</span></div>
+<div class="symbol-sig">(asset: ClusterLodAsset, options?: ClusterLodValidateOptions) =&gt; Result&lt;ClusterLodValidationSummary, ClusterLodValidationError&gt;</div>
+<p>Validates topology before accessing any triangle, including when sphere checks are disabled.</p>
+</section>
+<section class="symbol-entry" id="s-validateclusterlodmaterialtables">
+<div class="symbol-head"><span class="symbol-name">validateClusterLodMaterialTables</span><span class="badge">function</span></div>
+<div class="symbol-sig">(args: { readonly materialSlots: readonly number[]; readonly fallbackSubmeshes: readonly ClusterLodFallbackSubmesh[]; readonly clusterMaterialRanges: readonly (readonly ClusterLodMaterialRange[])[]; …</div>
+</section>
+<section class="symbol-entry" id="s-validatecookedmaterialrecord">
+<div class="symbol-head"><span class="symbol-name">validateCookedMaterialRecord</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, externalBytes?: (path: string, digest: string) =&gt; Uint8Array | undefined) =&gt; Result&lt;CookedMaterialRecord, MaterialCookRecordError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatematerialcookprogramcontext">
+<div class="symbol-head"><span class="symbol-name">validateMaterialCookProgramContext</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; Result&lt;MaterialCookProgramContext, MaterialCookRecordError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatematerialcookreceipt">
+<div class="symbol-head"><span class="symbol-name">validateMaterialCookReceipt</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, expected?: MaterialCookIdentityExpectation) =&gt; Result&lt;MaterialCookReceipt, MaterialCookRecordError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validatemeta">
+<div class="symbol-head"><span class="symbol-name">validateMeta</span><span class="badge">const</span></div>
+<div class="symbol-sig">ValidateFunction</div>
+</section>
+<section class="symbol-entry" id="s-validatepackdefinition">
+<div class="symbol-head"><span class="symbol-name">validatePackDefinition</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, sourcePath?: string) =&gt; Result&lt;AnyScriptablePackDefinition, PackAuthoringError&gt;</div>
+<p>Runtime validation used by the isolated module loader and source scanner.</p>
+</section>
+<section class="symbol-entry" id="s-validatepackv2">
+<div class="symbol-head"><span class="symbol-name">validatePackV2</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; value is PackV2</div>
+</section>
+<section class="symbol-entry" id="s-validateparameterdefinitions">
+<div class="symbol-head"><span class="symbol-name">validateParameterDefinitions</span><span class="badge">function</span></div>
+<div class="symbol-sig">(parameters: unknown, propertyPath?: string) =&gt; Result&lt;readonly PackParameterDefinition[], PackAuthoringError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-validateproducercontract">
+<div class="symbol-head"><span class="symbol-name">validateProducerContract</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; ProducerContractResult&lt;ProducerObject&gt;</div>
+<p>Validate one package or imported-output producer declaration.</p>
+</section>
+<section class="symbol-entry" id="s-validateproduceroutputs">
+<div class="symbol-head"><span class="symbol-name">validateProducerOutputs</span><span class="badge">function</span></div>
+<div class="symbol-sig">(outputs: readonly ImportedOutputDeclaration[]) =&gt; ProducerContractResult&lt;readonly ImportedOutputDeclaration[]&gt;</div>
+<p>Validate output topology without ever treating `sourceIndex` as identity.</p>
+</section>
+<section class="symbol-entry" id="s-verifyclusterlodstreamingcompression">
+<div class="symbol-head"><span class="symbol-name">verifyClusterLodStreamingCompression</span><span class="badge">function</span></div>
+<div class="symbol-sig">(sourceAsset: ClusterLodAsset, rootPack: ClusterLodRootPack, decodedPages: readonly ClusterLodDetailPage[], encodedDetailBlobs: readonly Uint8Array[], mode: ClusterLodPageCompressionMode, gridStep: n…</div>
+<p>Verifies decoded streaming pages against the source `ClusterLodAsset`: checks position error, normal angle error, UV preservation, mirrored-UV tangent sign, bounds drift, and exact cross-page seam cra</p>
+</section>
+<section class="symbol-entry" id="s-writemeshbinheader">
+<div class="symbol-head"><span class="symbol-name">writeMeshBinHeader</span><span class="badge">function</span></div>
+<div class="symbol-sig">(header: MeshBinHeader, out: Uint8Array) =&gt; void</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/pack.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

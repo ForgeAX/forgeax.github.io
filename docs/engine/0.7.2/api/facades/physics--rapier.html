@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/physics/rapier — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/physics--rapier.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/physics--rapier.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>physics/rapier</span></nav>
+      <h1>@forgeax/engine/physics/rapier</h1>
+      <p class="summary">67 public exports (game tier) — Physics component schemas, resource contracts, and backend-neutral plugin lifetime.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="physics--rapier.md">Copy Markdown</button>
+  <a class="pill-btn" href="physics--rapier.md">View .md</a>
+</div>
+      <div class="body">
+<p>Physics component schemas, resource contracts, and backend-neutral plugin lifetime.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/physics/rapier';</code></pre>
+<h2 id="exports">Exports (67)</h2>
+<section class="symbol-entry" id="s-align4">
+<div class="symbol-head"><span class="symbol-name">align4</span><span class="badge">function</span></div>
+<div class="symbol-sig">(n: number) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-characterupvector">
+<div class="symbol-head"><span class="symbol-name">CharacterUpVector</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface CharacterUpVector { x; y; z }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>x</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>y</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>z</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-configurerapierrigidbodydesc">
+<div class="symbol-head"><span class="symbol-name">configureRapierRigidBodyDesc</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;F extends RapierBodyDescFactory&lt;RapierBodyDescLike&gt;&gt;(factory: F, rigidBody: PhysicsRigidBodyConfig) =&gt; { readonly desc: ReturnType&lt;F[&quot;fixed&quot;]&gt;; readonly bodyType: RigidBodyType; }</div>
+<p>Configure RigidBodyDesc policy for Rapier 3D.</p>
+</section>
+<section class="symbol-entry" id="s-createfficallcounters">
+<div class="symbol-head"><span class="symbol-name">createFfiCallCounters</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Fxp1FfiCallCounters</div>
+</section>
+<section class="symbol-entry" id="s-createfxp1rapiermodule">
+<div class="symbol-head"><span class="symbol-name">createFxp1RapierModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">(dim?: 3) =&gt; Readonly&lt;{ isFxp1Module: true; dim: 3; init: () =&gt; Promise&lt;void&gt;; version: () =&gt; string; reserveMemory: (_bytes?: number) =&gt; void; World: Fxp1WorldConstructor; RigidBody: typeof Fxp1Rigi…</div>
+</section>
+<section class="symbol-entry" id="s-createnativerapierloader">
+<div class="symbol-head"><span class="symbol-name">createNativeRapierLoader</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;M&gt;(label: string, loadBinding: () =&gt; Promise&lt;{ initialize(host: PhysicsWasmHost): Promise&lt;M&gt;; }&gt;) =&gt; { initialize(host: PhysicsWasmHost): Promise&lt;M | PhysicsError&gt;; load(): Promise&lt;M | PhysicsError&gt;…</div>
+</section>
+<section class="symbol-entry" id="s-decodeutf8">
+<div class="symbol-head"><span class="symbol-name">decodeUtf8</span><span class="badge">function</span></div>
+<div class="symbol-sig">(bytes: Uint8Array) =&gt; string</div>
+</section>
+<section class="symbol-entry" id="s-default-character-up">
+<div class="symbol-head"><span class="symbol-name">DEFAULT_CHARACTER_UP</span><span class="badge">const</span></div>
+<div class="symbol-sig">CharacterUpVector</div>
+</section>
+<section class="symbol-entry" id="s-definephysicscollisionsyncsystem">
+<div class="symbol-head"><span class="symbol-name">definePhysicsCollisionSyncSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;W extends { writebackCollidingEntities(world: World, component: Component): void; finalizeDerivedFixedStep?: () =&gt; void; }&gt;(name: string, after: System&lt;readonly []&gt;, writebackSet: SystemSet | undefi…</div>
+</section>
+<section class="symbol-entry" id="s-definephysicsstepsystem">
+<div class="symbol-head"><span class="symbol-name">definePhysicsStepSystem</span><span class="badge">function</span></div>
+<div class="symbol-sig">(name: string, after: System&lt;readonly []&gt;, simulationSet: SystemSet, runIf: (world: World) =&gt; boolean, getWorld: (world: World) =&gt; { step(dt: number): void; } | undefined) =&gt; System&lt;readonly []&gt;</div>
+</section>
+<section class="symbol-entry" id="s-encodeutf8">
+<div class="symbol-head"><span class="symbol-name">encodeUtf8</span><span class="badge">function</span></div>
+<div class="symbol-sig">(str: string) =&gt; Uint8Array</div>
+</section>
+<section class="symbol-entry" id="s-fxp1-flag">
+<div class="symbol-head"><span class="symbol-name">FXP1_FLAG</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly EMIT_COUNTERS: number; readonly EMIT_SOFT_VERTICES: number; readonly EMIT_ACTIVE_VELOCITIES: number; readonly EMIT_CONTACT_EVENTS: number; readonly EMIT_SLEEP_TRANSITIONS: number; readonly…</div>
+</section>
+<section class="symbol-entry" id="s-fxp1-header-bytes">
+<div class="symbol-head"><span class="symbol-name">FXP1_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-fxp1-magic">
+<div class="symbol-head"><span class="symbol-name">FXP1_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">827349062</div>
+</section>
+<section class="symbol-entry" id="s-fxp1-op">
+<div class="symbol-head"><span class="symbol-name">FXP1_OP</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly SET_WORLD_CONFIG: 1; readonly UPSERT_RIGID_BODY: 2; readonly REMOVE_RIGID_BODY: 3; readonly SET_BODY_POSE_VEL_BATCH: 4; readonly APPLY_FORCES_IMPULSES_BATCH: 5; readonly UPSERT_SHARED_GEOM…</div>
+</section>
+<section class="symbol-entry" id="s-fxp1-version">
+<div class="symbol-head"><span class="symbol-name">FXP1_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxp1fficallcounters">
+<div class="symbol-head"><span class="symbol-name">Fxp1FfiCallCounters</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxp1FfiCallCounters { execCalls; queryCalls; snapshotCalls; restoreCalls; totalCalls }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>execCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>queryCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>snapshotCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>restoreCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>totalCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxp1rapiermodule">
+<div class="symbol-head"><span class="symbol-name">Fxp1RapierModule</span><span class="badge">type</span></div>
+<div class="symbol-sig">type Fxp1RapierModule = ReturnType&lt;typeof createFxp1RapierModule&gt;</div>
+</section>
+<section class="symbol-entry" id="s-fxp1stepcounters">
+<div class="symbol-head"><span class="symbol-name">Fxp1StepCounters</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxp1StepCounters { stepTotalMs; broadPhaseMs; narrowPhaseMs; islandMs; solverMs; ccdMs; userSyncMs; usedParallel }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>stepTotalMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>broadPhaseMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>narrowPhaseMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>islandMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>solverMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>ccdMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>userSyncMs</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>usedParallel</code></td><td>yes</td><td><code>boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxp1streamencoder">
+<div class="symbol-head"><span class="symbol-name">Fxp1StreamEncoder</span><span class="badge">class</span></div>
+<div class="symbol-sig">class Fxp1StreamEncoder { reset(), addStreamFlags(), ensure(), beginRecord(), endRecord(), patchU32(), putU8(), putI8() }</div>
+<p>Reusable zero-allocation binary encoder for both FXP1 command streams and FXPQ query streams.</p>
+</section>
+<section class="symbol-entry" id="s-fxp1world">
+<div class="symbol-head"><span class="symbol-name">Fxp1World</span><span class="badge">class</span></div>
+<div class="symbol-sig">class Fxp1World { resetFfiCallCount(), configureNativeOptions(), pickCapNum(), pickCapBool(), pickCapOptionalStrings(), getNativeCapabilities(), buildWorldConfig(), allocHandle() }</div>
+</section>
+<section class="symbol-entry" id="s-fxp1worldconstructor">
+<div class="symbol-head"><span class="symbol-name">Fxp1WorldConstructor</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxp1WorldConstructor { restoreSnapshot }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>restoreSnapshot</code></td><td>yes</td><td><code>(data: Uint8Array) =&gt; Fxp1World</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxp1worldinitoptions">
+<div class="symbol-head"><span class="symbol-name">Fxp1WorldInitOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Fxp1WorldInitOptions { batchMode?; deterministic?; simdMode?; softSimdQuads?; parallelThreads?; parallelBodyThreshold?; solverIterations?; dt?, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>batchMode</code></td><td>no</td><td><code>PhysicsBatchMode | undefined</code></td></tr>
+<tr><td><code>deterministic</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>simdMode</code></td><td>no</td><td><code>PhysicsNativeSimdMode | undefined</code></td></tr>
+<tr><td><code>softSimdQuads</code></td><td>no</td><td><code>boolean | undefined</code></td></tr>
+<tr><td><code>parallelThreads</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>parallelBodyThreshold</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>solverIterations</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>dt</code></td><td>no</td><td><code>number | undefined</code></td></tr>
+<tr><td><code>existingNativeHandle</code></td><td>no</td><td><code>bigint | undefined</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-fxpq-header-bytes">
+<div class="symbol-head"><span class="symbol-name">FXPQ_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-fxpq-magic">
+<div class="symbol-head"><span class="symbol-name">FXPQ_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1364219974</div>
+</section>
+<section class="symbol-entry" id="s-fxpq-op">
+<div class="symbol-head"><span class="symbol-name">FXPQ_OP</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly RAYCAST: 1; readonly RAYCAST_ALL: 2; readonly CAST_SHAPE: 3; readonly OVERLAP_SHAPE: 4; readonly CLOSEST_POINT: 5; readonly POINT_PROJECTION: 6; readonly SWEEP_SPHERE_ALL: 7; readonly CONT…</div>
+</section>
+<section class="symbol-entry" id="s-fxpq-version">
+<div class="symbol-head"><span class="symbol-name">FXPQ_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxpr-event-kind">
+<div class="symbol-head"><span class="symbol-name">FXPR_EVENT_KIND</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly COLLISION_STARTED: 1; readonly COLLISION_STOPPED: 2; readonly SENSOR_ENTERED: 3; readonly SENSOR_EXITED: 4; readonly CONTACT_FORCE: 5; readonly SOFT_BODY_TEAR: 6; }</div>
+</section>
+<section class="symbol-entry" id="s-fxpr-header-bytes">
+<div class="symbol-head"><span class="symbol-name">FXPR_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">32</div>
+</section>
+<section class="symbol-entry" id="s-fxpr-magic">
+<div class="symbol-head"><span class="symbol-name">FXPR_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1380997190</div>
+</section>
+<section class="symbol-entry" id="s-fxpr-section">
+<div class="symbol-head"><span class="symbol-name">FXPR_SECTION</span><span class="badge">const</span></div>
+<div class="symbol-sig">{ readonly POSES: number; readonly VELOCITIES: number; readonly SLEEP_TRANSITIONS: number; readonly EVENTS: number; readonly SOFT_VERTICES: number; readonly COUNTERS: number; readonly MANIFOLDS: numb…</div>
+</section>
+<section class="symbol-entry" id="s-fxpr-version">
+<div class="symbol-head"><span class="symbol-name">FXPR_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxprresponsereader">
+<div class="symbol-head"><span class="symbol-name">FxprResponseReader</span><span class="badge">class</span></div>
+<div class="symbol-sig">class FxprResponseReader { read(), readCountersInto() }</div>
+</section>
+<section class="symbol-entry" id="s-fxqr-header-bytes">
+<div class="symbol-head"><span class="symbol-name">FXQR_HEADER_BYTES</span><span class="badge">const</span></div>
+<div class="symbol-sig">16</div>
+</section>
+<section class="symbol-entry" id="s-fxqr-magic">
+<div class="symbol-head"><span class="symbol-name">FXQR_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1381062726</div>
+</section>
+<section class="symbol-entry" id="s-fxqr-version">
+<div class="symbol-head"><span class="symbol-name">FXQR_VERSION</span><span class="badge">const</span></div>
+<div class="symbol-sig">1</div>
+</section>
+<section class="symbol-entry" id="s-fxqrresponsereader">
+<div class="symbol-head"><span class="symbol-name">FxqrResponseReader</span><span class="badge">class</span></div>
+<div class="symbol-sig">class FxqrResponseReader { read() }</div>
+</section>
+<section class="symbol-entry" id="s-fxts-magic">
+<div class="symbol-head"><span class="symbol-name">FXTS_MAGIC</span><span class="badge">const</span></div>
+<div class="symbol-sig">1398036550</div>
+</section>
+<section class="symbol-entry" id="s-getfxp1rapier3dmodule">
+<div class="symbol-head"><span class="symbol-name">getFxp1Rapier3DModule</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; Fxp1RapierModule</div>
+</section>
+<section class="symbol-entry" id="s-getnativephysicshost">
+<div class="symbol-head"><span class="symbol-name">getNativePhysicsHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; NativePhysicsCAbiHost | undefined</div>
+</section>
+<section class="symbol-entry" id="s-getphysicsbackendpreference">
+<div class="symbol-head"><span class="symbol-name">getPhysicsBackendPreference</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; PhysicsBackendMode</div>
+</section>
+<section class="symbol-entry" id="s-hasnativephysicshost">
+<div class="symbol-head"><span class="symbol-name">hasNativePhysicsHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">() =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-isfxp1world">
+<div class="symbol-head"><span class="symbol-name">isFxp1World</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: unknown) =&gt; world is Fxp1World</div>
+</section>
+<section class="symbol-entry" id="s-native-physics-host-symbol">
+<div class="symbol-head"><span class="symbol-name">NATIVE_PHYSICS_HOST_SYMBOL</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof NATIVE_PHYSICS_HOST_SYMBOL</div>
+</section>
+<section class="symbol-entry" id="s-nativephysicscabihost">
+<div class="symbol-head"><span class="symbol-name">NativePhysicsCAbiHost</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePhysicsCAbiHost { physicsCreateWorld; physicsDisposeWorld; physicsExecBatchFxp1; physicsQueryFxp1; physicsSnapshot; physicsRestore; physicsCapabilitiesJson }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>physicsCreateWorld</code></td><td>yes</td><td><code>(dim: number, configJson: string) =&gt; bigint</code></td></tr>
+<tr><td><code>physicsDisposeWorld</code></td><td>yes</td><td><code>(world: bigint) =&gt; void</code></td></tr>
+<tr><td><code>physicsExecBatchFxp1</code></td><td>yes</td><td><code>(world: bigint, cmdBytes: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>physicsQueryFxp1</code></td><td>yes</td><td><code>(world: bigint, queryBytes: Uint8Array) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>physicsSnapshot</code></td><td>yes</td><td><code>(world: bigint) =&gt; Uint8Array</code></td></tr>
+<tr><td><code>physicsRestore</code></td><td>yes</td><td><code>(world: bigint, bytes: Uint8Array) =&gt; boolean</code></td></tr>
+<tr><td><code>physicsCapabilitiesJson</code></td><td>yes</td><td><code>(world: bigint) =&gt; string</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativephysicscapabilities">
+<div class="symbol-head"><span class="symbol-name">NativePhysicsCapabilities</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePhysicsCapabilities { backend; dim; arch?; os?; simdEnabled; simdIsa?; simdWidth; softSimdQuads, … (+10) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>backend</code></td><td>yes</td><td><code>&#39;native-rust&#39; | &#39;wasm-rapier&#39;</code></td></tr>
+<tr><td><code>dim</code></td><td>yes</td><td><code>3</code></td></tr>
+<tr><td><code>arch</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>os</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>simdEnabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>simdIsa</code></td><td>no</td><td><code>string</code></td></tr>
+<tr><td><code>simdWidth</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>softSimdQuads</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>avx2Supported</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>parallelCompiled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>parallelEnabled</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>poolThreads</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>parallelThreshold</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deterministic</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>lastStepUsedParallel</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>fxp1Version</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>totalFfiExecCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>totalFfiQueryCalls</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-nativephysicsworldconfig">
+<div class="symbol-head"><span class="symbol-name">NativePhysicsWorldConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface NativePhysicsWorldConfig { gravity; dt; solverIterations; deterministic; simdMode; softSimdQuads; parallelThreads; parallelBodyThreshold }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>gravity</code></td><td>yes</td><td><code>readonly [number, number, number]</code></td></tr>
+<tr><td><code>dt</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>solverIterations</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deterministic</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>simdMode</code></td><td>yes</td><td><code>PhysicsNativeSimdMode</code></td></tr>
+<tr><td><code>softSimdQuads</code></td><td>yes</td><td><code>boolean</code></td></tr>
+<tr><td><code>parallelThreads</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>parallelBodyThreshold</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-physics-backend-pref-symbol">
+<div class="symbol-head"><span class="symbol-name">PHYSICS_BACKEND_PREF_SYMBOL</span><span class="badge">const</span></div>
+<div class="symbol-sig">typeof PHYSICS_BACKEND_PREF_SYMBOL</div>
+</section>
+<section class="symbol-entry" id="s-physics-dt-max">
+<div class="symbol-head"><span class="symbol-name">PHYSICS_DT_MAX</span><span class="badge">const</span></div>
+<div class="symbol-sig">0.1</div>
+<p>dt upper bound (plan-strategy D-4): skip step if dt exceeds this.</p>
+</section>
+<section class="symbol-entry" id="s-physicsbackendmode">
+<div class="symbol-head"><span class="symbol-name">PhysicsBackendMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PhysicsBackendMode = &#39;auto&#39; | &#39;wasm&#39; | &#39;native&#39;</div>
+</section>
+<section class="symbol-entry" id="s-physicsbatchmode">
+<div class="symbol-head"><span class="symbol-name">PhysicsBatchMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PhysicsBatchMode = &#39;fxp1&#39; | &#39;fine-grained&#39;</div>
+</section>
+<section class="symbol-entry" id="s-physicshookslike">
+<div class="symbol-head"><span class="symbol-name">PhysicsHooksLike</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PhysicsHooksLike { filterContactPair?; filterIntersectionPair? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>filterContactPair</code></td><td>no</td><td><code>( c1: number, c2: number, b1: number | undefined, b2: number | undefined, ) =&gt; number | null</code></td></tr>
+<tr><td><code>filterIntersectionPair</code></td><td>no</td><td><code>( c1: number, c2: number, b1: number | undefined, b2: number | undefined, ) =&gt; boolean</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-physicsnativesimdmode">
+<div class="symbol-head"><span class="symbol-name">PhysicsNativeSimdMode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type PhysicsNativeSimdMode = &#39;auto&#39; | &#39;scalar&#39; | &#39;simd4&#39; | &#39;simd8&#39;</div>
+</section>
+<section class="symbol-entry" id="s-physicsrigidbodyconfig">
+<div class="symbol-head"><span class="symbol-name">PhysicsRigidBodyConfig</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface PhysicsRigidBodyConfig { type; mass; linearDamping; angularDamping; gravityScale; ccdEnabled; canSleep?; lockRotation?, … (+3) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>type</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>mass</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>linearDamping</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>angularDamping</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>gravityScale</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>ccdEnabled</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>canSleep</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>lockRotation</code></td><td>no</td><td><code>boolean</code></td></tr>
+<tr><td><code>translationAxes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>rotationAxes</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>additionalSolverIterations</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-prunemissingentityrecords">
+<div class="symbol-head"><span class="symbol-name">pruneMissingEntityRecords</span><span class="badge">function</span></div>
+<div class="symbol-sig">(entities: ReadonlyMap&lt;number, unknown&gt;, active: ReadonlySet&lt;number&gt;, removeEntity: (entity: number) =&gt; void) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-rapierbodytypefromstring">
+<div class="symbol-head"><span class="symbol-name">rapierBodyTypeFromString</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rapier: RapierBodyTypes, type: RigidBodyType) =&gt; number</div>
+</section>
+<section class="symbol-entry" id="s-rapierbodytypetostring">
+<div class="symbol-head"><span class="symbol-name">rapierBodyTypeToString</span><span class="badge">function</span></div>
+<div class="symbol-sig">(rapier: RapierBodyTypes, type: number) =&gt; RigidBodyType</div>
+</section>
+<section class="symbol-entry" id="s-rapiercharactercontrollers">
+<div class="symbol-head"><span class="symbol-name">RapierCharacterControllers</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RapierCharacterControllers { create(), configure(), reconcile(), removeFrom(), clear(), states() }</div>
+<p>The world is supplied at use time because worker snapshot acceptance replaces the native world.</p>
+</section>
+<section class="symbol-entry" id="s-rapiercollisionledger">
+<div class="symbol-head"><span class="symbol-name">RapierCollisionLedger</span><span class="badge">class</span></div>
+<div class="symbol-sig">class RapierCollisionLedger { addPair(), removePair(), hasPair(), push(), beginStep(), eventsAfter(), drain(), removeEvents() }</div>
+<p>Collision-pair and event ledger used by the Rapier 3D world.</p>
+</section>
+<section class="symbol-entry" id="s-rapierqueryfilter">
+<div class="symbol-head"><span class="symbol-name">rapierQueryFilter</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;C extends { parent(): { userData?: unknown; } | null; }&gt;(filter: QueryFilter | undefined) =&gt; { readonly flags: number; readonly groups: number | undefined; readonly predicate: (collider: C) =&gt; boole…</div>
+<p>Native form of a scene-query filter, or the name of its invalid field.</p>
+</section>
+<section class="symbol-entry" id="s-registernativephysicshost">
+<div class="symbol-head"><span class="symbol-name">registerNativePhysicsHost</span><span class="badge">function</span></div>
+<div class="symbol-sig">(host: NativePhysicsCAbiHost | RawPhysicsBindingCandidate | undefined) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-registerrapiersystems">
+<div class="symbol-head"><span class="symbol-name">registerRapierSystems</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, physicsSet: SystemSet, registerComponents: (world: World) =&gt; () =&gt; void, systems: readonly System&lt;readonly []&gt;[], getWorld: (world: World) =&gt; { setMoveContext(world: World, transform: …</div>
+</section>
+<section class="symbol-entry" id="s-requirecharacterbody">
+<div class="symbol-head"><span class="symbol-name">requireCharacterBody</span><span class="badge">function</span></div>
+<div class="symbol-sig">&lt;B extends { numColliders(): number; bodyType(): number; }&gt;(entity: number, body: B | null | undefined, rapier: RapierBodyTypes) =&gt; B</div>
+</section>
+<section class="symbol-entry" id="s-resetfficallcounters">
+<div class="symbol-head"><span class="symbol-name">resetFfiCallCounters</span><span class="badge">function</span></div>
+<div class="symbol-sig">(counters: Fxp1FfiCallCounters) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-setphysicsbackendpreference">
+<div class="symbol-head"><span class="symbol-name">setPhysicsBackendPreference</span><span class="badge">function</span></div>
+<div class="symbol-sig">(mode: PhysicsBackendMode) =&gt; void</div>
+</section>
+<section class="symbol-entry" id="s-shouldusenativefxp1backend">
+<div class="symbol-head"><span class="symbol-name">shouldUseNativeFxp1Backend</span><span class="badge">function</span></div>
+<div class="symbol-sig">(explicitMode?: PhysicsBackendMode) =&gt; boolean</div>
+</section>
+<section class="symbol-entry" id="s-static-rigid-body-defaults">
+<div class="symbol-head"><span class="symbol-name">STATIC_RIGID_BODY_DEFAULTS</span><span class="badge">const</span></div>
+<div class="symbol-sig">PhysicsRigidBodyConfig</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/physics--rapier.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

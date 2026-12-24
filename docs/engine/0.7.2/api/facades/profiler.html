@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/profiler — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../" data-lang="en" data-lang-prefix="" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/profiler.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="Engine version">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="Search docs, APIs, CLI, codes (press /)" data-empty="No matching pages or symbols." autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">Copy for AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../zh/api/facades/profiler.html" aria-label="Switch to Simplified Chinese">中文</a>
+    <a class="pill-btn" href="https://forgeax.github.io/">Home</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Documentation navigation">
+    <details class="sidebar-toggle" open>
+      <summary>Documentation</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">Overview</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Docs 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">Public API</a><span class="sep">/</span><span>profiler</span></nav>
+      <h1>@forgeax/engine/profiler</h1>
+      <p class="summary">37 public exports (game tier) — CPU profile capture, bounded recording, and deterministic offline analysis for forgeax-engine.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="profiler.md">Copy Markdown</button>
+  <a class="pill-btn" href="profiler.md">View .md</a>
+</div>
+      <div class="body">
+<p>CPU profile capture, bounded recording, and deterministic offline analysis for forgeax-engine.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/profiler';</code></pre>
+<h2 id="exports">Exports (37)</h2>
+<section class="symbol-entry" id="s-buildprofilemodel">
+<div class="symbol-head"><span class="symbol-name">buildProfileModel</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown, options?: BuildProfileModelOptions) =&gt; ProfileResult&lt;ProfileModel, ProfileArtifactError&gt;</div>
+</section>
+<section class="symbol-entry" id="s-buildprofilemodeloptions">
+<div class="symbol-head"><span class="symbol-name">BuildProfileModelOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface BuildProfileModelOptions { orderEvidence? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>orderEvidence</code></td><td>no</td><td><code>ProfileRecordOrderEvidence</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-compareprofilecaptures">
+<div class="symbol-head"><span class="symbol-name">compareProfileCaptures</span><span class="badge">function</span></div>
+<div class="symbol-sig">(left: unknown, right: unknown) =&gt; ProfileResult&lt;ProfileComparisonProjection, ProfileComparisonError&gt;</div>
+<p>Compares two imported ProfileCapture artifacts without mutating either input.</p>
+</section>
+<section class="symbol-entry" id="s-createprofileclock">
+<div class="symbol-head"><span class="symbol-name">createProfileClock</span><span class="badge">function</span></div>
+<div class="symbol-sig">(readMicros?: () =&gt; number) =&gt; ProfileClock</div>
+</section>
+<section class="symbol-entry" id="s-createprofiler">
+<div class="symbol-head"><span class="symbol-name">createProfiler</span><span class="badge">function</span></div>
+<div class="symbol-sig">(options?: ProfilerOptions) =&gt; Profiler</div>
+</section>
+<section class="symbol-entry" id="s-profileallocationreport">
+<div class="symbol-head"><span class="symbol-name">ProfileAllocationReport</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileAllocationReport { profilerEventObjectAllocations }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>profilerEventObjectAllocations</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilecapture">
+<div class="symbol-head"><span class="symbol-name">ProfileCapture</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileCapture = { readonly schemaVersion: &#39;1.0&#39;; readonly captureId: string; readonly timeUnit: &#39;microseconds&#39;; readonly frameLimit: number; readonly eventLimit: number; readonly phaseCatalog: …</div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonerror">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileComparisonError = ProfileArtifactError &amp; { readonly detail: ProfileArtifactError[&#39;detail&#39;] &amp; { readonly side: &#39;left&#39; | &#39;right&#39;; }; }</div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonphasedelta">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonPhaseDelta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileComparisonPhaseDelta { count?; skipCount?; p95DurationMicros? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>skipCount</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>p95DurationMicros</code></td><td>no</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonphasefact">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonPhaseFact</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileComparisonPhaseFact = Pick&lt; ProfilePhaseModel, &#39;count&#39; | &#39;skipCount&#39; | &#39;p95DurationMicros&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonphaseidentity">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonPhaseIdentity</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileComparisonPhaseIdentity = Pick&lt; ProfilePhaseModel, &#39;source&#39; | &#39;phase&#39; | &#39;parentSource&#39; | &#39;parentPhase&#39; &gt;</div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonphaserow">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonPhaseRow</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileComparisonPhaseRow { identity; left?; right?; delta? }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>identity</code></td><td>yes</td><td><code>ProfileComparisonPhaseIdentity</code></td></tr>
+<tr><td><code>left</code></td><td>no</td><td><code>ProfileComparisonPhaseFact</code></td></tr>
+<tr><td><code>right</code></td><td>no</td><td><code>ProfileComparisonPhaseFact</code></td></tr>
+<tr><td><code>delta</code></td><td>no</td><td><code>ProfileComparisonPhaseDelta</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonprojection">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonProjection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileComparisonProjection { left; right; phases }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>left</code></td><td>yes</td><td><code>ProfileComparisonSide</code></td></tr>
+<tr><td><code>right</code></td><td>yes</td><td><code>ProfileComparisonSide</code></td></tr>
+<tr><td><code>phases</code></td><td>yes</td><td><code>readonly ProfileComparisonPhaseRow[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilecomparisonside">
+<div class="symbol-head"><span class="symbol-name">ProfileComparisonSide</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileComparisonSide = Pick&lt;ProfileModel, &#39;summary&#39;&gt;</div>
+</section>
+<section class="symbol-entry" id="s-profilecompleteness">
+<div class="symbol-head"><span class="symbol-name">ProfileCompleteness</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileCompleteness = { readonly status: &#39;complete&#39; | &#39;partial&#39; | &#39;overflow&#39;; readonly retainedEventCount: number; readonly droppedEventCount: number; readonly incompleteReason?: string; readonl…</div>
+</section>
+<section class="symbol-entry" id="s-profilecompletioncpuobservation">
+<div class="symbol-head"><span class="symbol-name">ProfileCompletionCpuObservation</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileCompletionCpuObservation { captureId; profileFrameId; receiptFrameId; deviceGeneration; callbackStatus; startMicros; endMicros; durationMicros }</div>
+<p>Synchronous App CPU work performed when a profiled receipt completion is notified.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>profileFrameId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>receiptFrameId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>callbackStatus</code></td><td>yes</td><td><code>&#39;returned&#39; | &#39;threw&#39;</code></td></tr>
+<tr><td><code>startMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>endMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>durationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profiledetail">
+<div class="symbol-head"><span class="symbol-name">ProfileDetail</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileDetail = &#39;owner&#39; | &#39;passes&#39; | &#39;nested&#39;</div>
+</section>
+<section class="symbol-entry" id="s-profiledurationdistribution">
+<div class="symbol-head"><span class="symbol-name">ProfileDurationDistribution</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileDurationDistribution { sampleCount; totalDurationMicros; p50DurationMicros; p90DurationMicros; p95DurationMicros; p99DurationMicros; maxDurationMicros }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>sampleCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>totalDurationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>p50DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>p90DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>p95DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>p99DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>maxDurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profileframemodel">
+<div class="symbol-head"><span class="symbol-name">ProfileFrameModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileFrameModel { frameId; recordCount; phaseCount; skipCount; durationMicros; unionDurationMicros; selfDurationMicros; records }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>recordCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phaseCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skipCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>durationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unionDurationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>selfDurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>records</code></td><td>yes</td><td><code>readonly ProfileRecord[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profileframetoken">
+<div class="symbol-head"><span class="symbol-name">ProfileFrameToken</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileFrameToken { captureId; frameId }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilemodel">
+<div class="symbol-head"><span class="symbol-name">ProfileModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileModel { summary; frames; phases; invocations }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>summary</code></td><td>yes</td><td><code>ProfileSummaryModel</code></td></tr>
+<tr><td><code>frames</code></td><td>yes</td><td><code>readonly ProfileFrameModel[]</code></td></tr>
+<tr><td><code>phases</code></td><td>yes</td><td><code>readonly ProfilePhaseModel[]</code></td></tr>
+<tr><td><code>invocations</code></td><td>yes</td><td><code>readonly ProfilePhaseInvocationModel[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilephaseinvocationmodel">
+<div class="symbol-head"><span class="symbol-name">ProfilePhaseInvocationModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfilePhaseInvocationModel { recordIndex; parentRecordIndex?; childRecordIndices; selfDurationMicros }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>recordIndex</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>parentRecordIndex</code></td><td>no</td><td><code>number</code></td></tr>
+<tr><td><code>childRecordIndices</code></td><td>yes</td><td><code>readonly number[]</code></td></tr>
+<tr><td><code>selfDurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilephasemodel">
+<div class="symbol-head"><span class="symbol-name">ProfilePhaseModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfilePhaseModel { count; skipCount; totalDurationMicros; unionDurationMicros; selfDurationMicros; callDuration; frameDuration; calledFrameCount, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>count</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skipCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>totalDurationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>unionDurationMicros</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>selfDurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>callDuration</code></td><td>yes</td><td><code>ProfileDurationDistribution</code></td></tr>
+<tr><td><code>frameDuration</code></td><td>yes</td><td><code>ProfileDurationDistribution</code></td></tr>
+<tr><td><code>calledFrameCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>p95DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilephaserecord">
+<div class="symbol-head"><span class="symbol-name">ProfilePhaseRecord</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfilePhaseRecord = { readonly kind: &#39;phase&#39;; readonly source: ProfileSource; readonly frameId: number; readonly phase: string; readonly parentSource?: ProfileSource; readonly parentPhase?: str…</div>
+</section>
+<section class="symbol-entry" id="s-profiler">
+<div class="symbol-head"><span class="symbol-name">Profiler</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface Profiler { registerPhaseCatalog; startCapture; activeCaptureId; activeSession; latestCapture; hasCompletionCpuObservers; observeCompletionCpu; observeReceiptCompletion, … (+1) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>registerPhaseCatalog</code></td><td>yes</td><td><code>(source: ProfilerCatalogSource, phases: readonly string[], dynamicPhases?: Profi…) =&gt; ProfilerResult&lt;() =&gt; void&gt;</code></td></tr>
+<tr><td><code>startCapture</code></td><td>yes</td><td><code>(limits: RecorderLimits) =&gt; ProfilerResult&lt;RecorderSession&gt;</code></td></tr>
+<tr><td><code>activeCaptureId</code></td><td>yes</td><td><code>() =&gt; string | undefined</code></td></tr>
+<tr><td><code>activeSession</code></td><td>yes</td><td><code>() =&gt; RecorderSession | undefined</code></td></tr>
+<tr><td><code>latestCapture</code></td><td>yes</td><td><code>() =&gt; ProfileCapture | undefined</code></td></tr>
+<tr><td><code>hasCompletionCpuObservers</code></td><td>yes</td><td><code>() =&gt; boolean</code></td></tr>
+<tr><td><code>observeCompletionCpu</code></td><td>yes</td><td><code>(listener: (observation: ProfileCompletionCpuObservation) =&gt; void) =&gt; () =&gt; void</code></td></tr>
+<tr><td><code>observeReceiptCompletion</code></td><td>yes</td><td><code>(receipt: ProfileReceiptCompletionIdentity, callback: () =&gt; T) =&gt; T</code></td></tr>
+<tr><td><code>phaseCatalog</code></td><td>yes</td><td><code>RecorderPhaseCatalog</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilereceiptcompletionidentity">
+<div class="symbol-head"><span class="symbol-name">ProfileReceiptCompletionIdentity</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileReceiptCompletionIdentity { profileFrame?; frameId; deviceGeneration }</div>
+<p>Minimal identity from the exact submitted Render receipt.</p>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>profileFrame</code></td><td>no</td><td><code>ProfileFrameToken | undefined</code></td></tr>
+<tr><td><code>frameId</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>deviceGeneration</code></td><td>yes</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profilerecord">
+<div class="symbol-head"><span class="symbol-name">ProfileRecord</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileRecord = ProfilePhaseRecord | ProfileSkipRecord</div>
+</section>
+<section class="symbol-entry" id="s-profilerecordorderevidence">
+<div class="symbol-head"><span class="symbol-name">ProfileRecordOrderEvidence</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileRecordOrderEvidence = &#39;unspecified&#39; | &#39;recorder-closure&#39;</div>
+</section>
+<section class="symbol-entry" id="s-profilererror">
+<div class="symbol-head"><span class="symbol-name">ProfilerError</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfilerError = | ProfilerFailure&lt; &#39;capture-boundary-invalid&#39;, { readonly frameLimit: unknown; readonly eventLimit: unknown } &gt; | ProfilerFailure&lt;&#39;capture-already-active&#39;, { readonly captureId: …</div>
+<p>Structured profiler failure with a code-specific detail payload.</p>
+</section>
+<section class="symbol-entry" id="s-profilererrorcode">
+<div class="symbol-head"><span class="symbol-name">ProfilerErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfilerErrorCode = ProfilerError[&#39;code&#39;]</div>
+<p>Closed expected-failure vocabulary derived from the public profiler error owner.</p>
+</section>
+<section class="symbol-entry" id="s-profileresult">
+<div class="symbol-head"><span class="symbol-name">ProfileResult</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileResult = | { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E }</div>
+</section>
+<section class="symbol-entry" id="s-profilesink">
+<div class="symbol-head"><span class="symbol-name">ProfileSink</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileSink { write }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>write</code></td><td>yes</td><td><code>(capture: ProfileCapture) =&gt; void | ProfileSinkWriteResult</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-profileskiprecord">
+<div class="symbol-head"><span class="symbol-name">ProfileSkipRecord</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileSkipRecord = { readonly kind: &#39;skip&#39;; readonly source: ProfileSource; readonly frameId: number; readonly phase: string; readonly reason: string; }</div>
+</section>
+<section class="symbol-entry" id="s-profilesource">
+<div class="symbol-head"><span class="symbol-name">ProfileSource</span><span class="badge">type</span></div>
+<div class="symbol-sig">type ProfileSource = &#39;app&#39; | &#39;render&#39;</div>
+</section>
+<section class="symbol-entry" id="s-profilesummarymodel">
+<div class="symbol-head"><span class="symbol-name">ProfileSummaryModel</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface ProfileSummaryModel { frameRange; frameCount; recordCount; phaseCount; skipCount; p95DurationMicros; frameDuration }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>frameRange</code></td><td>yes</td><td><code>{ readonly first: number; readonly last: number } | null</code></td></tr>
+<tr><td><code>frameCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>recordCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>phaseCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>skipCount</code></td><td>yes</td><td><code>number</code></td></tr>
+<tr><td><code>p95DurationMicros</code></td><td>yes</td><td><code>number | null</code></td></tr>
+<tr><td><code>frameDuration</code></td><td>yes</td><td><code>ProfileDurationDistribution</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-recordersession">
+<div class="symbol-head"><span class="symbol-name">RecorderSession</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface RecorderSession { captureId; detail; beginFrame; beginFrame; firstSourceFailure; currentFrameToken; beginPhase; beginPhase, … (+4) }</div>
+<div class="table-wrap"><table><thead><tr><th>Member</th><th>Required</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>captureId</code></td><td>yes</td><td><code>string</code></td></tr>
+<tr><td><code>detail</code></td><td>yes</td><td><code>ProfileDetail</code></td></tr>
+<tr><td><code>beginFrame</code></td><td>yes</td><td><code>() =&gt; ProfilerResult&lt;ProfileFrameToken&gt;</code></td></tr>
+<tr><td><code>beginFrame</code></td><td>yes</td><td><code>(frameId: number) =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>firstSourceFailure</code></td><td>yes</td><td><code>() =&gt; | Extract&lt;ProfilerError, { readonly code: &#39;profile-source-f…</code></td></tr>
+<tr><td><code>currentFrameToken</code></td><td>yes</td><td><code>() =&gt; ProfileFrameToken | undefined</code></td></tr>
+<tr><td><code>beginPhase</code></td><td>yes</td><td><code>(input: ProfilePhaseStart) =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>beginPhase</code></td><td>yes</td><td><code>(source: ProfileSource, phase: string) =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>endPhase</code></td><td>yes</td><td><code>() =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>recordSkip</code></td><td>yes</td><td><code>(input: ProfileSkipInput) =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>endFrame</code></td><td>yes</td><td><code>() =&gt; ProfilerResult&lt;void&gt;</code></td></tr>
+<tr><td><code>finish</code></td><td>yes</td><td><code>() =&gt; ProfilerResult&lt;ProfileCapture&gt;</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-validateprofilecapture">
+<div class="symbol-head"><span class="symbol-name">validateProfileCapture</span><span class="badge">function</span></div>
+<div class="symbol-sig">(value: unknown) =&gt; ProfileResult&lt;ProfileCapture, ProfileArtifactError&gt;</div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · commit <code>2fe0a4600ee2</code> · generated from source on 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">Copy for AI</a> · <a href="../../whats-changed/index.html">What changed</a> · <a href="../../zh/api/facades/profiler.html">中文</a></span>
+</footer>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@forgeax/engine/ecs/replica — ForgeAX Engine 0.7.2</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="/_docs-theme/theme.css">
+<script src="/_docs-theme/theme.js" defer></script>
+</head>
+<body data-root="../../" data-ver-root="../../../" data-lang="zh-CN" data-lang-prefix="zh/" data-series="0.7.2" data-version="0.7.2" data-channel="stable" data-area="facades" data-path="api/facades/ecs--replica.html" data-product="ForgeAX Engine">
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">F</span>
+    <span>ForgeAX Engine Docs</span>
+    <span class="sub">0.7.2</span>
+  </a>
+  <label class="version-picker">
+    <select id="version-picker" aria-label="引擎版本">
+      <option value="0.7.2" selected>0.7.2</option>
+    </select>
+  </label>
+  <form class="search" role="search" onsubmit="return false">
+    <input id="search-input" type="search" placeholder="搜索文档、API、CLI、错误码（按 /）" data-empty="没有匹配的页面或符号。" autocomplete="off" aria-label="搜索文档">
+    <div id="search-results" class="search-results" hidden></div>
+  </form>
+  <div class="top-links">
+    <a class="pill-btn primary" href="../../for-ai/index.html">复制给 AI</a>
+    <a class="pill-btn" href="../../llms.txt">llms.txt</a>
+    <a class="pill-btn lang-switch" href="../../../api/facades/ecs--replica.html" aria-label="切换到英文文档">EN</a>
+    <a class="pill-btn" href="https://forgeax.github.io/zh/">首页</a>
+    <button type="button" class="pill-btn" id="theme-toggle" aria-label="切换明暗主题">主题</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="文档导航">
+    <details class="sidebar-toggle" open>
+      <summary>文档目录</summary>
+      <ul class="area-list"><li class="area"><a href="../../index.html">概览</a></li></ul>
+      <div id="tree" class="tree"></div>
+    </details>
+  </nav>
+  <main id="main" class="content">
+    <div id="version-banner" class="banner" hidden></div>
+    <article class="page">
+      <nav class="crumbs" aria-label="面包屑导航"><a href="../../index.html">文档 0.7.2</a><span class="sep">/</span><a href="../../api/facades/index.html">公开 API</a><span class="sep">/</span><span>ecs/replica</span></nav>
+      <h1>@forgeax/engine/ecs/replica</h1>
+      <p class="summary">共 11 个公开导出（game 层级） — Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+      <div class="page-actions">
+  <span class="badge stable">0.7.2 · stable</span>
+  <span class="badge">game</span>
+  <button type="button" class="pill-btn copy-md" data-md="ecs--replica.md">复制 Markdown</button>
+  <a class="pill-btn" href="ecs--replica.md">查看 .md</a>
+</div>
+      <div class="body">
+<p>Archetype ECS with SoA queries, shared numeric storage, QuerySpan Kernels, schedules, World health, and remote inspection.</p>
+<pre><code class="language-ts">import { ... } from '@forgeax/engine/ecs/replica';</code></pre>
+<h2 id="exports">导出符号 (11)</h2>
+<section class="symbol-entry" id="s-createworldreplica">
+<div class="symbol-head"><span class="symbol-name">createWorldReplica</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, components: readonly Component[], options?: WorldReplicaOptions) =&gt; WorldReplica</div>
+</section>
+<section class="symbol-entry" id="s-createworldreplicasource">
+<div class="symbol-head"><span class="symbol-name">createWorldReplicaSource</span><span class="badge">function</span></div>
+<div class="symbol-sig">(world: World, components: readonly Component[]) =&gt; WorldReplicaSource</div>
+</section>
+<section class="symbol-entry" id="s-worldreplica">
+<div class="symbol-head"><span class="symbol-name">WorldReplica</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplica { apply; entity; source; unresolvedAsset?; forEach; resolveReferences; size; clear }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>apply</code></td><td>是</td><td><code>(delta: WorldReplicaDelta) =&gt; Result&lt;WorldReplicaApplyStats, WorldReplicaError&gt;</code></td></tr>
+<tr><td><code>entity</code></td><td>是</td><td><code>(source: number) =&gt; EntityHandle | undefined</code></td></tr>
+<tr><td><code>source</code></td><td>是</td><td><code>(entity: EntityHandle) =&gt; number | undefined</code></td></tr>
+<tr><td><code>unresolvedAsset</code></td><td>否</td><td><code>(entity: EntityHandle, component: Component, field: string, index?: number) =&gt; number | undefined</code></td></tr>
+<tr><td><code>forEach</code></td><td>是</td><td><code>(visit: (source: number, entity: EntityHandle) =&gt; void) =&gt; void</code></td></tr>
+<tr><td><code>resolveReferences</code></td><td>是</td><td><code>() =&gt; Result&lt;number, WorldReplicaError&gt;</code></td></tr>
+<tr><td><code>size</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>clear</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicaapplystats">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaApplyStats</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaApplyStats { spawned; despawned; written; pendingReferences }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>spawned</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>despawned</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>written</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>pendingReferences</code></td><td>是</td><td><code>number</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicadelta">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaDelta</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaDelta { baseline; components?; removed; sections }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>baseline</code></td><td>是</td><td><code>boolean</code></td></tr>
+<tr><td><code>components</code></td><td>否</td><td><code>readonly string[]</code></td></tr>
+<tr><td><code>removed</code></td><td>是</td><td><code>number[]</code></td></tr>
+<tr><td><code>sections</code></td><td>是</td><td><code>WorldReplicaSection[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicaerror">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaError</span><span class="badge">class</span></div>
+<div class="symbol-sig">class WorldReplicaError</div>
+</section>
+<section class="symbol-entry" id="s-worldreplicaerrorcode">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaErrorCode</span><span class="badge">type</span></div>
+<div class="symbol-sig">type WorldReplicaErrorCode = | &#39;replica-component-set-mismatch&#39; | &#39;replica-section-shape&#39; | &#39;replica-write-failed&#39;</div>
+</section>
+<section class="symbol-entry" id="s-worldreplicaoptions">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaOptions</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaOptions { remapAsset?; bindLocal? }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>remapAsset</code></td><td>否</td><td><code>(handle: number, target: string) =&gt; number</code></td></tr>
+<tr><td><code>bindLocal</code></td><td>否</td><td><code>( component: Component, source: number, value: Readonly&lt;Record&lt;string, unknown&gt;&gt;, ) =&gt; Record&lt;strin…</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicaread">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaRead</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaRead { delta; visitedRows; accept }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>delta</code></td><td>是</td><td><code>WorldReplicaDelta</code></td></tr>
+<tr><td><code>visitedRows</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>accept</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicasection">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaSection</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaSection { component; entities; values?; packed?; absent; local? }</div>
+<p>Values of one declared component for the entities whose value or membership changed.</p>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>component</code></td><td>是</td><td><code>number</code></td></tr>
+<tr><td><code>entities</code></td><td>是</td><td><code>number[]</code></td></tr>
+<tr><td><code>values</code></td><td>否</td><td><code>Record&lt;string, unknown&gt;[]</code></td></tr>
+<tr><td><code>packed</code></td><td>否</td><td><code>Record&lt;string, TypedArrayFor&lt;ScalarFieldType&gt;&gt;</code></td></tr>
+<tr><td><code>absent</code></td><td>是</td><td><code>number[]</code></td></tr>
+<tr><td><code>local</code></td><td>否</td><td><code>number[]</code></td></tr>
+</tbody></table></div>
+</section>
+<section class="symbol-entry" id="s-worldreplicasource">
+<div class="symbol-head"><span class="symbol-name">WorldReplicaSource</span><span class="badge">interface</span></div>
+<div class="symbol-sig">interface WorldReplicaSource { read; invalidate }</div>
+<div class="table-wrap"><table><thead><tr><th>成员</th><th>必填</th><th>类型</th></tr></thead><tbody>
+<tr><td><code>read</code></td><td>是</td><td><code>() =&gt; WorldReplicaRead</code></td></tr>
+<tr><td><code>invalidate</code></td><td>是</td><td><code>() =&gt; void</code></td></tr>
+</tbody></table></div>
+</section>
+      </div>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <span>ForgeAX Engine 0.7.2 · 提交 <code>2fe0a4600ee2</code> · 由源码直接生成于 2026-12-24</span>
+  <span><a href="../../llms.txt">llms.txt</a> · <a href="../../for-ai/index.html">复制给 AI</a> · <a href="../../whats-changed/index.html">版本变更</a> · <a href="../../../api/facades/ecs--replica.html">EN</a></span>
+</footer>
+<script src="../../../assets/search.js" defer></script>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>
