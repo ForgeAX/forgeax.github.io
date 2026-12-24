@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>v0.7.2 · Three-level virtual shadow maps, local exposure and faster Pack builds — ForgeAX</title>
+<meta name="description" content="Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel." />
+<link rel="icon" href="/logo.svg?v=7" type="image/svg+xml" />
+<meta property="og:title" content="v0.7.2 · Three-level virtual shadow maps, local exposure and faster Pack builds — ForgeAX" />
+<meta property="og:description" content="Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://forgeax.github.io/ko/changelog/v0.7.2.html" />
+<meta property="og:image" content="https://forgeax.github.io/logo.svg?v=7" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://forgeax.github.io/ko/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="en" href="https://forgeax.github.io/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="zh-CN" href="https://forgeax.github.io/zh/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="ja" href="https://forgeax.github.io/ja/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="ko" href="https://forgeax.github.io/ko/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="es" href="https://forgeax.github.io/es/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="de" href="https://forgeax.github.io/de/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="fr" href="https://forgeax.github.io/fr/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="pt" href="https://forgeax.github.io/pt/changelog/v0.7.2.html" />
+<link rel="alternate" hreflang="x-default" href="https://forgeax.github.io/changelog/v0.7.2.html" />
+<link rel="alternate" type="text/markdown" href="https://forgeax.github.io/llms.txt" title="llms.txt" />
+<style>
+  .release-highlights main{width:100%}
+  .release-highlights .article{max-width:1080px;padding-inline:clamp(18px,4vw,40px)}
+  .release-highlights .standfirst{max-width:80ch}
+  .release-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:36px 0;overflow-wrap:anywhere}
+  .release-columns section{border-top:2px solid var(--brand)}
+  .release-columns section+section{border-color:var(--border-strong);font-size:.92em;color:var(--text-secondary)}
+  .release-columns h3{margin:16px 0 20px;font-size:23px;font-weight:700}
+  .release-columns section+section h3{font-size:19px;color:var(--text-secondary)}
+  .release-columns section>ul{margin:0;list-style:none;padding:0}
+  .release-columns section>ul>li{margin:0 0 18px;line-height:1.7}
+  .release-columns section:first-child strong{display:block;font-size:17px;margin-bottom:3px}
+  .release-columns code{white-space:normal;overflow-wrap:anywhere}
+  .release-columns section{min-width:0}
+  .release-columns summary{cursor:pointer;padding:5px 0}
+  .release-columns section>p{margin:10px 0}
+  .release-columns section>h2{font-size:17px;margin:16px 0 6px}
+  @media(max-width:800px){.release-columns{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+
+<link rel="stylesheet" href="/assets/vendor/fonts.css?v=b5bc5838" />
+<link rel="stylesheet" href="/assets/styles.css?v=4ef324d3" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+
+</head>
+<body class="lang-ko forgeax-site release-highlights">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/ko/"><img src="/logo.svg?v=7" alt="ForgeAX" /></a>
+    <button class="nav-burger" id="burger" aria-label="menu"><span class="ui-icon" aria-hidden="true"><i data-lucide="menu"></i></span></button>
+    <div class="nav-links" id="navlinks">
+      <a href="/ko/" data-nav="/">홈</a>
+      <a href="/ko/tutorials/" data-nav="/tutorials/">튜토리얼</a>
+      <a href="/ko/examples/" data-nav="/examples/">예</a>
+      <a href="/ko/marketplace/" data-nav="/marketplace/">플러그인</a>
+      <a href="/ko/blog/" data-nav="/blog/">블로그</a>
+      <a href="/ko/changelog/" data-nav="/changelog/" class="active">변경 내역</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-menu-trigger lang-menu-trigger--icon" id="langMenuBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="언어">
+          <span class="ui-icon ui-icon--sm" aria-hidden="true"><i data-lucide="globe"></i></span>
+        </button>
+        <div class="lang-menu-list" id="langMenuList" role="listbox" hidden><a class="lang-item" href="/changelog/v0.7.2.html" data-l="en">English</a><a class="lang-item" href="/zh/changelog/v0.7.2.html" data-l="zh">中文</a><a class="lang-item" href="/ja/changelog/v0.7.2.html" data-l="ja">日本語</a><a class="lang-item active" href="/ko/changelog/v0.7.2.html" data-l="ko" aria-current="true">한국어</a><a class="lang-item" href="/es/changelog/v0.7.2.html" data-l="es">Español</a><a class="lang-item" href="/de/changelog/v0.7.2.html" data-l="de">Deutsch</a><a class="lang-item" href="/fr/changelog/v0.7.2.html" data-l="fr">Français</a><a class="lang-item" href="/pt/changelog/v0.7.2.html" data-l="pt">Português</a></div>
+      </div>
+      <a class="nav-cta" href="/ko/#install">시작하기</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="read article">
+    <a class="back" href="/ko/changelog/">← 변경 내역</a>
+    <div class="meta"><span class="tag brand">업데이트</span><span>v0.7.2 · 2026-12-24</span></div>
+    <h1>Three-level virtual shadow maps, local exposure and faster Pack builds</h1>
+    <p class="standfirst">Compared with 0.7.1, scenes can balance shadow detail across three distance ranges and adjust exposure locally. Development builds can reuse cached Pack data and build multiple Packs in parallel.</p>
+    <div class="prose"><p style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px">
+      <a class="btn primary" href="/docs/engine/0.7.2/">Engine 0.7.2 Docs</a>
+      <a class="btn ghost" href="/docs/engine/0.7.2/whats-changed/">What changed</a>
+      <a class="btn ghost" href="/docs/engine/0.7.2/for-ai/">Copy for AI</a>
+      <a class="btn ghost" href="/docs/engine/0.7.2/llms.txt">llms.txt</a>
+    </p><div class="release-columns"><section><h3>Key features</h3>
+<ul>
+<li><strong>Three-level virtual shadow maps</strong> Three distance ranges share a fixed pool of shadow pages. This lets a scene preserve nearby detail while covering more distant objects.</li>
+<li><strong>Local exposure</strong> The standard HDR pipeline can adjust exposure by region to retain detail in both dark interiors and bright outdoor views.</li>
+<li><strong>Faster Pack builds</strong> Development builds can process multiple Packs in parallel and reuse cached metadata, reducing repeated work when editing assets.</li>
+</ul>
+</section><section><h3>Smaller updates and fixes</h3>
+<ul>
+<li><strong>Rendering</strong> — Fixed issues with fog at occlusion boundaries, sky reflections on water and temporal anti-aliasing.</li>
+<li><strong>Mesh streaming</strong> — Improved mesh uploads and memory management during streaming.</li>
+<li><strong>Forward decals</strong> — Decals on supported surfaces now affect both direct and indirect lighting.</li>
+</ul>
+</section></div></div>
+    <p style="margin-top:32px"><a class="btn ghost" href="/ko/changelog/">← 모든 업데이트</a></p>
+  </article>
+</main>
+
+<footer class="foot"><div class="foot-inner">
+  <div class="foot-brand-col">
+    <div class="foot-brand"><img src="/logo.svg?v=7" alt="ForgeAX" /></div>
+    <p>AI 기반 개인 게임 스튜디오 — 아이디어를 플레이 가능한 게임으로 바꿔보세요.</p>
+  </div>
+  <nav class="foot-links" aria-label="대지">
+    <a href="/ko/tutorials/">튜토리얼</a>
+    <a href="/ko/examples/">예</a>
+    <a href="/ko/marketplace/">플러그인</a>
+    <a href="/ko/blog/">블로그</a>
+    <a href="/ko/changelog/">변경 내역</a>
+    <a href="https://github.com/ForgeAX" target="_blank" rel="noopener">GitHub 조직</a>
+    <a href="/ko/license.html">특허</a>
+  </nav>
+</div>
+<div class="foot-bottom">Apache License 2.0 · © 2026 ForgeAX · github.com/ForgeAX</div>
+</footer>
+
+<script src="/assets/site.js?v=e8774712"></script>
+</body>
+</html>
