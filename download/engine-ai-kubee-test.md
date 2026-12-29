@@ -1,6 +1,6 @@
 # ForgeAX Engine: Kubee validation AI bootstrap contract
 
-<!-- game-builder-engine-version: 0.6.0 -->
+<!-- game-builder-engine-version: 0.7.2 -->
 <!-- forgeax-publish-owner: engine-doc-kubee-test -->
 <!-- game-builder-engine-bootstrap: embedded -->
 
@@ -15,7 +15,7 @@ their installed dependencies and their own `AGENTS.md`.
 
 ## Create a new game
 
-Use Node.js `>=22.13.0` and a fresh parent directory. The 0.6.0 template
+Use Node.js `>=22.13.0` and a fresh parent directory. The 0.7.2 template
 requires pnpm `12.15.0`. The commands use that exact version through Corepack
 when the default pnpm is different.
 The following creates the empty starter. For a 3D starter, use the template ID
@@ -24,7 +24,7 @@ reported by the selected release's CLI, such as `--template game-3d` when availa
 ```sh
 set -eu
 
-RELEASE_VERSION="0.6.0"
+RELEASE_VERSION="0.7.2"
 PNPM_VERSION="12.15.0"
 REGISTRY="https://registry.npmjs.org/"
 GAME_ROOT="$PWD/forgeax-game"
@@ -40,7 +40,7 @@ if command -v pnpm >/dev/null 2>&1 && [ "$(pnpm --version)" = "$PNPM_VERSION" ];
 elif command -v corepack >/dev/null 2>&1; then
   run_pnpm() { corepack "pnpm@$PNPM_VERSION" "$@"; }
 else
-  echo "ForgeAX 0.6.0 requires pnpm $PNPM_VERSION or Corepack." >&2
+  echo "ForgeAX 0.7.2 requires pnpm $PNPM_VERSION or Corepack." >&2
   exit 1
 fi
 test "$(run_pnpm --version)" = "$PNPM_VERSION"
